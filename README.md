@@ -23,7 +23,7 @@ F3 blendet die Bildrate ein und aus.
 ## Prüfen
 
     cd src && SCPCB_DIR=/pfad/zu/scpcb go test -tags soloud_openal ./...
-    tools/playtest.sh          # steuert das laufende Spiel automatisch
+    tools/playtest.sh          # steuert das Spiel automatisch, unsichtbar (braucht weston; VISIBLE=1 zeigt es)
     STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
     tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 

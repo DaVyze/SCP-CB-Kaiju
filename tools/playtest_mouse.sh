@@ -9,7 +9,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 game=${1:-$tmp/game}
 [ $# -gt 0 ] || (cd src && go build -tags debug,soloud_openal,ai_driver -o "$game" .)
 mkdir -m700 "$tmp/run"
-export XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp" XDG_DATA_HOME="$tmp" AI_DRIVER_PORT=${PORT:-7794}
+export ALSOFT_DRIVERS=null XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp" XDG_DATA_HOME="$tmp" AI_DRIVER_PORT=${PORT:-7794}
 KAIJU_MCP_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '+/='); export KAIJU_MCP_TOKEN
 unset WAYLAND_DISPLAY DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 stage=$(python3 -I -c "import json; print(json.load(open('Content/Main.stage'))['Id'])")

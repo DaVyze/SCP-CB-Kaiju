@@ -3,8 +3,10 @@
 # Optional: tools/playtest.sh andere_pruefung.lua [--out bild.png]
 # Startet in der Stage Main, mit STAGE=Start im Startmenü.
 # GAME_ARGS=-renderthread zeichnet wie unter Windows in einem eigenen Thread.
+# Läuft unsichtbar und stumm (tools/headless.sh), mit VISIBLE=1 im Fenster.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [ -z "${VISIBLE:-}${KAIJU_HEADLESS:-}" ]; then exec tools/headless.sh tools/playtest.sh "$@"; fi
 source tools/env.sh
 script=${1:-tools/playtest.lua}; shift || true
 tmp=$(mktemp -d); pid=
