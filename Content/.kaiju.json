@@ -3,6 +3,9 @@
   "files": {
     "Main.stage": {
       "id": "134d829f-9e2f-46f6-a612-f2e0b93007b9"
+    },
+    "Start.stage": {
+      "id": "dffda29e-c0ac-494f-bea7-f2d40c8b86c6"
     }
   }
 }

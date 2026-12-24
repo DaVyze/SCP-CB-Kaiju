@@ -6,6 +6,6 @@
   {"name": "sprint", "bindings": [{"key": "LeftShift"}]},
   {"name": "crouch", "bindings": [{"key": "LeftCtrl"}]},
   {"name": "blink", "bindings": [{"key": "Space"}]},
-  {"name": "release_mouse", "bindings": [{"key": "Escape"}]},
+  {"name": "pause", "bindings": [{"key": "Escape"}]},
   {"name": "show_fps", "bindings": [{"key": "F3"}]}
 ]

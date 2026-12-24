@@ -1,0 +1,22 @@
+<kui version="1">
+  <action name="resume"/>
+  <action name="options"/>
+  <action name="openRepo"/>
+  <action name="toStart"/>
+  <action name="quit"/>
+  <prop name="noRepo" type="bool" default="true"/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">Pause</h1>
+      <p key="subtitle">SCP – Containment Breach</p>
+      <button key="resume" onclick="resume">Fortsetzen</button>
+      <button key="save" disabled="true">Spiel speichern</button>
+      <button key="load" disabled="true">Spiel laden</button>
+      <button key="options" onclick="options">Optionen</button>
+      <button key="repo" onclick="openRepo" disabled="{noRepo}">Zum GitHub-Repo</button>
+      <button key="start" onclick="toStart">Zurück zum Startbildschirm</button>
+      <button key="quit" onclick="quit">Spiel beenden</button>
+    </div>
+  </body>
+</kui>

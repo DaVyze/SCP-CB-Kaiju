@@ -17,13 +17,14 @@ Immer `tools/build.sh` statt `kaiju build` verwenden, sonst fehlt der Ton
 unter Linux.
 
 Steuerung: WASD laufen, Shift sprinten, Strg ducken, Leertaste blinzeln,
-Escape gibt die Maus frei, ein Klick fängt sie wieder ein.
+Escape öffnet das Pausenmenü.
 F3 blendet die Bildrate ein und aus.
 
 ## Prüfen
 
     cd src && SCPCB_DIR=/pfad/zu/scpcb go test -tags soloud_openal ./...
     tools/playtest.sh          # steuert das laufende Spiel automatisch
+    STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
 
 ## Raum neu erzeugen
 
@@ -47,6 +48,13 @@ Original und Port stehen unter
 Änderungen gegenüber dem Original: Der Code ist in Go neu geschrieben, Räume
 sind nach GLB konvertiert, Lightmaps durch Echtzeitlicht ersetzt. Fehlende
 Teile stehen in [docs/placeholders.md](docs/placeholders.md).
+
+## Menüs
+
+Die Seiten liegen in `Content/UI` und lassen sich im UI Studio bearbeiten, die
+Logik steht in `src/gameplay/menu.go`. Die Adresse für „Zum GitHub-Repo“ ist
+dort `repoURL`; solange sie leer ist, bleibt der Eintrag ausgegraut.
+`tools/build_menu.sh` legt die Stage `Start` und das Pausenmenü neu an.
 
 ## Pakete und GitHub
 

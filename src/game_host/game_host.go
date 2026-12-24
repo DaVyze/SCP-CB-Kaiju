@@ -26,24 +26,27 @@ func NewGameHost(host *engine.Host) *GameHost {
 		slog.Error("invalid game_host/input_actions.json", "error", err)
 		host.Close()
 	}
+	gameplay.LoadSettings(host)
 	return &GameHost{host: host}
 }
 
-func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {}
+func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
+	gameplay.SetStage(host, mainStage)
+}
 
 // PlaytestState reports the player to tools/playtest.lua.
 func (g *GameHost) PlaytestState() map[string]any {
 	p := gameplay.Active(g.host)
 	if p == nil {
-		return nil
+		return map[string]any{"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume}
 	}
 	backend := ""
 	if a := g.host.Audio(); a != nil {
 		backend = a.BackendName()
 	}
 	return map[string]any{
-		"audio": backend,
-		"x":     p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
+		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume,
+		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
 	}

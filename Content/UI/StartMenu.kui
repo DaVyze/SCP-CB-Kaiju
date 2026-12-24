@@ -1,0 +1,20 @@
+<kui version="1">
+  <action name="newGame"/>
+  <action name="options"/>
+  <action name="openRepo"/>
+  <action name="quit"/>
+  <prop name="noRepo" type="bool" default="true"/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <style>body { background-color: #050505; }</style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">SCP – Containment Breach</h1>
+      <p key="subtitle">Portierung auf die Kaiju Engine</p>
+      <button key="new" onclick="newGame">Neues Spiel</button>
+      <button key="load" disabled="true">Spiel laden</button>
+      <button key="options" onclick="options">Optionen</button>
+      <button key="repo" onclick="openRepo" disabled="{noRepo}">Zum GitHub-Repo</button>
+      <button key="quit" onclick="quit">Spiel beenden</button>
+    </div>
+  </body>
+</kui>

@@ -116,9 +116,7 @@ func (p *Player) read(host *engine.Host) controls {
 	if w == nil {
 		return c
 	}
-	if in.Pressed("release_mouse") {
-		w.UnlockCursor()
-	} else if !w.IsCursorLocked() && w.Mouse.Pressed(hid.MouseButtonLeft) {
+	if paused, _, _ := host.SimulationState(); !paused && !w.IsCursorLocked() && w.Mouse.Pressed(hid.MouseButtonLeft) {
 		w.LockCursorCenter()
 	}
 	if w.IsCursorLocked() {

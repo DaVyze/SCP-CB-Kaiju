@@ -67,6 +67,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Menu](kaijuEngine.ComponentHooks[binding0.Menu]{
+		ID:    "game.Menu",
+		Start: (*binding0.Menu).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Menu], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Player](kaijuEngine.ComponentHooks[binding0.Player]{
 		ID:    "game.Player",
 		Start: (*binding0.Player).Start,

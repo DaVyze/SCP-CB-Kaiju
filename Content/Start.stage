@@ -1,0 +1,49 @@
+{
+  "Entities": [
+    {
+      "Id": "876ccbf2-66b2-470c-921b-b6f2207822df",
+      "TemplateId": "",
+      "Name": "Menu",
+      "omitempty": false,
+      "Mesh": 0,
+      "Mat": 0,
+      "P": [
+        0,
+        0,
+        0
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "game.Menu",
+          "Fields": {
+            "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
+            "Pause": false,
+            "Screen": "01a2a80c-be70-770e-a3b7-f746c3a8857b",
+            "Stage": "134d829f-9e2f-46f6-a612-f2e0b93007b9"
+          }
+        }
+      ],
+      "ShaderData": {}
+    }
+  ],
+  "Id": "dffda29e-c0ac-494f-bea7-f2d40c8b86c6",
+  "Materials": [
+    ""
+  ],
+  "Meshes": [
+    ""
+  ],
+  "Textures": [
+    ""
+  ]
+}

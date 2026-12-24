@@ -1,0 +1,22 @@
+<kui version="1">
+  <action name="changed"/>
+  <action name="back"/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <style>
+    .row { position: relative; width: 600px; height: 40px; margin: 0 0 18px 0; }
+    label { position: absolute; left: 0px; top: 6px; }
+    .value { left: 480px; }
+    input { position: absolute; left: 200px; top: 6px; }
+    input[type="range"] { width: 260px; height: 24px; border: 0px; background-color: #2c2c2c; }
+    input[type="checkbox"] { width: 24px; height: 24px; }
+  </style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">Optionen</h1>
+      <p key="subtitle">Änderungen gelten sofort.</p>
+      <div key="vsyncRow" class="row"><label key="vsyncName">VSync</label><input key="vsync" type="checkbox" bind="vsync" onchange="changed"/></div>
+      <div key="volumeRow" class="row"><label key="volumeName">Lautstärke</label><input key="volume" type="range" min="0" max="1" bind="volume" onchange="changed"/><label key="volumeText" class="value" bind="volumeText">50 %</label></div>
+      <button key="back" onclick="back">Zurück</button>
+    </div>
+  </body>
+</kui>

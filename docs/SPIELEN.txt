@@ -14,10 +14,10 @@ Shift        sprinten
 Strg         ducken (ein/aus)
 Leertaste    blinzeln
 F3           Bildrate ein/aus
-Escape       Maus freigeben, Klick fängt sie wieder ein
-Alt+F4       beenden
+Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
 NOCH NICHT FERTIG
+Speichern und Laden sind ausgegraut.
 Graue Klötze, graue Türen und die Kapsel (SCP-173) sind Platzhalter.
 Atemgeräusche, Kameraneigung und Mausglättung fehlen noch.
 
