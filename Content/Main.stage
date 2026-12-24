@@ -1,0 +1,2484 @@
+{
+  "Entities": [
+    {
+      "Id": "ae593c23-2f32-4e0d-adda-f398b0f71894",
+      "TemplateId": "",
+      "Name": "Room",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        0,
+        0,
+        0
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Kids": [
+        {
+          "Id": "a829ded7-eb50-45f5-8447-f1257402cab8",
+          "TemplateId": "",
+          "Name": "surf_000_containment_doors",
+          "omitempty": false,
+          "Mesh": 6,
+          "Mat": 9,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "cbb33588-f659-402d-b8de-bb486e2c689f",
+          "TemplateId": "",
+          "Name": "surf_001_metal",
+          "omitempty": false,
+          "Mesh": 7,
+          "Mat": 3,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "39e28a3d-9f01-4dd3-bb14-b662f0063405",
+          "TemplateId": "",
+          "Name": "surf_002_white",
+          "omitempty": false,
+          "Mesh": 0,
+          "Mat": 8,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "beb4a4f5-298e-47c7-93f9-0411e1406e80",
+          "TemplateId": "",
+          "Name": "surf_003_dirtymetal",
+          "omitempty": false,
+          "Mesh": 1,
+          "Mat": 16,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "0d72a81b-e9a1-4e74-93e9-80ed614c3493",
+          "TemplateId": "",
+          "Name": "surf_004_vent",
+          "omitempty": false,
+          "Mesh": 15,
+          "Mat": 17,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "5cf19151-4c0c-4f73-8067-37e30ca1b8f1",
+          "TemplateId": "",
+          "Name": "surf_005_scplogo",
+          "omitempty": false,
+          "Mesh": 2,
+          "Mat": 18,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "ab93018b-6a73-4149-8a46-bd9c27a0175e",
+          "TemplateId": "",
+          "Name": "surf_006_door01",
+          "omitempty": false,
+          "Mesh": 21,
+          "Mat": 10,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "f4f0aef5-45a0-47fa-8c68-e62c2314aeb7",
+          "TemplateId": "",
+          "Name": "surf_007_misc",
+          "omitempty": false,
+          "Mesh": 16,
+          "Mat": 11,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "d613eb28-a311-419d-b76a-e284a5c72ef2",
+          "TemplateId": "",
+          "Name": "surf_008_glass",
+          "omitempty": false,
+          "Mesh": 22,
+          "Mat": 12,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "e7894000-4143-4928-a7aa-ee08aedb0c26",
+          "TemplateId": "",
+          "Name": "surf_009_metal3",
+          "omitempty": false,
+          "Mesh": 8,
+          "Mat": 4,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "d126bb70-9a64-4901-b628-3142fc5dc716",
+          "TemplateId": "",
+          "Name": "surf_010_concretefloor",
+          "omitempty": false,
+          "Mesh": 17,
+          "Mat": 19,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "eab6254d-0468-48af-a13e-b878b4bc3659",
+          "TemplateId": "",
+          "Name": "surf_011_label173",
+          "omitempty": false,
+          "Mesh": 18,
+          "Mat": 20,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "0bdfa9cb-fa4e-403b-81b9-b9ce4931c6cd",
+          "TemplateId": "",
+          "Name": "surf_012_tilefloor",
+          "omitempty": false,
+          "Mesh": 13,
+          "Mat": 0,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "811f20b9-972a-45d8-9157-bd65c47c6af6",
+          "TemplateId": "",
+          "Name": "surf_013_whitewall",
+          "omitempty": false,
+          "Mesh": 3,
+          "Mat": 5,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "d3a47b88-739e-403e-8384-695fa247bd25",
+          "TemplateId": "",
+          "Name": "surf_014_ceiling",
+          "omitempty": false,
+          "Mesh": 9,
+          "Mat": 1,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "5b3d7a3c-f230-47b9-930f-58004584adf7",
+          "TemplateId": "",
+          "Name": "surf_015_metalpanels2",
+          "omitempty": false,
+          "Mesh": 19,
+          "Mat": 6,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "5f481b6f-d606-4302-8d5d-6f787fcf1617",
+          "TemplateId": "",
+          "Name": "surf_016_controlpanel",
+          "omitempty": false,
+          "Mesh": 10,
+          "Mat": 13,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "d6376195-65dc-48b9-86fc-036bebad831e",
+          "TemplateId": "",
+          "Name": "surf_017_red",
+          "omitempty": false,
+          "Mesh": 20,
+          "Mat": 7,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "fa0d8d3d-085d-4778-af13-6da515739441",
+          "TemplateId": "",
+          "Name": "surf_018_papertexture",
+          "omitempty": false,
+          "Mesh": 4,
+          "Mat": 14,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "0ef6c85c-db8f-43b8-b004-8e51486d7f2a",
+          "TemplateId": "",
+          "Name": "surf_019_metal",
+          "omitempty": false,
+          "Mesh": 23,
+          "Mat": 3,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "b8b622b5-f027-4c76-87e4-a0323a98cc95",
+          "TemplateId": "",
+          "Name": "surf_020_dirtymetal",
+          "omitempty": false,
+          "Mesh": 24,
+          "Mat": 16,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "be50fa74-3486-4f09-b5b0-b1497d4c7379",
+          "TemplateId": "",
+          "Name": "surf_021_white",
+          "omitempty": false,
+          "Mesh": 5,
+          "Mat": 8,
+          "P": [
+            0,
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "ShaderData": {}
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "3aec2507-8f41-4e67-9155-f76984743cef",
+      "TemplateId": "",
+      "Name": "RoomCollision",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        0,
+        0,
+        0
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_physics.Box3DBodyEntityData",
+          "Fields": {
+            "AssetKey": "01a2a674-2713-7d50-bb02-4f2a5a16b135",
+            "BodyType": 0,
+            "BoxOffset": [
+              0,
+              0,
+              0
+            ],
+            "Density": 1000,
+            "Extent": [
+              1,
+              1,
+              1
+            ],
+            "Friction": 0.6,
+            "Height": 1,
+            "IsSensor": false,
+            "Radius": 1,
+            "Restitution": 0,
+            "Shape": 5
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "d34fd7bd-bcca-4f62-b36f-a2107bbc74d9",
+      "TemplateId": "",
+      "Name": "Light_00",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        -0.109375,
+        2.6703124,
+        2.28125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.042352945,
+              0.042352945
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Intensity": 5.1200004,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "3ebb598d-34b7-4dbf-8119-6e9bcbf2b91c",
+      "TemplateId": "",
+      "Name": "Light_01",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        3.09375,
+        2.6703124,
+        2.28125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.042352945,
+              0.042352945
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Intensity": 5.1200004,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "21f1d10b-5ad3-4427-b5f2-6c0be78fd616",
+      "TemplateId": "",
+      "Name": "Light_02",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        -0.125,
+        2.6703124,
+        -2.859375
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.042352945,
+              0.042352945
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Intensity": 5.1200004,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "02b8c9ec-f168-41f1-ae1f-650802aae36d",
+      "TemplateId": "",
+      "Name": "Light_03",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        3.09375,
+        2.6703124,
+        -2.859375
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.042352945,
+              0.042352945
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Intensity": 5.1200004,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.7058824,
+              0.7058824
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "41dc5228-bef5-4bbd-a24f-8e21e4ab1d4d",
+      "TemplateId": "",
+      "Name": "Light_04",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        14.504078,
+        4.0568595,
+        -6.125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.06,
+              0.06
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              1,
+              1
+            ],
+            "Intensity": 4.48,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              1,
+              1
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "3798d6ba-ea16-429b-b408-375e6c2ed6ec",
+      "TemplateId": "",
+      "Name": "Light_05",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        14.504078,
+        4.0568595,
+        -2.125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.06,
+              0.06
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              1,
+              1
+            ],
+            "Intensity": 4.48,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              1,
+              1
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "95d969d6-d0d7-4980-a448-d44fa43e2bd1",
+      "TemplateId": "",
+      "Name": "Light_06",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        18.754063,
+        4.0568595,
+        -7.75
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.011764706,
+              0.011764706
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.19607843,
+              0.19607843
+            ],
+            "Intensity": 4.48,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.19607843,
+              0.19607843
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "9ade9e75-9463-44e7-87f9-d5af4cccf512",
+      "TemplateId": "",
+      "Name": "Light_07",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        18.754063,
+        4.0568595,
+        -6.25
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.011764706,
+              0.011764706
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              0.19607843,
+              0.19607843
+            ],
+            "Intensity": 4.48,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              0.19607843,
+              0.19607843
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "aae1211b-5943-4dc1-a18a-4754ffe0aae7",
+      "TemplateId": "",
+      "Name": "Light_08",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        6.8165627,
+        3.806875,
+        -2.375
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_light.LightEntityData",
+          "Fields": {
+            "Ambient": [
+              0.06,
+              0.06,
+              0.06
+            ],
+            "CastsShadows": true,
+            "Constant": 1,
+            "Cutoff": 0.8433914,
+            "Diffuse": [
+              1,
+              1,
+              1
+            ],
+            "Intensity": 4.48,
+            "Linear": 0.35,
+            "OuterCutoff": 0.63607824,
+            "Quadratic": 0.44,
+            "Specular": [
+              1,
+              1,
+              1
+            ],
+            "Type": 1
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "24772d7b-3cf2-4226-8d6b-661423d2670d",
+      "TemplateId": "",
+      "Name": "Prop_00_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        13.625,
+        4.196875,
+        -6.125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "38c24deb-d892-4839-b8ca-27b7b0eccacd",
+      "TemplateId": "",
+      "Name": "Prop_01_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        13.625,
+        4.196875,
+        -8.125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "a7f87394-7d5f-4e02-9326-e33545786b16",
+      "TemplateId": "",
+      "Name": "Prop_02_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        13.625,
+        4.196875,
+        -4.125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "c7b07616-f864-4644-a8c7-5dac3918b249",
+      "TemplateId": "",
+      "Name": "Prop_03_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        -1.09375,
+        3.025,
+        2.156249
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "9e9cf00f-eca0-4c6f-80b5-ac0bd6665dc6",
+      "TemplateId": "",
+      "Name": "Prop_04_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        4.078125,
+        3.025,
+        2.156249
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "50c1e917-a83e-44c3-86fe-3545c61d3f9a",
+      "TemplateId": "",
+      "Name": "Prop_05_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.3666801,
+        0.61875,
+        -2.3773499
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8967fa73-0c90-4c3f-ad3b-f89ef277f5f2",
+      "TemplateId": "",
+      "Name": "Prop_06_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.2108307,
+        0.61875,
+        -2.374116
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "79e9ff0c-93a9-4134-b1ee-aa0d0e2f7c9e",
+      "TemplateId": "",
+      "Name": "Prop_07_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.6388149,
+        0.61875,
+        -2.4679203
+      ],
+      "R": [
+        0,
+        79.99996,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "a1d4c615-e4f6-428e-8b19-e60298f46841",
+      "TemplateId": "",
+      "Name": "Prop_08_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.7948303,
+        0.61875,
+        -2.4385595
+      ],
+      "R": [
+        0,
+        79.99996,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "19ba4b9d-1746-4bd1-821b-291c7156366c",
+      "TemplateId": "",
+      "Name": "Prop_09_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.6387165,
+        0.18870427,
+        -0.8858789
+      ],
+      "R": [
+        0,
+        30.000097,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8d10c076-ed00-40a6-b86d-1abc87a09779",
+      "TemplateId": "",
+      "Name": "Prop_10_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.595443,
+        0.14944199,
+        -0.2881261
+      ],
+      "R": [
+        0,
+        169.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "470bb12e-c0f5-4a0a-b39c-a5ab0d8f7b7c",
+      "TemplateId": "",
+      "Name": "Prop_11_lamp1",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.3821055,
+        0.61875,
+        -2.7778986
+      ],
+      "R": [
+        0,
+        -174.99997,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "610e5594-9f25-459f-bdc5-5d7b87a0bc13",
+      "TemplateId": "",
+      "Name": "Prop_12_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        8.3125,
+        4.196875,
+        -2.375
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "bc6610b9-8379-4cd2-bfee-241473be04c0",
+      "TemplateId": "",
+      "Name": "Prop_13_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        3.245592,
+        0.61875,
+        -2.5310364
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "ebca7015-1342-4cf7-8813-cb23d2245a37",
+      "TemplateId": "",
+      "Name": "Prop_14_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        3.4014416,
+        0.61875,
+        -2.5342703
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "be8a4730-4263-4de4-bb35-29c131691406",
+      "TemplateId": "",
+      "Name": "Prop_15_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.9734592,
+        0.61875,
+        -2.440466
+      ],
+      "R": [
+        0,
+        -100.00001,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "7a3e9940-361e-478f-8bea-2786e6f7d32b",
+      "TemplateId": "",
+      "Name": "Prop_16_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.817442,
+        0.61875,
+        -2.4698277
+      ],
+      "R": [
+        0,
+        -100.00001,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "d6d37fe8-d3bb-4d1c-a601-82b7451b0e65",
+      "TemplateId": "",
+      "Name": "Prop_17_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.6390553,
+        0.6142858,
+        -3.3736963
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "d29a9714-b94a-41a6-b8da-b7a74140ab98",
+      "TemplateId": "",
+      "Name": "Prop_18_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.7949066,
+        0.61819196,
+        -3.3769302
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "1ec694a7-f3ff-41e6-a91b-82dafcef73ae",
+      "TemplateId": "",
+      "Name": "Prop_19_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.9732132,
+        0.6142858,
+        -1.534689
+      ],
+      "R": [
+        0,
+        -89.99999,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "51c8cf6d-cd21-4288-be0d-fd194b430760",
+      "TemplateId": "",
+      "Name": "Prop_20_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.8173656,
+        0.61819196,
+        -1.531456
+      ],
+      "R": [
+        0,
+        -89.99999,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "f0919f4d-b979-44e6-89a2-47613b7638d3",
+      "TemplateId": "",
+      "Name": "Prop_21_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        -1.09375,
+        3.025,
+        -2.96875
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "e5a13ca3-6fa9-449e-a84a-46327d74c0c1",
+      "TemplateId": "",
+      "Name": "Prop_22_lamp2",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        4.078125,
+        3.025,
+        -2.968751
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "b91d31f7-291a-4ff3-9d80-f398afe27a41",
+      "TemplateId": "",
+      "Name": "Prop_23_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        3.433979,
+        0.15,
+        -2.5622644
+      ],
+      "R": [
+        0,
+        90.00001,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "557893f5-677f-47b4-aaf8-61d59fe43723",
+      "TemplateId": "",
+      "Name": "Prop_24_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.746479,
+        0.15,
+        -2.4372644
+      ],
+      "R": [
+        0,
+        -89.99996,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "6b8088a9-a718-42f7-be04-93e6494f5b14",
+      "TemplateId": "",
+      "Name": "Prop_25_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0.7206354,
+        0.3124082,
+        -2.4905703
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "921083b7-69c8-4e49-8474-79cb47baf5de",
+      "TemplateId": "",
+      "Name": "Prop_26_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.871481,
+        0.15,
+        -3.4372644
+      ],
+      "R": [
+        0,
+        90.00001,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "99bdb7e7-3ded-4d4a-8cfb-a9dd77ae5141",
+      "TemplateId": "",
+      "Name": "Prop_27_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.808981,
+        0.15,
+        -2.4372644
+      ],
+      "R": [
+        0,
+        90.00001,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "d7bcd893-d27c-49eb-a564-e6a0eefa3178",
+      "TemplateId": "",
+      "Name": "Prop_28_cabinet_b",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        -1.5625,
+        0.15,
+        3.6875
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "4b04b338-86a7-43f3-adc2-d57e41934e1c",
+      "TemplateId": "",
+      "Name": "Prop_29_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        10.355472,
+        3.5283484,
+        -6.6104584
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "f1d8aedf-39e9-4e07-9cf1-4cb27e7097aa",
+      "TemplateId": "",
+      "Name": "Prop_30_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        10.199623,
+        3.5322547,
+        -6.6072235
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "d259e52b-10aa-4b7f-8a53-2537494bac6d",
+      "TemplateId": "",
+      "Name": "Prop_31_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        10.422421,
+        3.6421876,
+        -6.2338505
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "7bf25088-03ed-4d09-b97a-389bf9766cb7",
+      "TemplateId": "",
+      "Name": "Prop_32_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        9.46523,
+        3.165625,
+        -6.8747654
+      ],
+      "R": [
+        0,
+        -84.99994,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "29033d49-322a-48c6-8020-b930b361268e",
+      "TemplateId": "",
+      "Name": "Prop_33_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        10.422421,
+        3.6421876,
+        -6.9057255
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8933c80a-2657-48be-a281-9252016f4375",
+      "TemplateId": "",
+      "Name": "Prop_34_cabinet_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        8.8125,
+        3.4,
+        -6.5625
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "31a2b11a-8636-4753-9e98-8d654533078d",
+      "TemplateId": "",
+      "Name": "Prop_35_cabinet_b",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        8.8125,
+        3.15,
+        -9.5625
+      ],
+      "R": [
+        0,
+        -89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "4a6bfae1-85a2-4fba-af3b-70b61f8b1509",
+      "TemplateId": "",
+      "Name": "Prop_36_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.3739965,
+        0.61875,
+        3.7359447
+      ],
+      "R": [
+        0,
+        179.99997,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "f5097df1-8e1d-429b-a0ba-428277012ed3",
+      "TemplateId": "",
+      "Name": "Prop_37_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.3772335,
+        0.61875,
+        3.5800953
+      ],
+      "R": [
+        0,
+        179.99997,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "c5f4211f-5a58-4429-95e6-a145bfebdc6a",
+      "TemplateId": "",
+      "Name": "Prop_38_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.370367,
+        0.15,
+        3.3152828
+      ],
+      "R": [
+        0,
+        175,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "274702b0-774a-40fa-b497-d7d83ff85164",
+      "TemplateId": "",
+      "Name": "Prop_39_boxfile_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0.8807734,
+        0.62240744,
+        2.7115889
+      ],
+      "R": [
+        0,
+        89.999985,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "b8e71351-07cd-4ad6-9e4e-8bdfd44b9266",
+      "TemplateId": "",
+      "Name": "Prop_40_boxfile_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0.8807734,
+        0.61875,
+        2.8174953
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "a9c39962-d5a1-49ca-9bf9-cb179c3fc5a3",
+      "TemplateId": "",
+      "Name": "Prop_41_boxfile_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0.8807734,
+        0.61875,
+        2.8799953
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "6799e44e-56eb-4845-a72a-4df19a24ca82",
+      "TemplateId": "",
+      "Name": "Prop_42_boxfile_b",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0.8807734,
+        0.61875,
+        2.926871
+      ],
+      "R": [
+        0,
+        89.99998,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "0c0aa817-0b44-4b95-91ea-e3a1cc838c6b",
+      "TemplateId": "",
+      "Name": "Prop_43_monitor",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.8446406,
+        0.528348,
+        2.2725937
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "c86bacf9-0038-428e-bd5c-feb901f9792c",
+      "TemplateId": "",
+      "Name": "Prop_44_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        1.847875,
+        0.5322547,
+        2.4284453
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "a23b0944-3663-46f8-a371-3adf03bf4da1",
+      "TemplateId": "",
+      "Name": "Prop_45_keyboard",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.221246,
+        0.6421875,
+        2.205668
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8480feda-2f15-4127-ac58-e298cf7bd7a2",
+      "TemplateId": "",
+      "Name": "Prop_46_officeseat_a",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        2.0256445,
+        0.14999989,
+        2.803465
+      ],
+      "R": [
+        0,
+        5.00005,
+        0
+      ],
+      "S": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "7c712a93-40bb-4582-ac21-d70397322e6c",
+      "TemplateId": "",
+      "Name": "Door_West_Placeholder",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        -2.5,
+        2.25,
+        -0.25
+      ],
+      "R": [
+        0,
+        90,
+        0
+      ],
+      "S": [
+        1,
+        1.5,
+        0.16
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_physics.Box3DBodyEntityData",
+          "Fields": {
+            "AssetKey": "",
+            "BodyType": 0,
+            "BoxOffset": [
+              0,
+              0,
+              0
+            ],
+            "Density": 1000,
+            "Extent": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "Friction": 0.6,
+            "Height": 1,
+            "IsSensor": false,
+            "Radius": 1,
+            "Restitution": 0,
+            "Shape": 0
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "9539c5a2-90d1-4eca-a514-a875a1ad8c50",
+      "TemplateId": "",
+      "Name": "Door_Nord_Placeholder",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0,
+        0.75,
+        -4.625
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1.5,
+        0.16
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_physics.Box3DBodyEntityData",
+          "Fields": {
+            "AssetKey": "",
+            "BodyType": 0,
+            "BoxOffset": [
+              0,
+              0,
+              0
+            ],
+            "Density": 1000,
+            "Extent": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "Friction": 0.6,
+            "Height": 1,
+            "IsSensor": false,
+            "Radius": 1,
+            "Restitution": 0,
+            "Shape": 0
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "1ffd4f0b-792a-496d-b7fb-a4c192cecb0c",
+      "TemplateId": "",
+      "Name": "Door_Sued_Placeholder",
+      "omitempty": false,
+      "Mesh": 11,
+      "Mat": 15,
+      "P": [
+        0,
+        0.75,
+        4
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1.5,
+        0.16
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "engine_entity_data_physics.Box3DBodyEntityData",
+          "Fields": {
+            "AssetKey": "",
+            "BodyType": 0,
+            "BoxOffset": [
+              0,
+              0,
+              0
+            ],
+            "Density": 1000,
+            "Extent": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "Friction": 0.6,
+            "Height": 1,
+            "IsSensor": false,
+            "Radius": 1,
+            "Restitution": 0,
+            "Shape": 0
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "77465a2c-50c1-4cd9-a7a2-30d347658ee1",
+      "TemplateId": "",
+      "Name": "SCP173_Placeholder",
+      "omitempty": false,
+      "Mesh": 12,
+      "Mat": 15,
+      "P": [
+        0,
+        0.5,
+        -4.078125
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        0.4,
+        0.5,
+        0.4
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8fb2040a-6ac6-4a0d-9e5c-e5ffc7f47757",
+      "TemplateId": "",
+      "Name": "Player",
+      "omitempty": false,
+      "Mesh": 14,
+      "Mat": 2,
+      "P": [
+        0.03125,
+        0.3,
+        -0.015625
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "game.Player",
+          "Fields": {
+            "FOV": 60,
+            "MouseSensitivity": 0.1,
+            "PitchLimit": 70
+          }
+        }
+      ],
+      "ShaderData": {}
+    }
+  ],
+  "Id": "134d829f-9e2f-46f6-a612-f2e0b93007b9",
+  "Materials": [
+    "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+    "01a2a674-751d-78ca-bf7a-7e6177d3a718",
+    "",
+    "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+    "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+    "01a2a674-71f7-7ae8-8006-20fe8017d434",
+    "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+    "01a2a674-7d37-767c-99eb-c8d9505ff7b9",
+    "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+    "01a2a674-4e00-7ec5-b574-50e9525983ee",
+    "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+    "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+    "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+    "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+    "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+    "pbr_opaque.material",
+    "01a2a674-56e6-7359-be27-b80e748b74da",
+    "01a2a674-597d-76a0-80e0-0f4a4f134821",
+    "01a2a674-5c08-7cf2-b3ce-f154d18736bb",
+    "01a2a674-6985-7f32-8955-12e046350029",
+    "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
+  ],
+  "Meshes": [
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_002_white",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_003_dirtymetal",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_005_scplogo",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_013_whitewall",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_018_papertexture",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_021_white",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_000_containment_doors",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_001_metal",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_009_metal3",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_014_ceiling",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_016_controlpanel",
+    "texturable_cube",
+    "capsule_0.50_1.00_32_8",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_012_tilefloor",
+    "",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_004_vent",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_007_misc",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_010_concretefloor",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_011_label173",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_015_metalpanels2",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_017_red",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_006_door01",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_008_glass",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_019_metal",
+    "01a2a674-214a-772f-b186-e1fb2adca516#mesh=surf_020_dirtymetal"
+  ],
+  "Textures": [
+    ""
+  ]
+}

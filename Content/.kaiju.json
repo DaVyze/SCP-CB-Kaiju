@@ -1,3 +1,8 @@
 {
-  "id": "01a2a66a-799a-7fab-9985-efd860bed3b4"
+  "id": "01a2a66a-799a-7fab-9985-efd860bed3b4",
+  "files": {
+    "Main.stage": {
+      "id": "134d829f-9e2f-46f6-a612-f2e0b93007b9"
+    }
+  }
 }

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Ergänzt beim Bauen den Tag für OpenAL. "kaiju build" gibt eigene Tags vor und
+# hat keine Option dafür. Nur tools/build.sh setzt diesen Ordner vor PATH.
+set -euo pipefail
+args=()
+for a in "$@"; do
+  case "$a" in -tags=*) a="$a,soloud_openal" ;; esac
+  args+=("$a")
+done
+exec "$REAL_GO" "${args[@]}"

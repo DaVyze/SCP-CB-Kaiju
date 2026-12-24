@@ -1,0 +1,62 @@
+{
+  "id": "01a2a674-502a-78f0-849c-a656a5bf33fc",
+  "files": {
+    "room_ceiling.material": {
+      "id": "01a2a674-751d-78ca-bf7a-7e6177d3a718"
+    },
+    "room_concretefloor.material": {
+      "id": "01a2a674-6985-7f32-8955-12e046350029"
+    },
+    "room_containment_doors.material": {
+      "id": "01a2a674-4e00-7ec5-b574-50e9525983ee"
+    },
+    "room_controlpanel.material": {
+      "id": "01a2a674-7ab4-7633-9b82-e6762a1acec9"
+    },
+    "room_dirtymetal.material": {
+      "id": "01a2a674-56e6-7359-be27-b80e748b74da"
+    },
+    "room_door01.material": {
+      "id": "01a2a674-5efd-77d5-ac23-6d933bf94ab4"
+    },
+    "room_glass.material": {
+      "id": "01a2a674-6437-7ab7-919e-e0b5c8c38718"
+    },
+    "room_label173.material": {
+      "id": "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
+    },
+    "room_metal.material": {
+      "id": "01a2a674-511c-7cb1-8534-70413ba0ab3a"
+    },
+    "room_metal3.material": {
+      "id": "01a2a674-66e1-74ce-a7bf-01309355bf8c"
+    },
+    "room_metalpanels2.material": {
+      "id": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4"
+    },
+    "room_misc.material": {
+      "id": "01a2a674-61af-7930-b004-e7bdd1d3e0ac"
+    },
+    "room_papertexture.material": {
+      "id": "01a2a674-7fd8-7cb5-9a24-b1e886200855"
+    },
+    "room_red.material": {
+      "id": "01a2a674-7d37-767c-99eb-c8d9505ff7b9"
+    },
+    "room_scplogo.material": {
+      "id": "01a2a674-5c08-7cf2-b3ce-f154d18736bb"
+    },
+    "room_tilefloor.material": {
+      "id": "01a2a674-6f50-75cb-9f58-5bb07b24c614"
+    },
+    "room_vent.material": {
+      "id": "01a2a674-597d-76a0-80e0-0f4a4f134821"
+    },
+    "room_white.material": {
+      "id": "01a2a674-53bb-7257-b49f-eb3e2a8269d8"
+    },
+    "room_whitewall.material": {
+      "id": "01a2a674-71f7-7ae8-8006-20fe8017d434"
+    }
+  }
+}

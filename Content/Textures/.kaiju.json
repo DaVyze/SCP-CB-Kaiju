@@ -1,0 +1,62 @@
+{
+  "id": "01a2a674-27c9-794d-96fd-4f06456ab41d",
+  "files": {
+    "ceiling.jpg": {
+      "id": "01a2a674-7445-71a2-84f2-06b6e4ad6d3b"
+    },
+    "concretefloor.jpg": {
+      "id": "01a2a674-6927-7e69-a519-bcd32a2ed24f"
+    },
+    "containment_doors.jpg": {
+      "id": "01a2a674-27c9-7889-a0da-e05be4a4f7fd"
+    },
+    "controlpanel.jpg": {
+      "id": "01a2a674-7a06-7552-a73d-2f3467207516"
+    },
+    "dirtymetal.jpg": {
+      "id": "01a2a674-5618-7eea-9a9d-554c2bbb77eb"
+    },
+    "door01.jpg": {
+      "id": "01a2a674-5e51-7ee8-b254-f1c5764738d4"
+    },
+    "glass.png": {
+      "id": "01a2a674-6400-7dab-943b-a7aa2820ba0f"
+    },
+    "label173.jpg": {
+      "id": "01a2a674-6bd3-725d-b458-0ece7576dd6b"
+    },
+    "metal.jpg": {
+      "id": "01a2a674-5060-7178-9c11-c665286a12fe"
+    },
+    "metal3.jpg": {
+      "id": "01a2a674-6675-74a5-a5f5-62ade5e0bb50"
+    },
+    "metalpanels2.jpg": {
+      "id": "01a2a674-775c-74b0-b9f9-bb2c08c24940"
+    },
+    "misc.jpg": {
+      "id": "01a2a674-614a-7d7a-9c24-7d6f7e8fc017"
+    },
+    "papertexture.jpg": {
+      "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"
+    },
+    "red.jpg": {
+      "id": "01a2a674-7cfd-71ba-941c-f1502006a841"
+    },
+    "scplogo.jpg": {
+      "id": "01a2a674-5bc3-7571-b7c2-83ea840176cb"
+    },
+    "tilefloor.jpg": {
+      "id": "01a2a674-6e89-7719-83c5-dc7bbfa6d79c"
+    },
+    "vent.jpg": {
+      "id": "01a2a674-5941-7ff6-8b0e-10eef805acd2"
+    },
+    "white.jpg": {
+      "id": "01a2a674-5361-78f4-8400-375c0f1fb0a4"
+    },
+    "whitewall.jpg": {
+      "id": "01a2a674-7197-79ef-a8ff-7e20b72fcf34"
+    }
+  }
+}
