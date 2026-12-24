@@ -52,7 +52,11 @@ Teile stehen in [docs/placeholders.md](docs/placeholders.md).
 
     tools/package.sh           # Windows- und Linux-Paket nach dist/
 
-`.github/workflows/build.yml` prüft jeden Stand auf `main` und jeden Pull
-Request und baut beide Pakete. Sie hängen unter "Actions" am jeweiligen Lauf.
-Ein Tag wie `v0.1.0` legt ein Release mit den Paketen an.
+`.github/workflows/build.yml` prüft jeden Stand auf `dev` und `main` und jeden
+Pull Request und baut beide Pakete:
+
+- **Push auf `dev`:** ersetzt das Pre-Release `dev-latest`, ohne neue Version.
+- **Tag wie `v0.1.0`:** legt ein eigenes Release an.
+- **Sonst:** Die Pakete hängen drei Tage unter "Actions" am jeweiligen Lauf.
+
 Die Tests mit den Originaldateien laufen nur lokal, siehe `SCPCB_DIR` oben.

@@ -1,10 +1,11 @@
-# Prüft jeden Stand und baut Pakete für Windows und Linux. Ein Tag wie v0.1.0
-# legt zusätzlich ein Release mit den Paketen an.
+# Prüft jeden Stand und baut Pakete für Windows und Linux.
+# Push auf dev: ersetzt das Pre-Release "dev-latest".
+# Tag wie v0.1.0: legt ein eigenes Release an.
 name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -48,22 +49,15 @@ jobs:
         run: cd src && go vet -tags soloud_openal ./... && go test -tags soloud_openal ./...
       - uses: actions/upload-artifact@v7
         with:
-          name: scpcb-windows
-          path: dist/*-windows/
-      - uses: actions/upload-artifact@v7
-        with:
-          name: scpcb-linux
-          path: dist/*-linux.tar.gz
-      - uses: actions/upload-artifact@v7
-        if: startsWith(github.ref, 'refs/tags/')
-        with:
-          name: release
+          name: pakete
           path: |
             dist/*.zip
             dist/*.tar.gz
+          compression-level: 0
+          retention-days: 3 # schont den Speicher bei privaten Repos
 
   release:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/dev'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -71,9 +65,24 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: release
+          name: pakete
           path: dist
       - name: Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --prerelease --generate-notes
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/dev ]; then
+            gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
+            exit
+          fi
+          {
+            echo "Aktueller Entwicklungsstand, wird bei jedem Push auf dev ersetzt."
+            echo
+            jq -r '.commits // [] | .[] | "- " + (.message | split("\n")[0])' "$GITHUB_EVENT_PATH"
+          } > notes.md
+          if gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -qx dev-latest; then
+            gh release delete dev-latest --yes --cleanup-tag
+          fi
+          gh release create dev-latest dist/* --prerelease --target "$GITHUB_SHA" \
+            --title "Dev-Build $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M') (${GITHUB_SHA:0:7})" --notes-file notes.md
