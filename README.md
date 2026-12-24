@@ -18,6 +18,7 @@ unter Linux.
 
 Steuerung: WASD laufen, Shift sprinten, Strg ducken, Leertaste blinzeln,
 Escape gibt die Maus frei, ein Klick fängt sie wieder ein.
+F3 blendet die Bildrate ein und aus.
 
 ## Prüfen
 

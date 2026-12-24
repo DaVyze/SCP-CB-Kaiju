@@ -45,6 +45,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.FPSCounter](kaijuEngine.ComponentHooks[binding0.FPSCounter]{
+		ID:    "game.FPSCounter",
+		Start: (*binding0.FPSCounter).Start,
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.FPSCounter], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Footsteps](kaijuEngine.ComponentHooks[binding0.Footsteps]{
 		ID:    "game.Footsteps",
 		Start: (*binding0.Footsteps).Start,
