@@ -1,5 +1,5 @@
 """Holt die Texturen aus einem konvertierten Raum und gibt pro Fläche
-"<Material> <Texturdatei oder -> <opaque|transparent>" aus."""
+"<Material> <Texturdatei oder -> <opaque|transparent> <Farbe als [r,g,b]>" aus."""
 import json, struct, sys
 from pathlib import Path
 
@@ -18,6 +18,8 @@ for mesh in doc["meshes"]:
         texture = image["name"].lower()
         (out / texture).write_bytes(binary[view["byteOffset"]:view["byteOffset"] + view["byteLength"]])
     blend = "transparent" if mat.get("alphaMode") == "BLEND" else "opaque"
-    seen[mesh["name"][9:]] = (texture, blend)
-for name, (texture, blend) in seen.items():
-    print(name, texture, blend)
+    # Fehlende Texturen markiert der Konverter mit Grau statt Weiß.
+    tint = mat["pbrMetallicRoughness"].get("baseColorFactor", [1, 1, 1])[:3]
+    seen[mesh["name"][9:]] = (texture, blend, json.dumps(tint, separators=(",", ":")))
+for name, (texture, blend, tint) in seen.items():
+    print(name, texture, blend, tint)

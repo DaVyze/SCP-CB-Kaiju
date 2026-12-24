@@ -4,6 +4,7 @@ local p = kaiju.params()
 local d = kaiju.material.open{preset='pbr'}
 local edits = {
   {op='settings', settings={name=p.name, blend=p.blend}},
+  {op='set', id='tint', value=p.tint},
   {op='set', id='metallic', value=0},
   {op='set', id='roughness', value=0.8},
 }

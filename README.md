@@ -27,7 +27,7 @@ Escape gibt die Maus frei, ein Klick fängt sie wieder ein.
 ## Raum neu erzeugen
 
     cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports
-    tools/build_materials.sh   # importiert nur, was in Content/ noch fehlt
+    tools/build_materials.sh   # übernimmt Neues und Geändertes, Materialien bleiben
     tools/build_stage.sh       # überschreibt die Stage Main
 
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
