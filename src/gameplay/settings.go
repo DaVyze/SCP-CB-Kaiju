@@ -30,10 +30,19 @@ func LoadSettings() {
 	rendering.SetRayTracingDefaults(raySettings(Settings.RayTracing))
 }
 
-// raySettings traces shadows for the eight nearest lamps, the most Kaiju
-// allows. Graphics cards without ray tracing keep the normal picture.
-func raySettings(on bool) rendering.RayTracingSettings {
-	if !on {
+// rayLevels are the steps of the option. Kaiju traces the nearest lamps first
+// and allows eight. More rays per lamp give smoother shadow edges.
+var rayLevels = [options.MaxRayTracing + 1]struct {
+	name        string
+	lamps, rays int
+}{{"Aus", 0, 0}, {"Niedrig", 4, 1}, {"Medium", 8, 1}, {"Hoch", 8, 2}}
+
+func rayText(level int) string { return rayLevels[level].name }
+
+// raySettings gives the engine settings of a level. Graphics cards without
+// ray tracing keep the normal picture.
+func raySettings(level int) rendering.RayTracingSettings {
+	if level == 0 {
 		return rendering.RayTracingSettings{}
 	}
 	p, err := lighting.RayTracingPreset("medium")
@@ -41,7 +50,7 @@ func raySettings(on bool) rendering.RayTracingSettings {
 		slog.Error("cannot enable ray tracing", "error", err)
 		return rendering.RayTracingSettings{}
 	}
-	p.MaxLights = 8
+	p.MaxLights, p.Samples = rayLevels[level].lamps, rayLevels[level].rays
 	return rendering.RayTracingProfile(p)
 }
 

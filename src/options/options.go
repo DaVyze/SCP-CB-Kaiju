@@ -9,9 +9,12 @@ import (
 
 type Options struct {
 	VSync      bool    `json:"vsync"`
-	Volume     float32 `json:"volume"` // 0 to 1
-	RayTracing bool    `json:"rayTracing"`
+	Volume     float32 `json:"volume"`          // 0 to 1
+	RayTracing int     `json:"rayTracingLevel"` // 0 is off, up to MaxRayTracing
 }
+
+// MaxRayTracing is the highest ray tracing level.
+const MaxRayTracing = 3
 
 var Defaults = Options{VSync: true, Volume: 0.5}
 
@@ -23,6 +26,7 @@ func Load(path string) Options {
 		return Defaults
 	}
 	o.Volume = min(max(o.Volume, 0), 1)
+	o.RayTracing = min(max(o.RayTracing, 0), MaxRayTracing)
 	return o
 }
 

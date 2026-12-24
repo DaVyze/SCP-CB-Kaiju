@@ -3,10 +3,12 @@ package gameplay
 import (
 	"fmt"
 	"log/slog"
+	"math"
 	"os/exec"
 	"runtime"
 	"slices"
 
+	"game/options"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/ui"
 	"kaijuengine.com/engine/ui/kui"
@@ -46,7 +48,8 @@ type menuState struct {
 type optionControls struct {
 	Vsync      *ui.Checkbox
 	Volume     *ui.Slider
-	Ray        *ui.Checkbox
+	Ray        *ui.Slider
+	RayText    *ui.Label
 	VolumeText *ui.Label
 }
 
@@ -117,7 +120,8 @@ func (m *menuState) openOptions() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
 			c.VolumeText.SetText(volumeText(Settings.Volume))
-			Settings.RayTracing = c.Ray.IsChecked()
+			Settings.RayTracing = int(math.Round(float64(c.Ray.Value() * options.MaxRayTracing)))
+			c.showRay()
 			applyVolume(m.host)
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
@@ -135,9 +139,15 @@ func (m *menuState) openOptions() {
 	}
 	m.sub = true
 	c.Vsync.SetCheckedWithoutEvent(Settings.VSync)
-	c.Ray.SetCheckedWithoutEvent(Settings.RayTracing)
+	c.showRay()
 	c.Volume.SetValueWithoutEvent(Settings.Volume)
 	c.VolumeText.SetText(volumeText(Settings.Volume))
+}
+
+// showRay moves the knob to the exact step and names it.
+func (c *optionControls) showRay() {
+	c.Ray.SetValueWithoutEvent(float32(Settings.RayTracing) / options.MaxRayTracing)
+	c.RayText.SetText(rayText(Settings.RayTracing))
 }
 
 func volumeText(v float32) string { return fmt.Sprintf("%.0f %%", v*100) }

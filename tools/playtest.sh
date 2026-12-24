@@ -2,7 +2,7 @@
 # Startet das Spiel mit Testtreiber und führt tools/playtest.lua aus.
 # Optional: tools/playtest.sh andere_pruefung.lua [--out bild.png]
 # Startet in der Stage Main, mit STAGE=Start im Startmenü.
-# OPTIONS='{"rayTracing":true}' gibt gespeicherte Optionen vor.
+# OPTIONS='{"rayTracingLevel":2}' gibt gespeicherte Optionen vor.
 # GAME_ARGS=-renderthread zeichnet wie unter Windows in einem eigenen Thread.
 # Läuft unsichtbar und stumm (tools/headless.sh), mit VISIBLE=1 im Fenster.
 set -euo pipefail

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Importiert den konvertierten Raum samt Texturen und Tönen und legt für jede Fläche ein
 # beleuchtetes Material an. Geänderte Räume, Texturen und Töne werden erneuert,
-# vorhandene Materialien bleiben, damit Änderungen im Material Studio erhalten bleiben.
+# vorhandene Materialien bleiben, damit eigene Änderungen erhalten bleiben.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/env.sh
@@ -24,6 +24,8 @@ import "Imports/${room}_col_metal.glb" "Content/Models/${room}_col_metal.glb"
 for sound in Imports/sounds/*.wav; do
   import "$sound" "Content/Sounds/$(basename "$sound")"
 done
+# Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
+import Imports/room_orm.png Content/Textures/room_orm.png
 python3 -I tools/extract_textures.py "Imports/$room.glb" Imports/textures | while read -r name texture blend tint; do
   out=Content/Materials/room_$name.material
   ref=""
@@ -37,5 +39,6 @@ python3 -I tools/extract_textures.py "Imports/$room.glb" Imports/textures | whil
   echo "$out"
 done
 python3 -I tools/bind_materials.py
+python3 -I tools/stock_materials.py
 while read -r from && read -r to; do cp "$from" "$to"; done <"$later"
 tools/build.sh # wandelt die neuen Assets für Editor und Spiel um

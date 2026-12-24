@@ -17,8 +17,9 @@ F3           Bildrate ein/aus
 Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
 OPTIONEN
-Raytracing gibt schönere Schatten, braucht eine passende Grafikkarte und gilt
-nach einem Neustart. Ohne passende Karte bleibt das normale Bild.
+Raytracing gibt echte Schatten und macht das Spiel dunkler. Es braucht eine
+passende Grafikkarte, kostet Leistung und gilt nach einem Neustart. Stufen: Aus,
+Niedrig, Medium, Hoch. Ohne passende Karte bleibt das normale Bild.
 
 NOCH NICHT FERTIG
 Speichern und Laden sind ausgegraut.

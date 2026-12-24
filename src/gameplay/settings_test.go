@@ -27,12 +27,19 @@ func TestPresentModes(t *testing.T) {
 	}
 }
 
-func TestRayTracingOption(t *testing.T) {
-	if s := raySettings(false); s != (rendering.RayTracingSettings{}) {
+func TestRayTracingLevels(t *testing.T) {
+	if s := raySettings(0); s != (rendering.RayTracingSettings{}) {
 		t.Errorf("switched off: %+v", s)
 	}
-	// Eight of the nine lamps in the room, so shadows do not jump nearby.
-	if s := raySettings(true); !s.LocalShadows || !s.AmbientOcclusion || s.MaxLights != 8 || s.Reflections {
-		t.Errorf("switched on: %+v", s)
+	for level, want := range map[int][2]int{1: {4, 1}, 2: {8, 1}, 3: {8, 2}} {
+		s := raySettings(level)
+		if got := [2]int{s.MaxLights, s.Samples}; got != want || !s.LocalShadows || !s.AmbientOcclusion || s.Reflections {
+			t.Errorf("level %d: %+v", level, s)
+		}
+	}
+	for level, want := range []string{"Aus", "Niedrig", "Medium", "Hoch"} {
+		if got := rayText(level); got != want {
+			t.Errorf("level %d is called %q, want %q", level, got, want)
+		}
 	}
 }

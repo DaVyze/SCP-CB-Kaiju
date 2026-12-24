@@ -52,8 +52,12 @@ for round = 1, 3 do
   click('options')
   click('vsyncRow/vsync')
   wait('VSync umgeschaltet', function() return g.state().gameplay.vsync == (round % 2 == 0) end)
-  click('rayRow/ray')
-  wait('Raytracing umgeschaltet', function() return g.state().gameplay.rayTracing == (round % 2 == 1) end)
+  local ray = control('rayRow/ray')
+  for level = 0, 3 do -- jede Stufe des Reglers anklicken
+    g.input({actions={{type='mouse_move', x=ray.x - 120 + 80 * level, y=ray.y}, {type='mouse_down', button='left'}}})
+    g.input({actions={{type='mouse_up', button='left'}}})
+    wait('Raytracing Stufe ' .. level, function() return g.state().gameplay.rayTracing == level end)
+  end
   local v = control('volumeRow/volume')
   local x = round % 2 == 1 and v.x + 60 or v.x - 60
   g.input({actions={{type='mouse_move', x=x, y=v.y}, {type='mouse_down', button='left'}}})

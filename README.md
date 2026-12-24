@@ -9,7 +9,7 @@ Stand: Etappe 1, ein begehbarer Raum.
 Benötigt werden Go, der Befehl `kaiju`, Vulkan und OpenAL.
 
     source tools/env.sh
-    kaiju validate --project .
+    tools/validate.sh
     tools/build.sh             # Entwicklung: build/game
     tools/build.sh --release   # Release: build/game und build/game.dat
 
@@ -49,6 +49,19 @@ Original und Port stehen unter
 Änderungen gegenüber dem Original: Der Code ist in Go neu geschrieben, Räume
 sind nach GLB konvertiert, Lightmaps durch Echtzeitlicht ersetzt. Fehlende
 Teile stehen in [docs/placeholders.md](docs/placeholders.md).
+
+## Raytracing und Materialien
+
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 18 der
+19 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
+eine bewusste Ausnahme von den Regeln in `AGENTS.md`. Die Texturen stehen in der
+Materialdatei, Rauheit und Metall in `Imports/room_orm.png` (grün und blau).
+Farbe, Metall und Rauheit an diesen Flächen nicht in der Stage ändern: Kaiju kann
+das Spiel dann nicht mehr als Release bauen ("shader data ... file does not exist").
+`tools/validate.sh` lässt nur die Materialien aus `tools/stock_materials.txt` ohne
+Graph durch. Neue Räume brauchen dort ihre Einträge.
+
+Die Stufen der Option stehen in `rayLevels` in `src/gameplay/settings.go`.
 
 ## Menüs
 

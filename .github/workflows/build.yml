@@ -44,7 +44,7 @@ jobs:
       - name: Engine vorab kompilieren
         run: tools/warm_cache.sh
       - name: Projekt prüfen
-        run: kaiju validate --project .
+        run: tools/validate.sh
       - name: Pakete bauen
         run: tools/package.sh "$GITHUB_REF_NAME"
       - name: Tests
