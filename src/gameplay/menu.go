@@ -46,6 +46,7 @@ type menuState struct {
 type optionControls struct {
 	Vsync      *ui.Checkbox
 	Volume     *ui.Slider
+	Ray        *ui.Checkbox
 	VolumeText *ui.Label
 }
 
@@ -116,6 +117,7 @@ func (m *menuState) openOptions() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
 			c.VolumeText.SetText(volumeText(Settings.Volume))
+			Settings.RayTracing = c.Ray.IsChecked()
 			applyVolume(m.host)
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
@@ -133,6 +135,7 @@ func (m *menuState) openOptions() {
 	}
 	m.sub = true
 	c.Vsync.SetCheckedWithoutEvent(Settings.VSync)
+	c.Ray.SetCheckedWithoutEvent(Settings.RayTracing)
 	c.Volume.SetValueWithoutEvent(Settings.Volume)
 	c.VolumeText.SetText(volumeText(Settings.Volume))
 }

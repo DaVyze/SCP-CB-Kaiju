@@ -26,13 +26,14 @@ func NewGameHost(host *engine.Host) *GameHost {
 		slog.Error("invalid game_host/input_actions.json", "error", err)
 		host.Close()
 	}
-	gameplay.LoadSettings(host)
+	gameplay.ApplySettings(host)
 	return &GameHost{host: host}
 }
 
 func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 	// Without this Kaiju lights every surface with only the four lamps nearest
-	// to the camera, so walls switch on and off while walking.
+	// to the camera, so walls switch on and off while walking. Newer versions
+	// can set it in the lighting profile (shadows.clustered), this one cannot.
 	if view, ok := host.RenderViews.Default(); ok {
 		view.SetClusteredLighting(true)
 	} else {
@@ -45,7 +46,7 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 func (g *GameHost) PlaytestState() map[string]any {
 	p := gameplay.Active(g.host)
 	if p == nil {
-		return map[string]any{"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume}
+		return map[string]any{"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing}
 	}
 	backend := ""
 	if a := g.host.Audio(); a != nil {
@@ -54,7 +55,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 	view, ok := g.host.RenderViews.Default()
 	return map[string]any{
 		"clustered": ok && view.Options().ClusteredLighting,
-		"audio":     backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume,
+		"audio":     backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),

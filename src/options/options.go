@@ -8,8 +8,9 @@ import (
 )
 
 type Options struct {
-	VSync  bool    `json:"vsync"`
-	Volume float32 `json:"volume"` // 0 to 1
+	VSync      bool    `json:"vsync"`
+	Volume     float32 `json:"volume"` // 0 to 1
+	RayTracing bool    `json:"rayTracing"`
 }
 
 var Defaults = Options{VSync: true, Volume: 0.5}

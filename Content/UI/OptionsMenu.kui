@@ -13,8 +13,9 @@
   <body key="root">
     <div key="panel" class="panel">
       <h1 key="title">Optionen</h1>
-      <p key="subtitle">Änderungen gelten sofort.</p>
+      <p key="subtitle">Änderungen gelten sofort, Raytracing nach einem Neustart.</p>
       <div key="vsyncRow" class="row"><label key="vsyncName">VSync</label><input key="vsync" type="checkbox" bind="vsync" onchange="changed"/></div>
+      <div key="rayRow" class="row"><label key="rayName">Raytracing</label><input key="ray" type="checkbox" bind="ray" onchange="changed"/></div>
       <div key="volumeRow" class="row"><label key="volumeName">Lautstärke</label><input key="volume" type="range" min="0" max="1" bind="volume" onchange="changed"/><label key="volumeText" class="value" bind="volumeText">50 %</label></div>
       <button key="back" onclick="back">Zurück</button>
     </div>

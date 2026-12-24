@@ -10,9 +10,10 @@ import (
 	"kaijuengine.com/platform/filesystem"
 	"kaijuengine.com/rendering"
 	"kaijuengine.com/rendering/gpu_types"
+	"kaijuengine.com/rendering/lighting"
 )
 
-// Settings are the active options. LoadSettings fills them at startup.
+// Settings are the active options. LoadSettings fills them before the start.
 var Settings = options.Defaults
 
 func settingsPath() (string, error) {
@@ -20,10 +21,32 @@ func settingsPath() (string, error) {
 	return filepath.Join(dir, "options.json"), err
 }
 
-func LoadSettings(host *engine.Host) {
+// LoadSettings must run before the renderer starts, because ray tracing is
+// chosen together with the graphics device.
+func LoadSettings() {
 	if path, err := settingsPath(); err == nil {
 		Settings = options.Load(path)
 	}
+	rendering.SetRayTracingDefaults(raySettings(Settings.RayTracing))
+}
+
+// raySettings traces shadows for the eight nearest lamps, the most Kaiju
+// allows. Graphics cards without ray tracing keep the normal picture.
+func raySettings(on bool) rendering.RayTracingSettings {
+	if !on {
+		return rendering.RayTracingSettings{}
+	}
+	p, err := lighting.RayTracingPreset("medium")
+	if err != nil {
+		slog.Error("cannot enable ray tracing", "error", err)
+		return rendering.RayTracingSettings{}
+	}
+	p.MaxLights = 8
+	return rendering.RayTracingProfile(p)
+}
+
+// ApplySettings applies the options that need a running host.
+func ApplySettings(host *engine.Host) {
 	applyVolume(host)
 	applyVSync(host)
 }

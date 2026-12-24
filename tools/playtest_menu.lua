@@ -52,6 +52,8 @@ for round = 1, 3 do
   click('options')
   click('vsyncRow/vsync')
   wait('VSync umgeschaltet', function() return g.state().gameplay.vsync == (round % 2 == 0) end)
+  click('rayRow/ray')
+  wait('Raytracing umgeschaltet', function() return g.state().gameplay.rayTracing == (round % 2 == 1) end)
   local v = control('volumeRow/volume')
   local x = round % 2 == 1 and v.x + 60 or v.x - 60
   g.input({actions={{type='mouse_move', x=x, y=v.y}, {type='mouse_down', button='left'}}})

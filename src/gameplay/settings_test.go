@@ -1,6 +1,7 @@
 package gameplay
 
 import (
+	"kaijuengine.com/rendering"
 	"slices"
 	"testing"
 
@@ -23,5 +24,15 @@ func TestPresentModes(t *testing.T) {
 		if got := presentModes(c.supported, c.vsync); !slices.Equal(got, c.want) {
 			t.Errorf("presentModes(%v, %v) = %v, want %v", c.supported, c.vsync, got, c.want)
 		}
+	}
+}
+
+func TestRayTracingOption(t *testing.T) {
+	if s := raySettings(false); s != (rendering.RayTracingSettings{}) {
+		t.Errorf("switched off: %+v", s)
+	}
+	// Eight of the nine lamps in the room, so shadows do not jump nearby.
+	if s := raySettings(true); !s.LocalShadows || !s.AmbientOcclusion || s.MaxLights != 8 || s.Reflections {
+		t.Errorf("switched on: %+v", s)
 	}
 }

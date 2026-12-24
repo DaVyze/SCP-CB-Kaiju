@@ -2,6 +2,7 @@
 # Startet das Spiel mit Testtreiber und führt tools/playtest.lua aus.
 # Optional: tools/playtest.sh andere_pruefung.lua [--out bild.png]
 # Startet in der Stage Main, mit STAGE=Start im Startmenü.
+# OPTIONS='{"rayTracing":true}' gibt gespeicherte Optionen vor.
 # GAME_ARGS=-renderthread zeichnet wie unter Windows in einem eigenen Thread.
 # Läuft unsichtbar und stumm (tools/headless.sh), mit VISIBLE=1 im Fenster.
 set -euo pipefail
@@ -15,6 +16,7 @@ trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; rm -rf "$tmp"' EXIT
 export XDG_DATA_HOME="$tmp" XDG_CONFIG_HOME="$tmp" # eigene Optionen des Spielers schonen
 export AI_DRIVER_PORT=${PORT:-7791} AI_DRIVER_PAUSED=1 AI_DRIVER_SCRIPTED_INPUT=1 AI_DRIVER_FIXED_HZ=60
 KAIJU_MCP_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '+/='); export KAIJU_MCP_TOKEN
+if [ -n "${OPTIONS:-}" ]; then mkdir -p "$tmp/KaijuEngine/scpcb"; echo "$OPTIONS" > "$tmp/KaijuEngine/scpcb/options.json"; fi
 stage=$(python3 -I -c "import json,sys; print(json.load(open('Content/' + sys.argv[1] + '.stage'))['Id'])" "${STAGE:-Main}")
 "$tmp/game" ${GAME_ARGS:-} -startStage "$stage" >"$tmp/game.log" 2>&1 & pid=$!
 for _ in $(seq 50); do

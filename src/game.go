@@ -2,7 +2,7 @@ package main
 
 import (
 	"game/game_host"
-	_ "game/gameplay"
+	"game/gameplay"
 	"kaijuengine.com/bootstrap"
 	"kaijuengine.com/build"
 	"kaijuengine.com/engine"
@@ -72,4 +72,7 @@ func (Game) Launch(host *engine.Host) {
 	gh.MainLoaded(host, loadResult)
 }
 
-func getGame() bootstrap.GameInterface { return Game{} }
+func getGame() bootstrap.GameInterface {
+	gameplay.LoadSettings()
+	return Game{}
+}
