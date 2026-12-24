@@ -16,7 +16,7 @@ type Options struct {
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5}
+var Defaults = Options{VSync: true, Volume: 0.5, RayTracing: 2}
 
 // Load never fails: unreadable files and missing values give the defaults.
 func Load(path string) Options {

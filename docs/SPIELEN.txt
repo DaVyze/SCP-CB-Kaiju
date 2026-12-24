@@ -17,7 +17,8 @@ F3           Bildrate ein/aus
 Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
 OPTIONEN
-Raytracing gibt echte Schatten und macht das Spiel dunkler. Es braucht eine
+Raytracing gibt echte Schatten und macht das Spiel dunkler. Medium ist
+voreingestellt, bei ruckelndem Bild hilft Niedrig oder Aus. Es braucht eine
 passende Grafikkarte, kostet Leistung und gilt nach einem Neustart. Stufen: Aus,
 Niedrig, Medium, Hoch. Ohne passende Karte bleibt das normale Bild.
 
