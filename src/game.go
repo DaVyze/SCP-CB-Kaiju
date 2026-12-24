@@ -2,12 +2,13 @@ package main
 
 import (
 	"game/game_host"
+	_ "game/gameplay"
 	"kaijuengine.com/bootstrap"
 	"kaijuengine.com/build"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/assets"
-	"kaijuengine.com/klib"
 	"kaijuengine.com/engine/stages"
+	"kaijuengine.com/klib"
 	"log/slog"
 	"os"
 	"path/filepath"

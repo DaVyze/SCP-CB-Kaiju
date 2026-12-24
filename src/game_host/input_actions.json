@@ -1,1 +1,10 @@
-[]
+[
+  {"name": "forward", "bindings": [{"key": "W"}]},
+  {"name": "back", "bindings": [{"key": "S"}]},
+  {"name": "left", "bindings": [{"key": "A"}]},
+  {"name": "right", "bindings": [{"key": "D"}]},
+  {"name": "sprint", "bindings": [{"key": "LeftShift"}]},
+  {"name": "crouch", "bindings": [{"key": "LeftCtrl"}]},
+  {"name": "blink", "bindings": [{"key": "Space"}]},
+  {"name": "release_mouse", "bindings": [{"key": "Escape"}]}
+]
