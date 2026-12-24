@@ -11,6 +11,7 @@ g.step(30)
 local a = st()
 check('steht auf dem Boden', math.abs(a.y - 0.295) < 0.03, a.y)
 
+check('alle Lampen wirken', a.clustered, a.clustered)
 check('Ton über OpenAL', a.audio:lower():find('openal'), a.audio)
 
 g.hold('W', 120)

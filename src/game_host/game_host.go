@@ -31,6 +31,13 @@ func NewGameHost(host *engine.Host) *GameHost {
 }
 
 func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
+	// Without this Kaiju lights every surface with only the four lamps nearest
+	// to the camera, so walls switch on and off while walking.
+	if view, ok := host.RenderViews.Default(); ok {
+		view.SetClusteredLighting(true)
+	} else {
+		slog.Error("no default view, lamps will pop while walking")
+	}
 	gameplay.SetStage(host, mainStage)
 }
 
@@ -44,8 +51,10 @@ func (g *GameHost) PlaytestState() map[string]any {
 	if a := g.host.Audio(); a != nil {
 		backend = a.BackendName()
 	}
+	view, ok := g.host.RenderViews.Default()
 	return map[string]any{
-		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume,
+		"clustered": ok && view.Options().ClusteredLighting,
+		"audio":     backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
