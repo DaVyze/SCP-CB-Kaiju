@@ -47,3 +47,12 @@ Original und Port stehen unter
 Änderungen gegenüber dem Original: Der Code ist in Go neu geschrieben, Räume
 sind nach GLB konvertiert, Lightmaps durch Echtzeitlicht ersetzt. Fehlende
 Teile stehen in [docs/placeholders.md](docs/placeholders.md).
+
+## Pakete und GitHub
+
+    tools/package.sh           # Windows- und Linux-Paket nach dist/
+
+`.github/workflows/build.yml` prüft jeden Stand auf `main` und jeden Pull
+Request und baut beide Pakete. Sie hängen unter "Actions" am jeweiligen Lauf.
+Ein Tag wie `v0.1.0` legt ein Release mit den Paketen an.
+Die Tests mit den Originaldateien laufen nur lokal, siehe `SCPCB_DIR` oben.

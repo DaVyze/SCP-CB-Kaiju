@@ -34,3 +34,6 @@ trace.out
 /go.work
 /go.work.sum
 /src/kaiju_config.gen.go
+
+# Pakete zum Weitergeben
+/dist/

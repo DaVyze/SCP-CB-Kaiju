@@ -1,0 +1,27 @@
+SCP - Containment Breach, Portierung auf die Kaiju Engine
+Früher Entwicklungsstand: ein Raum zum Herumlaufen.
+
+STARTEN
+Alles in einen Ordner entpacken und scpcb.exe (Linux: scpcb) öffnen. Die Datei
+game.dat muss daneben liegen. Nötig ist eine Grafikkarte mit Vulkan-Treiber,
+unter Linux für den Ton außerdem OpenAL.
+Windows warnt beim ersten Start vielleicht vor einer unbekannten App, weil das
+Spiel nicht signiert ist.
+
+STEUERUNG
+WASD         laufen
+Shift        sprinten
+Strg         ducken (ein/aus)
+Leertaste    blinzeln
+F3           Bildrate ein/aus
+Escape       Maus freigeben, Klick fängt sie wieder ein
+Alt+F4       beenden
+
+NOCH NICHT FERTIG
+Graue Klötze, graue Türen und die Kapsel (SCP-173) sind Platzhalter.
+Atemgeräusche, Kameraneigung und Mausglättung fehlen noch.
+
+LIZENZ
+Creative Commons BY-SA 3.0, siehe LICENSE und CREDITS.txt.
+Gegenüber dem Original wurden Programmcode, Beleuchtung und Dateiformate
+geändert. Die Kaiju Engine steht unter der MIT-Lizenz.
