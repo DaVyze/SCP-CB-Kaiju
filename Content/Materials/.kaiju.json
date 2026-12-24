@@ -22,6 +22,9 @@
     "room_glass.material": {
       "id": "01a2a674-6437-7ab7-919e-e0b5c8c38718"
     },
+    "room_keypad.material": {
+      "id": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9"
+    },
     "room_label173.material": {
       "id": "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
     },

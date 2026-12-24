@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Importiert den konvertierten Raum samt Texturen und Tönen und legt für jede Fläche ein
+# Importiert den konvertierten Raum und die Tür samt Texturen und Tönen und legt für jede Fläche ein
 # beleuchtetes Material an. Geänderte Räume, Texturen und Töne werden erneuert,
 # vorhandene Materialien bleiben, damit eigene Änderungen erhalten bleiben.
 set -euo pipefail
@@ -26,7 +26,13 @@ for sound in Imports/sounds/*.wav; do
 done
 # Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
 import Imports/room_orm.png Content/Textures/room_orm.png
-python3 -I tools/extract_textures.py "Imports/$room.glb" Imports/textures | while read -r name texture blend tint; do
+import Imports/handsymbol.png Content/Textures/handsymbol.png
+for part in leaf frame button; do
+  import "Imports/door_$part.glb" "Content/Models/door_$part.glb"
+done
+for model in "$room" door_leaf door_frame door_button; do
+  python3 -I tools/extract_textures.py "Imports/$model.glb" Imports/textures
+done | sort -u | while read -r name texture blend tint; do
   out=Content/Materials/room_$name.material
   ref=""
   if [ "$texture" != - ]; then

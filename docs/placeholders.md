@@ -5,9 +5,6 @@ Alles hier ist vorläufig und wird später ersetzt.
 | Objekt in der Stage | Steht für | Geplant |
 |---|---|---|
 | `SCP173_Placeholder` | SCP-173, schlichte Kapsel ohne KI | eigenes Design, siehe Lizenzfrage im Entwurf |
-| `Door_West_Placeholder` | Tür | Etappe 2 |
-| `Door_Nord_Placeholder` | Tür | Etappe 2 |
-| `Door_Sued_Placeholder` | Tür | Etappe 2 |
 
 Einrichtungsmodelle, je ein grauer Würfel ohne Kollision (`Prop_<Nummer>_<Name>`):
 
@@ -22,3 +19,14 @@ Einrichtungsmodelle, je ein grauer Würfel ohne Kollision (`Prop_<Nummer>_<Name>
 | lamp2.x | 8 |
 | monitor.x | 10 |
 | officeseat_a.x | 8 |
+
+Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
+
+| Tür | Im Original | Hier |
+|---|---|---|
+| `Door_Steg` | offen und verschlossen | geschlossen, mit Knopf bedienbar |
+| `Door_Treppe` | ohne Knöpfe, geht per Ereignis auf | geschlossen, mit Knopf bedienbar |
+| `Door_Sued` | führt in den nächsten Raum | verschlossen, bis es ihn gibt |
+| Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
+
+Zugangskarten, Codeschlösser und Türen, die von selbst zufallen, fehlen noch.

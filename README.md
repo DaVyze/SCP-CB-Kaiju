@@ -17,19 +17,22 @@ Immer `tools/build.sh` statt `kaiju build` verwenden, sonst fehlt der Ton
 unter Linux.
 
 Steuerung: WASD laufen, Shift sprinten, Strg ducken, Leertaste blinzeln,
-Escape öffnet das Pausenmenü.
+E oder Mausklick drückt den Türknopf, Escape öffnet das Pausenmenü.
 F3 blendet die Bildrate ein und aus.
 
 ## Prüfen
 
     cd src && SCPCB_DIR=/pfad/zu/scpcb go test -tags soloud_openal ./...
     tools/playtest.sh          # steuert das Spiel automatisch, unsichtbar (braucht weston; VISIBLE=1 zeigt es)
+    tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Kollision
+    tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
     STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
     tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 
 ## Raum neu erzeugen
 
     cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports
+    tools/convert_door.sh /pfad/zu/scpcb   # Türmodell, Türtöne, Handsymbol (braucht ffmpeg)
     tools/build_materials.sh   # übernimmt Neues und Geändertes, Materialien bleiben
     tools/build_stage.sh       # überschreibt die Stage Main
 
@@ -52,8 +55,8 @@ Teile stehen in [docs/placeholders.md](docs/placeholders.md).
 
 ## Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 18 der
-19 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 19 der
+20 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
 eine bewusste Ausnahme von den Regeln in `AGENTS.md`. Die Texturen stehen in der
 Materialdatei, Rauheit und Metall in `Imports/room_orm.png` (grün und blau).
 Farbe, Metall und Rauheit an diesen Flächen nicht in der Stage ändern: Kaiju kann
@@ -62,6 +65,13 @@ das Spiel dann nicht mehr als Release bauen ("shader data ... file does not exis
 Graph durch. Neue Räume brauchen dort ihre Einträge.
 
 Die Stufen der Option stehen in `rayLevels` in `src/gameplay/settings.go`.
+
+## Türen
+
+Jede Tür ist ein Objekt mit der Komponente `game.Door` (offen, verschlossen, Weg,
+Dauer). Flügel und Knöpfe sind Kinder, die `Leaf…` und `Button…` heißen. Reichweite,
+Handsymbol, Meldungsdauer und Töne stehen am Objekt `Interaction`. Die Orte stehen
+in `tools/173_opt_doors.json`.
 
 ## Menüs
 

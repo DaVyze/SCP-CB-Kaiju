@@ -17,7 +17,7 @@ print(json.dumps({
 }))
 P
 )
-kaiju run tools/build_stage.lua --project . --params "$params" "${args[@]}" "$@"
+kaiju run tools/build_stage.lua --project . --stage Main --params "$params" "${args[@]}" "$@"
 if [ "$save" = true ]; then
   kaiju run tools/light_stage.lua --project . --stage Main --params "$params" --allow-save
   tools/build_menu.sh

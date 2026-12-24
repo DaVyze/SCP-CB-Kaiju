@@ -528,6 +528,114 @@
           }
         ]
       }
+    },
+    "door_button.glb": {
+      "id": "01a2aa49-da2b-7424-9503-dc917ccf187b",
+      "group": "01a2aa49-da2b-7424-9503-dc917ccf187b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_keypad",
+            "Name": "surf_000_keypad",
+            "Material": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9",
+            "NodeName": "surf_000_keypad",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "door_frame.glb": {
+      "id": "01a2aa49-d8d9-75c3-abef-479dba236420",
+      "group": "01a2aa49-d8d9-75c3-abef-479dba236420",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_door01",
+            "Name": "surf_000_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_000_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_dirtymetal",
+            "Name": "surf_001_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_001_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "door_leaf.glb": {
+      "id": "01a2aa49-d81e-7f71-a05e-fbd92b484627",
+      "group": "01a2aa49-d81e-7f71-a05e-fbd92b484627",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_door01",
+            "Name": "surf_000_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_000_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
     }
   }
 }

@@ -34,13 +34,32 @@ for i, m in ipairs(p.data.models) do
     position=vec3(m.pos[1], m.pos[2] + 0.15, m.pos[3]), rotation=vec3(0, m.yaw, 0), scale=vec3(0.3, 0.3, 0.3)})
 end
 
--- Platzhalter für Türen an den offenen Durchgängen.
-local h = p.doors.halfExtents
+-- Türen: ein Rahmen, zwei Flügel Rücken an Rücken und ein Knopf auf jeder Seite,
+-- Maße aus CreateDoor. Die Flügel stehen hier geschlossen, game.Door bewegt sie.
+local function part(name, model, parent)
+  return kaiju.assets.place_model{id='Content/Models/' .. model .. '.glb', name=name, parent=parent.id}
+end
 for _, d in ipairs(p.doors.doors) do
-  s:create('cube', {name='Door_' .. d.name .. '_Placeholder',
-    position=vec3(d.pos[1], d.pos[2] + h[2], d.pos[3]), rotation=vec3(0, d.yaw, 0),
-    scale=vec3(h[1] * 2, h[2] * 2, h[3] * 2),
-    components={rigidbody={Shape=0, BodyType=0, Extent={0.5, 0.5, 0.5}}}})
+  local door = s:create('entity', {name='Door_' .. d.name, position=v(d.pos), rotation=vec3(0, d.yaw, 0),
+    components={['game.Door']={Open=d.open or false, Locked=d.locked or false}}})
+  part('Frame', 'door_frame', door)
+  -- Kaiju dreht die Position von Kindern nicht mit, daher Weltkoordinaten.
+  local sin, cos = math.sin(math.rad(d.yaw)), math.cos(math.rad(d.yaw))
+  local function at(x, y, z)
+    return vec3(d.pos[1] + x * cos + z * sin, d.pos[2] + y, d.pos[3] - x * sin + z * cos)
+  end
+  for n = 1, 2 do
+    local side = n == 1 and 1 or -1
+    local turn = vec3(0, n == 1 and 0 or 180, 0)
+    if n <= (d.leaves or 2) then
+      local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(0, 0, -side / 32), rotation=turn,
+        components={rigidbody={Shape=0, BodyType=1, Extent={102 / 256, 156 / 256, 8 / 256}, BoxOffset={0, 156 / 256, 0}}}})
+      part('Mesh', 'door_leaf', leaf)
+    end
+    local b = s:create('entity', {name='Button' .. n, parent=door, rotation=turn,
+      worldPosition=d.buttons and v(d.buttons[n]) or at(side * 0.6, 0.7, side * 0.1)})
+    part('Mesh', 'door_button', b)
+  end
 end
 
 local w = p.data.waypoints
@@ -61,6 +80,19 @@ for _, kind in ipairs{'Step', 'Run', 'StepMetal', 'RunMetal'} do
   end
 end
 
+local hand
+for _, a in ipairs(kaiju.assets.list('*')) do
+  if a.path == 'Content/Textures/handsymbol.png' then hand = a.id end
+end
+local use = s:create('entity', {name='Interaction', components={['game.Interaction']={HandIcon=assert(hand, 'Handsymbol fehlt')}}})
+local doorSounds = {{'Button', 'Button'}, {'Locked', 'ButtonLocked'}}
+for _, kind in ipairs{'Open', 'Close'} do
+  for n = 1, 3 do doorSounds[#doorSounds + 1] = {kind .. n, 'Door' .. kind .. n} end
+end
+for _, d in ipairs(doorSounds) do
+  s:create('sound', {name=d[1], parent=use, fields={SoundId='Content/Sounds/' .. d[2] .. '.wav', Trigger=d[1], Volume=1}})
+end
+
 -- Umgebungston: Nummer 4 ist im Original "ventilation" (Data/rooms.ini).
 for i, a in ipairs(p.data.sounds) do
   assert(a.id == 4, 'Umgebungston ' .. a.id .. ' ist noch nicht importiert')
@@ -68,5 +100,5 @@ for i, a in ipairs(p.data.sounds) do
     SoundId='Content/Sounds/ventilation.wav', Loop=true, Volume=0.8, Radius=a.range}})
 end
 
-if p.save then s:save('Main') end
+if p.save then s:save() end
 return s:summary()

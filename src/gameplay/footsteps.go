@@ -41,14 +41,20 @@ func StepClip(metal, run bool, n int) string {
 func stepGain(crouch float64) float32 { return float32(1 - 0.6*crouch) }
 
 func (f *Footsteps) Start(ctx engine.Context) {
-	f.clips = map[string]*stageaudio.Player{}
-	for _, child := range ctx.Entity.Children {
+	f.clips = soundChildren(ctx.Entity)
+}
+
+// soundChildren finds the clips of the sound objects below an entity by name.
+func soundChildren(e *engine.Entity) map[string]*stageaudio.Player {
+	clips := map[string]*stageaudio.Player{}
+	for _, child := range e.Children {
 		for _, data := range child.NamedData(stageaudio.SoundBindingKey()) {
 			if p, ok := data.(*stageaudio.Player); ok {
-				f.clips[child.Name()] = p
+				clips[child.Name()] = p
 			}
 		}
 	}
+	return clips
 }
 
 func (f *Footsteps) LateUpdate(ctx engine.Context, _ matrix.Float) {

@@ -1,6 +1,30 @@
 {
   "id": "01a2a676-f60d-7dd2-8252-9eb84ba363db",
   "files": {
+    "Button.wav": {
+      "id": "01a2aa49-d5e0-7829-9f1a-a2aeb804d9df"
+    },
+    "ButtonLocked.wav": {
+      "id": "01a2aa49-d5a2-77cc-a4ab-c4076888af54"
+    },
+    "DoorClose1.wav": {
+      "id": "01a2aa49-d61f-77e6-af90-3c8ea89b8f02"
+    },
+    "DoorClose2.wav": {
+      "id": "01a2aa49-d65f-7064-a7c4-0644d76b683f"
+    },
+    "DoorClose3.wav": {
+      "id": "01a2aa49-d69e-74ee-954b-3b6f606dd9b3"
+    },
+    "DoorOpen1.wav": {
+      "id": "01a2aa49-d6db-7bd9-82ac-3f04cd9f07de"
+    },
+    "DoorOpen2.wav": {
+      "id": "01a2aa49-d71a-7bf9-87f6-01b1441be6ef"
+    },
+    "DoorOpen3.wav": {
+      "id": "01a2aa49-d75d-7ebc-b3b7-c89f55612b0e"
+    },
     "Run1.wav": {
       "id": "01a2a676-f60d-7d31-9881-d4ec2dfc8b5e"
     },

@@ -99,6 +99,7 @@ func TestOnGround(t *testing.T) {
 	}
 }
 
+// addDoors closes the locked doors. All others count as open.
 func addDoors(t *testing.T, world box3d.WorldId, file string) {
 	t.Helper()
 	data, err := os.ReadFile(file)
@@ -106,17 +107,20 @@ func addDoors(t *testing.T, world box3d.WorldId, file string) {
 		t.Fatal(err)
 	}
 	var d struct {
-		HalfExtents [3]float32
-		Doors       []struct {
-			Pos [3]float32
-			Yaw float32
+		Doors []struct {
+			Pos          [3]float32
+			Yaw          float32
+			Locked, Open bool
 		}
 	}
 	if err := json.Unmarshal(data, &d); err != nil {
 		t.Fatal(err)
 	}
-	h := d.HalfExtents
+	h := [3]float32{102. / 256, doorHeight / 2, doorHalfDepth}
 	for _, door := range d.Doors {
+		if door.Open || !door.Locked {
+			continue
+		}
 		def := box3d.DefaultBodyDef()
 		def.Position = vec(door.Pos[0], door.Pos[1]+h[1], door.Pos[2])
 		def.Rotation = engine.PhysicsRotation(matrix.NewVec3(0, matrix.Float(door.Yaw), 0))

@@ -272,12 +272,16 @@ func normals(pos [][3]float32, tris [][3]int32) [][3]float32 {
 	}
 	out := make([][3]float32, len(pos))
 	for i, n := range sum {
-		l := math.Sqrt(n[0]*n[0] + n[1]*n[1] + n[2]*n[2])
-		if l == 0 {
-			out[i] = [3]float32{0, 1, 0}
-			continue
-		}
-		out[i] = [3]float32{float32(n[0] / l), float32(n[1] / l), float32(n[2] / l)}
+		out[i] = unit(n)
 	}
 	return out
+}
+
+// unit gives a vector the length 1. Vectors without a direction point up.
+func unit(v [3]float64) [3]float32 {
+	l := math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
+	if l == 0 {
+		return [3]float32{0, 1, 0}
+	}
+	return [3]float32{float32(v[0] / l), float32(v[1] / l), float32(v[2] / l)}
 }

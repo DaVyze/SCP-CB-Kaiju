@@ -59,10 +59,22 @@ func (g *GameHost) PlaytestState() map[string]any {
 	if a := g.host.Audio(); a != nil {
 		backend = a.BackendName()
 	}
+	doors := map[string]any{}
+	for _, d := range gameplay.Doors(g.host) {
+		doors[d.Name] = map[string]any{"open": d.Open, "moving": d.Moving(), "fraction": d.Fraction()}
+	}
+	target, message := "", ""
+	if i := gameplay.ActiveInteraction(g.host); i != nil {
+		message = i.Message
+		if i.Target != nil {
+			target = i.Target.Name
+		}
+	}
 	view, ok := g.host.RenderViews.Default()
 	return map[string]any{
 		"clustered": ok && view.Options().ClusteredLighting, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
+		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
