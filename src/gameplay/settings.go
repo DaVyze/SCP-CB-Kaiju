@@ -7,6 +7,7 @@ import (
 
 	"game/options"
 	"kaijuengine.com/engine"
+	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/filesystem"
 	"kaijuengine.com/rendering"
 	"kaijuengine.com/rendering/gpu_types"
@@ -32,10 +33,13 @@ func LoadSettings() {
 
 // rayLevels are the steps of the option. Kaiju traces the nearest lamps first
 // and allows eight. More rays per lamp give smoother shadow edges.
+// Rays are paid per pixel, so scale renders fewer of them on each axis and
+// Kaiju rebuilds the full resolution from several frames. Menus stay sharp.
 var rayLevels = [options.MaxRayTracing + 1]struct {
 	name        string
 	lamps, rays int
-}{{"Aus", 0, 0}, {"Niedrig", 4, 1}, {"Medium", 8, 1}, {"Hoch", 8, 2}}
+	scale       float32
+}{{"Aus", 0, 0, 0}, {"Niedrig", 4, 1, .5}, {"Medium", 8, 1, .67}, {"Hoch", 8, 2, 1}}
 
 func rayText(level int) string { return rayLevels[level].name }
 
@@ -52,6 +56,26 @@ func raySettings(level int) rendering.RayTracingSettings {
 	}
 	p.MaxLights, p.Samples = rayLevels[level].lamps, rayLevels[level].rays
 	return rendering.RayTracingProfile(p)
+}
+
+// renderScale is the part of the resolution to render at, 0 for the plain
+// picture without reconstruction.
+func renderScale(level int, rays bool) float32 {
+	if !rays {
+		return 0
+	}
+	return rayLevels[level].scale
+}
+
+// ApplyRenderScale must run after the start with the level that LoadSettings
+// used, because ray tracing itself cannot change until the next start.
+func ApplyRenderScale(host *engine.Host, view *rendering.RenderView) {
+	rays := host.Window != nil && host.Window.GpuInstance.PrimaryDevice().LogicalDevice.RayQueriesEnabled()
+	scale := renderScale(Settings.RayTracing, rays)
+	view.SetTemporalAA(scale > 0)
+	if err := view.SetTemporalScale(matrix.Float(scale)); err != nil {
+		slog.Error("cannot set the render scale", "error", err)
+	}
 }
 
 // ApplySettings applies the options that need a running host.

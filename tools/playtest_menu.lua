@@ -38,6 +38,8 @@ for round = 1, 3 do
   click('new')
   wait('Spiel läuft ' .. round, playing)
   check('Menü ist weg', not control('new'))
+  -- Raytracing wechselt erst nach einem Neustart, der Maßstab also auch
+  check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.67) < 0.001, playing().renderScale)
   key('Escape')
   wait('Pausenmenü', function() return control('resume') end)
   check('Speichern und Laden ausgegraut', control('save').disabled and control('load').disabled)

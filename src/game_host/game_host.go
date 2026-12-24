@@ -38,6 +38,7 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 	// can set it in the lighting profile (shadows.clustered), this one cannot.
 	if view, ok := host.RenderViews.Default(); ok {
 		view.SetClusteredLighting(true)
+		gameplay.ApplyRenderScale(host, view)
 		// Kaiju applies the skylight of the lighting profile only to views with
 		// a sky. This neutral one switches it on, color and intensity are tuned
 		// in Lighting (tools/light_stage.lua).
@@ -71,8 +72,12 @@ func (g *GameHost) PlaytestState() map[string]any {
 		}
 	}
 	view, ok := g.host.RenderViews.Default()
+	scale := matrix.Float(0)
+	if ok {
+		scale = view.Options().TemporalScale
+	}
 	return map[string]any{
-		"clustered": ok && view.Options().ClusteredLighting, "ambient": ok && view.Options().Sky.Exposure > 0,
+		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,

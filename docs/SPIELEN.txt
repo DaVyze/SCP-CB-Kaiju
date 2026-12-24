@@ -22,6 +22,8 @@ Raytracing gibt echte Schatten und macht das Spiel dunkler. Medium ist
 voreingestellt, bei ruckelndem Bild hilft Niedrig oder Aus. Es braucht eine
 passende Grafikkarte, kostet Leistung und gilt nach einem Neustart. Stufen: Aus,
 Niedrig, Medium, Hoch. Ohne passende Karte bleibt das normale Bild.
+Niedrig und Medium rechnen das Bild kleiner und setzen es aus mehreren
+Bildern scharf zusammen. Hoch rechnet voll und braucht am meisten Leistung.
 
 NOCH NICHT FERTIG
 Die Türen nach draußen sind verschlossen, dahinter kommt noch nichts.
