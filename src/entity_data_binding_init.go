@@ -34,6 +34,28 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.BlinkHUD](kaijuEngine.ComponentHooks[binding0.BlinkHUD]{
+		ID:    "game.BlinkHUD",
+		Start: (*binding0.BlinkHUD).Start,
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.BlinkHUD], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.Footsteps](kaijuEngine.ComponentHooks[binding0.Footsteps]{
+		ID:    "game.Footsteps",
+		Start: (*binding0.Footsteps).Start,
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.Footsteps], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Player](kaijuEngine.ComponentHooks[binding0.Player]{
 		ID:    "game.Player",
 		Start: (*binding0.Player).Start,

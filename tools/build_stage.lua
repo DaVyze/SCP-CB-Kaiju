@@ -14,8 +14,11 @@ for _, e in ipairs(s:find('surf_*')) do
   e.material = 'Content/Materials/room_' .. e.name:sub(10) .. '.material'
 end
 
-s:create('entity', {name='RoomCollision', components={rigidbody={
-  Shape=5, BodyType=0, AssetKey='Content/Models/' .. p.room .. '_col.glb'}}})
+-- Der Name "...Metal" sagt der Komponente Footsteps, wie der Boden klingt.
+for name, file in pairs{RoomCollision='_col.glb', RoomCollisionMetal='_col_metal.glb'} do
+  s:create('entity', {name=name, components={rigidbody={
+    Shape=5, BodyType=0, AssetKey='Content/Models/' .. p.room .. file}}})
+end
 
 -- Lichter: Ort und Farbe aus dem Original, Stärke und Abfall neu abgestimmt.
 -- Etwas tiefer als im Original, sonst liegen sie über der Decke und beleuchten sie nicht.
@@ -45,6 +48,24 @@ local w = p.data.waypoints
 s:create('capsule', {name='SCP173_Placeholder', position=vec3(w[7][1], 0.5, w[7][3]), scale=vec3(0.4, 0.5, 0.4)})
 
 s:create('entity', {name='Player', position=vec3(w[8][1], 0.3, w[8][3]), components={['game.Player']={}}})
+
+s:create('entity', {name='BlinkHUD', components={['game.BlinkHUD']={}}})
+
+local steps = s:create('entity', {name='Footsteps', components={['game.Footsteps']={}}})
+for _, kind in ipairs{'Step', 'Run', 'StepMetal', 'RunMetal'} do
+  for n = 1, 8 do
+    local name = kind .. n
+    s:create('sound', {name=name, parent=steps, fields={
+      SoundId='Content/Sounds/' .. name .. '.wav', Trigger=name, Volume=1}})
+  end
+end
+
+-- Umgebungston: Nummer 4 ist im Original "ventilation" (Data/rooms.ini).
+for i, a in ipairs(p.data.sounds) do
+  assert(a.id == 4, 'Umgebungston ' .. a.id .. ' ist noch nicht importiert')
+  s:create('sound', {name=string.format('Ambience_%02d', i - 1), position=v(a.pos), fields={
+    SoundId='Content/Sounds/ventilation.wav', Loop=true, Volume=0.8, Radius=a.range}})
+end
 
 if p.save then s:save('Main') end
 return s:summary()

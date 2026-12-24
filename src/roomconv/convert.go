@@ -52,19 +52,23 @@ func Tri(t [3]int32) [3]int32 { return [3]int32{t[0], t[2], t[1]} }
 
 const kindAlpha = 3
 
-// Convert builds one GLB with the visible surfaces and one with the solid
-// geometry. Problems that only affect looks are returned as warnings.
-func Convert(room *rmesh.Room, texDir string) (visual, collision []byte, data RoomData, warnings []string, err error) {
-	var vis, col glb
-	var solidPos [][3]float32
-	var solidTris [][3]int32
-	addSolid := func(pos [][3]float32, tris [][3]int32) {
-		base := int32(len(solidPos))
-		solidPos = append(solidPos, pos...)
-		for _, t := range tris {
-			solidTris = append(solidTris, [3]int32{t[0] + base, t[1] + base, t[2] + base})
-		}
-	}
+// metalFloors are the textures with "stepsound = 1" in Data/materials.ini.
+var metalFloors = map[string]bool{
+	"metal3.jpg": true, "dirtymetal.jpg": true, "metalpanels.jpg": true, "metalpanels2.jpg": true,
+}
+
+// Result holds GLB files and placement data. Warnings only affect looks.
+type Result struct {
+	Visual, Collision []byte
+	MetalCollision    []byte // solid surfaces that sound like metal, nil if none
+	Data              RoomData
+	Warnings          []string
+}
+
+// Convert builds the visible surfaces and the solid geometry of a room.
+func Convert(room *rmesh.Room, texDir string) (*Result, error) {
+	var vis glb
+	var solid, metal solidMesh
 	mats := materials{glb: &vis, dir: texDir, byKey: map[string]int{}}
 	for i, m := range room.Meshes {
 		if len(m.Tris) == 0 {
@@ -77,11 +81,15 @@ func Convert(room *rmesh.Room, texDir string) (visual, collision []byte, data Ro
 			color[j] = [4]uint8{v.Color[0], v.Color[1], v.Color[2], 255}
 		}
 		tris := convertTris(m.Tris)
-		alpha := m.Tex[0].Kind == kindAlpha || m.Tex[1].Kind == kindAlpha
-		if !alpha {
-			addSolid(pos, tris)
-		}
 		tex := m.Tex[1].Name // Tex[0] is the lightmap
+		alpha := m.Tex[0].Kind == kindAlpha || m.Tex[1].Kind == kindAlpha
+		switch {
+		case alpha:
+		case metalFloors[strings.ToLower(tex)]:
+			metal.add(pos, tris)
+		default:
+			solid.add(pos, tris)
+		}
 		name := "plain"
 		if tex != "" {
 			name = strings.TrimSuffix(tex, path.Ext(tex))
@@ -98,25 +106,50 @@ func Convert(room *rmesh.Room, texDir string) (visual, collision []byte, data Ro
 		})
 	}
 	for _, h := range room.Collision {
-		addSolid(convertPoints(h.Verts), convertTris(h.Tris))
+		solid.add(convertPoints(h.Verts), convertTris(h.Tris))
 	}
-	if len(solidTris) == 0 {
-		return nil, nil, data, mats.warnings, errors.New("room has no solid geometry")
+	if len(solid.tris) == 0 {
+		return nil, errors.New("room has no solid geometry")
 	}
-	col.node("collision", obj{
+	r := &Result{Data: placement(room), Warnings: mats.warnings}
+	var err error
+	if r.Visual, err = vis.encode(); err != nil {
+		return nil, err
+	}
+	if r.Collision, err = solid.encode(); err != nil {
+		return nil, err
+	}
+	if len(metal.tris) > 0 {
+		if r.MetalCollision, err = metal.encode(); err != nil {
+			return nil, err
+		}
+	}
+	return r, nil
+}
+
+type solidMesh struct {
+	pos  [][3]float32
+	tris [][3]int32
+}
+
+func (s *solidMesh) add(pos [][3]float32, tris [][3]int32) {
+	base := int32(len(s.pos))
+	s.pos = append(s.pos, pos...)
+	for _, t := range tris {
+		s.tris = append(s.tris, [3]int32{t[0] + base, t[1] + base, t[2] + base})
+	}
+}
+
+func (s *solidMesh) encode() ([]byte, error) {
+	var g glb
+	g.node("collision", obj{
 		"attributes": obj{
-			"POSITION": col.positions(solidPos),
-			"NORMAL":   col.accessor(normals(solidPos, solidTris), len(solidPos), typeFloat, "VEC3", arrayBuffer, nil),
+			"POSITION": g.positions(s.pos),
+			"NORMAL":   g.accessor(normals(s.pos, s.tris), len(s.pos), typeFloat, "VEC3", arrayBuffer, nil),
 		},
-		"indices": col.indices(solidTris),
+		"indices": g.indices(s.tris),
 	})
-	if visual, err = vis.encode(); err != nil {
-		return nil, nil, data, mats.warnings, err
-	}
-	if collision, err = col.encode(); err != nil {
-		return nil, nil, data, mats.warnings, err
-	}
-	return visual, collision, placement(room), mats.warnings, nil
+	return g.encode()
 }
 
 func placement(room *rmesh.Room) RoomData {

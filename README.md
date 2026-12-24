@@ -10,7 +10,25 @@ Benötigt werden Go, der Befehl `kaiju`, Vulkan und OpenAL.
 
     source tools/env.sh
     kaiju validate --project .
-    tools/build.sh
+    tools/build.sh             # Entwicklung: build/game
+    tools/build.sh --release   # Release: build/game und build/game.dat
+
+Immer `tools/build.sh` statt `kaiju build` verwenden, sonst fehlt der Ton
+unter Linux.
+
+Steuerung: WASD laufen, Shift sprinten, Strg ducken, Leertaste blinzeln,
+Escape gibt die Maus frei, ein Klick fängt sie wieder ein.
+
+## Prüfen
+
+    cd src && SCPCB_DIR=/pfad/zu/scpcb go test -tags soloud_openal ./...
+    tools/playtest.sh          # steuert das laufende Spiel automatisch
+
+## Raum neu erzeugen
+
+    cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports
+    tools/build_materials.sh   # importiert nur, was in Content/ noch fehlt
+    tools/build_stage.sh       # überschreibt die Stage Main
 
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
 Datei, das Projekt einmal mit `kaiju -openproject .` öffnen.

@@ -38,21 +38,25 @@ func run(src, name, out string) error {
 	if err != nil {
 		return fmt.Errorf("%s.rmesh: %w", name, err)
 	}
-	visual, collision, placement, warnings, err := roomconv.Convert(room, dir)
-	for _, w := range warnings {
-		fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
-	}
+	r, err := roomconv.Convert(room, dir)
 	if err != nil {
 		return fmt.Errorf("%s: %w", name, err)
 	}
-	text, err := json.MarshalIndent(placement, "", "  ")
+	for _, w := range r.Warnings {
+		fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
+	}
+	text, err := json.MarshalIndent(r.Data, "", "  ")
 	if err != nil {
 		return err
 	}
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
-	for suffix, content := range map[string][]byte{".glb": visual, "_col.glb": collision, ".json": append(text, '\n')} {
+	files := map[string][]byte{".glb": r.Visual, "_col.glb": r.Collision, ".json": append(text, '\n')}
+	if r.MetalCollision != nil {
+		files["_col_metal.glb"] = r.MetalCollision
+	}
+	for suffix, content := range files {
 		if err := os.WriteFile(filepath.Join(out, name+suffix), content, 0o644); err != nil {
 			return err
 		}

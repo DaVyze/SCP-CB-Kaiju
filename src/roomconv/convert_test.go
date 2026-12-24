@@ -73,13 +73,13 @@ func parse(t *testing.T, glb []byte) (d doc, bin []byte) {
 
 func convert(t *testing.T, dir string, ms ...rmesh.Mesh) (doc, []byte, doc, []string) {
 	t.Helper()
-	v, c, _, warn, err := Convert(&rmesh.Room{Meshes: ms}, dir)
+	r, err := Convert(&rmesh.Room{Meshes: ms}, dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	vd, vb := parse(t, v)
-	cd, _ := parse(t, c)
-	return vd, vb, cd, warn
+	vd, vb := parse(t, r.Visual)
+	cd, _ := parse(t, r.Collision)
+	return vd, vb, cd, r.Warnings
 }
 
 func TestPos(t *testing.T) {
@@ -160,14 +160,33 @@ func TestRoomData(t *testing.T) {
 	r := &rmesh.Room{Meshes: []rmesh.Mesh{tri(rmesh.TexRef{}, rmesh.TexRef{})}}
 	r.Entities.Lights = []rmesh.Light{{Pos: [3]float32{256, 0, 0}, Range: 1000, Color: [3]uint8{255, 0, 0}, Intensity: .5}}
 	r.Triggers = []rmesh.Trigger{{Name: "z", Meshes: []rmesh.HiddenMesh{{Verts: [][3]float32{{0, 0, 0}, {256, 512, 256}}}}}}
-	_, _, data, _, err := Convert(r, t.TempDir())
+	res, err := Convert(r, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
+	data := res.Data
 	if l := data.Lights[0]; l.Pos != [3]float32{1, 0, 0} || l.Range != .5 || l.Color != [3]float32{1, 0, 0} || l.Intensity != .4 {
 		t.Errorf("light %+v", l)
 	}
 	if tr := data.Triggers[0]; tr.Min != [3]float32{0, 0, -1} || tr.Max != [3]float32{1, 2, 0} {
 		t.Errorf("trigger %+v", tr)
+	}
+}
+
+func TestMetalCollisionIsSeparate(t *testing.T) {
+	floor := tri(rmesh.TexRef{}, rmesh.TexRef{Kind: 1, Name: "a.jpg"})
+	metal := tri(rmesh.TexRef{}, rmesh.TexRef{Kind: 1, Name: "DirtyMetal.jpg"})
+	r, err := Convert(&rmesh.Room{Meshes: []rmesh.Mesh{floor, floor, metal}}, t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, _ := parse(t, r.Collision)
+	m, _ := parse(t, r.MetalCollision)
+	if c.Accessors[0].Count != 6 || m.Accessors[0].Count != 3 {
+		t.Errorf("%d normal and %d metal vertices", c.Accessors[0].Count, m.Accessors[0].Count)
+	}
+	r, _ = Convert(&rmesh.Room{Meshes: []rmesh.Mesh{floor}}, t.TempDir())
+	if r.MetalCollision != nil {
+		t.Error("metal file for a room without metal")
 	}
 }

@@ -189,4 +189,19 @@ func TestOriginalRoom(t *testing.T) {
 			}
 		}
 	}
+	// The stairs lead from waypoint 5 up to the walkway at waypoint 3.
+	q := roomconv.Pos(room.Entities.Waypoints[5])
+	p, _ := walk(world, vec(q[0], q[1]+.3, q[2]), vec(0, -.1, 0), 60)
+	top := p.Y
+	for a := range 64 {
+		sin, cos := math.Sincos(float64(a) * math.Pi / 32)
+		at := p
+		for range 500 {
+			at, _ = Move(world, at, vec(float32(cos)*.018, -.006, float32(sin)*.018))
+			top = max(top, at.Y)
+		}
+	}
+	if top < p.Y+1 {
+		t.Errorf("cannot climb the stairs, highest point %v from %v", top, p.Y)
+	}
 }

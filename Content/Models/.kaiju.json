@@ -472,8 +472,37 @@
       }
     },
     "173_opt_col.glb": {
-      "id": "01a2a674-2713-7d50-bb02-4f2a5a16b135",
-      "group": "01a2a674-2713-7d50-bb02-4f2a5a16b135",
+      "id": "01a2a676-9a8b-78b5-b1d7-b7dfc517c596",
+      "group": "01a2a676-9a8b-78b5-b1d7-b7dfc517c596",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "173_opt_col_metal.glb": {
+      "id": "01a2a676-9ac8-7a87-8fef-0c2aa1d9ae8c",
+      "group": "01a2a676-9ac8-7a87-8fef-0c2aa1d9ae8c",
       "mesh": {
         "Submeshes": [
           {

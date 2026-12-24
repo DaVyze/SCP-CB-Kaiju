@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"log/slog"
 
+	"game/gameplay"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/stages"
 	"kaijuengine.com/platform/hid"
@@ -13,7 +14,7 @@ import (
 var inputActions []byte
 
 type GameHost struct {
-	// Developer should fill in structure and NewGameHost as needed
+	host *engine.Host
 }
 
 func NewGameHost(host *engine.Host) *GameHost {
@@ -25,10 +26,25 @@ func NewGameHost(host *engine.Host) *GameHost {
 		slog.Error("invalid game_host/input_actions.json", "error", err)
 		host.Close()
 	}
-	return &GameHost{}
+	return &GameHost{host: host}
 }
 
-func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
-	// Define actions in Settings → Input actions, save and rebuild.
-	// Read host.Input.Pressed(name), Held(name) or Value(name) in a gameplay update.
+func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {}
+
+// PlaytestState reports the player to tools/playtest.lua.
+func (g *GameHost) PlaytestState() map[string]any {
+	p := gameplay.Active(g.host)
+	if p == nil {
+		return nil
+	}
+	backend := ""
+	if a := g.host.Audio(); a != nil {
+		backend = a.BackendName()
+	}
+	return map[string]any{
+		"audio": backend,
+		"x":     p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
+		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
+		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
+	}
 }
