@@ -94,7 +94,7 @@ func (m *menuState) later(call func()) {
 }
 
 func (m *menuState) open() {
-	m.host.Window.UnlockCursor()
+	releaseMouse(m.host.Window)
 	if m.Pause {
 		m.host.SetSimulationPaused(true)
 	}
@@ -155,7 +155,7 @@ func (m *menuState) escape() {
 
 func (m *menuState) resume() {
 	m.closePage()
-	m.host.Window.LockCursorCenter()
+	captureMouse(m.host.Window)
 	m.host.SetSimulationPaused(false)
 }
 

@@ -90,7 +90,7 @@ func (p *Player) Start(ctx engine.Context) {
 	ctx.Entity.OnDestroy.Add(func() { delete(active, host) })
 	host.PrimaryCamera().SetFOV(p.FOV)
 	if host.Window != nil {
-		host.Window.LockCursorCenter()
+		captureMouse(host.Window)
 	}
 	p.aim(host)
 }
@@ -117,7 +117,7 @@ func (p *Player) read(host *engine.Host) controls {
 		return c
 	}
 	if paused, _, _ := host.SimulationState(); !paused && !w.IsCursorLocked() && w.Mouse.Pressed(hid.MouseButtonLeft) {
-		w.LockCursorCenter()
+		captureMouse(w)
 	}
 	if w.IsCursorLocked() {
 		m := w.Mouse.RelativeMotion()
