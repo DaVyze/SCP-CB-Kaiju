@@ -18,7 +18,7 @@ import (
 )
 
 // repoURL is opened by the menus. Their button stays disabled while it is empty.
-const repoURL = ""
+const repoURL = "https://github.com/DaVyze/SCP-CB-Kaiju-Edition-"
 
 // Menu shows the start menu, or with Pause set the pause menu on the "pause"
 // action. The screens are .kui files, editable in UI Studio.

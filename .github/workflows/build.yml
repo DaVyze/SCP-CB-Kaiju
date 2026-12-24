@@ -41,6 +41,8 @@ jobs:
         run: |
           tools/install_kaiju.sh ~/kaiju
           echo "$HOME/kaiju" >> "$GITHUB_PATH"
+      - name: Engine vorab kompilieren
+        run: tools/warm_cache.sh
       - name: Projekt prüfen
         run: kaiju validate --project .
       - name: Pakete bauen
