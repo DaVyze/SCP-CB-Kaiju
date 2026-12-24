@@ -7,11 +7,11 @@ source tools/env.sh
 save=${SAVE:-true}
 args=()
 [ "$save" = true ] && args+=(--allow-save)
-params=$(python3 -I - "$save" "${LIGHT:-8}" "${SKY:-0.03}" "${FOG:-0.12}" <<'P'
+params=$(python3 -I - "$save" "${LIGHT:-8}" "${SKY:-0.08}" <<'P'
 import json, sys
 room = "173_opt"
 print(json.dumps({
-    "room": room, "save": sys.argv[1] == "true", "light": float(sys.argv[2]), "sky": float(sys.argv[3]), "fog": float(sys.argv[4]),
+    "room": room, "save": sys.argv[1] == "true", "light": float(sys.argv[2]), "sky": float(sys.argv[3]),
     "data": json.load(open(f"Imports/{room}.json")),
     "doors": json.load(open(f"tools/{room}_doors.json")),
 }))

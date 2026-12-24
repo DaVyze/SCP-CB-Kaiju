@@ -225,7 +225,7 @@
   "overrides": {
     "134d829f-9e2f-46f6-a612-f2e0b93007b9@": {
       "atmosphere": {
-        "enabled": true,
+        "enabled": false,
         "clock": false,
         "hour": 12,
         "daySeconds": 0,
@@ -335,7 +335,7 @@
         "enabled": true,
         "autoExposure": false,
         "toneMap": "aces",
-        "exposure": 1,
+        "exposure": 0.5,
         "bloom": 0,
         "threshold": 1,
         "saturation": 0.9,
@@ -383,11 +383,11 @@
       "skylight": {
         "mode": "static",
         "color": [
-          0.75,
-          0.85,
-          1
+          1,
+          0.93,
+          0.9
         ],
-        "intensity": 0.03,
+        "intensity": 0.08,
         "strength": 0.85,
         "distance": 24,
         "resolution": 32,

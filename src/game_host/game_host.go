@@ -7,7 +7,9 @@ import (
 	"game/gameplay"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/stages"
+	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/hid"
+	"kaijuengine.com/rendering"
 )
 
 //go:embed input_actions.json
@@ -36,6 +38,11 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 	// can set it in the lighting profile (shadows.clustered), this one cannot.
 	if view, ok := host.RenderViews.Default(); ok {
 		view.SetClusteredLighting(true)
+		// Kaiju applies the skylight of the lighting profile only to views with
+		// a sky. This neutral one switches it on, color and intensity are tuned
+		// in Lighting (tools/light_stage.lua).
+		white := matrix.Vec3One()
+		view.SetSkyEnvironment(rendering.SkyEnvironment{Zenith: white, Horizon: white, Ground: white, Exposure: 1})
 	} else {
 		slog.Error("no default view, lamps will pop while walking")
 	}
@@ -54,8 +61,8 @@ func (g *GameHost) PlaytestState() map[string]any {
 	}
 	view, ok := g.host.RenderViews.Default()
 	return map[string]any{
-		"clustered": ok && view.Options().ClusteredLighting,
-		"audio":     backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
+		"clustered": ok && view.Options().ClusteredLighting, "ambient": ok && view.Options().Sky.Exposure > 0,
+		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
