@@ -4,7 +4,7 @@ Aufruf: python3 -I tools/build_credits.py"""
 from html import escape
 from pathlib import Path
 
-PORT = ["*Portierung auf die Kaiju Engine", "DaVyze", "",
+PORT = ["*Portierung auf die Kaiju Engine", "DaVyze", "Claude (Anthropic)", "",
         "*Kaiju Engine (MIT-Lizenz)", "Brent Farris", "",
         "*SCP – Containment Breach, das Original", "Lizenz: Creative Commons BY-SA 3.0", ""]
 
@@ -44,13 +44,15 @@ Path("Content/UI/Credits.kui").write_text(f'''<kui version="1">
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <style>
     body {{ background-color: #050505; }}
-    .roll {{ width: 900px; height: 480px; overflow-y: scroll; margin: 0 0 18px 0; }}
+    .roll {{ width: 900px; height: 440px; overflow-y: scroll; margin: 0 0 18px 0; }}
+    .section {{ display: block; width: 900px; height: 36px; font-size: 26px; color: #c9b458; margin: 0 0 6px 0; }}
     h2 {{ font-size: 26px; color: #e6e6e6; margin: 36px 0 10px 0; }}
     .roll p {{ font-size: 18px; color: #a8a8a8; margin: 0 0 6px 0; }}
   </style>
   <body key="root">
     <div key="panel" class="panel">
       <h1 key="title">Credits</h1>
+      <label key="section" class="section" bind="section"> </label>
       <div key="roll" class="roll" bind="roll">
         {(chr(10) + "        ").join(rows)}
       </div>

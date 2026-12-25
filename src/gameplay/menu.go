@@ -34,6 +34,7 @@ type Menu struct {
 
 	Credits      content_id.Kui   `tip:"Credits page, only for the start menu."`
 	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
+	CreditsDelay float32          `default:"10" tip:"Seconds before the credits start to roll."`
 	CreditsSpeed float32          `default:"40" tip:"How fast the credits roll, in pixels per second. The mouse wheel works too."`
 
 	state *menuState
@@ -45,9 +46,9 @@ type menuState struct {
 	host   *engine.Host
 	man    *ui.Manager
 	page   *document.Document
-	leave  func()    // closes the options or credits page, nil on the main page
-	roll   *ui.Panel // the rolling text while the credits are open
-	closed bool      // the stage is gone, late callbacks must do nothing
+	leave  func()       // closes the options or credits page, nil on the main page
+	roll   *creditsRoll // set while the credits are open
+	closed bool         // the stage is gone, late callbacks must do nothing
 }
 
 type optionControls struct {
@@ -75,7 +76,7 @@ func (c *Menu) Start(ctx engine.Context) {
 			// own update of the page, so this waits for the main thread.
 			m.later(func() {
 				if m.roll != nil {
-					m.roll.SetScrollY(m.roll.ScrollY() + m.CreditsSpeed*float32(dt))
+					m.roll.update(float32(dt))
 				}
 			})
 		}
@@ -142,12 +143,10 @@ func (m *menuState) openCredits() {
 		return
 	}
 	m.leave = leave
-	c, err := kui.Bind[struct{ Roll *ui.Panel }](m.page)
-	if err != nil {
+	var err error
+	if m.roll, err = newCreditsRoll(m.page, m.CreditsDelay, m.CreditsSpeed); err != nil {
 		slog.Error("credits page is incomplete", "error", err)
-		return
 	}
-	m.roll = c.Roll
 }
 
 func (m *menuState) openOptions() {
