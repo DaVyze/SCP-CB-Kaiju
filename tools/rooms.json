@@ -1,13 +1,19 @@
 {
   "bounce": 0.2,
   "rooms": [
-    {"name": "Vorraum", "model": "173_opt", "pos": [0, 0, 0], "yaw": 0, "lamp": 6, "bounce": [[-0.3, 0.8, -0.3], [2.2, 0.8, 0.8], [13.6, 2.3, -6]], "light": 8, "drop": 0.4, "keep": [6, 7]},
+    {"name": "Vorraum", "model": "173_opt", "pos": [0, 0, 0], "yaw": 0, "lamp": 6, "bounce": [[-0.3, 0.8, -0.3], [2.2, 0.8, 0.8], [13.6, 2.3, -6]], "light": 8, "drop": 0.4, "keep": [6, 7],
+     "zones": [{"name": "Vorraum", "min": [-2.6, -0.2, -4.7], "max": [5.44, 4, 4]}, {"name": "Treppengang", "min": [5.44, 1, -4], "max": [10.56, 5, 4]},
+               {"name": "Kammer", "min": [10.56, 0, -11.5], "max": [21.5, 6, 0]},
+               {"name": "Kammer", "min": [5.44, 0, -11.5], "max": [10.56, 6, -4]}]},
     {"name": "Flur", "model": "room2_opt", "pos": [0, 0, 8], "yaw": 0, "lamp": 3},
     {"name": "Kreuzung", "model": "room3_opt", "pos": [0, 0, 16], "yaw": 180, "lamp": 3.5, "light": 3, "drop": 0.4, "keep": [3]},
-    {"name": "Schleuse", "model": "lockroom_opt", "pos": [-8, 0, 16], "yaw": 0, "lamp": 3, "light": 3, "keep": [1, 2]},
-    {"name": "Sackgasse", "model": "endroom_opt", "pos": [-8, 0, 24], "yaw": 180, "lamp": 2.5},
+    {"name": "Schleuse", "model": "lockroom_opt", "pos": [-8, 0, 16], "yaw": 0, "lamp": 3, "light": 3, "keep": [1, 2],
+     "zones": [{"name": "Schleuse", "min": [-4, -0.2, -4], "max": [0.41, 4, 0.41]}, {"name": "Schleuse_Ostgang", "min": [0.41, -0.2, -4], "max": [4, 4, 1.8]},
+               {"name": "Schleuse_Suedgang", "min": [-4, -0.2, 0.41], "max": [1.8, 4, 4]}]},
+    {"name": "Sackgasse", "model": "endroom_opt", "pos": [-8, 0, 24], "yaw": 180, "lamp": 2.5, "zones": [{"name": "Sackgasse", "min": [-4, -0.2, -4.8], "max": [4, 4, 4]}]},
     {"name": "Ecke", "model": "room2C_opt", "pos": [8, 0, 16], "yaw": 270, "lamp": 3},
     {"name": "Lager", "model": "room2closets_opt", "pos": [8, 0, 24], "yaw": 0, "lamp": 3, "light": 2, "drop": 0.4, "keep": [2, 3, 4, 5],
+     "zones": [{"name": "Lager", "min": [-8, -2.2, -4], "max": [4, 4, 4]}],
      "backdrops": [{"pos": [-3.4, 3, 0], "size": [9.4, 0.1, 8.4]}, {"pos": [-7.9, 0.7, 0], "size": [0.1, 4.7, 8.4]},
                    {"pos": [-4.1, 0.7, -4.05], "size": [5.6, 4.6, 0.1]}, {"pos": [-4.1, 0.7, 4.05], "size": [5.6, 4.6, 0.1]}]}
   ],

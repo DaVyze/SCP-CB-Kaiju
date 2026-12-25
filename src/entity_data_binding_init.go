@@ -107,6 +107,10 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.LightZone](kaijuEngine.ComponentHooks[binding0.LightZone]{
+		ID:    "game.LightZone",
+		Start: (*binding0.LightZone).Start,
+	})
 	kaijuEngine.RegisterComponent[binding0.Menu](kaijuEngine.ComponentHooks[binding0.Menu]{
 		ID:    "game.Menu",
 		Start: (*binding0.Menu).Start,
@@ -139,6 +143,17 @@ func init() {
 			for _, b := range batches {
 				for _, i := range b.Active {
 					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.ZoneLights](kaijuEngine.ComponentHooks[binding0.ZoneLights]{
+		ID:    "game.ZoneLights",
+		Start: (*binding0.ZoneLights).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.ZoneLights], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
 				}
 			}
 		},

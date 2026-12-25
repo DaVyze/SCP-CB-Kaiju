@@ -49,10 +49,14 @@ if (kaiju.params() or {}).route == 'west' then
   through('Sued', 'z', 3.5, 0, -0.5, 5)
   through('Kreuzung', 'z', 11.5, 0, -0.5, 16)
   through('Schleuse', 'x', -3.5, 16, -0.5, -4.8)
+  local z = st().zones
+  check('Licht scheint nicht durch die Schleusentür', z.Schleuse == 0 and z.Schleuse_Ostgang == 1 and z.Kreuzung == 1, z.Schleuse)
   check('Schleuse ist zu', not door('Schleuse_Ost').open and not door('Schleuse_Sued').open)
   go('zum Schleusenknopf', 'z', 15, function() return st().target == 'Door_Schleuse_Ost' end)
   press('Schleuse_Ost')
   g.step(95)
+  z = st().zones
+  check('Licht hinter den offenen Türen', z.Schleuse == 1 and z.Schleuse_Suedgang == 1 and z.Sackgasse == 0, z.Schleuse)
   check('beide Schleusentüren sind offen', door('Schleuse_Ost').open and door('Schleuse_Sued').open)
   g.input({actions={{type='key_down', key='LeftShift'}}}) -- fünf Sekunden reichen nur im Laufschritt
   go('Gang nach Norden', 'z', 13.1)

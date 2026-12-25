@@ -157,6 +157,17 @@ for _, g in ipairs(p.gates) do
   model('door_gate_right', 'Right', gate)
 end
 
+-- Lichtbereiche: Türen trennen sie, hinter geschlossenen Türen gehen die Lampen aus.
+-- Ohne Angabe ist der ganze Raum ein Bereich.
+local zones = s:create('entity', {name='ZoneLights', components={['game.ZoneLights']={}}})
+for _, r in ipairs(p.rooms) do
+  for _, z in ipairs(r.zones or {{name=r.name, min={-4, -0.2, -4}, max={4, 4, 4}}}) do
+    local a, b = at(r.pos, r.yaw, z.min), at(r.pos, r.yaw, z.max)
+    s:create('entity', {name='Zone_' .. z.name, parent=zones, position=vec3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2),
+      components={['game.LightZone']={Zone=z.name, Size=vec3(math.abs(a.x - b.x), math.abs(a.y - b.y), math.abs(a.z - b.z))}}})
+  end
+end
+
 local start = rooms[p.start.room]
 local w = start.data.waypoints
 local function floor(n, y) return at(start.pos, start.yaw, {w[n][1], y, w[n][3]}) end

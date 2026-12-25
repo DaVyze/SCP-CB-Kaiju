@@ -59,7 +59,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 	}
 	track, gain := gameplay.NowPlaying(g.host)
 	maps.Copy(state, map[string]any{
-		"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
+		"zones": gameplay.LitZones(g.host), "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
 		"rayTracing": gameplay.Settings.RayTracing, "language": gameplay.Language(), "fullscreen": g.host.Window != nil && g.host.Window.IsFullScreen(), "brightness": gameplay.Settings.Brightness, "mouse": gameplay.Settings.Mouse, "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
 	})
 	return state

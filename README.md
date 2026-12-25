@@ -76,6 +76,14 @@ die Nummern der übrigen Lichter aus dem Original (`keep`) mit ihrer Stärke
 Kaiju zeichnet nur die 20 Lichter, die der Kamera am nächsten sind. Mehr Lichter
 pro Raum lassen die Lampen der Nachbarräume ausfallen.
 
+Lampen scheinen in Kaiju durch Wände, auch Raytracing hält sie nicht ganz auf.
+Deshalb schaltet `ZoneLights` (Komponente `game.ZoneLights`) die Lampen aller
+Bereiche aus, zu denen vom Spieler aus keine offene Tür führt. Die Bereiche sind
+die Kinder `Zone_…` mit der Komponente `game.LightZone` und stehen als `zones` in
+`tools/rooms.json`. Ohne Angabe ist ein Raum ein Bereich. Der Test
+`TestZonesCannotSeeEachOther` meldet Bereiche, zwischen denen man auch bei
+geschlossenen Türen hindurchsehen kann.
+
 ## Raytracing und Materialien
 
 Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 32 der
