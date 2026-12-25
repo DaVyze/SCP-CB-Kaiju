@@ -19,8 +19,8 @@ import (
 
 const lockedText = "Die Tür scheint abgeschlossen zu sein."
 
-// Interaction lets the player press the nearest button with the "use" action
-// or the left mouse button, and marks it with a hand. Its children are sound
+// Interaction lets the player press the button in view with the "use" action or
+// the left mouse button, and marks it with a hand. Its children are sound
 // objects: Button, Lever, Locked, Siren, Open1 to Open3 and Close1 to Close3,
 // and the last two again with the Sounds name of other doors, like BigOpen1.
 //
@@ -122,22 +122,26 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 		s.Target = nil
 		return
 	}
-	s.find(host, player.eye(), i.Reach)
+	s.find(host.Physics().World(), Doors(host), player.eye(), player.forward(), i.Reach)
 	if pressed && s.Target != nil {
 		i.press(host, s.Target)
 	}
 }
 
-func (s *InteractionState) find(host *engine.Host, eye box3d.Vec3, reach float32) {
+// find picks the button within reach that is closest to where the eyes point.
+// Doors can be so close together that the nearest one is not the one in view.
+func (s *InteractionState) find(world box3d.WorldId, doors []*DoorState, eye, look box3d.Vec3, reach float32) {
 	s.Target = nil
-	for _, d := range Doors(host) {
+	best := float32(-2) // cosine of the angle to the view, never below -1
+	for _, d := range doors {
 		if d.Moving() {
 			continue
 		}
 		for _, b := range d.Buttons {
 			at := buttonFront(b)
-			if canPress(host.Physics().World(), eye, b, reach) {
-				s.Target, s.button, reach = d, at, box3d.Length(box3d.Sub(at, eye))
+			way := box3d.Sub(at, eye)
+			if facing := box3d.Dot(way, look) / max(box3d.Length(way), .001); facing > best && canPress(world, eye, b, reach) {
+				s.Target, s.button, best = d, at, facing
 			}
 		}
 	}

@@ -3,6 +3,7 @@ package gameplay
 import (
 	"testing"
 
+	"game/sim"
 	"kaijuengine.com/box3d"
 	"kaijuengine.com/matrix"
 )
@@ -133,5 +134,36 @@ func TestButtonBehindUnseenEdge(t *testing.T) {
 	button.SetPosition(matrix.NewVec3(2.4, 1, -1.8))
 	if canPress(w, vec(1.85, 1.1, -1.4), &button, .7) {
 		t.Error("reached far through the wall")
+	}
+}
+
+// Two doors in a corner: the one in view counts, even if the other is closer.
+func TestLookPicksButton(t *testing.T) {
+	w, eye := testRoom(t), vec(1.55, 1, -1.5) // walls at x=2 and z=-2
+	door := func(x, z, yaw matrix.Float) *DoorState {
+		var button matrix.Transform
+		button.Initialize(nil)
+		button.SetPosition(matrix.NewVec3(x, 1, z))
+		button.SetRotation(matrix.NewVec3(0, yaw, 0))
+		return &DoorState{Door: sim.NewDoor(false), Buttons: []*matrix.Transform{&button}}
+	}
+	ahead, right := door(1.5, -2, 0), door(2, -1.5, -90) // the right one is closer
+	for name, c := range map[string]struct {
+		yaw, pitch float64
+		doors      []*DoorState
+		want       *DoorState
+	}{
+		"ahead":            {0, 0, []*DoorState{ahead, right}, ahead},
+		"right":            {-90, 0, []*DoorState{ahead, right}, right},
+		"other order":      {0, 0, []*DoorState{right, ahead}, ahead},
+		"mostly ahead":     {-30, -20, []*DoorState{ahead, right}, ahead},
+		"mostly right":     {-60, -20, []*DoorState{ahead, right}, right},
+		"only one, behind": {180, 0, []*DoorState{ahead}, ahead},
+	} {
+		var s InteractionState
+		look := PlayerState{Yaw: c.yaw, Pitch: c.pitch}
+		if s.find(w, c.doors, eye, look.forward(), .7); s.Target != c.want {
+			t.Errorf("%s: wrong button, any: %v", name, s.Target != nil)
+		}
 	}
 }
