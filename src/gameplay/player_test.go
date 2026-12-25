@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"game/sim"
+	"kaijuengine.com/box3d"
+	"kaijuengine.com/matrix"
 )
 
 func newState() *PlayerState {
@@ -68,4 +70,45 @@ func TestPlayerSurvivesHitch(t *testing.T) {
 		s.tick(w, 3, controls{})
 	}
 	nearF(t, "y", s.Pos.Y, .3, .03)
+}
+
+// Behind the edge of the test room there is nothing. The player comes back to
+// a place some steps before it and does not keep falling.
+func TestPlayerFallsOutOfTheMap(t *testing.T) {
+	world, s := testRoom(t), newState()
+	s.Pos = vec(-1, .3, 0)
+	west := controls{forward: 1, pitchLimit: 70}
+	s.Yaw = 90
+	fell, rescued := false, false
+	for range 60 * 20 {
+		s.tick(world, 1./60, west)
+		fell = fell || s.Pos.Y < -2
+		if fell && s.Pos.Y > 0 {
+			rescued = true
+			break
+		}
+	}
+	if !fell || !rescued {
+		t.Fatalf("fell %v, rescued %v, at %v", fell, rescued, s.Pos)
+	}
+	for range 60 {
+		s.tick(world, 1./60, controls{pitchLimit: 70})
+	}
+	if s.Pos.Y < .2 || !s.onGround {
+		t.Errorf("after the rescue at %v, on the ground: %v", s.Pos, s.onGround)
+	}
+}
+
+// A lift moves the player far down in one step, that is no fall.
+func TestCarriedPlayerIsNotRescued(t *testing.T) {
+	world, s := testRoom(t), newState()
+	s.Pos = vec(0, 60, 0)
+	s.safe = [2]box3d.Vec3{s.Pos, s.Pos}
+	s.carry(matrix.NewVec3(0, -59, 0))
+	for range 70 {
+		s.tick(world, 1./60, controls{pitchLimit: 70})
+	}
+	if s.Pos.Y > 1 || !s.onGround {
+		t.Errorf("at %v, on the ground: %v", s.Pos, s.onGround)
+	}
 }

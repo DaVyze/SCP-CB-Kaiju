@@ -121,9 +121,7 @@ func (e *Elevator) arrive(from int) {
 	if e.inside(from) {
 		p := e.player()
 		way := e.cabins[to].Subtract(e.cabins[from])
-		p.Pos.X += float32(way.X())
-		p.Pos.Y += float32(way.Y())
-		p.Pos.Z += float32(way.Z())
+		p.carry(way)
 	}
 	e.doors[to].open()
 }

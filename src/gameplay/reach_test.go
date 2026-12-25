@@ -13,12 +13,15 @@ import (
 // with the reason.
 var notThrough = map[string]string{}
 
+// endless names the rooms with copies the player never stands in, because
+// LoopCorridor moves them back to the middle. The copies have open ends.
+var endless = map[string]bool{"SCP970": true}
+
 // reach finds all places a running player gets to from the starts. Lifts join
-// their two cabins.
-func reach(world box3d.WorldId, lifts [][2]box3d.Vec3, starts ...box3d.Vec3) []box3d.Vec3 {
+// their two cabins. Holes are the places where the player falls forever.
+func reach(world box3d.WorldId, lifts [][2]box3d.Vec3, starts ...box3d.Vec3) (places, holes []box3d.Vec3) {
 	const cell, stride, frames = .2, .045, 7
 	seen := map[[3]int]bool{}
-	var places []box3d.Vec3
 	visit := func(p box3d.Vec3) {
 		key := [3]int{int(math.Floor(float64(p.X) / cell)), int(math.Floor(float64(p.Y) / .5)), int(math.Floor(float64(p.Z) / cell))}
 		if !seen[key] && p.Y > -40 {
@@ -36,17 +39,21 @@ func reach(world box3d.WorldId, lifts [][2]box3d.Vec3, starts ...box3d.Vec3) []b
 			sin, cos := math.Sincos(float64(a) * math.Pi / 8)
 			if q, ground := walk(world, p, vec(float32(cos)*stride, -.05, float32(sin)*stride), frames); ground {
 				visit(q)
+			} else if !box3d.WorldCastRayClosest(world, q, vec(0, -60, 0), box3d.DefaultQueryFilter()).Hit {
+				holes = append(holes, q)
 			}
 		}
 		for _, l := range lifts {
 			for n := range l {
-				if box3d.Length(box3d.Sub(p, l[n])) < .6 {
-					visit(box3d.Add(l[1-n], vec(0, .3, 0)))
+				// The other cabin can belong to another room.
+				to := box3d.Add(l[1-n], vec(0, .3, 0))
+				if box3d.Length(box3d.Sub(p, l[n])) < .6 && box3d.WorldCastRayClosest(world, to, vec(0, -1, 0), box3d.DefaultQueryFilter()).Hit {
+					visit(to)
 				}
 			}
 		}
 	}
-	return places
+	return places, holes
 }
 
 // roomWorld builds a room with its extra parts and the doors nobody can open.
@@ -95,10 +102,13 @@ func TestExitsConnected(t *testing.T) {
 		t.Run(r.Name, func(t *testing.T) {
 			world, exits, lifts := roomWorld(t, dir, plan, r)
 			t.Parallel()
-			if len(exits) < 2 {
+			if len(exits) == 0 {
 				return
 			}
-			places := reach(world, lifts, exits[0])
+			places, holes := reach(world, lifts, exits[0])
+			if len(holes) > 0 && !endless[r.Name] {
+				t.Errorf("the player falls out of the room at %v", holes[0])
+			}
 			for _, e := range exits[1:] {
 				ok := false
 				for _, p := range places {
@@ -131,7 +141,11 @@ func TestSurfacesReachable(t *testing.T) {
 		t.Run(r.Name, func(t *testing.T) {
 			world, _, _ := roomWorld(t, dir, plan, r)
 			t.Parallel()
-			places, best := reach(world, nil, way[0]), float32(math.MaxFloat32)
+			places, holes := reach(world, nil, way[0])
+			best := float32(math.MaxFloat32)
+			if len(holes) > 0 {
+				t.Errorf("the player falls out of the room at %v", holes[0])
+			}
 			for _, p := range places {
 				best = min(best, box3d.Length(box3d.Sub(p, way[1])))
 			}

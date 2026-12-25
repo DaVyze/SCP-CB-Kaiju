@@ -92,6 +92,5 @@ func (l *LoopCorridor) wrap(t *matrix.Transform, p *PlayerState) {
 		return
 	}
 	way := worldDirection(t, matrix.NewVec3(1, 0, 0)).Scale(matrix.Float(-math.Copysign(float64(l.Length), x)))
-	p.Pos.X += float32(way.X())
-	p.Pos.Z += float32(way.Z())
+	p.carry(matrix.NewVec3(way.X(), 0, way.Z()))
 }

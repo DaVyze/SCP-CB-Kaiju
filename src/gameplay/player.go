@@ -1,6 +1,7 @@
 package gameplay
 
 import (
+	"log/slog"
 	"math"
 	"math/rand/v2"
 
@@ -37,7 +38,17 @@ type PlayerState struct {
 	Breaths int // breath sounds so far
 
 	crouched, onGround, sprintHeld bool
+
+	safe    [2]box3d.Vec3 // the last places on solid ground, the newer one first
+	safeFor float64       // ticks since the newer one
 }
+
+const (
+	safeEvery = 70  // ticks between two safe places
+	voidDrop  = 5   // metres to fall with nothing below
+	deepDrop  = 25  // metres no way in the game leads down at once
+	voidDepth = 200 // metres to look for ground
+)
 
 type controls struct {
 	forward, right, lookRight, lookUp, pitchLimit float64 // look in degrees
@@ -45,7 +56,7 @@ type controls struct {
 }
 
 func newPlayerState(pos box3d.Vec3, yaw float64, rand func() float64) *PlayerState {
-	return &PlayerState{Pos: pos, Yaw: yaw, Blink: sim.NewBlink(rand), Stamina: sim.NewStamina(), onGround: true}
+	return &PlayerState{Pos: pos, Yaw: yaw, Blink: sim.NewBlink(rand), Stamina: sim.NewStamina(), onGround: true, safe: [2]box3d.Vec3{pos, pos}}
 }
 
 func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
@@ -64,6 +75,24 @@ func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
 		s.Steps++
 	}
 	s.Pos, s.onGround = Move(world, s.Pos, box3d.Vec3{X: float32(d[0]), Y: float32(d[1]), Z: float32(d[2])})
+	s.rescue(world, ticks)
+}
+
+// rescue brings a player who fell out of the map back to solid ground, a bit
+// before the hole.
+func (s *PlayerState) rescue(world box3d.WorldId, ticks float64) {
+	if s.onGround {
+		if s.safeFor += ticks; s.safeFor >= safeEvery {
+			s.safe, s.safeFor = [2]box3d.Vec3{s.Pos, s.safe[0]}, 0
+		}
+		return
+	}
+	drop := s.safe[0].Y - s.Pos.Y
+	if drop > deepDrop || drop > voidDrop && !box3d.WorldCastRayClosest(world, s.Pos, box3d.Vec3{Y: -voidDepth}, box3d.DefaultQueryFilter()).Hit {
+		slog.Warn("the player fell out of the map", "at", s.Pos, "back to", s.safe[1])
+		s.Pos, s.Motion = s.safe[1], sim.Motion{}
+		s.safe[0], s.safeFor = s.safe[1], 0
+	}
 }
 
 func (s *PlayerState) eye() box3d.Vec3 {
@@ -140,4 +169,10 @@ func (p *Player) aim(host *engine.Host) {
 	host.PrimaryCamera().SetPositionAndLookAt(
 		matrix.NewVec3(matrix.Float(eye.X), matrix.Float(eye.Y), matrix.Float(eye.Z)),
 		matrix.NewVec3(matrix.Float(at.X), matrix.Float(at.Y), matrix.Float(at.Z)))
+}
+
+// carry moves the player with a lift or an endless corridor.
+func (s *PlayerState) carry(way matrix.Vec3) {
+	s.Pos = box3d.Add(s.Pos, box3d.Vec3{X: float32(way.X()), Y: float32(way.Y()), Z: float32(way.Z())})
+	s.safe, s.safeFor = [2]box3d.Vec3{s.Pos, s.Pos}, 0
 }
