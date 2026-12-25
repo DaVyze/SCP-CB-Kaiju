@@ -12,6 +12,8 @@ import (
 	binding6 "kaijuengine.com/engine_entity_data/engine_entity_data_gameplay"
 	_ "kaijuengine.com/engine_entity_data/engine_entity_data_light"
 	binding8 "kaijuengine.com/engine_entity_data/engine_entity_data_material"
+	_ "kaijuengine.com/engine_entity_data/engine_entity_data_motion"
+	_ "kaijuengine.com/engine_entity_data/engine_entity_data_navigation"
 	_ "kaijuengine.com/engine_entity_data/engine_entity_data_physics"
 	_ "kaijuengine.com/engine_entity_data/engine_entity_data_skin_animation"
 	_ "kaijuengine.com/engine_entity_data/engine_entity_data_sprite"
