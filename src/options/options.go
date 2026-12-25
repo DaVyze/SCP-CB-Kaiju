@@ -13,13 +13,23 @@ type Options struct {
 	Music      float32 `json:"musicVolume"`     // 0 to 1
 	RayTracing int     `json:"rayTracingLevel"` // 0 is off, up to MaxRayTracing
 	Language   string  `json:"language"`        // like "de", empty follows the system
-	Upscaler   bool    `json:"upscaler"`        // smaller ray traced picture, rebuilt from several frames
+	Fullscreen bool    `json:"fullscreen"`
+	Mouse      float32 `json:"mouse"`      // factor for the speed of looking around
+	Brightness float32 `json:"brightness"` // factor for the exposure of a stage
+	Upscaler   bool    `json:"upscaler"`   // smaller ray traced picture, rebuilt from several frames
 }
+
+// The factors reach from 1/Max to Max. Brightness stays in narrow limits,
+// because the game is meant to be dark.
+const (
+	MaxMouse      = 4.0
+	MaxBrightness = 1.5
+)
 
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true}
+var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1}
 
 // Load never fails: unreadable files and missing values give the defaults.
 func Load(path string) Options {
@@ -35,6 +45,8 @@ func Load(path string) Options {
 	}
 	o.Music = min(o.Music, 1)
 	o.RayTracing = min(max(o.RayTracing, 0), MaxRayTracing)
+	o.Mouse = min(max(o.Mouse, 1/MaxMouse), MaxMouse)
+	o.Brightness = min(max(o.Brightness, 1/MaxBrightness), MaxBrightness)
 	return o
 }
 

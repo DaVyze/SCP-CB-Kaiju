@@ -2,6 +2,7 @@ package gameplay
 
 import (
 	"log/slog"
+	"math"
 	"path/filepath"
 	"slices"
 
@@ -89,9 +90,8 @@ func enableSharpen(passes *lighting.CameraStack, on bool) {
 	}
 }
 
-// ApplyRenderScale follows the upscaler option at once. It must run again
-// after a stage has loaded, because that brings its own lighting.
-func ApplyRenderScale(host *engine.Host) {
+// applyRenderScale follows the upscaler option at once.
+func applyRenderScale(host *engine.Host) {
 	view, ok := host.RenderViews.Default()
 	if !ok {
 		return
@@ -109,10 +109,66 @@ func ApplyRenderScale(host *engine.Host) {
 	}
 }
 
+// stageExposure is the exposure the stage was made with.
+var stageExposure = map[*engine.Host]matrix.Float{}
+
+// applyBrightness scales the exposure of the stage. Menus stay as they are.
+func applyBrightness(host *engine.Host) {
+	view, ok := host.RenderViews.Default()
+	base, known := stageExposure[host]
+	if !ok || !known {
+		return
+	}
+	light := view.Options().Lighting
+	light.Post.Exposure = base * matrix.Float(Settings.Brightness)
+	if err := view.SetLighting(light); err != nil {
+		slog.Error("cannot set the brightness", "error", err)
+	}
+}
+
+// adoptLighting applies the options to the lighting a stage has brought along.
+func adoptLighting(host *engine.Host) {
+	if view, ok := host.RenderViews.Default(); ok {
+		stageExposure[host] = view.Options().Lighting.Post.Exposure
+	}
+	applyRenderScale(host)
+	applyBrightness(host)
+}
+
+// sliderFactor turns a slider from 0 to 1 into a factor from 1/most to most,
+// with 1 in the middle, where the slider catches.
+func sliderFactor(slider, most float32) float32 {
+	if slider > .48 && slider < .52 {
+		return 1
+	}
+	return float32(math.Pow(float64(most), float64(2*slider-1)))
+}
+
+func factorSlider(factor, most float32) float32 {
+	return float32(math.Log(float64(factor))/math.Log(float64(most))+1) / 2
+}
+
+// windowSize is the size to go back to from the full screen.
+var windowSize [2]int
+
+func applyFullscreen(host *engine.Host) {
+	w := host.Window
+	if w == nil || w.IsFullScreen() == Settings.Fullscreen {
+		return
+	}
+	if Settings.Fullscreen {
+		windowSize = [2]int{w.Width(), w.Height()}
+		w.SetFullscreen()
+	} else {
+		w.SetWindowed(windowSize[0], windowSize[1])
+	}
+}
+
 // ApplySettings applies the options that need a running host.
 func ApplySettings(host *engine.Host) {
 	applyVolume(host)
 	applyVSync(host)
+	applyFullscreen(host)
 }
 
 func saveSettings() {

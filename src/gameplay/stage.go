@@ -12,7 +12,7 @@ var stageRoots = map[*engine.Host][]*engine.Entity{}
 // SetStage remembers the loaded stage, so SwitchStage can remove it.
 func SetStage(host *engine.Host, loaded stages.LoadResult) {
 	stageRoots[host] = loaded.Roots
-	ApplyRenderScale(host)
+	adoptLighting(host)
 }
 
 // SwitchStage replaces the running stage. It is safe to call from the old

@@ -82,6 +82,27 @@ for round = 1, 3 do
   wait('Upscaler sofort aus', function() local s = g.state().gameplay return not s.upscaler and s.renderScale == 0 and not s.sharpened end)
   click('upscalerRow/upscaler')
   wait('Upscaler wieder an', function() local s = g.state().gameplay return s.renderScale == scale and s.sharpened end)
+  -- Vollbild und zurück, die Fenstergröße muss danach wieder stimmen
+  local w, h = g.state().window.width, g.state().window.height
+  -- Kaiju zeichnet erst 0,12 Sekunden nach der letzten Größenänderung wieder
+  local function drawn(s) return s.framebuffer.width == s.window.width and s.framebuffer.height == s.window.height end
+  click('fullscreenRow/fullscreen')
+  wait('Vollbild', function() local s = g.state() return s.gameplay.fullscreen and s.window.width > w and drawn(s) end, 8000)
+  click('fullscreenRow/fullscreen')
+  wait('wieder Fenster', function() local s = g.state() return not s.gameplay.fullscreen and s.window.width == w and s.window.height == h and drawn(s) end, 8000)
+  local base = g.state().gameplay.exposure / g.state().gameplay.brightness
+  check('Helligkeit rechnet von der Stage aus', math.abs(base - 0.5) < 0.001, base)
+  local b = control('brightnessRow/brightness')
+  g.input({actions={{type='mouse_move', x=b.x + 80 - 40 * round, y=b.y}, {type='mouse_down', button='left'}}})
+  g.input({actions={{type='mouse_up', button='left'}}})
+  wait('Helligkeit wirkt', function()
+    local s = g.state().gameplay
+    return math.abs(s.exposure - 0.5 * s.brightness) < 0.001 and (round == 1) == (s.brightness > 1) and (round == 3) == (s.brightness < 1)
+  end)
+  local ms = control('mouseRow/mouse')
+  g.input({actions={{type='mouse_move', x=ms.x + 60, y=ms.y}, {type='mouse_down', button='left'}}})
+  g.input({actions={{type='mouse_up', button='left'}}})
+  check('Maus schneller', g.state().gameplay.mouse > 1.5, g.state().gameplay.mouse)
   local ray = control('rayRow/ray')
   for level = 0, 3 do -- jede Stufe des Reglers anklicken
     g.input({actions={{type='mouse_move', x=ray.x - 120 + 80 * level, y=ray.y}, {type='mouse_down', button='left'}}})

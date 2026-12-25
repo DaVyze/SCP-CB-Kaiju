@@ -121,8 +121,8 @@ func (p *Player) read(host *engine.Host) controls {
 	}
 	if w.IsCursorLocked() {
 		m := w.Mouse.RelativeMotion()
-		c.lookRight = float64(m.X()) * float64(p.MouseSensitivity)
-		c.lookUp = float64(m.Y()) * float64(p.MouseSensitivity)
+		speed := float64(p.MouseSensitivity * Settings.Mouse)
+		c.lookRight, c.lookUp = float64(m.X())*speed, float64(m.Y())*speed
 	}
 	return c
 }

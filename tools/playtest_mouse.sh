@@ -2,6 +2,7 @@
 # Prüft den Mausblick mit echten Mausereignissen unter XWayland, in einer
 # eigenen unsichtbaren KWin-Sitzung. Braucht kwin_wayland und dbus-run-session.
 # Optional: tools/playtest_mouse.sh fertiges_testspiel
+# SPEED=2 prüft mit doppelter Mausempfindlichkeit aus den Optionen.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/env.sh
@@ -11,6 +12,8 @@ game=${1:-$tmp/game}
 mkdir -m700 "$tmp/run"
 export ALSOFT_DRIVERS=null XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp" XDG_DATA_HOME="$tmp" AI_DRIVER_PORT=${PORT:-7794}
 KAIJU_MCP_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '+/='); export KAIJU_MCP_TOKEN
+export SPEED=${SPEED:-1}
+mkdir -p "$tmp/KaijuEngine/scpcb"; echo "{\"mouse\":$SPEED}" > "$tmp/KaijuEngine/scpcb/options.json"
 unset WAYLAND_DISPLAY DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 stage=$(python3 -I -c "import json; print(json.load(open('Content/Main.stage'))['Id'])")
 cat > "$tmp/session.sh" <<S

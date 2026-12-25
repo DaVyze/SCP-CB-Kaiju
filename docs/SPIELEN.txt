@@ -18,6 +18,7 @@ F3           Bildrate ein/aus
 Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
 OPTIONEN
+Vollbild, Helligkeit und Mausempfindlichkeit stehen ebenfalls in den Optionen.
 Geräusche und Musik haben je einen eigenen Regler. Die Sprache (Deutsch oder
 Englisch) richtet sich nach dem System und lässt sich dort umstellen.
 Raytracing gibt echte Schatten und macht das Spiel dunkler. Medium ist

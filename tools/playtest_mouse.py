@@ -26,7 +26,7 @@ def key(k):
     time.sleep(.4)
 def check(name,moves,want):
     for _ in range(60): mv(moves,0); time.sleep(.016)
-    time.sleep(.3); got=yaw(); print(f'{name}: {got} Grad, erwartet {want}',flush=True)
+    want*=float(os.environ['SPEED']); time.sleep(.3); got=yaw(); print(f'{name}: {got} Grad, erwartet {want}',flush=True)
     if got is None or abs(got-want)>.5: sys.exit(1)
 check('300 px rechts',5,-30)
 check('300 px links',-5,0)

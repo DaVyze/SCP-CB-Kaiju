@@ -8,7 +8,7 @@ import (
 
 func TestSaveAndLoad(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "sub", "options.json")
-	want := Options{VSync: false, Volume: 0.25, Music: 0.75, RayTracing: 2}
+	want := Options{VSync: false, Volume: 0.25, Music: 0.75, RayTracing: 2, Mouse: 2, Brightness: 1.2, Fullscreen: true}
 	if err := want.Save(path); err != nil {
 		t.Fatal(err)
 	}
@@ -22,22 +22,33 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 	if got := Load(path); got != Defaults {
 		t.Errorf("missing file: %+v", got)
 	}
+	with := func(change func(*Options)) Options {
+		o := Defaults
+		change(&o)
+		return o
+	}
 	for text, want := range map[string]Options{
-		"":                       {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
-		"{broken":                {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
-		`{"vsync":false}`:        {VSync: false, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
-		`{"rayTracingLevel":3}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3, Upscaler: true},
-		`{"rayTracingLevel":9}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3, Upscaler: true},
-		`{"rayTracingLevel":-1}`: {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 0, Upscaler: true},
-		`{"rayTracing":true}`:    {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true}, // switch of older builds
-		`{"rayTracingLevel":0}`:  {VSync: true, Volume: 0.5, Music: 0.5, Upscaler: true},                // switched off by the player
-		`{"upscaler":false}`:     {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2},
-		`{"language":"en"}`:      {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Language: "en"},
-		`{"volume":7}`:           {VSync: true, Volume: 1, Music: 1, RayTracing: 2, Upscaler: true},
-		`{"volume":0.2}`:         {VSync: true, Volume: 0.2, Music: 0.2, RayTracing: 2, Upscaler: true}, // file of older builds
-		`{"musicVolume":0}`:      {VSync: true, Volume: 0.5, RayTracing: 2, Upscaler: true},
-		`{"musicVolume":7}`:      {VSync: true, Volume: 0.5, Music: 1, RayTracing: 2, Upscaler: true},
-		`{"volume":-1}`:          {VSync: true, Volume: 0, Music: 0, RayTracing: 2, Upscaler: true},
+		"":                       Defaults,
+		"{broken":                Defaults,
+		`{"vsync":false}`:        with(func(o *Options) { o.VSync = false }),
+		`{"rayTracingLevel":3}`:  with(func(o *Options) { o.RayTracing = 3 }),
+		`{"rayTracingLevel":9}`:  with(func(o *Options) { o.RayTracing = 3 }),
+		`{"rayTracingLevel":-1}`: with(func(o *Options) { o.RayTracing = 0 }),
+		`{"rayTracing":true}`:    Defaults,                                    // switch of older builds
+		`{"rayTracingLevel":0}`:  with(func(o *Options) { o.RayTracing = 0 }), // switched off by the player
+		`{"upscaler":false}`:     with(func(o *Options) { o.Upscaler = false }),
+		`{"language":"en"}`:      with(func(o *Options) { o.Language = "en" }),
+		`{"volume":7}`:           with(func(o *Options) { o.Volume, o.Music = 1, 1 }),
+		`{"volume":0.2}`:         with(func(o *Options) { o.Volume, o.Music = 0.2, 0.2 }), // file of older builds
+		`{"musicVolume":0}`:      with(func(o *Options) { o.Music = 0 }),
+		`{"musicVolume":7}`:      with(func(o *Options) { o.Music = 1 }),
+		`{"volume":-1}`:          with(func(o *Options) { o.Volume, o.Music = 0, 0 }),
+		`{"fullscreen":true}`:    with(func(o *Options) { o.Fullscreen = true }),
+		`{"mouse":2}`:            with(func(o *Options) { o.Mouse = 2 }),
+		`{"mouse":0}`:            with(func(o *Options) { o.Mouse = 1 / MaxMouse }),
+		`{"mouse":99}`:           with(func(o *Options) { o.Mouse = MaxMouse }),
+		`{"brightness":9}`:       with(func(o *Options) { o.Brightness = MaxBrightness }),
+		`{"brightness":0}`:       with(func(o *Options) { o.Brightness = 1 / MaxBrightness }),
 	} {
 		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 			t.Fatal(err)
@@ -45,5 +56,12 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 		if got := Load(path); got != want {
 			t.Errorf("%q: got %+v, want %+v", text, got, want)
 		}
+	}
+}
+
+func TestDefaults(t *testing.T) {
+	want := Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1}
+	if Defaults != want {
+		t.Errorf("got %+v, want %+v", Defaults, want)
 	}
 }

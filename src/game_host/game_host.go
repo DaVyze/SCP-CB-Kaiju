@@ -59,7 +59,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 	track, gain := gameplay.NowPlaying(g.host)
 	maps.Copy(state, map[string]any{
 		"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
-		"rayTracing": gameplay.Settings.RayTracing, "language": gameplay.Language(), "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
+		"rayTracing": gameplay.Settings.RayTracing, "language": gameplay.Language(), "fullscreen": g.host.Window != nil && g.host.Window.IsFullScreen(), "brightness": gameplay.Settings.Brightness, "mouse": gameplay.Settings.Mouse, "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
 	})
 	return state
 }
@@ -81,14 +81,15 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		}
 	}
 	view, ok := g.host.RenderViews.Default()
-	scale, sharpened := matrix.Float(0), false
+	scale, exposure, sharpened := matrix.Float(0), matrix.Float(0), false
 	if ok {
+		exposure = view.Options().Lighting.Post.Exposure
 		scale = view.Options().TemporalScale
 		pass := view.Options().Lighting.Post.Passes[0]
 		sharpened = pass.Effect == "sharpen" && !pass.Disabled
 	}
 	return map[string]any{
-		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
+		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,

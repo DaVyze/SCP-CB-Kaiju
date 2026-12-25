@@ -53,14 +53,19 @@ type menuState struct {
 }
 
 type optionControls struct {
-	Vsync      *ui.Checkbox
-	Volume     *ui.Slider
-	Upscaler   *ui.Checkbox
-	Ray        *ui.Slider
-	RayText    *ui.Label
-	VolumeText *ui.Label
-	Music      *ui.Slider
-	MusicText  *ui.Label
+	Vsync          *ui.Checkbox
+	Volume         *ui.Slider
+	Upscaler       *ui.Checkbox
+	Ray            *ui.Slider
+	RayText        *ui.Label
+	VolumeText     *ui.Label
+	Music          *ui.Slider
+	MusicText      *ui.Label
+	Fullscreen     *ui.Checkbox
+	Mouse          *ui.Slider
+	MouseText      *ui.Label
+	Brightness     *ui.Slider
+	BrightnessText *ui.Label
 }
 
 func (c *Menu) Start(ctx engine.Context) {
@@ -156,16 +161,25 @@ func (m *menuState) openOptions() {
 		"changed": func() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
-			c.VolumeText.SetText(volumeText(Settings.Volume))
+			c.VolumeText.SetText(percent(Settings.Volume))
 			Settings.Music = c.Music.Value()
-			c.MusicText.SetText(volumeText(Settings.Music))
+			c.MusicText.SetText(percent(Settings.Music))
 			Settings.RayTracing = int(math.Round(float64(c.Ray.Value() * options.MaxRayTracing)))
 			c.showRay()
 			applyVolume(m.host)
 			if on := c.Upscaler.IsChecked(); on != Settings.Upscaler {
 				Settings.Upscaler = on
-				ApplyRenderScale(m.host)
+				applyRenderScale(m.host)
 			}
+			Settings.Mouse = sliderFactor(c.Mouse.Value(), options.MaxMouse)
+			c.MouseText.SetText(percent(Settings.Mouse))
+			Settings.Brightness = sliderFactor(c.Brightness.Value(), options.MaxBrightness)
+			c.BrightnessText.SetText(percent(Settings.Brightness))
+			Settings.Fullscreen = c.Fullscreen.IsChecked()
+			m.later(func() {
+				applyBrightness(m.host)
+				applyFullscreen(m.host)
+			})
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
 			}
@@ -190,9 +204,14 @@ func (m *menuState) openOptions() {
 	c.Upscaler.SetCheckedWithoutEvent(Settings.Upscaler)
 	c.showRay()
 	c.Volume.SetValueWithoutEvent(Settings.Volume)
-	c.VolumeText.SetText(volumeText(Settings.Volume))
+	c.VolumeText.SetText(percent(Settings.Volume))
 	c.Music.SetValueWithoutEvent(Settings.Music)
-	c.MusicText.SetText(volumeText(Settings.Music))
+	c.MusicText.SetText(percent(Settings.Music))
+	c.Fullscreen.SetCheckedWithoutEvent(Settings.Fullscreen)
+	c.Mouse.SetValueWithoutEvent(factorSlider(Settings.Mouse, options.MaxMouse))
+	c.MouseText.SetText(percent(Settings.Mouse))
+	c.Brightness.SetValueWithoutEvent(factorSlider(Settings.Brightness, options.MaxBrightness))
+	c.BrightnessText.SetText(percent(Settings.Brightness))
 }
 
 // showRay moves the knob to the exact step and names it.
@@ -201,7 +220,7 @@ func (c *optionControls) showRay() {
 	c.RayText.SetText(locale.T(rayText(Settings.RayTracing)))
 }
 
-func volumeText(v float32) string { return fmt.Sprintf("%.0f %%", v*100) }
+func percent(v float32) string { return fmt.Sprintf("%.0f %%", v*100) }
 
 func (m *menuState) back() {
 	saveSettings()

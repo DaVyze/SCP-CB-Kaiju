@@ -3,6 +3,7 @@ package gameplay
 import (
 	"kaijuengine.com/rendering"
 	"kaijuengine.com/rendering/lighting"
+	"math"
 	"slices"
 	"testing"
 
@@ -70,5 +71,20 @@ func TestSharpenOnlyWithUpscaler(t *testing.T) {
 	enableSharpen(&stack, true)
 	if stack[1].Disabled {
 		t.Error("the upscaler needs the sharpening")
+	}
+}
+
+// Sliders for factors have 100 % in the middle and reach as far down as up.
+func TestFactorSlider(t *testing.T) {
+	for _, c := range []struct{ slider, factor float32 }{{0, .25}, {.25, .5}, {.5, 1}, {.75, 2}, {1, 4}} {
+		if got := sliderFactor(c.slider, 4); math.Abs(float64(got-c.factor)) > 1e-5 {
+			t.Errorf("slider %v gives %v, want %v", c.slider, got, c.factor)
+		}
+		if got := factorSlider(c.factor, 4); math.Abs(float64(got-c.slider)) > 1e-5 {
+			t.Errorf("factor %v puts the slider at %v, want %v", c.factor, got, c.slider)
+		}
+	}
+	if got := sliderFactor(.51, 4); got != 1 {
+		t.Errorf("the middle should be easy to hit, got %v", got)
 	}
 }
