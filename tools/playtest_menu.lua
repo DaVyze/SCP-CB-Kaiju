@@ -55,6 +55,8 @@ for round = 1, 3 do
   wait('Spiel läuft ' .. round, playing)
   check('Menü ist weg', not control('new'))
   if round == 1 then check('drei Stücke', track('Intro', nil, menuTrack) ~= creditsTrack) end
+  local lit = playing()
+  check('jede Lampe leuchtet einmal', lit.lamps > 0 and lit.lamps == lit.lampPlaces, lit.lamps .. ' Lampen an ' .. lit.lampPlaces .. ' Stellen')
   -- Raytracing wechselt erst nach einem Neustart, der Maßstab also auch
   check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.77) < 0.001, playing().renderScale)
   key('Escape')

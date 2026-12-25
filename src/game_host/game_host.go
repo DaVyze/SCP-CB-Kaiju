@@ -88,7 +88,16 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		pass := view.Options().Lighting.Post.Passes[0]
 		sharpened = pass.Effect == "sharpen" && !pass.Disabled
 	}
+	// Lamps left over from an earlier stage would show up twice.
+	lamps, places := 0, map[matrix.Vec3]bool{}
+	for _, l := range g.host.Lighting().Lights.Cache {
+		if l.IsValid() {
+			lamps++
+			places[l.WorldSpace(g.host.PrimaryCamera())] = true
+		}
+	}
 	return map[string]any{
+		"lamps": lamps, "lampPlaces": len(places),
 		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,

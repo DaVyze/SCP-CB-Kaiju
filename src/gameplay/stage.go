@@ -33,6 +33,9 @@ func SwitchStage(host *engine.Host, id string) {
 			host.DestroyEntity(root)
 		}
 		delete(stageRoots, host)
+		// Kaiju keeps the lamps of destroyed entities. They would shine again in
+		// the next stage and wash out the ray traced shadows.
+		host.Lighting().Lights.Clear()
 		// Destroyed entities free their IDs on the following frame.
 		host.RunAfterFrames(2, func() {
 			host.SetSimulationPaused(false)
