@@ -33,7 +33,7 @@ func TestRayTracingLevels(t *testing.T) {
 	if s := raySettings(0); s != (rendering.RayTracingSettings{}) {
 		t.Errorf("switched off: %+v", s)
 	}
-	for level, want := range map[int][2]int{1: {4, 1}, 2: {8, 1}, 3: {8, 2}} {
+	for level, want := range map[int][2]int{1: {8, 1}, 2: {8, 1}, 3: {8, 2}} {
 		s := raySettings(level)
 		// With few rays per pixel larger lamps draw stripes into soft shadows.
 		if s.LocalRadius <= 0 || s.LocalRadius > .01 {

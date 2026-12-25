@@ -171,3 +171,78 @@ func TestDarkLampsLeaveTheSelection(t *testing.T) {
 		t.Errorf("lit lamp: %v at %v", l.light.Data.Intensity, place.WorldPosition())
 	}
 }
+
+// Only a few lamps can have shadows. A lamp of another room without them would
+// shine through the wall, so it has to be dark.
+func TestLampsOfOtherRoomsNeverLackShadows(t *testing.T) {
+	lamps := []lampNeed{
+		{score: .9, here: true, shadow: true},
+		{score: .8, shadow: true},
+		{score: .3, shadow: true},
+		{score: .2, shadow: false}, // stray light of another room
+		{score: .1, here: true, shadow: true},
+		{score: .05, here: true, shadow: false},
+	}
+	for budget := 1; budget <= 8; budget++ {
+		casting := 0
+		for i, s := range shareShadows(lamps, budget) {
+			if s.shadow {
+				casting++
+			}
+			if !lamps[i].here && s.light > 0 && !s.shadow {
+				t.Errorf("budget %d: lamp %d shines through walls", budget, i)
+			}
+			if lamps[i].here && s.light != 1 {
+				t.Errorf("budget %d: lamp %d of this room is dimmed to %v", budget, i, s.light)
+			}
+			if lamps[i].here && !lamps[i].shadow && s.shadow {
+				t.Errorf("budget %d: lamp %d must not cast shadows here", budget, i)
+			}
+			if budget >= 5 && s.light != 1 {
+				t.Errorf("budget %d is enough, but lamp %d is dimmed to %v", budget, i, s.light)
+			}
+		}
+		if casting > budget {
+			t.Errorf("budget %d: %d lamps cast shadows", budget, casting)
+		}
+	}
+	for i, s := range shareShadows(lamps, 0) { // without ray tracing nothing changes
+		if s.light != 1 || s.shadow != lamps[i].shadow {
+			t.Errorf("without shadows: lamp %d gets %+v", i, s)
+		}
+	}
+}
+
+// Walking changes the order of the lamps. The light must not jump then.
+func TestLampsSwapSmoothly(t *testing.T) {
+	last := float32(-1)
+	for score := float32(.4); score < 1; score += .001 {
+		s := shareShadows([]lampNeed{{score: .6, shadow: true}, {score: score, shadow: true}}, 1)
+		if last >= 0 && s[1].light-last > .01 || s[1].light < last {
+			t.Fatalf("the light jumps from %v to %v at %v", last, s[1].light, score)
+		}
+		last = s[1].light
+	}
+	if last != 1 {
+		t.Errorf("a much stronger lamp only reaches %v", last)
+	}
+	l := zoneLamp{now: -1}
+	if l.fade(.7, .1); l.now != .7 {
+		t.Errorf("a lamp that was dark starts at %v", l.now)
+	}
+	if l.fade(0, .1); l.now < .59 || l.now > .61 {
+		t.Errorf("one step fades to %v", l.now)
+	}
+}
+
+func TestLampsBehindMatterLess(t *testing.T) {
+	look := matrix.NewVec3(0, 0, -1)
+	for _, c := range []struct {
+		way  matrix.Vec3
+		want float32
+	}{{matrix.NewVec3(0, 0, -5), 1}, {matrix.NewVec3(5, 0, 0), 1}, {matrix.NewVec3(0, 0, 5), .1}, {matrix.NewVec3(0, 0, 0), 1}} {
+		if got := inView(look, c.way); got != c.want {
+			t.Errorf("lamp at %v counts %v, want %v", c.way, got, c.want)
+		}
+	}
+}

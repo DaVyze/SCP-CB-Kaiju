@@ -35,17 +35,25 @@ func LoadSettings() {
 	rendering.SetRayTracingDefaults(raySettings(startLevel))
 }
 
-// rayLevels are the steps of the option. Kaiju traces the nearest lamps first
-// and allows eight. More rays per lamp give smoother shadow edges.
+// rayLevels are the steps of the option. shareShadows picks the lamps, Kaiju
+// allows eight. More rays per lamp give smoother shadow edges.
 // Rays are paid per pixel, so scale renders fewer of them on each axis and
 // Kaiju rebuilds the full resolution from several frames. Menus stay sharp.
 var rayLevels = [options.MaxRayTracing + 1]struct {
 	name        string
 	lamps, rays int
 	scale       float32
-}{{"Aus", 0, 0, 0}, {"Niedrig", 4, 1, .5}, {"Medium", 8, 1, .77}, {"Hoch", 8, 2, 1}}
+}{{"Aus", 0, 0, 0}, {"Niedrig", 8, 1, .5}, {"Medium", 8, 1, .77}, {"Hoch", 8, 2, 1}}
 
 func rayText(level int) string { return rayLevels[level].name }
+
+// shadowLamps is how many lamps can have shadows, 0 without ray tracing.
+func shadowLamps(host *engine.Host) int {
+	if host.Window == nil || !host.Window.GpuInstance.PrimaryDevice().LogicalDevice.RayQueriesEnabled() {
+		return 0
+	}
+	return rayLevels[startLevel].lamps
+}
 
 // lampRadius is the size of the lamps for ray tracing, in metres. Larger ones
 // have softer shadows, but Kaiju casts its few rays per pixel in a fixed pattern

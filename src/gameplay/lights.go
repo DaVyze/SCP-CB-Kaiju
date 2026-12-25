@@ -1,16 +1,18 @@
 package gameplay
 
 import (
+	"cmp"
 	"game/sim"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine_entity_data/engine_entity_data_light"
 	"kaijuengine.com/matrix"
+	"slices"
 )
 
 // LightZone is a box around a part of the building that only doors connect to
 // the rest. Boxes with the same Zone name belong together. ZoneLights switches
 // off the lamps of zones behind closed doors, because Kaiju's lamps shine
-// through walls: ray tracing only shades the nearest lamps, and not fully.
+// through walls: ray tracing only shades a few of them, and not fully.
 //
 //kaiju:component game.LightZone
 type LightZone struct {
@@ -26,6 +28,7 @@ type LightZone struct {
 type ZoneLights struct {
 	Gap       float32 `default:"0.3" clamp:"0.3,0.01,1" tip:"How far a door must open for the full light behind it, 1 is all the way."`
 	HideRooms bool    `default:"true" tip:"Do not draw rooms behind closed doors. This has no effect with ray tracing."`
+	Fade      float32 `default:"2" clamp:"2,0.1,100" tip:"How fast lamps of other rooms fade when they gain or lose their shadows, in parts of their light per second."`
 
 	lamps []zoneLamp
 	zones []zoneBox
@@ -45,6 +48,74 @@ type zoneLamp struct {
 	full  float32 // brightness set in the editor
 	place *matrix.Transform
 	home  matrix.Vec3
+
+	shadow bool    // casts shadows in its own room, set in the editor
+	now    float32 // part of the light left by shareShadows, below 0 while dark
+}
+
+// lampNeed tells how much a lamp matters where the player stands.
+type lampNeed struct {
+	score  float32
+	here   bool // in the zone of the player
+	shadow bool // casts shadows in its own room
+}
+
+type lampShare struct {
+	light  float32
+	shadow bool
+}
+
+// shareShadows picks the lamps that cast shadows, at most budget of them. Kaiju
+// would take the nearest ones, and all others shine through walls. So lamps of
+// other rooms need shadows or stay dark. They fade out before they lose their
+// place. Without any shadows all lamps shine as they are.
+func shareShadows(lamps []lampNeed, budget int) []lampShare {
+	out := make([]lampShare, len(lamps))
+	var order []int
+	for i, l := range lamps {
+		out[i] = lampShare{1, l.shadow}
+		if budget > 0 && (l.shadow || !l.here) {
+			order = append(order, i)
+		}
+	}
+	if len(order) == 0 {
+		return out
+	}
+	slices.SortStableFunc(order, func(a, b int) int { return cmp.Compare(lamps[b].score, lamps[a].score) })
+	next := float32(0) // the first lamp without a place
+	if len(order) > budget {
+		next = lamps[order[budget]].score
+	}
+	for place, i := range order {
+		out[i].shadow = place < budget
+		if !lamps[i].here && next > 0 {
+			out[i].light = max(0, min(1, 2*(lamps[i].score/next-1)))
+		}
+	}
+	return out
+}
+
+// fade moves the light towards its share, but a lamp that was dark starts there.
+func (l *zoneLamp) fade(share, step float32) {
+	if l.now < 0 {
+		l.now = share
+	}
+	l.now += max(-step, min(step, share-l.now))
+}
+
+// inView is how much a lamp of another room matters by its direction: fully
+// everywhere ahead and to the sides, hardly behind the back.
+func inView(look, way matrix.Vec3) float32 {
+	if way.Length() < .01 {
+		return 1
+	}
+	return max(.1, min(1, 1+2*float32(matrix.Vec3Dot(look, way.Normal()))))
+}
+
+// score is the light that arrives at a distance.
+func (l *zoneLamp) score(distance float32) float32 {
+	d := &l.light.Data
+	return l.full / (d.Constant + d.Linear*distance + d.Quadratic*distance*distance)
 }
 
 // farAway is how dark lamps move, straight down. Kaiju draws the 20 lamps nearest to the
@@ -118,7 +189,7 @@ func (z *ZoneLights) setup(host *engine.Host) {
 			if l, ok := data.(*engine_entity_data_light.LightModule); ok {
 				home := e.Transform.WorldPosition()
 				if zone := zoneAt(z.zones, home); zone >= 0 {
-					z.lamps = append(z.lamps, zoneLamp{l, zone, l.Data.Intensity, &e.Transform, home})
+					z.lamps = append(z.lamps, zoneLamp{light: l, zone: zone, full: l.Data.Intensity, place: &e.Transform, home: home, shadow: l.Data.CastsShadows, now: -1})
 				}
 			}
 		}
@@ -151,7 +222,7 @@ func doorLink(zones []zoneBox, pos, depth matrix.Vec3, open float64) (sim.Link, 
 }
 
 // LateUpdate runs after the doors and lifts moved, so no picture misses a room.
-func (z *ZoneLights) LateUpdate(ctx engine.Context, _ matrix.Float) {
+func (z *ZoneLights) LateUpdate(ctx engine.Context, delta matrix.Float) {
 	host := ctx.Host
 	player := Active(host)
 	if player == nil || stageRoots[host] == nil {
@@ -164,6 +235,7 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, _ matrix.Float) {
 	here := zoneAt(z.zones, at)
 	if here < 0 { // outside of all zones nothing is hidden
 		for i := range z.lamps {
+			z.lamps[i].light.Data.CastsShadows = z.lamps[i].shadow
 			z.lamps[i].shine(1)
 		}
 		showRooms(z.parts, nil)
@@ -179,8 +251,29 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, _ matrix.Float) {
 	for i, name := range z.names {
 		litZones[host][name] = reach[i]
 	}
+	look := host.PrimaryCamera().Forward()
+	var lit []*zoneLamp
+	var needs []lampNeed
 	for i := range z.lamps {
-		z.lamps[i].shine(float32(reach[z.lamps[i].zone]))
+		l := &z.lamps[i]
+		if reach[l.zone] == 0 {
+			l.now = -1
+			l.shine(0)
+			continue
+		}
+		lit = append(lit, l)
+		way := l.home.Subtract(at)
+		score := l.score(float32(way.Length())) * float32(reach[l.zone])
+		if l.zone != here {
+			score *= inView(look, way)
+		}
+		needs = append(needs, lampNeed{score, l.zone == here, l.shadow})
+	}
+	for i, s := range shareShadows(needs, shadowLamps(host)) {
+		l := lit[i]
+		l.fade(s.light, z.Fade*float32(delta))
+		l.light.Data.CastsShadows = s.shadow
+		l.shine(float32(reach[l.zone]) * l.now)
 	}
 	if !z.HideRooms || startLevel > 0 || drawAllRooms {
 		reach = nil
