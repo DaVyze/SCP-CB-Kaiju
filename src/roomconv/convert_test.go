@@ -190,3 +190,13 @@ func TestMetalCollisionIsSeparate(t *testing.T) {
 		t.Error("metal file for a room without metal")
 	}
 }
+
+func TestReplacementWinsOverOriginal(t *testing.T) {
+	originals, replacements := texDir(t, "label173.jpg", "metal3.jpg"), texDir(t, "label173.jpg")
+	dirs := []string{replacements, originals}
+	for name, want := range map[string]string{"Label173.jpg": replacements, "metal3.jpg": originals} {
+		if got, ok := findTexture(dirs, name); !ok || filepath.Dir(got) != want {
+			t.Errorf("%s comes from %q, want %q", name, got, want)
+		}
+	}
+}

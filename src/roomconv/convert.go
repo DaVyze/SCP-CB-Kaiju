@@ -66,10 +66,10 @@ type Result struct {
 }
 
 // Convert builds the visible surfaces and the solid geometry of a room.
-func Convert(room *rmesh.Room, texDir string) (*Result, error) {
+func Convert(room *rmesh.Room, texDirs ...string) (*Result, error) {
 	var vis glb
 	var solid, metal solidMesh
-	mats := materials{glb: &vis, dir: texDir, byKey: map[string]int{}}
+	mats := materials{glb: &vis, dirs: texDirs, byKey: map[string]int{}}
 	for i, m := range room.Meshes {
 		if len(m.Tris) == 0 {
 			continue
@@ -183,7 +183,7 @@ func placement(room *rmesh.Room) RoomData {
 
 type materials struct {
 	glb      *glb
-	dir      string
+	dirs     []string
 	byKey    map[string]int
 	warnings []string
 }
@@ -213,7 +213,7 @@ func (m *materials) texture(name string) (int, error) {
 	if name == "" {
 		return -1, nil
 	}
-	file, ok := FindTexture(m.dir, name)
+	file, ok := findTexture(m.dirs, name)
 	if !ok {
 		return -1, fmt.Errorf("texture %s not found", name)
 	}

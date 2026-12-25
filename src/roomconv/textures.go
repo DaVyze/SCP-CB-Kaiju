@@ -27,6 +27,16 @@ func FindTexture(dir, name string) (string, bool) {
 	return "", false
 }
 
+// findTexture takes the first folder that has the texture.
+func findTexture(dirs []string, name string) (string, bool) {
+	for _, dir := range dirs {
+		if file, ok := FindTexture(dir, name); ok {
+			return file, true
+		}
+	}
+	return "", false
+}
+
 // loadImage returns PNG or JPEG bytes, the formats glTF allows.
 func loadImage(path string) (data []byte, mime string, err error) {
 	if data, err = os.ReadFile(path); err != nil {

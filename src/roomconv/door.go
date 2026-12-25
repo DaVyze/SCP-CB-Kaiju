@@ -63,7 +63,7 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32) (Mod
 	lo, hi := bounds(all)
 	by := scale([3]float32{hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]})
 	var out glb
-	mats := materials{glb: &out, dir: dir, byKey: map[string]int{}}
+	mats := materials{glb: &out, dirs: []string{dir}, byKey: map[string]int{}}
 	all = all[:0]
 	for i, p := range parts {
 		n := len(p.Verts)

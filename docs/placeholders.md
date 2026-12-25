@@ -6,6 +6,12 @@ Alles hier ist vorläufig und wird später ersetzt.
 |---|---|---|
 | `SCP173_Placeholder` | SCP-173, schlichte Kapsel ohne KI | eigenes Design, siehe Lizenzfrage im Entwurf |
 
+Das Warnschild vor der Kammer (`label173.jpg`) zeigt statt des Fotos ein
+geschwärztes Feld, weil die Rechte an der Skulptur ungeklärt sind.
+`tools/censor_label.sh` erzeugt es, der Raumkonverter nimmt alles aus
+`Imports/replacements` anstelle der Originale. Das Foto steckt noch in älteren
+Git-Commits. Vor einer Veröffentlichung muss es auch dort heraus.
+
 Einrichtungsmodelle, je ein grauer Würfel ohne Kollision (`Prop_<Nummer>_<Name>`):
 
 | Originaldatei | Anzahl |

@@ -5,6 +5,7 @@
       "id": "01a2a674-214a-772f-b186-e1fb2adca516",
       "group": "01a2a674-214a-772f-b186-e1fb2adca516",
       "mesh": {
+        "ReimportSource": "Imports/173_opt.glb",
         "Submeshes": [
           {
             "Key": "surf_000_containment_doors",

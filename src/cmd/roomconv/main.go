@@ -17,18 +17,19 @@ func main() {
 	src := flag.String("src", "", "folder of the original game")
 	room := flag.String("room", "", "room name without extension, for example 173_opt")
 	out := flag.String("out", "", "output folder")
+	replace := flag.String("replace", "", "folder with textures that replace originals of the same name")
 	flag.Parse()
 	if *src == "" || *room == "" || *out == "" {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if err := run(*src, *room, *out); err != nil {
+	if err := run(*src, *room, *out, *replace); err != nil {
 		fmt.Fprintln(os.Stderr, "roomconv:", err)
 		os.Exit(1)
 	}
 }
 
-func run(src, name, out string) error {
+func run(src, name, out, replace string) error {
 	dir := filepath.Join(src, "GFX", "map")
 	data, err := os.ReadFile(filepath.Join(dir, name+".rmesh"))
 	if err != nil {
@@ -38,7 +39,11 @@ func run(src, name, out string) error {
 	if err != nil {
 		return fmt.Errorf("%s.rmesh: %w", name, err)
 	}
-	r, err := roomconv.Convert(room, dir)
+	textures := []string{dir}
+	if replace != "" {
+		textures = []string{replace, dir}
+	}
+	r, err := roomconv.Convert(room, textures...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", name, err)
 	}

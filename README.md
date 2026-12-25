@@ -32,7 +32,7 @@ F3 blendet die Bildrate ein und aus.
 
 ## Raum neu erzeugen
 
-    cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports
+    cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports -replace ../Imports/replacements
     tools/convert_door.sh /pfad/zu/scpcb   # Türmodell, Türtöne, Handsymbol (braucht ffmpeg)
     tools/build_materials.sh   # übernimmt Neues und Geändertes, Materialien bleiben
     tools/build_stage.sh       # überschreibt die Stage Main
