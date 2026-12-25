@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"image"
 	"image/jpeg"
+	"image/png"
 	"os"
 	"path/filepath"
 	"testing"
@@ -47,7 +48,7 @@ type doc struct {
 		}
 	}
 	Nodes     []struct{ Name string }
-	Images    []struct{ Name, MimeType string }
+	Images    []struct{ Name, MimeType, URI string }
 	Materials []struct {
 		AlphaMode            string
 		DoubleSided          bool
@@ -149,7 +150,7 @@ func TestAlphaNotInCollision(t *testing.T) {
 func TestLightmapDropped(t *testing.T) {
 	d, _, _, _ := convert(t, texDir(t, "x_lm1.jpg", "a.jpg"),
 		tri(rmesh.TexRef{Kind: 2, Name: "x_lm1.jpg"}, rmesh.TexRef{Kind: 1, Name: "a.jpg"}))
-	if len(d.Images) != 1 || d.Images[0].Name != "a.jpg" || d.Images[0].MimeType != "image/jpeg" {
+	if len(d.Images) != 1 || d.Images[0].URI != "textures/a.jpg" || d.Images[0].MimeType != "image/jpeg" {
 		t.Errorf("images %+v", d.Images)
 	}
 	if d.Nodes[0].Name != "surf_000_a" {
@@ -199,5 +200,64 @@ func TestReplacementWinsOverOriginal(t *testing.T) {
 		if got, ok := findTexture(dirs, name); !ok || filepath.Dir(got) != want {
 			t.Errorf("%s comes from %q, want %q", name, got, want)
 		}
+	}
+}
+
+func pngFile(t *testing.T, dir, name string) {
+	t.Helper()
+	var b bytes.Buffer
+	if err := png.Encode(&b, image.NewGray(image.Rect(0, 0, 4, 4))); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, name), b.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A PNG replaces the JPEG of the same name. The names in Imports/textures work
+// too, they have underscores instead of hyphens and spaces.
+func TestPNGReplacesJPEG(t *testing.T) {
+	originals, replacements := texDir(t, "White-Wall.jpg", "floor.jpg"), texDir(t, "floor.jpg")
+	pngFile(t, replacements, "white_wall.png")
+	pngFile(t, replacements, "floor.png")
+	for name, want := range map[string]string{"white-wall.jpg": "white_wall.png", "Floor.jpg": "floor.png"} {
+		if got, ok := findTexture([]string{replacements, originals}, name); !ok || got != filepath.Join(replacements, want) {
+			t.Errorf("%s comes from %q, want %q", name, got, want)
+		}
+	}
+}
+
+// Models only name their textures, otherwise every room has its own copy.
+func TestTexturesStayOutsideModels(t *testing.T) {
+	originals, replacements := texDir(t, "Wall.jpg", "floor.jpg"), t.TempDir()
+	pngFile(t, replacements, "wall.png")
+	r, err := Convert(&rmesh.Room{Meshes: []rmesh.Mesh{
+		tri(rmesh.TexRef{}, rmesh.TexRef{Kind: 1, Name: "Wall.jpg"}), tri(rmesh.TexRef{}, rmesh.TexRef{Kind: 1, Name: "floor.jpg"}),
+	}}, replacements, originals)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, _ := parse(t, r.Visual)
+	for i, want := range []string{"textures/wall.png", "textures/floor.jpg"} {
+		if d.Images[i].URI != want {
+			t.Errorf("image %d is %q, want %q", i, d.Images[i].URI, want)
+		}
+	}
+	if d.Nodes[0].Name != "surf_000_Wall" {
+		t.Errorf("surface %q", d.Nodes[0].Name)
+	}
+	if len(r.Textures) != 2 || !bytes.HasPrefix(r.Textures["wall.png"], []byte("\x89PNG")) {
+		t.Errorf("%d textures", len(r.Textures))
+	}
+}
+
+func TestSaveTexturesDropsOldFormat(t *testing.T) {
+	dir := texDir(t, "wall.jpg", "wall2.jpg")
+	if err := SaveTextures(dir, map[string][]byte{"wall.png": []byte("new")}); err != nil {
+		t.Fatal(err)
+	}
+	left, _ := filepath.Glob(filepath.Join(dir, "*"))
+	if len(left) != 2 || filepath.Base(left[0]) != "wall.png" || filepath.Base(left[1]) != "wall2.jpg" {
+		t.Error(left)
 	}
 }

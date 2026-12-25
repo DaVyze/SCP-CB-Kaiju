@@ -22,6 +22,7 @@ type glb struct {
 	bin                             bytes.Buffer
 	views, accessors, meshes, nodes []obj
 	materials, images, textures     []obj
+	files                           map[string][]byte // the images
 }
 
 func (g *glb) view(data any, target int) int {
@@ -56,8 +57,18 @@ func (g *glb) indices(t [][3]int32) int {
 	return g.accessor(t, len(t)*3, typeUInt, "SCALAR", elementBuffer, nil)
 }
 
+// image links a file in the folder "textures" beside the model. Copies inside
+// the models would make the project many times bigger.
 func (g *glb) image(name, mime string, data []byte) int {
-	g.images = append(g.images, obj{"name": plainName(name), "mimeType": mime, "bufferView": g.view(data, 0)})
+	file := textureStem(name) + ".jpg"
+	if mime == "image/png" {
+		file = textureStem(name) + ".png"
+	}
+	if g.files == nil {
+		g.files = map[string][]byte{}
+	}
+	g.files[file] = data
+	g.images = append(g.images, obj{"name": file, "mimeType": mime, "uri": "textures/" + file})
 	g.textures = append(g.textures, obj{"source": len(g.images) - 1, "sampler": 0})
 	return len(g.textures) - 1
 }

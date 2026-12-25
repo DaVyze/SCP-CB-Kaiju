@@ -5,7 +5,7 @@ set -euo pipefail
 src=$(realpath "${1:?Pfad zum Original fehlt}")
 cd "$(dirname "$0")/.."
 source tools/env.sh
-(cd src && go run ./cmd/doorconv -src "$src" -out ../Imports)
+(cd src && go run ./cmd/doorconv -src "$src" -out ../Imports -replace ../Imports/replacements)
 convert() { ffmpeg -nostdin -v error -y -i "$src/$1" -map_metadata -1 -bitexact "${@:3}" "Imports/$2"; }
 wav=(-ac 1 -ar 48000 -c:a pcm_s16le) # einkanalig, sonst hat der Ton im Raum keinen Ort
 for n in 1 2 3; do

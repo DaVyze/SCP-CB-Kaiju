@@ -74,7 +74,8 @@ var metalFloors = map[string]bool{
 // Result holds GLB files and placement data. Warnings only affect looks.
 type Result struct {
 	Visual, Collision []byte
-	MetalCollision    []byte // solid surfaces that sound like metal, nil if none
+	MetalCollision    []byte            // solid surfaces that sound like metal, nil if none
+	Textures          map[string][]byte // files for the folder "textures" beside the GLB
 	Data              RoomData
 	Warnings          []string
 }
@@ -136,7 +137,7 @@ func Convert(room *rmesh.Room, texDirs ...string) (*Result, error) {
 	if len(solid.tris) == 0 {
 		return nil, errors.New("room has no solid geometry")
 	}
-	r := &Result{Data: data, Warnings: mats.warnings}
+	r := &Result{Data: data, Textures: vis.files, Warnings: mats.warnings}
 	var err error
 	if r.Visual, err = vis.encode(); err != nil {
 		return nil, err

@@ -12,20 +12,21 @@ import (
 
 func main() {
 	src := flag.String("src", "", "folder of the original game")
+	replace := flag.String("replace", "", "folder with textures that replace originals of the same name")
 	out := flag.String("out", "", "output folder")
 	flag.Parse()
 	if *src == "" || *out == "" {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if err := run(*src, *out); err != nil {
+	if err := run(*src, *out, *replace); err != nil {
 		fmt.Fprintln(os.Stderr, "doorconv:", err)
 		os.Exit(1)
 	}
 }
 
-func run(src, out string) error {
-	d, err := roomconv.ConvertDoor(filepath.Join(src, "GFX", "map"))
+func run(src, out, replace string) error {
+	d, err := roomconv.ConvertDoor(filepath.Join(src, "GFX", "map"), replace)
 	if err != nil {
 		return err
 	}
@@ -38,6 +39,9 @@ func run(src, out string) error {
 			fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
 		}
 		if err := os.WriteFile(filepath.Join(out, "door_"+name+".glb"), m.GLB, 0o644); err != nil {
+			return err
+		}
+		if err := roomconv.SaveTextures(filepath.Join(out, "textures"), m.Textures); err != nil {
 			return err
 		}
 	}

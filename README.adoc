@@ -103,6 +103,21 @@ components can be adjusted in the editor:
 `go.work` belongs to the individual machine and is not part of the repository. If
 it is missing, open the project once with `kaiju -openproject .`.
 
+== Replacing textures
+
+Put your own textures into `Imports/replacements/` as PNG, named like the file in
+`Imports/textures/`: `whitewall.png` replaces `whitewall.jpg`. Then run
+`convert_rooms.sh`, `convert_door.sh`, `build_materials.sh` and `build.sh`.
+Materials and stage stay as they are. Delete the file and repeat the steps to get
+the original back.
+
+* Square, 1024 or 2048 pixels per side, tiling without visible seams.
+* Same framing and scale as the original, or joints and edges will not line up.
+* Only images with a clear license, credit the author in `CREDITS.txt`.
+
+Do not edit `Imports/textures/` or `Content/Textures/` by hand, both get
+overwritten. The models in `Imports/` only link to their textures.
+
 == Lamps
 
 Unlike in the original, the hanging lamps give off the light themselves, and the

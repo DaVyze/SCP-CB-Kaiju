@@ -13,7 +13,7 @@ func TestDoorSizes(t *testing.T) {
 	if src == "" {
 		t.Skip("SCPCB_DIR not set")
 	}
-	d, err := ConvertDoor(filepath.Join(src, "GFX", "map"))
+	d, err := ConvertDoor(filepath.Join(src, "GFX", "map"), "")
 	if err != nil {
 		t.Fatal(err)
 	}

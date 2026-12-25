@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -61,6 +62,9 @@ func runModels(dir string, files, solid []string, out, replace string) error {
 		if err := os.WriteFile(filepath.Join(out, name+".glb"), m.GLB, 0o644); err != nil {
 			return err
 		}
+		if err := roomconv.SaveTextures(filepath.Join(out, "textures"), m.Textures); err != nil {
+			return err
+		}
 		if slices.Contains(solid, file) {
 			if err := os.WriteFile(filepath.Join(out, name+"_col.glb"), m.Collision, 0o644); err != nil {
 				return err
@@ -92,7 +96,10 @@ func run(src, name, out, replace string) error {
 		fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
 	}
 	props := filepath.Join(dir, "Props")
-	files := map[string][]byte{}
+	files, images := map[string][]byte{}, r.Textures
+	if images == nil {
+		images = map[string][]byte{}
+	}
 	for i := range r.Data.Models {
 		p := &r.Data.Models[i]
 		m, err := roomconv.ConvertProp(props, p.File, 1, append(textures, props)...)
@@ -104,6 +111,7 @@ func run(src, name, out, replace string) error {
 		}
 		p.Low, p.High = m.Bounds()
 		files["prop_"+strings.TrimSuffix(strings.ToLower(p.File), ".x")+".glb"] = m.GLB
+		maps.Copy(images, m.Textures)
 	}
 	text, err := json.MarshalIndent(r.Data, "", "  ")
 	if err != nil {
@@ -121,5 +129,5 @@ func run(src, name, out, replace string) error {
 			return err
 		}
 	}
-	return nil
+	return roomconv.SaveTextures(filepath.Join(out, "textures"), images)
 }

@@ -1,6 +1,6 @@
-"""Entfernt eingebettete Bilder aus GLB-Modellen, wenn die Materialien in
-Content/Materials sie schon liefern. Sonst packt Kaiju jede Textur für jedes
-Modell noch einmal ins Spiel. Imports/ behält die vollständigen Dateien.
+"""Entfernt die Bilder aus GLB-Modellen, die Materialien in Content/Materials
+liefern sie schon. Sonst packt Kaiju jede Textur für jedes Modell noch einmal ins
+Spiel. In Imports/ verweisen die Modelle weiter auf Imports/textures.
 Aufruf: strip_models.py ZIELORDNER MODELL..."""
 import json, struct, sys
 from pathlib import Path
@@ -11,7 +11,7 @@ def strip(data: bytes) -> bytes:
     doc, blob = json.loads(data[20 : 20 + size]), data[28 + size :]
     if not doc.get("images"):
         return data
-    drop = {image["bufferView"] for image in doc.pop("images")}
+    drop = {image.get("bufferView") for image in doc.pop("images")}
     for key in ("textures", "samplers"):
         doc.pop(key, None)
     for material in doc.get("materials", []):

@@ -16,7 +16,8 @@ import (
 // Model is a converted prop.
 type Model struct {
 	GLB       []byte
-	Collision []byte // all parts as one mesh, Kaiju collides only with the first
+	Collision []byte            // all parts as one mesh, Kaiju collides only with the first
+	Textures  map[string][]byte // files for the folder "textures" beside the GLB
 	Warnings  []string
 
 	lo, hi [3]float32
@@ -31,7 +32,12 @@ func (m Model) Bounds() (lo, hi [3]float32) { return m.lo, m.hi }
 type Door struct{ Leaf, Frame, Button, GateLeft, GateRight, ElevatorLeaf Model }
 
 // ConvertDoor reads the door from GFX/map and scales it like CreateDoor.
-func ConvertDoor(dir string) (d Door, err error) {
+// Textures in the folder replace win over the originals, it may be empty.
+func ConvertDoor(dir, replace string) (d Door, err error) {
+	textures := []string{dir}
+	if replace != "" {
+		textures = []string{replace, dir}
+	}
 	room := func([3]float32) [3]float32 { return [3]float32{Scale, Scale, Scale} }
 	gate := func([3]float32) [3]float32 { return [3]float32{55 * Scale, 55 * Scale, 55 * Scale} }
 	for _, m := range []struct {
@@ -48,7 +54,7 @@ func ConvertDoor(dir string) (d Door, err error) {
 		{&d.GateRight, "ContDoorRight.x", gate},
 		{&d.ElevatorLeaf, "elevatordoor.b3d", room},
 	} {
-		if *m.out, err = convertModel(dir, m.file, m.scale, dir); err != nil {
+		if *m.out, err = convertModel(dir, m.file, m.scale, textures...); err != nil {
 			return d, fmt.Errorf("%s: %w", m.file, err)
 		}
 	}
@@ -137,7 +143,7 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 			})
 		}
 	}
-	m := Model{Warnings: mats.warnings}
+	m := Model{Warnings: mats.warnings, Textures: out.files}
 	m.lo, m.hi = bounds(all)
 	if m.GLB, err = out.encode(); err != nil {
 		return m, err

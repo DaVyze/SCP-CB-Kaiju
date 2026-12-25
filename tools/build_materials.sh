@@ -7,8 +7,9 @@ cd "$(dirname "$0")/.."
 source tools/env.sh
 models=() # Räume, Möbel und Türen
 for file in Imports/*.glb; do models+=("$(basename "$file" .glb)"); done
-later=$(mktemp) stripped=$(mktemp -d); trap 'rm -rf "$later" "$stripped"' EXIT
+later=$(mktemp) stripped=$(mktemp -d Imports/ohne_bilder.XXXX); trap 'rm -rf "$later" "$stripped"' EXIT
 python3 -I tools/strip_models.py "$stripped" Imports/*.glb # so liegen die Modelle in Content/
+python3 -I tools/swap_textures.py
 tools/build.sh # Kaiju speichert nur, wenn alles Vorhandene schon umgewandelt ist
 import() { # Quelle Ziel
   cmp -s "$1" "$2" && return # Content/ enthält eine Kopie der Quelle
@@ -22,7 +23,7 @@ import() { # Quelle Ziel
 mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music
 for model in "${models[@]}"; do
   cmp -s "$stripped/$model.glb" "Content/Models/$model.glb" ||
-    import "Imports/$model.glb" "Content/Models/$model.glb"
+    import "$stripped/$model.glb" "Content/Models/$model.glb"
 done
 for sound in Imports/sounds/*.wav; do
   import "$sound" "Content/Sounds/$(basename "$sound")"
@@ -37,7 +38,7 @@ for icon in handsymbol blinkicon sprinticon sneakicon; do
 done
 for model in "${models[@]}"; do
   case "$model" in *_col | *_col_metal) continue ;; esac
-  python3 -I tools/extract_textures.py "Imports/$model.glb" Imports/textures
+  python3 -I tools/list_surfaces.py "Imports/$model.glb"
 done | sort -u | while read -r name texture blend tint; do
   out=Content/Materials/room_$name.material
   ref=""
@@ -58,7 +59,7 @@ done | sort -u | while read -r name texture blend tint; do
 done
 [ -e Content/Materials/room_lampbulb_red.material ] || # rote Birne der Sackgasse
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
-    --params '{"name":"room_lampbulb_red","path":"Content/Materials/room_lampbulb_red.material","texture":"","blend":"opaque","tint":[1,0.1,0.06],"glow":6,"glowMap":"Content/Textures/red.jpg"}'
+    --params '{"name":"room_lampbulb_red","path":"Content/Materials/room_lampbulb_red.material","texture":"","blend":"opaque","tint":[1,0.1,0.06],"glow":6,"glowMap":"'"$(ls Content/Textures/red.*)"'"}'
 [ -e Content/Materials/void.material ] || # Schwarz hinter Lücken in den Räumen
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
     --params '{"name":"void","path":"Content/Materials/void.material","texture":"","blend":"opaque","tint":[0,0,0]}'

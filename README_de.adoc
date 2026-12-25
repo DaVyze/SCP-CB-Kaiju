@@ -103,6 +103,21 @@ die Aufzüge stehen unter `elevators`. Diese Komponenten lassen sich im Editor e
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
 Datei, das Projekt einmal mit `kaiju -openproject .` öffnen.
 
+== Texturen ersetzen
+
+Eigene Texturen kommen als PNG nach `Imports/replacements/`, benannt wie die Datei
+in `Imports/textures/`: `whitewall.png` ersetzt `whitewall.jpg`. Danach
+`convert_rooms.sh`, `convert_door.sh`, `build_materials.sh` und `build.sh`
+ausführen. Materialien und Stage bleiben, wie sie sind. Löscht man die Datei
+wieder, gilt nach denselben Schritten das Original.
+
+* Quadratisch mit 1024 oder 2048 Pixeln je Seite, an den Rändern nahtlos kachelbar.
+* Ausschnitt und Maßstab wie beim Original, sonst passen Fugen und Kanten nicht.
+* Nur Bilder mit geklärter Lizenz, Urheber in `CREDITS.txt` eintragen.
+
+`Imports/textures/` und `Content/Textures/` nicht von Hand ändern, beide werden
+überschrieben. Die Modelle in `Imports/` verweisen nur auf ihre Texturen.
+
 == Lampen
 
 Anders als im Original leuchten die Hängelampen selbst, die flachen Leuchten in

@@ -19,6 +19,6 @@ head 149 212 '#bcbcbc' '#666666' "$tmp/3.png"
 magick -size 512x512 xc:white "$tmp/1.png" -geometry +0+0 -composite "$tmp/2.png" -geometry +147+0 -composite \
   "$tmp/3.png" -geometry +341+0 -composite -colorspace Gray -type TrueColor -fill '#303030' -pointsize 20 -font Liberation-Mono \
   -annotate +12+258 'Dr. A. Weiss' -annotate +12+290 'Dr. K. Lindner' -annotate +12+322 'Dr. M. Brandt' \
-  -strip -quality 92 "$out/doctors.jpg"
+  -strip "$out/doctors.png"
 head 116 116 '#9a8574' '#4a3c33' "$tmp/4.png"
-magick -size 128x128 xc:'#191512' "$tmp/4.png" -gravity center -composite -strip -quality 92 "$out/larry.jpg"
+magick -size 128x128 xc:'#191512' "$tmp/4.png" -gravity center -composite -strip "$out/larry.png"
