@@ -14,12 +14,12 @@ Vorlagen stehen als Komponenten an den Räumen in `Main.stage`.
 
 - Tests zuerst, sie müssen einmal fehlschlagen. Commits englisch, ohne Session-Link.
 - `tools/validate.sh` vor und nach jeder Stage-Änderung, keine neuen Ausnahmen.
-- Eigener Zufallsgenerator (`math/rand/v2`, PCG, gespeist aus SHA-256 des Seeds). Keine
+- Eigener Zufallsgenerator (`math/rand/v2`, PCG, gespeist aus dem Seed). Keine
   Schleifen über Go-Maps, denn deren Reihenfolge wechselt.
 
 ## Besonders prüfen
 
-- Seed mit Umlauten, Leerzeichen, nur Ziffern oder 15 Zeichen: gleiche Karte bei jedem Lauf
+- Seed 0, der höchste Seed und verschiedene Schreibweisen: gleiche Karte bei jedem Lauf
 - „Neues Spiel" zweimal nacheinander: keine Reste der alten Karte
 - Aufzüge, Endlosflur SCP-970 und SCP-860 in allen vier Drehungen
 - Kopierte Flure: eigene Türen und Lichtbereiche statt die des Originals
@@ -38,8 +38,9 @@ Dateien: `src/level/level.go`, `src/level/level_test.go`
     type Placement struct{ Template, Copy, X, Z, Yaw int }
     type Border struct{ X, Z float32; Yaw int }
     type Plan struct{ Rooms []Placement; Doors []Border }
-    func Generate(seed string, templates []Template) (Plan, error)
-    func RandomSeed() string
+    type Seed uint64 // 60 Bit
+    func Generate(seed Seed, templates []Template) (Plan, error)
+    func RandomSeed() Seed
 
 Ablauf: Gänge je Zone nach dem Muster des Originals, Formen zählen, besondere Räume
 zuerst setzen, Rest mit gewöhnlichen füllen, bei Überschneidung nächster Versuch.
@@ -70,7 +71,7 @@ Dateien: `src/gameplay/arrange.go`, `src/gameplay/arrange_test.go`, `src/gamepla
 
     func Templates(s *stages.Stage) []level.Template
     func Arrange(s *stages.Stage, plan level.Plan) error
-    func SwitchStage(host *engine.Host, id, seed string) // seed "" = Stage unverändert
+    func SwitchStage(host *engine.Host, id string, seed *level.Seed) // nil = Stage unverändert
 
 - Türen, Aufzüge und Lichtbereiche wandern mit ihrem Raum, `Border`-Türen kommen neu nach `plan.Doors`
 - Kopien über `stages.RegenerateEntityIdsAndRewriteReferences`
@@ -89,23 +90,26 @@ Dateien: `tools/playtest_seed.lua`, `tools/playtest.sh` (`SEED=…`)
 - [ ] Bilder von Türen, Schatten und Raumübergängen in allen vier Drehungen
 - [ ] Gefundene Fehler mit Test beheben, Commit
 
-## Aufgabe 5: Seed im Menü
+## Aufgabe 5: Seite „Neues Spiel" mit Seed
 
-Dateien: `Content/UI/StartMenu.kui`, `PauseMenu.kui`, `src/gameplay/menu.go`, Übersetzungen in `src/locale`
+Dateien: `Content/UI/NewGameMenu.kui`, `PauseMenu.kui`, `src/level/seed.go`, `src/gameplay/menu.go`,
+Übersetzungen in `src/locale`
 
-- [ ] Test: Eingabe wird getrimmt und auf 15 Zeichen begrenzt, leer ergibt einen gewürfelten Seed
-- [ ] Startmenü mit Feld, Pausenmenü mit „Seed: …", beides Deutsch und Englisch
+    func ParseSeed(text string) (Seed, error) // Crockford Base32, höchstens 12 Zeichen
+    func (s Seed) String() string             // K7M2-9QXD-4T1B
+
+- [ ] Test: Klein- und Großschreibung, O/I/L, Striche; U, Sonderzeichen und 13 Zeichen sind Fehler
+- [ ] Seite mit gewürfeltem Seed, „Neu würfeln", „Starten", „Zurück"; Pausenmenü mit „Seed: …"
 - [ ] Playtest: Seed eintippen, starten, im Pausenmenü wiederfinden, Commit
 
-## Aufgabe 6: „Do not hurt me"
+## Aufgabe 6: „Explorer" (Do not hurt me)
 
-Dateien: `src/options/options.go`, `Content/UI/OptionsMenu.kui`, `src/gameplay/menu.go`,
-`src/gameplay/settings.go`
+Dateien: `src/options/options.go`, `Content/UI/NewGameMenu.kui`, `src/gameplay/menu.go`
 
     func Harmless() bool // SCP-173 fragt das später ab
 
-- [ ] Test: Schalter wird gespeichert, alte Optionsdateien ergeben „aus"
-- [ ] Umsetzen, Bild der Optionen in beiden Sprachen, Commit
+- [ ] Test: letzte Wahl wird gespeichert, alte Optionsdateien ergeben „aus"
+- [ ] Umsetzen, Bild der Seite in beiden Sprachen, Commit
 
 ## Aufgabe 7: Abschluss
 

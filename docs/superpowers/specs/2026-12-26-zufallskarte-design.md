@@ -1,6 +1,6 @@
 # Zufallskarte, Seed und Entwicklerschalter – Entwurf
 
-Status: Weg A freigegeben am 2026-12-26
+Status: Weg A freigegeben am 2026-12-26, Seite „Neues Spiel" nach Rückmeldung ergänzt
 
 ## Absicht
 
@@ -17,11 +17,15 @@ gibt es vorher den Schalter „Do not hurt me".
 - Jeder besondere Raum kommt genau einmal vor. Gewöhnliche Flure, Ecken und Kreuzungen
   füllen die Karte und dürfen fehlen oder mehrfach vorkommen.
 - Jeder Raum ist erreichbar, kein Raum schneidet einen anderen, auch im Keller nicht.
-- Startmenü: Eingabefeld für den Seed, höchstens 15 Zeichen wie im Original.
-  Leer heißt gewürfelt.
+- „Neues Spiel" öffnet eine eigene Seite mit Platz für weitere Optionen. Der Seed ist
+  dort schon gewürfelt, man kann ihn ändern oder neu würfeln.
+- Der Seed besteht aus 12 Zeichen Crockford Base32 (60 Bit, so viel wie 15 Zeichen Hex),
+  angezeigt als `K7M2-9QXD-4T1B`. Kleinbuchstaben, Striche und Leerzeichen sind erlaubt,
+  O gilt als 0, I und L als 1. Kürzere Eingaben werden vorn mit Nullen gefüllt.
 - Pausenmenü: zeigt den Seed. Auf der festen Karte steht dort nichts.
-- Optionen: Schalter „Do not hurt me", in allen Versionen, wird gespeichert. Der Spieler
-  kann nicht sterben und SCPs beachten ihn nicht.
+- Dieselbe Seite hat den Schalter „Explorer" (Do not hurt me), in allen Versionen. Er gilt
+  für das neue Spiel, die letzte Wahl wird gespeichert. Der Spieler kann nicht sterben und
+  SCPs beachten ihn nicht.
 
 ## Nicht dabei
 
@@ -59,4 +63,4 @@ gibt es vorher den Schalter „Do not hurt me".
 - Beide Außengelände liegen weit abseits, man erreicht sie nur per Aufzug.
 - Die Zahl der Räume bleibt ähnlich wie heute, etwa 90 bis 120.
 - Passt ein Versuch nicht, würfelt der Generator mit demselben Seed weiter. Er
-  meldet nach 1000 Versuchen einen Fehler, dann startet die feste Karte.
+  meldet nach 200 Versuchen einen Fehler, dann startet die feste Karte.
