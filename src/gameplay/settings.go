@@ -29,7 +29,9 @@ func Language() string { return locale.Pick(Settings.Language, localization.Stri
 func LoadSettings() {
 	Settings = loadOptions()
 	locale.Use(Language())
-	startLevel = Settings.RayTracing
+	if startLevel = Settings.RayTracing; browser {
+		startLevel = 0 // the default is on, but WebGPU has no ray tracing
+	}
 	rendering.SetRayTracingDefaults(raySettings(startLevel))
 }
 

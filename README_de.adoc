@@ -201,6 +201,10 @@ python3 -m http.server -d build/web   # dann http://localhost:8000 öffnen
 Raytracing gibt es dort nicht, also auch keine Schatten der Lampen. Optionen merkt
 sich der Browser. Was sich unterscheidet, steht in `src/gameplay/web_js.go`.
 
+Im Browser kostet jedes gezeichnete Objekt viel. Ohne Raytracing zeichnet das
+Spiel deshalb nur Räume, die offene Türen mit dem Spieler verbinden, siehe
+`src/gameplay/rooms.go`. `HideRooms` am Objekt `ZoneLights` schaltet das ab.
+
 `.github/workflows/build.yml` prüft jeden Stand auf `dev` und `main` und jeden
 Pull Request und baut alle Pakete:
 

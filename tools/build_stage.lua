@@ -60,6 +60,7 @@ for _, r in ipairs(p.rooms) do
   r.data.models = r.data.models or {}
   rooms[r.name] = r
   local root = s:create('entity', {name=r.name, position=v(r.pos), rotation=vec3(0, r.yaw, 0)})
+  r.id = root.id
   model(r.model, r.name .. '_Raum', root)
   -- Der Name "...Metal" sagt der Komponente Footsteps, wie der Boden klingt.
   for name, file in pairs{Collision='_col', CollisionMetal=r.metal and '_col_metal' or nil} do
@@ -199,7 +200,7 @@ local KINDS = {
     fields={Travel=0.354, Sounds='Elevator'}},
   gate={leaves={'door_gate_left', 'door_gate_right'}, unturned=true, gap=0, half={0.478, 0.63, 0.1}, middle={0.478, 0.63, 0},
     fields={Travel=0.796, Seconds=3.2, Width=1.6, Depth=0.2, Sounds='Big'}},
-  heavy={leaves={'part_heavydoor1', 'part_heavydoor2'}, frame=true, unturned=true, gap=0, half={0.375, HALF, 0.05}, middle={0, HALF, 0},
+  heavy={leaves={'part_heavydoor1', 'part_heavydoor2'}, frame=true, gap=0, half={0.375, HALF, 0.05}, middle={0, HALF, 0},
     fields={Travel=0.67}},
 }
 local doors = {}
@@ -273,7 +274,7 @@ for _, r in ipairs(p.rooms) do
   for _, z in ipairs(r.zones or {{name=r.name, min={-4, -0.2, -4}, max={4, 4, 4}}}) do
     local a, b = at(r.pos, r.yaw, z.min), at(r.pos, r.yaw, z.max)
     s:create('entity', {name='Zone_' .. z.name, parent=zones, position=vec3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2),
-      components={['game.LightZone']={Zone=z.name, Size=vec3(math.abs(a.x - b.x), math.abs(a.y - b.y), math.abs(a.z - b.z))}}})
+      components={['game.LightZone']={Zone=z.name, Room=r.id, Size=vec3(math.abs(a.x - b.x), math.abs(a.y - b.y), math.abs(a.z - b.z))}}})
   end
 end
 

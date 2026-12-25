@@ -14,19 +14,23 @@ import (
 //
 //kaiju:component game.LightZone
 type LightZone struct {
-	Zone string      `tip:"Name of the zone. Several boxes may share one."`
-	Size matrix.Vec3 `default:"8,4,8" tip:"Size of the box around this object, in metres along the world axes."`
+	Zone string          `tip:"Name of the zone. Several boxes may share one."`
+	Size matrix.Vec3     `default:"8,4,8" tip:"Size of the box around this object, in metres along the world axes."`
+	Room engine.EntityId `tip:"The room this zone belongs to. It is only drawn while one of its zones can be seen."`
 }
 
-// ZoneLights controls the lamps of all light zones.
+// ZoneLights controls the lamps of all light zones and hides the rooms that
+// nobody can see. Ray tracing needs their walls for shadows, so it draws them all.
 //
 //kaiju:component game.ZoneLights
 type ZoneLights struct {
-	Gap float32 `default:"0.3" clamp:"0.3,0.01,1" tip:"How far a door must open for the full light behind it, 1 is all the way."`
+	Gap       float32 `default:"0.3" clamp:"0.3,0.01,1" tip:"How far a door must open for the full light behind it, 1 is all the way."`
+	HideRooms bool    `default:"true" tip:"Do not draw rooms behind closed doors. This has no effect with ray tracing."`
 
 	lamps []zoneLamp
 	zones []zoneBox
 	names []string
+	parts []roomPart
 	ready bool
 }
 
@@ -67,12 +71,13 @@ var zoneBoxes = map[*engine.Host][]placedZone{}
 
 type placedZone struct {
 	name string
+	room engine.EntityId
 	zoneBox
 }
 
 func (z *LightZone) Start(ctx engine.Context) {
 	host, at, half := ctx.Host, ctx.Entity.Transform.WorldPosition(), z.Size.Scale(.5)
-	zoneBoxes[host] = append(zoneBoxes[host], placedZone{z.Zone, zoneBox{lo: at.Subtract(half), hi: at.Add(half)}})
+	zoneBoxes[host] = append(zoneBoxes[host], placedZone{z.Zone, z.Room, zoneBox{lo: at.Subtract(half), hi: at.Add(half)}})
 	ctx.Entity.OnDestroy.Add(func() { delete(zoneBoxes, host) })
 }
 
@@ -84,7 +89,7 @@ func (z *ZoneLights) Start(ctx engine.Context) {
 
 func (z *ZoneLights) setup(host *engine.Host) {
 	z.ready = true
-	index := map[string]int{}
+	index, rooms := map[string]int{}, map[engine.EntityId]int{}
 	for _, p := range zoneBoxes[host] {
 		if _, ok := index[p.name]; !ok {
 			index[p.name] = len(z.names)
@@ -92,6 +97,20 @@ func (z *ZoneLights) setup(host *engine.Host) {
 		}
 		p.zone = index[p.name]
 		z.zones = append(z.zones, p.zoneBox)
+		if room := host.EntityById(p.room); room != nil {
+			if _, ok := rooms[p.room]; !ok {
+				rooms[p.room] = len(z.parts)
+				z.parts = append(z.parts, roomPart{root: room})
+			}
+			part := &z.parts[rooms[p.room]]
+			part.zones = append(part.zones, p.zone)
+		}
+	}
+	onlyRooms := z.parts
+	for _, d := range Doors(host) {
+		if near := doorZones(z.zones, d.Pos, d.depth); len(near) > 0 {
+			z.parts = append(z.parts, roomPart{root: host.EntityById(d.id), zones: wholeRooms(onlyRooms, near)})
+		}
 	}
 	var visit func(e *engine.Entity)
 	visit = func(e *engine.Entity) {
@@ -124,12 +143,15 @@ func zoneAt(zones []zoneBox, p matrix.Vec3) int {
 
 // doorLink joins the zones on both sides of a door.
 func doorLink(zones []zoneBox, pos, depth matrix.Vec3, open float64) (sim.Link, bool) {
-	step := depth.Scale(.4).Add(matrix.NewVec3(0, .5, 0))
-	a, b := zoneAt(zones, pos.Add(step)), zoneAt(zones, pos.Add(matrix.NewVec3(-step.X(), step.Y(), -step.Z())))
-	return sim.Link{A: a, B: b, Open: open}, a >= 0 && b >= 0 && a != b
+	near := doorZones(zones, pos, depth)
+	if len(near) < 2 || near[0] == near[1] {
+		return sim.Link{}, false
+	}
+	return sim.Link{A: near[0], B: near[1], Open: open}, true
 }
 
-func (z *ZoneLights) Update(ctx engine.Context, _ matrix.Float) {
+// LateUpdate runs after the doors and lifts moved, so no picture misses a room.
+func (z *ZoneLights) LateUpdate(ctx engine.Context, _ matrix.Float) {
 	host := ctx.Host
 	player := Active(host)
 	if player == nil || stageRoots[host] == nil {
@@ -144,11 +166,12 @@ func (z *ZoneLights) Update(ctx engine.Context, _ matrix.Float) {
 		for i := range z.lamps {
 			z.lamps[i].shine(1)
 		}
+		showRooms(z.parts, nil)
 		return
 	}
 	var links []sim.Link
 	for _, d := range Doors(host) {
-		if l, ok := doorLink(z.zones, d.Pos, d.depth, min(d.Fraction()/float64(z.Gap), 1)); ok {
+		if l, ok := doorLink(z.zones, d.Pos, d.depth, doorGap(d.Fraction(), d.Open, z.Gap)); ok {
 			links = append(links, l)
 		}
 	}
@@ -159,4 +182,8 @@ func (z *ZoneLights) Update(ctx engine.Context, _ matrix.Float) {
 	for i := range z.lamps {
 		z.lamps[i].shine(float32(reach[z.lamps[i].zone]))
 	}
+	if !z.HideRooms || startLevel > 0 || drawAllRooms {
+		reach = nil
+	}
+	showRooms(z.parts, reach)
 }

@@ -201,6 +201,10 @@ python3 -m http.server -d build/web   # then open http://localhost:8000
 It has no ray tracing and therefore no shadows from lamps. Options are kept in the
 browser. The parts that differ are in `src/gameplay/web_js.go`.
 
+Every drawn object is expensive in the browser. Without ray tracing the game
+therefore draws only the rooms that open doors connect to the player, see
+`src/gameplay/rooms.go`. `HideRooms` of the entity `ZoneLights` switches this off.
+
 `.github/workflows/build.yml` checks every push to `dev` and `main` and every pull
 request, and builds all packages:
 
