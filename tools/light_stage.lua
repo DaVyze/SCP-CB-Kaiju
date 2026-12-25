@@ -3,6 +3,10 @@ local p = kaiju.params()
 
 -- Innenraum: schwaches Umgebungslicht statt Himmel, wie AmbientLight im Original.
 -- Kein Nebel: Kaijus Atmosphäre würde das Umgebungslicht überschreiben.
+local sneak
+for _, a in ipairs(kaiju.assets.list('*')) do
+  if a.path == 'Content/Materials/sneak_edge.material' then sneak = a.id end
+end
 kaiju.render.configure{
   stage=true,
   skylight={mode='static', indoor=1, outdoor=1, intensity=p.sky, color={1, 0.93, 0.9}},
@@ -10,7 +14,9 @@ kaiju.render.configure{
   atmosphere={enabled=false},
   post={enabled=true, exposure=0.5, contrast=1.05, saturation=0.9, vignette=0.25,
     -- Gleicht die Weichheit des Upscalers aus, ohne ihn schaltet das Spiel sie ab.
-    passes={{id='upscaler', effect='sharpen', params={amount=0.5}}}},
+    passes={{id='upscaler', effect='sharpen', params={amount=0.5}},
+      -- Rand beim Schleichen, die Stärke steuert die Komponente game.SneakEdge.
+      {id='sneak', effect='cameraEffect', asset=assert(sneak, 'Kameraeffekt fehlt'), disabled=true, params={mix=1}}}},
 }
 
 kaiju.render.save{}

@@ -72,6 +72,8 @@ Die Stufen der Option stehen in `rayLevels` in `src/gameplay/settings.go`.
 
 Jede Tür ist ein Objekt mit der Komponente `game.Door` (offen, verschlossen, Weg,
 Dauer). Flügel und Knöpfe sind Kinder, die `Leaf…` und `Button…` heißen. Reichweite,
+Beim Schleichen wird der Bildrand dunkel und unscharf. Aussehen: `sneak_edge` im
+Material Studio, Stärke: Objekt `SneakEdge`.
 Handsymbol, Meldungsdauer und Töne stehen am Objekt `Interaction`. Die Orte stehen
 in `tools/173_opt_doors.json`.
 

@@ -11,6 +11,7 @@ import (
 	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/hid"
 	"kaijuengine.com/rendering"
+	"kaijuengine.com/rendering/lighting"
 )
 
 //go:embed input_actions.json
@@ -81,11 +82,16 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		}
 	}
 	view, ok := g.host.RenderViews.Default()
-	scale, exposure, sharpened := matrix.Float(0), matrix.Float(0), false
+	scale, exposure, edge, sharpened := matrix.Float(0), matrix.Float(0), matrix.Float(0), false
 	if ok {
 		exposure = view.Options().Lighting.Post.Exposure
 		scale = view.Options().TemporalScale
 		pass := view.Options().Lighting.Post.Passes[0]
+		for _, p := range view.Options().Lighting.Post.Passes {
+			if p.Effect == lighting.CameraGraph && !p.Disabled {
+				edge = p.Values[0]
+			}
+		}
 		sharpened = pass.Effect == "sharpen" && !pass.Disabled
 	}
 	// Lamps left over from an earlier stage would show up twice.
@@ -98,7 +104,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 	}
 	return map[string]any{
 		"lamps": lamps, "lampPlaces": len(places),
-		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
+		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "sneakEdge": edge, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,

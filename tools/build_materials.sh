@@ -49,6 +49,8 @@ done | sort -u | while read -r name texture blend tint; do
     --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint}"
   echo "$out"
 done
+[ -e Content/Materials/sneak_edge.material ] ||
+  kaiju run tools/sneak_material.lua --project . --allow-save </dev/null >/dev/null
 python3 -I tools/bind_materials.py
 python3 -I tools/stock_materials.py
 while read -r from && read -r to; do cp "$from" "$to"; done <"$later"

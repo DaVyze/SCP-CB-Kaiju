@@ -133,4 +133,14 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.SneakEdge](kaijuEngine.ComponentHooks[binding0.SneakEdge]{
+		ID: "game.SneakEdge",
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.SneakEdge], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 }

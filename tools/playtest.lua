@@ -42,9 +42,11 @@ g.input({actions={{type='key_up', key='Space'}}})
 g.step(20)
 check('Augen wieder offen', st().darkness == 0, st().darkness)
 
+check('Rand frei im Stehen', st().sneakEdge == 0, st().sneakEdge)
 g.press('LeftCtrl')
 g.step(90)
 check('geduckt', st().crouch > 0.9, st().crouch)
+check('Rand dunkel beim Schleichen', st().sneakEdge > 0.9, st().sneakEdge)
 
 g.hold('S', 600)
 local d = st()

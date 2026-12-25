@@ -1,7 +1,7 @@
--- Legt Anzeigen und Atem des Spielers in der geöffneten Stage an oder erneuert
+-- Legt Anzeigen, Schleicheffekt und Atem des Spielers in der geöffneten Stage an oder erneuert
 -- sie. Aufruf: tools/build_hud.sh
 local s = kaiju.stage.current()
-for _, name in ipairs{'BlinkHUD', 'Breathing'} do
+for _, name in ipairs{'BlinkHUD', 'Breathing', 'SneakEdge'} do
   for _, e in ipairs(s:find(name)) do
     if e.name == name then e:delete() end
   end
@@ -14,6 +14,7 @@ end
 local function icon(name) return assert(icons[name], name .. ' fehlt') end
 s:create('entity', {name='BlinkHUD', components={['game.BlinkHUD']={
   BlinkIcon=icon('blinkicon'), SprintIcon=icon('sprinticon'), SneakIcon=icon('sneakicon')}}})
+s:create('entity', {name='SneakEdge', components={['game.SneakEdge']={}}})
 local breathing = s:create('entity', {name='Breathing', components={['game.Breathing']={}}})
 for n = 0, 3 do
   local name = 'Breath' .. n

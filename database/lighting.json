@@ -340,6 +340,15 @@
             "params": {
               "amount": 0.5
             }
+          },
+          {
+            "asset": "01a2aadf-9a3c-7c47-9f65-02ea4bc53d27",
+            "id": "sneak",
+            "effect": "cameraEffect",
+            "disabled": true,
+            "params": {
+              "mix": 1
+            }
           }
         ],
         "enabled": true,

@@ -60,6 +60,9 @@
     },
     "room_whitewall.material": {
       "id": "01a2a674-71f7-7ae8-8006-20fe8017d434"
+    },
+    "sneak_edge.material": {
+      "id": "01a2aadf-9a3c-7c47-9f65-02ea4bc53d27"
     }
   }
 }
