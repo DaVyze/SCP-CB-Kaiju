@@ -1,24 +1,32 @@
 package gameplay
 
 import (
+	"errors"
+	"fmt"
+
 	"kaijuengine.com/engine/ui"
 	"kaijuengine.com/engine/ui/kui"
 	"kaijuengine.com/engine/ui/markup/document"
 )
 
-// creditsRoll moves the text of the open credits page and keeps the heading
-// of the current part below the title once it has rolled out of view.
+// creditsRoll moves the text of the open credits page. The heading of the
+// current part stays at the top until the next one rolls over it.
 type creditsRoll struct {
 	wait, speed float32
 	panel       *ui.Panel
-	section     *ui.Label
+	page        *document.Document
+	pin         *document.Element // covers the top of the roll with a copy of the heading
+	pinText     *ui.Label
+	pinHeight   float32
+	visible     float32
+	current     int
 	headings    []*ui.UI
 	names       []string
 }
 
 type creditsControls struct {
 	Roll    *ui.Panel
-	Section *ui.Label
+	PinText *ui.Label
 }
 
 func newCreditsRoll(page *document.Document, wait, speed float32) (*creditsRoll, error) {
@@ -26,7 +34,11 @@ func newCreditsRoll(page *document.Document, wait, speed float32) (*creditsRoll,
 	if err != nil {
 		return nil, err
 	}
-	r := &creditsRoll{wait: wait, speed: speed, panel: c.Roll, section: c.Section}
+	pins := page.GetElementsByClass("pin")
+	if len(pins) != 1 {
+		return nil, errors.New("no element of class pin")
+	}
+	r := &creditsRoll{wait: wait, speed: speed, panel: c.Roll, page: page, pin: pins[0], pinText: c.PinText, current: -1}
 	for _, h := range page.GetElementsByTagName("h2") {
 		if text := h.InnerLabel(); text != nil {
 			r.headings = append(r.headings, h.UI)
@@ -37,22 +49,32 @@ func newCreditsRoll(page *document.Document, wait, speed float32) (*creditsRoll,
 }
 
 func (r *creditsRoll) update(dt float32) {
-	if d := r.advance(dt); d > 0 {
+	if r.pinHeight == 0 {
+		r.pinHeight = float32(r.pin.UI.Layout().PixelSize().Y())
+	}
+	d := r.advance(dt)
+	if d > 0 {
 		r.panel.SetScrollY(r.panel.ScrollY() + d)
 	}
-	top := edgeHeight(r.panel.Base(), 0.5)
+	top := upperEdge(r.panel.Base())
 	below := make([]float32, len(r.headings))
 	for i, h := range r.headings {
-		below[i] = top - edgeHeight(h, -0.5)
+		below[i] = top - upperEdge(h)
 	}
-	if name := creditsSection(r.names, below); name != r.section.Text() {
-		r.section.SetText(name)
+	current, visible := pinnedHeading(below, r.pinHeight)
+	if current != r.current && current >= 0 {
+		r.pinText.SetText(r.names[current])
+	}
+	r.current = current
+	if visible != r.visible {
+		// The style of the page would undo a change of the layout alone.
+		r.page.SetElementStyleProperty(r.pin, "height", fmt.Sprintf("%.2fpx", visible))
+		r.visible = visible
 	}
 }
 
-// edgeHeight gives the height of a point on the element, 0.5 is its upper edge.
-func edgeHeight(e *ui.UI, part float32) float32 {
-	return float32(e.Entity().Transform.WorldPosition().Y()) + part*float32(e.Layout().PixelSize().Y())
+func upperEdge(e *ui.UI) float32 {
+	return float32(e.Entity().Transform.WorldPosition().Y() + e.Layout().PixelSize().Y()/2)
 }
 
 // advance gives the pixels to roll after dt more seconds.
@@ -62,13 +84,18 @@ func (r *creditsRoll) advance(dt float32) float32 {
 	return rolling * r.speed
 }
 
-// creditsSection names the last heading that ends above the top edge.
-func creditsSection(names []string, below []float32) string {
-	name := ""
+// pinnedHeading finds the last heading that has reached the top, or -1. The
+// visible part of it shrinks while the next one rolls over it.
+func pinnedHeading(below []float32, height float32) (current int, visible float32) {
+	current = -1
 	for i, b := range below {
-		if b <= 0 {
-			name = names[i]
+		if b > 0.5 { // positions are not exact to the pixel
+			if current >= 0 {
+				return current, min(height, b)
+			}
+			return current, 0
 		}
+		current = i
 	}
-	return name
+	return current, height
 }

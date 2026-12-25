@@ -10,7 +10,10 @@ import (
 var stageRoots = map[*engine.Host][]*engine.Entity{}
 
 // SetStage remembers the loaded stage, so SwitchStage can remove it.
-func SetStage(host *engine.Host, loaded stages.LoadResult) { stageRoots[host] = loaded.Roots }
+func SetStage(host *engine.Host, loaded stages.LoadResult) {
+	stageRoots[host] = loaded.Roots
+	ApplyRenderScale(host)
+}
 
 // SwitchStage replaces the running stage. It is safe to call from the old
 // stage's own callbacks. The old stage stays if the new one cannot be read.

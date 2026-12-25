@@ -332,6 +332,16 @@
         ]
       },
       "post": {
+        "passes": [
+          {
+            "id": "upscaler",
+            "effect": "sharpen",
+            "disabled": false,
+            "params": {
+              "amount": 0.5
+            }
+          }
+        ],
         "enabled": true,
         "autoExposure": false,
         "toneMap": "aces",

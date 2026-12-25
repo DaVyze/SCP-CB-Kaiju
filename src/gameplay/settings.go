@@ -43,7 +43,7 @@ var rayLevels = [options.MaxRayTracing + 1]struct {
 	name        string
 	lamps, rays int
 	scale       float32
-}{{"Aus", 0, 0, 0}, {"Niedrig", 4, 1, .5}, {"Medium", 8, 1, .67}, {"Hoch", 8, 2, 1}}
+}{{"Aus", 0, 0, 0}, {"Niedrig", 4, 1, .5}, {"Medium", 8, 1, .77}, {"Hoch", 8, 2, 1}}
 
 func rayText(level int) string { return rayLevels[level].name }
 
@@ -71,7 +71,20 @@ func renderScale(level int, rays, upscaler bool) float32 {
 	return rayLevels[level].scale
 }
 
-// ApplyRenderScale follows the upscaler option at once.
+// sharpenPass is the camera pass in the lighting of a stage that makes up for
+// the softer upscaled picture. Its strength is edited under Lighting, Camera.
+const sharpenPass = "upscaler"
+
+func enableSharpen(passes *lighting.CameraStack, on bool) {
+	for i := range passes {
+		if passes[i].ID == sharpenPass {
+			passes[i].Disabled = !on
+		}
+	}
+}
+
+// ApplyRenderScale follows the upscaler option at once. It must run again
+// after a stage has loaded, because that brings its own lighting.
 func ApplyRenderScale(host *engine.Host) {
 	view, ok := host.RenderViews.Default()
 	if !ok {
@@ -82,6 +95,11 @@ func ApplyRenderScale(host *engine.Host) {
 	view.SetTemporalAA(scale > 0)
 	if err := view.SetTemporalScale(matrix.Float(scale)); err != nil {
 		slog.Error("cannot set the render scale", "error", err)
+	}
+	light := view.Options().Lighting
+	enableSharpen(&light.Post.Passes, scale > 0)
+	if err := view.SetLighting(light); err != nil {
+		slog.Error("cannot set the sharpening", "error", err)
 	}
 }
 

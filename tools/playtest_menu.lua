@@ -56,7 +56,7 @@ for round = 1, 3 do
   check('Menü ist weg', not control('new'))
   if round == 1 then check('drei Stücke', track('Intro', nil, menuTrack) ~= creditsTrack) end
   -- Raytracing wechselt erst nach einem Neustart, der Maßstab also auch
-  check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.67) < 0.001, playing().renderScale)
+  check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.77) < 0.001, playing().renderScale)
   key('Escape')
   wait('Pausenmenü', function() return control('resume') end)
   check('Speichern und Laden ausgegraut', control('save').disabled and control('load').disabled)
@@ -74,9 +74,9 @@ for round = 1, 3 do
   local scale = g.state().gameplay.renderScale
   check('Upscaler an', scale > 0, scale)
   click('upscalerRow/upscaler')
-  wait('Upscaler sofort aus', function() local s = g.state().gameplay return not s.upscaler and s.renderScale == 0 end)
+  wait('Upscaler sofort aus', function() local s = g.state().gameplay return not s.upscaler and s.renderScale == 0 and not s.sharpened end)
   click('upscalerRow/upscaler')
-  wait('Upscaler wieder an', function() return g.state().gameplay.renderScale == scale end)
+  wait('Upscaler wieder an', function() local s = g.state().gameplay return s.renderScale == scale and s.sharpened end)
   local ray = control('rayRow/ray')
   for level = 0, 3 do -- jede Stufe des Reglers anklicken
     g.input({actions={{type='mouse_move', x=ray.x - 120 + 80 * level, y=ray.y}, {type='mouse_down', button='left'}}})

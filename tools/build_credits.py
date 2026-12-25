@@ -38,23 +38,29 @@ for line in PORT + text:
     else:
         paragraph.append(line)
 flush()
+rows[0] = rows[0].replace("<h2 ", '<h2 class="first" ')
 
 Path("Content/UI/Credits.kui").write_text(f'''<kui version="1">
   <action name="back"/>
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <style>
     body {{ background-color: #050505; }}
-    .roll {{ width: 900px; height: 440px; overflow-y: scroll; margin: 0 0 18px 0; }}
-    .section {{ display: block; width: 900px; height: 36px; font-size: 26px; color: #c9b458; margin: 0 0 6px 0; }}
+    .roll {{ width: 900px; height: 480px; overflow-y: scroll; }}
+    .frame {{ position: relative; width: 900px; height: 480px; margin: 0 0 18px 0; }}
+    .pin {{ position: absolute; left: 0px; top: 0px; width: 880px; height: 40px; overflow: hidden; background-color: #050505; }}
+    .pin label {{ display: block; font-size: 26px; font-weight: bold; color: #e6e6e6; }}
     h2 {{ font-size: 26px; color: #e6e6e6; margin: 36px 0 10px 0; }}
+    .first {{ margin: 0 0 10px 0; }}
     .roll p {{ font-size: 18px; color: #a8a8a8; margin: 0 0 6px 0; }}
   </style>
   <body key="root">
     <div key="panel" class="panel">
       <h1 key="title">Credits</h1>
-      <label key="section" class="section" bind="section"> </label>
-      <div key="roll" class="roll" bind="roll">
-        {(chr(10) + "        ").join(rows)}
+      <div key="frame" class="frame">
+        <div key="roll" class="roll" bind="roll">
+          {(chr(10) + "          ").join(rows)}
+        </div>
+        <div key="pin" class="pin" bind="pin"><label key="pinText" bind="pinText"> </label></div>
       </div>
       <button key="back" onclick="back">Zurück</button>
     </div>

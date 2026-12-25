@@ -8,7 +8,9 @@ kaiju.render.configure{
   skylight={mode='static', indoor=1, outdoor=1, intensity=p.sky, color={1, 0.93, 0.9}},
   reflections={enabled=false},
   atmosphere={enabled=false},
-  post={enabled=true, exposure=0.5, contrast=1.05, saturation=0.9, vignette=0.25},
+  post={enabled=true, exposure=0.5, contrast=1.05, saturation=0.9, vignette=0.25,
+    -- Gleicht die Weichheit des Upscalers aus, ohne ihn schaltet das Spiel sie ab.
+    passes={{id='upscaler', effect='sharpen', params={amount=0.5}}}},
 }
 
 kaiju.render.save{}

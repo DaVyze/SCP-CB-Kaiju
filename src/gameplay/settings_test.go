@@ -2,6 +2,7 @@ package gameplay
 
 import (
 	"kaijuengine.com/rendering"
+	"kaijuengine.com/rendering/lighting"
 	"slices"
 	"testing"
 
@@ -45,7 +46,7 @@ func TestRayTracingLevels(t *testing.T) {
 }
 
 func TestRenderScale(t *testing.T) {
-	for level, want := range []float32{0, .5, .67, 1} {
+	for level, want := range []float32{0, .5, .77, 1} {
 		if got := renderScale(level, true, true); got != want {
 			t.Errorf("level %d: %v, want %v", level, got, want)
 		}
@@ -55,5 +56,19 @@ func TestRenderScale(t *testing.T) {
 		if got := renderScale(level, true, false); got != 0 {
 			t.Errorf("level %d with the upscaler switched off: %v", level, got)
 		}
+	}
+}
+
+func TestSharpenOnlyWithUpscaler(t *testing.T) {
+	grain, _ := lighting.NewCameraPass("grain", "filmGrain")
+	sharpen, _ := lighting.NewCameraPass(sharpenPass, "sharpen")
+	stack := lighting.CameraStack{grain, sharpen}
+	enableSharpen(&stack, false)
+	if stack[0].Disabled || !stack[1].Disabled {
+		t.Errorf("without the upscaler only the sharpening should stop: %+v", stack[:2])
+	}
+	enableSharpen(&stack, true)
+	if stack[1].Disabled {
+		t.Error("the upscaler needs the sharpening")
 	}
 }

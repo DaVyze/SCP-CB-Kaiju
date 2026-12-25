@@ -15,20 +15,22 @@ func TestCreditsRollWaitsFirst(t *testing.T) {
 	}
 }
 
-func TestCreditsSection(t *testing.T) {
-	names := []string{"Port", "Engine", "Programmers"}
+func TestCreditsHeadingIsRolledOver(t *testing.T) {
+	const height = 30
 	for _, c := range []struct {
-		below []float32 // how far each heading ends below the top edge
-		want  string
+		below   []float32 // how far each heading starts below the top edge
+		current int
+		visible float32
 	}{
-		{[]float32{30, 100, 170}, ""}, // the first heading is still visible itself
-		{[]float32{0, 70, 140}, "Port"},
-		{[]float32{-60, 10, 80}, "Port"},
-		{[]float32{-71, -1, 69}, "Engine"},
-		{[]float32{-900, -800, -700}, "Programmers"},
+		{[]float32{0, 100, 200}, 0, 30},  // at the top from the start
+		{[]float32{5, 105, 205}, -1, 0},  // still on its way
+		{[]float32{-70, 30, 130}, 0, 30}, // the next one touches it
+		{[]float32{-80, 20, 120}, 0, 20}, // and rolls over it
+		{[]float32{-100, 0, 100}, 1, 30}, // until it has taken the place
+		{[]float32{-900, -800, -700}, 2, 30},
 	} {
-		if got := creditsSection(names, c.below); got != c.want {
-			t.Errorf("%v: %q, want %q", c.below, got, c.want)
+		if current, visible := pinnedHeading(c.below, height); current != c.current || visible != c.visible {
+			t.Errorf("%v: %d with %v px, want %d with %v px", c.below, current, visible, c.current, c.visible)
 		}
 	}
 }

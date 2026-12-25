@@ -12,7 +12,8 @@ local a = st()
 check('steht auf dem Boden', math.abs(a.y - 0.295) < 0.03, a.y)
 
 check('alle Lampen wirken', a.clustered, a.clustered)
-check('Hochrechnung passt zur Stufe', math.abs(a.renderScale - ({[0]=0, 0.5, 0.67, 1})[a.rayTracing]) < 0.001, a.renderScale)
+check('Hochrechnung passt zur Stufe', math.abs(a.renderScale - ({[0]=0, 0.5, 0.77, 1})[a.rayTracing]) < 0.001, a.renderScale)
+check('Schärfung nur mit Upscaler', a.sharpened == (a.renderScale > 0), a.sharpened)
 check('Umgebungslicht an', a.ambient, a.ambient)
 check('Ton über OpenAL', a.audio:lower():find('openal'), a.audio)
 
