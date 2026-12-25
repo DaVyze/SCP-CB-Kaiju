@@ -29,7 +29,9 @@ for music in Imports/music/*.ogg; do
 done
 # Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
 import Imports/room_orm.png Content/Textures/room_orm.png
-import Imports/handsymbol.png Content/Textures/handsymbol.png
+for icon in handsymbol blinkicon sprinticon sneakicon; do
+  import "Imports/$icon.png" "Content/Textures/$icon.png"
+done
 for part in leaf frame button; do
   import "Imports/door_$part.glb" "Content/Models/door_$part.glb"
 done

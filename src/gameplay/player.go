@@ -34,7 +34,9 @@ type PlayerState struct {
 	Steps      int // footsteps so far
 	Sprinting  bool
 
-	crouched, onGround bool
+	Breaths int // breath sounds so far
+
+	crouched, onGround, sprintHeld bool
 }
 
 type controls struct {
@@ -55,6 +57,7 @@ func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
 	}
 	s.Blink.Update(ticks, c.blink, c.blinkHeld)
 	in := sim.Input{Forward: c.forward, Right: c.right, Sprint: c.sprint, Crouched: s.crouched}
+	s.sprintHeld = c.sprint
 	s.Sprinting = s.Stamina.Update(ticks, in.Moving(), c.sprint, s.crouched)
 	d, step := s.Motion.Update(ticks, in, s.Yaw, s.Sprinting, s.onGround)
 	if step {

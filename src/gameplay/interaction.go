@@ -28,6 +28,7 @@ type Interaction struct {
 	Reach          float32            `default:"0.7" tip:"How far away from the eyes a button can be, in metres."`
 	SoundRange     float32            `default:"10" tip:"Distance at which door sounds fade out, in metres."`
 	MessageSeconds float32            `default:"5" tip:"How long messages stay on the screen."`
+	MessageHeight  float32            `default:"0.78" clamp:"0.78,0,1" tip:"Height of messages on the screen, 0 is the top and 1 the bottom."`
 	HandIcon       content_id.Texture `tip:"Picture that marks a button within reach."`
 
 	clips     map[string]*stageaudio.Player
@@ -36,6 +37,7 @@ type Interaction struct {
 
 	man     *ui.Manager
 	hand    *ui.Panel
+	box     *ui.Panel
 	message *ui.Label
 }
 
@@ -78,13 +80,20 @@ func (i *Interaction) Start(ctx engine.Context) {
 		layout.Scale(handSize, handSize)
 		i.hand.Base().Hide()
 	}
+	// Kaiju does not draw a label without a panel around it.
+	i.box = i.man.Add().ToPanel()
+	i.box.Init(nil, ui.ElementTypePanel)
+	i.box.DontFitContent()
+	i.box.AllowClickThrough()
+	i.box.SetColor(matrix.NewColor(0.05, 0.05, 0.05, 1))
+	i.box.Base().Layout().SetPositioning(ui.PositioningAbsolute)
+	i.box.Base().Layout().SetZ(3)
 	i.message = i.man.Add().ToLabel()
 	i.message.Init("")
 	i.message.SetFontSize(22)
 	i.message.SetWrap(false)
-	i.message.Base().Layout().SetPositioning(ui.PositioningAbsolute)
-	i.message.Base().Layout().SetZ(3)
-	i.message.Base().Hide()
+	i.box.AddChild(i.message.Base())
+	i.box.Base().Hide()
 }
 
 func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
@@ -160,24 +169,30 @@ func (i *Interaction) LateUpdate(ctx engine.Context, _ matrix.Float) {
 		return
 	}
 	w, h := float32(ctx.Host.Window.Width()), float32(ctx.Host.Window.Height())
+	scale := max(h/1080, 1) // readable on big screens
 	if i.hand != nil {
 		if i.state.Target == nil {
 			i.hand.Base().Hide()
 		} else {
 			x, y := handOffset(player.eye(), player.Yaw, player.Pitch, i.state.button)
-			i.hand.Base().Layout().SetOffset(w*(.5+x)-handSize/2, h*(.5+y)-handSize/2)
+			i.hand.Base().Layout().Scale(handSize*scale, handSize*scale)
+			i.hand.Base().Layout().SetOffset(w*(.5+x)-handSize*scale/2, h*(.5+y)-handSize*scale/2)
 			i.hand.Base().Show()
 		}
 	}
 	if i.state.Message == "" {
-		i.message.Base().Hide()
+		i.box.Base().Hide()
 		return
 	}
+	i.message.SetFontSize(22 * scale)
 	i.message.SetText(i.state.Message)
 	i.message.SetMaxWidth(w)
 	size := i.message.Measure()
-	i.message.Base().Layout().SetOffset((w-size.X())/2, h/2+200)
-	i.message.Base().Show()
+	const padX, padY = 12, 6
+	i.message.Base().Layout().SetOffset(padX, padY)
+	i.box.Base().Layout().Scale(size.X()+2*padX, size.Y()+2*padY)
+	i.box.Base().Layout().SetOffset((w-size.X())/2-padX, h*i.MessageHeight)
+	i.box.Base().Show()
 }
 
 // buttonFront is the face of a button, just in front of the wall that hides its

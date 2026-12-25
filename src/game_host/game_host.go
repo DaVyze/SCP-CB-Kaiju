@@ -102,7 +102,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
-		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
+		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "breaths": p.Breaths, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
 	}
 }

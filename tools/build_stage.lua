@@ -68,7 +68,6 @@ s:create('capsule', {name='SCP173_Placeholder', position=vec3(w[7][1], 0.5, w[7]
 
 s:create('entity', {name='Player', position=vec3(w[8][1], 0.3, w[8][3]), components={['game.Player']={}}})
 
-s:create('entity', {name='BlinkHUD', components={['game.BlinkHUD']={}}})
 s:create('entity', {name='FPSCounter', components={['game.FPSCounter']={}}})
 
 local steps = s:create('entity', {name='Footsteps', components={['game.Footsteps']={}}})

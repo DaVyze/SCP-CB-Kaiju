@@ -1,6 +1,9 @@
 {
   "id": "01a2a674-27c9-794d-96fd-4f06456ab41d",
   "files": {
+    "blinkicon.png": {
+      "id": "01a2aacd-df49-70d9-97c8-191e2cd3ed08"
+    },
     "ceiling.jpg": {
       "id": "01a2a674-7445-71a2-84f2-06b6e4ad6d3b"
     },
@@ -54,6 +57,12 @@
     },
     "scplogo.jpg": {
       "id": "01a2a674-5bc3-7571-b7c2-83ea840176cb"
+    },
+    "sneakicon.png": {
+      "id": "01a2aacd-dfd8-7b2a-92b4-63ecdf02fc7a"
+    },
+    "sprinticon.png": {
+      "id": "01a2aacd-df91-73b3-9452-d64f56edbf4b"
     },
     "tilefloor.jpg": {
       "id": "01a2a674-6e89-7719-83c5-dc7bbfa6d79c"

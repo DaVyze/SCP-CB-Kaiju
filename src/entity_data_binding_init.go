@@ -45,6 +45,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Breathing](kaijuEngine.ComponentHooks[binding0.Breathing]{
+		ID:    "game.Breathing",
+		Start: (*binding0.Breathing).Start,
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.Breathing], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Door](kaijuEngine.ComponentHooks[binding0.Door]{
 		ID:    "game.Door",
 		Start: (*binding0.Door).Start,
