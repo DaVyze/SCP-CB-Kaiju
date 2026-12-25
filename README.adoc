@@ -1,0 +1,183 @@
+= SCP – Containment Breach, Kaiju port
+:toc:
+:source-highlighter: rouge
+
+*English* | link:README_de.adoc[Deutsch]
+
+A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
+(Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
+Status: milestone 1, the anteroom of SCP-173 and six rooms beyond it.
+
+== Why this port?
+
+* To show what the Kaiju Engine can do.
+* To uncover limits of the engine, so that it can be improved.
+* To show that an AI assistant can help bring classics into the present.
+* And simply for fun.
+
+It is not meant to be a 1:1 copy. The port may improve on the original in
+smaller details.
+
+== Building
+
+You need Go, the `kaiju` command, Vulkan and OpenAL.
+
+[source,shell]
+----
+source tools/env.sh
+tools/validate.sh
+tools/build.sh             # development: build/game
+tools/build.sh --release   # release: build/game and build/game.dat
+----
+
+IMPORTANT: Always use `tools/build.sh` instead of `kaiju build`, otherwise there
+is no sound on Linux.
+
+== Controls
+
+[cols="1,3"]
+|===
+|Key |Action
+
+|WASD |Walk
+|Shift |Sprint
+|Ctrl |Crouch and sneak
+|Space |Blink
+|E or mouse click |Press a door button
+|Escape |Pause menu
+|F3 |Show or hide the frame rate
+|===
+
+== Testing
+
+[source,shell]
+----
+cd src && SCPCB_DIR=/path/to/scpcb go test -tags soloud_openal ./...
+----
+
+Run the following commands in the root folder:
+
+[source,shell]
+----
+tools/playtest.sh          # plays the game automatically and unseen (needs weston; VISIBLE=1 shows it)
+tools/playtest.sh tools/playtest_doors.lua         # doors: button, movement, collision
+OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # tour to the east
+# ... with --params '{"route":"west"}' through the airlock and the dead end
+# ... with --params '{"route":"keller"}' down and up the stairs in the storage room
+tools/playtest.sh tools/playtest_locked_door.lua   # locked door
+OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # footsteps on the grate
+STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # clicks through the menus
+tools/playtest_mouse.sh    # mouse look under XWayland, needs KWin
+----
+
+== Rebuilding the rooms
+
+`tools/rooms.json` defines which rooms stand where, how bright they are and where
+the doors go. To add a room, create an entry there, convert the model and rebuild
+the stage. Every room measures 8 × 8 metres. Object names in the project are
+German.
+
+[source,shell]
+----
+(cd src && go run ./cmd/roomconv -src /path/to/scpcb -room 173_opt -out ../Imports -replace ../Imports/replacements)
+tools/convert_player.sh /path/to/scpcb # HUD icons and panting (needs ffmpeg and ImageMagick)
+tools/convert_door.sh /path/to/scpcb   # door model, door sounds, hand icon (needs ffmpeg)
+tools/build_materials.sh   # imports what is new or changed, keeps materials
+tools/build_stage.sh       # overwrites the stage Main
+----
+
+`go.work` belongs to the individual machine and is not part of the repository. If
+it is missing, open the project once with `kaiju -openproject .`.
+
+== Lamps
+
+Unlike in the original, the hanging lamps give off the light themselves, and the
+flat ceiling lights next to them are gone. Each lamp is an object `…_lamp2`: its
+child `Licht` is a spotlight pointing down, `Mesh` holds the shade, bulb and
+cable. Move the lamp and its light moves along. The bulb (`room_lampbulb`,
+`room_lampbulb_red`) and the cable (`room_lampcable`) can be edited in Material
+Studio. For each room, `tools/rooms.json` holds the brightness of the lamps
+(`lamp`), the numbers of the remaining original lights (`keep`) with their
+brightness (`light`), and faint bounce light (`bounce`).
+
+Kaiju only draws the 20 lights nearest to the camera. With more lights per room,
+the lamps of neighbouring rooms drop out.
+
+Lamps shine through walls in Kaiju, and even ray tracing does not stop them
+completely. That is why `ZoneLights` (component `game.ZoneLights`) switches off
+the lamps of all zones that no open door connects to the player. The zones are the
+children `Zone_…` with the component `game.LightZone`, listed as `zones` in
+`tools/rooms.json`. A room without that entry is a single zone. The test
+`TestZonesCannotSeeEachOther` reports zones that can see each other even though
+the doors are closed.
+
+== Ray tracing and materials
+
+Kaiju only applies ray tracing to its stock materials. That is why 32 of the 36
+room materials (all except glass, light bulbs and lamp cables) have no graph in
+Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
+textures are set in the material file, roughness and metalness in
+`Imports/room_orm.png` (green and blue).
+
+WARNING: Do not change colour, metalness or roughness of these surfaces in the
+stage. Kaiju can then no longer build a release
+("shader data ... file does not exist").
+
+`tools/validate.sh` only accepts the materials listed in
+`tools/stock_materials.txt` without a graph. New rooms need their entries there.
+
+The levels of the option are defined in `rayLevels` in `src/gameplay/settings.go`.
+
+== Doors
+
+Each door is an object with the component `game.Door` (open, locked, travel,
+duration, time until it shuts, linked door). Leaves and buttons are children named
+`Leaf…` and `Button…`. Reach, hand icon, message duration and sounds are set on
+the object `Interaction`. The positions are in `tools/rooms.json`.
+
+== Sneaking
+
+While sneaking, the edge of the picture turns dark and blurry. Look: `sneak_edge`
+in Material Studio, strength: object `SneakEdge`.
+
+== Menus and languages
+
+The pages are in `Content/UI` and can be edited in UI Studio, the logic is in
+`src/gameplay/menu.go`. The address of the GitHub menu entry is `repoURL` in that
+file. If it is empty, the entry is greyed out. `tools/build_menu.sh` recreates the
+stage `Start` and the pause menu. `tools/build_credits.py` generates the credits
+page from `CREDITS.txt`.
+
+Translations are in `src/locale`, one JSON file per language. For a new language,
+copy `en.json`, for example to `fr.json`, and translate the values.
+`go test ./gameplay` in `src` reports missing texts.
+
+== Packages and GitHub
+
+[source,shell]
+----
+tools/package.sh           # Windows and Linux packages in dist/
+----
+
+`.github/workflows/build.yml` checks every push to `dev` and `main` and every pull
+request, and builds both packages:
+
+Push to `dev`:: replaces the pre-release `dev-latest`, without a new version.
+Tag such as `v0.1.0`:: creates a release of its own.
+Otherwise:: the packages stay attached to the run under "Actions" for three days.
+
+The tests that need the original files only run locally, see `SCPCB_DIR` above.
+
+== Licence and origin
+
+The original was made by Joonas Rikkonen ("Regalis") and many other contributors,
+see link:CREDITS.txt[CREDITS.txt]. It is based on works of the
+http://www.scp-wiki.net/[SCP Foundation].
+
+Both the original and the port are licensed under
+http://creativecommons.org/licenses/by-sa/3.0/[CC BY-SA 3.0], see
+link:LICENSE[LICENSE].
+
+Changes from the original: the code is rewritten in Go, rooms are converted to
+GLB, and lightmaps are replaced by real-time lighting. Missing parts are listed in
+link:docs/placeholders.md[docs/placeholders.md] (in German).
