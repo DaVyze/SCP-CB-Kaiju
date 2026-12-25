@@ -12,19 +12,8 @@ geschwärztes Feld, weil die Rechte an der Skulptur ungeklärt sind.
 `Imports/replacements` anstelle der Originale. Das Foto steckt noch in älteren
 Git-Commits. Vor einer Veröffentlichung muss es auch dort heraus.
 
-Einrichtungsmodelle, je ein grauer Würfel ohne Kollision (`Prop_<Nummer>_<Name>`):
-
-| Originaldatei | Anzahl |
-|---|---|
-| boxfile_a.x | 3 |
-| boxfile_b.x | 1 |
-| cabinet_a.x | 1 |
-| cabinet_b.x | 2 |
-| keyboard.x | 13 |
-| lamp1.x | 1 |
-| lamp2.x | 8 |
-| monitor.x | 10 |
-| officeseat_a.x | 8 |
+Einrichtung: Alle Möbel, Kisten und Lampen kommen aus dem Original. Gegen
+Schränke, Kisten und Stühle läuft man, der Rest hat keine Kollision.
 
 Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 
@@ -32,11 +21,18 @@ Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 |---|---|---|
 | `Door_Steg` | offen und verschlossen | geschlossen, mit Knopf bedienbar |
 | `Door_Treppe` | ohne Knöpfe, geht per Ereignis auf | geschlossen, mit Knopf bedienbar |
-| `Door_Sued` | führt in den nächsten Raum | verschlossen, bis es ihn gibt |
+| `Door_Weiter` | führt in den nächsten Raum | verschlossen, bis es ihn gibt |
+| `Door_Schleuse_Sued` | innen kein Knopf, wer zu langsam ist, sitzt fest | ein Knopf innen an der Wand |
+| `Gate_Sackgasse` | geht mit Zugangskarte 6 auf | steht fest |
 | Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
 
 Musik: `Menu`, `Intro` und `Credits` kommen aus dem Original. Dort beginnt das
 Intro erst mit dem Ereignis der Wachen, hier sofort. Bereichs- und
 Verfolgungsmusik folgt mit den Bereichen und Gegnern.
 
-Zugangskarten, Codeschlösser und Türen, die von selbst zufallen, fehlen noch.
+Zugangskarten und Codeschlösser fehlen noch.
+
+Räume hinter der Südtür: Im Original würfelt ein Kartengenerator sie zusammen,
+hier ist die Anordnung fest. In der Schleuse fehlen die zwei Kameras mit
+Monitoren und der Dampf, im Lager die Kamera und die Gegenstände (Gasmaske,
+Batterien, Zugangskarte, Dokumente).

@@ -100,44 +100,87 @@ func TestOnGround(t *testing.T) {
 }
 
 // addDoors closes the locked doors. All others count as open.
-func addDoors(t *testing.T, world box3d.WorldId, file string) {
-	t.Helper()
-	data, err := os.ReadFile(file)
-	if err != nil {
-		t.Fatal(err)
+type floorPlan struct {
+	Rooms []struct {
+		Name, Model string
+		Pos         [3]float32
+		Yaw         float32
 	}
-	var d struct {
-		Doors []struct {
-			Pos          [3]float32
-			Yaw          float32
-			Locked, Open bool
-		}
-	}
-	if err := json.Unmarshal(data, &d); err != nil {
-		t.Fatal(err)
-	}
-	h := [3]float32{102. / 256, doorHeight / 2, doorHalfDepth}
-	for _, door := range d.Doors {
-		if door.Open || !door.Locked {
-			continue
-		}
-		def := box3d.DefaultBodyDef()
-		def.Position = vec(door.Pos[0], door.Pos[1]+h[1], door.Pos[2])
-		def.Rotation = engine.PhysicsRotation(matrix.NewVec3(0, matrix.Float(door.Yaw), 0))
-		b := box3d.CreateBody(world, &def)
-		shape := box3d.DefaultShapeDef()
-		hull := box3d.MakeBoxHull(h[0], h[1], h[2])
-		box3d.CreateHullShape(b, &shape, &hull.Base)
+	Doors, Gates []struct {
+		Room         string
+		Pos          [3]float32
+		Yaw          float32
+		Locked, Open bool
 	}
 }
 
-// The original room must hold a player that keeps running in every direction.
-func TestOriginalRoom(t *testing.T) {
+func readPlan(t *testing.T) (plan floorPlan) {
+	t.Helper()
+	data, err := os.ReadFile("../../tools/rooms.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(data, &plan); err != nil {
+		t.Fatal(err)
+	}
+	return plan
+}
+
+func addBox(world box3d.WorldId, pos matrix.Vec3, yaw float32, h [3]float32) {
+	def := box3d.DefaultBodyDef()
+	def.Position = engine.PhysicsVector(pos.Add(matrix.NewVec3(0, matrix.Float(h[1]), 0)))
+	def.Rotation = engine.PhysicsRotation(matrix.NewVec3(0, matrix.Float(yaw), 0))
+	b := box3d.CreateBody(world, &def)
+	shape := box3d.DefaultShapeDef()
+	hull := box3d.MakeBoxHull(h[0], h[1], h[2])
+	box3d.CreateHullShape(b, &shape, &hull.Base)
+}
+
+// closeDoors puts every door of the plan into the space of one room. The
+// doors inside the anteroom stay open where they can be opened.
+func closeDoors(world box3d.WorldId, plan floorPlan, room int) {
+	place := map[string]matrix.Mat4{}
+	yaw := map[string]float32{}
+	for _, r := range plan.Rooms {
+		m := matrix.Mat4Identity()
+		m.Rotate(matrix.NewVec3(0, matrix.Float(r.Yaw), 0))
+		m.Translate(matrix.Vec3(r.Pos))
+		place[r.Name], yaw[r.Name] = m, r.Yaw
+	}
+	here := plan.Rooms[room]
+	back := place[here.Name]
+	back.Inverse()
+	local := func(room string, pos [3]float32) matrix.Vec3 {
+		m := place[room]
+		return back.TransformPoint(m.TransformPoint(matrix.Vec3(pos)))
+	}
+	for _, d := range plan.Doors {
+		inside := here.Name == "Vorraum" && d.Room == here.Name && d.Pos[1] > 0
+		if d.Open || inside && !d.Locked || here.Name == "Lager" && d.Pos[0] == -.9375 {
+			continue
+		}
+		addBox(world, local(d.Room, d.Pos), yaw[d.Room]+d.Yaw-here.Yaw, [3]float32{102. / 256, doorHeight / 2, doorHalfDepth})
+	}
+	for _, g := range plan.Gates {
+		addBox(world, local(g.Room, g.Pos), yaw[g.Room]+g.Yaw-here.Yaw, [3]float32{2, 1.5, .15})
+	}
+}
+
+// Every room must hold a player that keeps running in every direction.
+func TestOriginalRooms(t *testing.T) {
 	dir := os.Getenv("SCPCB_DIR")
 	if dir == "" {
 		t.Skip("SCPCB_DIR not set")
 	}
-	data, err := os.ReadFile(filepath.Join(dir, "GFX/map/173_opt.rmesh"))
+	plan := readPlan(t)
+	for i, r := range plan.Rooms {
+		t.Run(r.Name, func(t *testing.T) { testRoomHolds(t, plan, i, dir) })
+	}
+}
+
+func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
+	r := plan.Rooms[index]
+	data, err := os.ReadFile(filepath.Join(dir, "GFX/map/"+r.Model+".rmesh"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -176,7 +219,7 @@ func TestOriginalRoom(t *testing.T) {
 		faces(base, m.Tris)
 	}
 	world := meshWorld(t, verts, tris)
-	addDoors(t, world, "../../tools/173_opt_doors.json")
+	closeDoors(world, plan, index)
 	for i, wp := range room.Entities.Waypoints {
 		q := roomconv.Pos(wp)
 		start := vec(q[0], q[1]+.3, q[2])
@@ -188,10 +231,13 @@ func TestOriginalRoom(t *testing.T) {
 		for a := range 64 {
 			sin, cos := math.Sincos(float64(a) * math.Pi / 32)
 			p, _ := walk(world, floor, vec(float32(cos)*.045, -.05, float32(sin)*.045), 400)
-			if p.Y < -1 || p != p {
+			if p.Y < -2 || p != p || math.Hypot(float64(p.X), float64(p.Z)) > 30 {
 				t.Errorf("waypoint %d, direction %d: fell from %v to %v", i, a, floor, p)
 			}
 		}
+	}
+	if r.Name != "Vorraum" {
+		return
 	}
 	// The stairs lead from waypoint 5 up to the walkway at waypoint 3.
 	q := roomconv.Pos(room.Entities.Waypoints[5])

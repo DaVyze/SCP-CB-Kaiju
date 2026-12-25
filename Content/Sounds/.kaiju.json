@@ -1,6 +1,9 @@
 {
   "id": "01a2a676-f60d-7dd2-8252-9eb84ba363db",
   "files": {
+    "Alarm.wav": {
+      "id": "01a2aae8-3475-7cc4-9050-c6a94add9dad"
+    },
     "Breath0.wav": {
       "id": "01a2aacd-ddce-7915-8cf2-73c3857860f9"
     },
@@ -84,6 +87,9 @@
     },
     "RunMetal8.wav": {
       "id": "01a2a676-f956-7ffc-96ec-6b912b1178e4"
+    },
+    "Siren.wav": {
+      "id": "01a2aae8-3690-740d-ae84-b033763c8e96"
     },
     "Step1.wav": {
       "id": "01a2a676-f990-7674-900a-9afc0fb90d40"

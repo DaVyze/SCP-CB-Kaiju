@@ -1,6 +1,15 @@
 {
   "id": "01a2a674-502a-78f0-849c-a656a5bf33fc",
   "files": {
+    "room_2_office_lamps_dif.material": {
+      "id": "01a2aae8-4588-7715-a00c-1d835b3f7336"
+    },
+    "room_boxfile_a.material": {
+      "id": "01a2aae8-4943-7990-9551-8bb69082244b"
+    },
+    "room_cabinet_a.material": {
+      "id": "01a2aae8-4d4e-761c-8abd-dc90a99cd269"
+    },
     "room_ceiling.material": {
       "id": "01a2a674-751d-78ca-bf7a-7e6177d3a718"
     },
@@ -13,14 +22,32 @@
     "room_controlpanel.material": {
       "id": "01a2a674-7ab4-7633-9b82-e6762a1acec9"
     },
+    "room_crtbev.material": {
+      "id": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a"
+    },
+    "room_crtrec.material": {
+      "id": "01a2aae8-5491-706d-afde-ba92d6289560"
+    },
+    "room_crtroc.material": {
+      "id": "01a2aae8-5820-7789-9db8-6fbe466c8574"
+    },
     "room_dirtymetal.material": {
       "id": "01a2a674-56e6-7359-be27-b80e748b74da"
     },
     "room_door01.material": {
       "id": "01a2a674-5efd-77d5-ac23-6d933bf94ab4"
     },
+    "room_elecbox.material": {
+      "id": "01a2aae8-5c27-7e6b-92ea-4fb92c7d29c3"
+    },
+    "room_flat_monitor.material": {
+      "id": "01a2aae8-5fc2-7ad5-b894-f65db27d26ad"
+    },
     "room_glass.material": {
       "id": "01a2a674-6437-7ab7-919e-e0b5c8c38718"
+    },
+    "room_keyboard.material": {
+      "id": "01a2aae8-6353-7968-80aa-058b0b002a8f"
     },
     "room_keypad.material": {
       "id": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9"
@@ -34,14 +61,26 @@
     "room_metal3.material": {
       "id": "01a2a674-66e1-74ce-a7bf-01309355bf8c"
     },
+    "room_metalpanels.material": {
+      "id": "01a2aae8-671c-763c-bd77-675572d83c0e"
+    },
     "room_metalpanels2.material": {
       "id": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4"
     },
     "room_misc.material": {
       "id": "01a2a674-61af-7930-b004-e7bdd1d3e0ac"
     },
+    "room_miscsigns.material": {
+      "id": "01a2aae8-6b02-72f4-b270-e5ec2b719656"
+    },
+    "room_officeseat_a.material": {
+      "id": "01a2aae8-6eda-75b1-82d2-bf1893baa98b"
+    },
     "room_papertexture.material": {
       "id": "01a2a674-7fd8-7cb5-9a24-b1e886200855"
+    },
+    "room_pipes.material": {
+      "id": "01a2aae8-72bc-793c-ba01-63ccef646c8b"
     },
     "room_red.material": {
       "id": "01a2a674-7d37-767c-99eb-c8d9505ff7b9"
@@ -63,6 +102,9 @@
     },
     "sneak_edge.material": {
       "id": "01a2aadf-9a3c-7c47-9f65-02ea4bc53d27"
+    },
+    "void.material": {
+      "id": "01a2aaed-188b-7083-bf97-38e85f519dd3"
     }
   }
 }

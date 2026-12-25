@@ -28,7 +28,7 @@ check('kein Knopf in Reichweite', st().target == '')
 
 go('neben der Treppe', 'W', function(s) return s.z < -3.75 end, true)
 go('vor der Treppe', 'D', function(s) return s.x > 4.6 end, true)
-go('Treppe hoch durch die offene Tür', 'S', function(s) return s.z > -0.2 end, true)
+go('Treppe hoch durch die offene Tür', 'S', function(s) return s.z > -0.1 end, true)
 check('oben', st().y > 1.75, st().y)
 check('Knopf der Stegtür', st().target == 'Door_Steg', st().target)
 go('geschlossene Tür hält auf', 'D', function(s) return s.x > 5.1 end)

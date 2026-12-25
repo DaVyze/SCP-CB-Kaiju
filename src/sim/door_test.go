@@ -53,3 +53,39 @@ func TestDoorWithoutDurationJumps(t *testing.T) {
 		t.Errorf("%v", d.Fraction())
 	}
 }
+
+func TestDoorShutsAfterAWhile(t *testing.T) {
+	d := NewDoor(false)
+	d.Hold = 350
+	d.Open = true
+	warned, shut := 0, 0
+	for tick := 1; tick <= 1000; tick++ {
+		wasOpen := d.Open
+		if d.Update(1, 90) {
+			warned = tick
+		}
+		if wasOpen && !d.Open {
+			shut = tick
+		}
+	}
+	// 90 ticks to open, then 350, with the siren 110 ticks before the end.
+	if warned != 330 || shut != 440 {
+		t.Errorf("warned at %d, shut at %d", warned, shut)
+	}
+	d.Open = true
+	for range 200 {
+		d.Update(1, 90)
+	}
+	if !d.Open {
+		t.Error("the time must start anew each time")
+	}
+}
+
+func TestDoorStaysOpenWithoutTime(t *testing.T) {
+	d := NewDoor(true)
+	for range 5000 {
+		if d.Update(1, 90) || !d.Open {
+			t.Fatal("closed by itself")
+		}
+	}
+}

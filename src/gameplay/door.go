@@ -27,6 +27,9 @@ type Door struct {
 	Travel  float32 `default:"0.716" tip:"How far each leaf slides, in metres."`
 	Seconds float32 `default:"1.286" tip:"Duration of the movement."`
 
+	StaysOpen float32         `tip:"Seconds until the open door shuts by itself, with a siren before. 0 leaves it open."`
+	Linked    engine.EntityId `tip:"Another door that opens and closes together with this one, for example in an airlock."`
+
 	state *DoorState
 }
 
@@ -37,6 +40,10 @@ type DoorState struct {
 	Locked  bool
 	Pos     matrix.Vec3
 	Buttons []*matrix.Transform
+
+	linked       engine.EntityId
+	id           engine.EntityId
+	warned, fell bool // happened since Interaction last played the sounds
 
 	leaves        []leaf
 	across, depth matrix.Vec3 // directions along and through the doorway
@@ -70,7 +77,8 @@ var doors = map[*engine.Host][]*DoorState{}
 func (d *Door) Start(ctx engine.Context) {
 	host := ctx.Host
 	host.StartPhysics()
-	s := &DoorState{Door: sim.NewDoor(d.Open), Name: ctx.Entity.Name(), Locked: d.Locked}
+	s := &DoorState{Door: sim.NewDoor(d.Open), Name: ctx.Entity.Name(), Locked: d.Locked, id: ctx.Entity.Id(), linked: d.Linked}
+	s.Hold = float64(d.StaysOpen) * sim.TicksPerSecond
 	door := &ctx.Entity.Transform
 	s.Pos, s.across, s.depth = door.WorldPosition(), worldDirection(door, matrix.NewVec3(1, 0, 0)), worldDirection(door, matrix.NewVec3(0, 0, 1))
 	for _, child := range ctx.Entity.Children {
@@ -99,14 +107,25 @@ func (d *Door) Start(ctx engine.Context) {
 
 func (d *Door) Update(ctx engine.Context, dt matrix.Float) {
 	s := d.state
-	if !s.Moving() {
+	if !s.Moving() && !(s.Open && s.Hold > 0) {
 		return
 	}
-	ticks := sim.Ticks(float64(dt))
-	s.Door.Update(ticks, float64(d.Seconds)*sim.TicksPerSecond)
+	ticks, wasOpen := sim.Ticks(float64(dt)), s.Open
+	s.warned = s.Door.Update(ticks, float64(d.Seconds)*sim.TicksPerSecond) || s.warned
+	s.fell = wasOpen && !s.Open || s.fell
 	s.place()
 	if player := Active(ctx.Host); player != nil && !s.Open {
 		s.clearDoorway(ctx.Host.Physics().World(), player, ticks)
+	}
+}
+
+// Toggle opens or closes the door and the one linked to it.
+func (s *DoorState) Toggle(host *engine.Host) {
+	s.Open = !s.Open
+	for _, other := range Doors(host) {
+		if s.linked != "" && other.id == s.linked {
+			other.Open = s.Open
+		}
 	}
 }
 

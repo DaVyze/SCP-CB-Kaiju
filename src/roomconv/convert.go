@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"game/rmesh"
+	"kaijuengine.com/matrix"
 )
 
 // Scale converts room units to world units (RoomScale in the original).
@@ -38,9 +39,12 @@ type TriggerData struct {
 	Max  [3]float32 `json:"max"`
 }
 type ModelData struct {
-	File string     `json:"file"`
-	Pos  [3]float32 `json:"pos"`
-	Yaw  float32    `json:"yaw"`
+	File  string     `json:"file"`
+	Pos   [3]float32 `json:"pos"`
+	Rot   [3]float32 `json:"rot"` // Euler angles for Kaiju
+	Scale [3]float32 `json:"scale"`
+	Low   [3]float32 `json:"low"` // corners of the unscaled model
+	High  [3]float32 `json:"high"`
 }
 
 // Pos scales a point and mirrors Z, from Blitz3D's left-handed space to a
@@ -49,6 +53,16 @@ func Pos(p [3]float32) [3]float32 { return [3]float32{p[0] * Scale, p[1] * Scale
 
 // Tri keeps faces pointing the same way after the mirroring in Pos.
 func Tri(t [3]int32) [3]int32 { return [3]int32{t[0], t[2], t[1]} }
+
+// euler converts pitch, yaw and roll of Blitz3D. Mirroring Z flips the pitch and
+// leaves the other two as they are, but Kaiju applies them in another order.
+func euler(rot [3]float32) [3]float32 {
+	axis := func(x, y, z float32) matrix.Quaternion {
+		return matrix.QuaternionFromEuler(matrix.NewVec3(matrix.Float(x), matrix.Float(y), matrix.Float(z)))
+	}
+	q := axis(0, rot[1], 0).Multiply(axis(-rot[0], 0, 0)).Multiply(axis(0, 0, rot[2]))
+	return [3]float32(q.ToEuler())
+}
 
 const kindAlpha = 3
 
@@ -175,8 +189,7 @@ func placement(room *rmesh.Room) RoomData {
 		d.Triggers = append(d.Triggers, TriggerData{t.Name, lo, hi})
 	}
 	for _, m := range e.Models {
-		// Mirroring Z leaves the yaw unchanged.
-		d.Models = append(d.Models, ModelData{m.File, Pos(m.Pos), m.Rot[1]})
+		d.Models = append(d.Models, ModelData{File: m.File, Pos: Pos(m.Pos), Rot: euler(m.Rot), Scale: m.Scale})
 	}
 	return d
 }

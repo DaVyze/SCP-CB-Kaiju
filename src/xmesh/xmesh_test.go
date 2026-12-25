@@ -55,9 +55,9 @@ func TestReadIgnoresExtraBracket(t *testing.T) {
 }
 
 func TestReadRejectsBrokenFiles(t *testing.T) {
-	moved := `Frame F { FrameTransformMatrix { 1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,5.0,0.0,0.0,1.0;; } }`
+	short := `Frame F { FrameTransformMatrix { 1.0,0.0,0.0;; } `
 	for name, text := range map[string]string{
-		"empty": "", "binary": "xof 0302bin 0064", "no mesh": head, "moved frame": head + moved + mesh,
+		"empty": "", "binary": "xof 0302bin 0064", "no mesh": head, "short matrix": head + short + mesh + "}",
 		"cut":             head + mesh[:200],
 		"bad vertex":      head + strings.Replace(mesh, "3;0,1,4", "3;0,1,9", 1),
 		"bad count":       head + strings.Replace(mesh, "5; 0.0", "999999999; 0.0", 1),
@@ -66,6 +66,32 @@ func TestReadRejectsBrokenFiles(t *testing.T) {
 	} {
 		if parts, err := Read(text); err == nil {
 			t.Errorf("%s: no error, %d parts", name, len(parts))
+		}
+	}
+}
+
+func TestFramesMoveTheirMeshes(t *testing.T) {
+	// The outer frame turns x to z and doubles everything, the inner one moves by 5 along x.
+	text := head + `Frame Outer { FrameTransformMatrix { 0.0,0.0,2.0,0.0, 0.0,2.0,0.0,0.0, -2.0,0.0,0.0,0.0, 0.0,1.0,0.0,1.0;; }
+Frame Inner { FrameTransformMatrix { 1.0,0.0,0.0,0.0, 0.0,1.0,0.0,0.0, 0.0,0.0,1.0,0.0, 5.0,0.0,0.0,1.0;; } ` + mesh + "} }"
+	plain, err := Read(head + mesh)
+	if err != nil {
+		t.Fatal(err)
+	}
+	moved, err := Read(text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, p := range plain {
+		for j, v := range p.Verts {
+			want := [3]float32{-2 * v.Pos[2], 2*v.Pos[1] + 1, 2 * (v.Pos[0] + 5)}
+			if got := moved[i].Verts[j].Pos; got != want {
+				t.Fatalf("part %d vertex %d: %v, want %v", i, j, got, want)
+			}
+			turned := [3]float32{-2 * v.Normal[2], 2 * v.Normal[1], 2 * v.Normal[0]}
+			if got := moved[i].Verts[j].Normal; got != turned {
+				t.Fatalf("part %d normal %d: %v, want %v", i, j, got, turned)
+			}
 		}
 	}
 }

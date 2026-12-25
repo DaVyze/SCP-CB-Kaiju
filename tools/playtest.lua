@@ -52,6 +52,6 @@ g.hold('S', 600)
 local d = st()
 check('Tür hält auf', d.z < 4 and d.y > 0.2, d.z)
 
-local loop = g.audio{id='Ambience_00'}
+local loop = g.audio{id='Vorraum_Ambience_00'}
 check('Umgebungston läuft', loop.sources[1].playing, 'steht')
 return {ok=log, player=d, mixer=loop.mixer}

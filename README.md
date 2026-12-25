@@ -2,7 +2,7 @@
 
 Portierung von [SCP – Containment Breach](https://github.com/Regalis11/scpcb)
 (Blitz3D) auf die [Kaiju Engine](https://github.com/KaijuEngine/kaiju).
-Stand: Etappe 1, ein begehbarer Raum.
+Stand: Etappe 1, der Vorraum von SCP-173 und sechs Räume dahinter.
 
 ## Bauen
 
@@ -25,12 +25,18 @@ F3 blendet die Bildrate ein und aus.
     cd src && SCPCB_DIR=/pfad/zu/scpcb go test -tags soloud_openal ./...
     tools/playtest.sh          # steuert das Spiel automatisch, unsichtbar (braucht weston; VISIBLE=1 zeigt es)
     tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Kollision
+    OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # Rundgang nach Osten
+    # ... mit --params '{"route":"west"}' durch Schleuse und Sackgasse
     tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
     OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
     STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
     tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 
-## Raum neu erzeugen
+## Räume neu erzeugen
+
+Welche Räume wo stehen, wie hell sie sind und wo Türen sitzen, steht in
+`tools/rooms.json`. Für einen weiteren Raum dort einen Eintrag anlegen, das
+Modell umwandeln und die Stage neu bauen. Jeder Raum ist 8 × 8 Meter groß.
 
     cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports -replace ../Imports/replacements
     tools/convert_player.sh /pfad/zu/scpcb # Symbole der Anzeigen und Keuchen (braucht ffmpeg und ImageMagick)
@@ -57,8 +63,8 @@ Teile stehen in [docs/placeholders.md](docs/placeholders.md).
 
 ## Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 19 der
-20 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 32 der
+33 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
 eine bewusste Ausnahme von den Regeln in `AGENTS.md`. Die Texturen stehen in der
 Materialdatei, Rauheit und Metall in `Imports/room_orm.png` (grün und blau).
 Farbe, Metall und Rauheit an diesen Flächen nicht in der Stage ändern: Kaiju kann
@@ -71,11 +77,14 @@ Die Stufen der Option stehen in `rayLevels` in `src/gameplay/settings.go`.
 ## Türen
 
 Jede Tür ist ein Objekt mit der Komponente `game.Door` (offen, verschlossen, Weg,
-Dauer). Flügel und Knöpfe sind Kinder, die `Leaf…` und `Button…` heißen. Reichweite,
+Dauer, Zeit bis zum Zufallen, gekoppelte Tür). Flügel und Knöpfe sind Kinder, die
+`Leaf…` und `Button…` heißen. Reichweite, Handsymbol, Meldungsdauer und Töne stehen
+am Objekt `Interaction`. Die Orte stehen in `tools/rooms.json`.
+
+## Schleichen
+
 Beim Schleichen wird der Bildrand dunkel und unscharf. Aussehen: `sneak_edge` im
 Material Studio, Stärke: Objekt `SneakEdge`.
-Handsymbol, Meldungsdauer und Töne stehen am Objekt `Interaction`. Die Orte stehen
-in `tools/173_opt_doors.json`.
 
 ## Menüs
 

@@ -1,0 +1,35 @@
+{
+  "rooms": [
+    {"name": "Vorraum", "model": "173_opt", "pos": [0, 0, 0], "yaw": 0, "light": 8, "drop": 0.4},
+    {"name": "Flur", "model": "room2_opt", "pos": [0, 0, 8], "yaw": 0, "light": 2.5, "drop": 0.4},
+    {"name": "Kreuzung", "model": "room3_opt", "pos": [0, 0, 16], "yaw": 180, "light": 3, "drop": 0.4},
+    {"name": "Schleuse", "model": "lockroom_opt", "pos": [-8, 0, 16], "yaw": 0, "light": 3, "drop": 0},
+    {"name": "Sackgasse", "model": "endroom_opt", "pos": [-8, 0, 24], "yaw": 180, "light": 1.6, "drop": 0.4},
+    {"name": "Ecke", "model": "room2C_opt", "pos": [8, 0, 16], "yaw": 270, "light": 3, "drop": 0},
+    {"name": "Lager", "model": "room2closets_opt", "pos": [8, 0, 24], "yaw": 0, "light": 2, "drop": 0.4,
+     "backdrops": [{"pos": [-3.4, 3, 0], "size": [9.4, 0.1, 8.4]}, {"pos": [-7.9, 0.7, 0], "size": [0.1, 4.7, 8.4]},
+                   {"pos": [-4.1, 0.7, -4.05], "size": [5.6, 4.6, 0.1]}, {"pos": [-4.1, 0.7, 4.05], "size": [5.6, 4.6, 0.1]}]}
+  ],
+  "doors": [
+    {"name": "West", "room": "Vorraum", "pos": [-2.5, 1.5, -0.25], "yaw": 90, "locked": true},
+    {"name": "Nord", "room": "Vorraum", "pos": [0, 0, -4.625], "yaw": 0, "locked": true},
+    {"name": "Steg", "room": "Vorraum", "pos": [5.4375, 1.5, -0.25], "yaw": 90},
+    {"name": "Treppe", "room": "Vorraum", "pos": [10.5625, 1.5, -2.4375], "yaw": 90},
+    {"name": "Kontrollraum", "room": "Vorraum", "pos": [5, 1.5, -1.21875], "yaw": 180, "locked": true, "open": true, "leaves": 1,
+     "buttons": [{"pos": [4.375, 2.2, -1.28125], "yaw": 180}, {"pos": [4.375, 2.2, -1.15625], "yaw": 0}]},
+    {"name": "Sued", "room": "Vorraum", "pos": [0, 0, 4], "yaw": 0},
+    {"name": "Kreuzung", "room": "Flur", "pos": [0, 0, 4], "yaw": 0},
+    {"name": "Schleuse", "room": "Schleuse", "pos": [4, 0, 0], "yaw": 90},
+    {"name": "Schleuse_Ost", "room": "Schleuse", "pos": [0.40625, 0, -2.875], "yaw": 270, "staysOpen": 5, "linked": "Schleuse_Sued",
+     "buttons": [{"pos": [2.5, 0.7, -1.125], "yaw": 90}]},
+    {"name": "Schleuse_Sued", "room": "Schleuse", "pos": [-2.875, 0, 0.40625], "yaw": 0, "staysOpen": 5, "linked": "Schleuse_Ost",
+     "buttons": [{"pos": [-1.125, 0.7, 2.5], "yaw": 0}, {"pos": [-3.234, 0.7, -0.6], "yaw": 90}]},
+    {"name": "Sackgasse", "room": "Schleuse", "pos": [0, 0, 4], "yaw": 0},
+    {"name": "Ecke", "room": "Ecke", "pos": [0, 0, 4], "yaw": 0},
+    {"name": "Lager", "room": "Lager", "pos": [0, 0, -4], "yaw": 0},
+    {"name": "Lagerkeller", "room": "Lager", "pos": [-0.9375, 0, 0], "yaw": 90, "buttonDepth": 0.0390625},
+    {"name": "Weiter", "room": "Lager", "pos": [0, 0, 4], "yaw": 0, "locked": true}
+  ],
+  "gates": [{"name": "Sackgasse", "room": "Sackgasse", "pos": [0, 0, -4.4375], "yaw": 0}],
+  "start": {"room": "Vorraum", "player": 8, "scp173": 7}
+}

@@ -34,7 +34,7 @@ func Read(text string) ([]Part, error) {
 		return nil, err
 	}
 	r := reader{textures: map[string]string{}, index: map[string]int{}}
-	if err := r.walk(root); err != nil {
+	if err := r.walk(root, identity); err != nil {
 		return nil, err
 	}
 	if len(r.parts) == 0 {
@@ -120,23 +120,58 @@ type reader struct {
 	parts    []Part
 }
 
-func (r *reader) walk(b *block) error {
+// frame places the meshes in it: three axes and an origin.
+type frame [4][3]float32
+
+var identity = frame{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}
+
+func newFrame(nums []float64) (f frame, err error) {
+	if len(nums) != 16 {
+		return f, errors.New("a frame matrix needs 16 values")
+	}
+	for i := range f {
+		for k := range 3 {
+			f[i][k] = float32(nums[i*4+k])
+		}
+	}
+	return f, nil
+}
+
+func (f frame) turn(v [3]float32) (out [3]float32) {
+	for k := range 3 {
+		out[k] = v[0]*f[0][k] + v[1]*f[1][k] + v[2]*f[2][k]
+	}
+	return out
+}
+
+func (f frame) place(v [3]float32) [3]float32 {
+	v = f.turn(v)
+	return [3]float32{v[0] + f[3][0], v[1] + f[3][1], v[2] + f[3][2]}
+}
+
+// in gives the frame inside another one.
+func (f frame) in(outer frame) frame {
+	return frame{outer.turn(f[0]), outer.turn(f[1]), outer.turn(f[2]), outer.place(f[3])}
+}
+
+func (r *reader) walk(b *block, at frame) error {
+	if c := b.child("FrameTransformMatrix"); c != nil {
+		own, err := newFrame(c.nums)
+		if err != nil {
+			return err
+		}
+		at = own.in(at)
+	}
 	for _, c := range b.children {
 		switch c.kind {
 		case "Material":
 			r.textures[c.name] = textureOf(c)
 		case "Frame":
-			if err := r.walk(c); err != nil {
+			if err := r.walk(c, at); err != nil {
 				return err
 			}
-		case "FrameTransformMatrix":
-			for i, v := range c.nums {
-				if want := map[bool]float64{true: 1}[i%5 == 0]; v != want {
-					return errors.New("moved frames are not supported")
-				}
-			}
 		case "Mesh":
-			if err := r.mesh(c); err != nil {
+			if err := r.mesh(c, at); err != nil {
 				return fmt.Errorf("mesh %s: %w", c.name, err)
 			}
 		}
@@ -151,7 +186,7 @@ func textureOf(material *block) string {
 	return ""
 }
 
-func (r *reader) mesh(b *block) error {
+func (r *reader) mesh(b *block, at frame) error {
 	n := numbers{list: b.nums}
 	pos := n.vectors(3)
 	faces := n.faces(len(pos))
@@ -191,7 +226,7 @@ func (r *reader) mesh(b *block) error {
 		part := &r.parts[i]
 		first := int32(len(part.Verts))
 		for k, v := range face {
-			part.Verts = append(part.Verts, Vertex{pos[v], normals[normalFaces[f][k]], [2]float32{uvs[v][0], uvs[v][1]}})
+			part.Verts = append(part.Verts, Vertex{at.place(pos[v]), at.turn(normals[normalFaces[f][k]]), [2]float32{uvs[v][0], uvs[v][1]}})
 		}
 		for k := int32(2); k < int32(len(face)); k++ {
 			part.Tris = append(part.Tris, [3]int32{first, first + k - 1, first + k})

@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Importiert den konvertierten Raum und die Tür samt Texturen und Tönen und legt für jede Fläche ein
+# Importiert die konvertierten Räume, Möbel und Türen samt Texturen und Tönen und legt für jede Fläche ein
 # beleuchtetes Material an. Geänderte Räume, Texturen und Töne werden erneuert,
 # vorhandene Materialien bleiben, damit eigene Änderungen erhalten bleiben.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/env.sh
-room=173_opt
+models=() # Räume, Möbel und Türen
+for file in Imports/*.glb; do models+=("$(basename "$file" .glb)"); done
 later=$(mktemp); trap 'rm -f "$later"' EXIT
 tools/build.sh # Kaiju speichert nur, wenn alles Vorhandene schon umgewandelt ist
 import() { # Quelle Ziel
@@ -18,9 +19,9 @@ import() { # Quelle Ziel
     --params "{\"source\":\"$1\",\"path\":\"$2\"}" >/dev/null
 }
 mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music
-import "Imports/$room.glb" "Content/Models/$room.glb"
-import "Imports/${room}_col.glb" "Content/Models/${room}_col.glb"
-import "Imports/${room}_col_metal.glb" "Content/Models/${room}_col_metal.glb"
+for model in "${models[@]}"; do
+  import "Imports/$model.glb" "Content/Models/$model.glb"
+done
 for sound in Imports/sounds/*.wav; do
   import "$sound" "Content/Sounds/$(basename "$sound")"
 done
@@ -32,10 +33,8 @@ import Imports/room_orm.png Content/Textures/room_orm.png
 for icon in handsymbol blinkicon sprinticon sneakicon; do
   import "Imports/$icon.png" "Content/Textures/$icon.png"
 done
-for part in leaf frame button; do
-  import "Imports/door_$part.glb" "Content/Models/door_$part.glb"
-done
-for model in "$room" door_leaf door_frame door_button; do
+for model in "${models[@]}"; do
+  case "$model" in *_col | *_col_metal) continue ;; esac
   python3 -I tools/extract_textures.py "Imports/$model.glb" Imports/textures
 done | sort -u | while read -r name texture blend tint; do
   out=Content/Materials/room_$name.material
@@ -49,6 +48,9 @@ done | sort -u | while read -r name texture blend tint; do
     --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint}"
   echo "$out"
 done
+[ -e Content/Materials/void.material ] || # Schwarz hinter Lücken in den Räumen
+  kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
+    --params '{"name":"void","path":"Content/Materials/void.material","texture":"","blend":"opaque","tint":[0,0,0]}'
 [ -e Content/Materials/sneak_edge.material ] ||
   kaiju run tools/sneak_material.lua --project . --allow-save </dev/null >/dev/null
 python3 -I tools/bind_materials.py

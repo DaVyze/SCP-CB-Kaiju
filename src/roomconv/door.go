@@ -23,10 +23,12 @@ func (m Model) Bounds() (lo, hi [3]float32) { return m.lo, m.hi }
 
 // Door holds the parts of the standard door. A door has one frame, two leaves
 // back to back and a button on each side.
-type Door struct{ Leaf, Frame, Button Model }
+// The gate is the big door of the containment chambers.
+type Door struct{ Leaf, Frame, Button, GateLeft, GateRight Model }
 
 // ConvertDoor reads the door from GFX/map and scales it like CreateDoor.
 func ConvertDoor(dir string) (d Door, err error) {
+	gate := func([3]float32) [3]float32 { return [3]float32{55 * Scale, 55 * Scale, 55 * Scale} }
 	for _, m := range []struct {
 		out   *Model
 		file  string
@@ -37,15 +39,24 @@ func ConvertDoor(dir string) (d Door, err error) {
 		}},
 		{&d.Frame, "DoorFrame.x", func([3]float32) [3]float32 { return [3]float32{Scale, Scale, Scale} }},
 		{&d.Button, "Button.x", func([3]float32) [3]float32 { return [3]float32{.03, .03, .03} }},
+		{&d.GateLeft, "ContDoorLeft.x", gate},
+		{&d.GateRight, "ContDoorRight.x", gate},
 	} {
-		if *m.out, err = convertModel(dir, m.file, m.scale); err != nil {
+		if *m.out, err = convertModel(dir, m.file, m.scale, dir); err != nil {
 			return d, fmt.Errorf("%s: %w", m.file, err)
 		}
 	}
 	return d, nil
 }
 
-func convertModel(dir, file string, scale func(size [3]float32) [3]float32) (Model, error) {
+// ConvertProp reads a model and scales it from room units, times size.
+func ConvertProp(dir, file string, size float32, texDirs ...string) (Model, error) {
+	return convertModel(dir, file, func([3]float32) [3]float32 {
+		return [3]float32{size * Scale, size * Scale, size * Scale}
+	}, texDirs...)
+}
+
+func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texDirs ...string) (Model, error) {
 	text, err := os.ReadFile(filepath.Join(dir, file))
 	if err != nil {
 		return Model{}, err
@@ -63,7 +74,7 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32) (Mod
 	lo, hi := bounds(all)
 	by := scale([3]float32{hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]})
 	var out glb
-	mats := materials{glb: &out, dirs: []string{dir}, byKey: map[string]int{}}
+	mats := materials{glb: &out, dirs: texDirs, byKey: map[string]int{}}
 	all = all[:0]
 	for i, p := range parts {
 		n := len(p.Verts)

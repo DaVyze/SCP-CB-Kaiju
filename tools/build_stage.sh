@@ -7,14 +7,12 @@ source tools/env.sh
 save=${SAVE:-true}
 args=()
 [ "$save" = true ] && args+=(--allow-save)
-params=$(python3 -I - "$save" "${LIGHT:-8}" "${SKY:-0.08}" <<'P'
+params=$(python3 -I - "$save" "${SKY:-0.08}" <<'P'
 import json, sys
-room = "173_opt"
-print(json.dumps({
-    "room": room, "save": sys.argv[1] == "true", "light": float(sys.argv[2]), "sky": float(sys.argv[3]),
-    "data": json.load(open(f"Imports/{room}.json")),
-    "doors": json.load(open(f"tools/{room}_doors.json")),
-}))
+plan = json.load(open("tools/rooms.json"))
+for room in plan["rooms"]:
+    room["data"] = json.load(open(f"Imports/{room['model']}.json"))
+print(json.dumps(plan | {"save": sys.argv[1] == "true", "sky": float(sys.argv[2])}))
 P
 )
 kaiju run tools/build_stage.lua --project . --stage Main --params "$params" "${args[@]}" "$@"

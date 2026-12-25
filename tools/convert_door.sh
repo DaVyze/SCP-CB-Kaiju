@@ -12,6 +12,7 @@ for n in 1 2 3; do
   convert "SFX/Door/DoorOpen$n.ogg" "sounds/DoorOpen$n.wav" "${wav[@]}"
   convert "SFX/Door/DoorClose$n.ogg" "sounds/DoorClose$n.wav" "${wav[@]}"
 done
+convert SFX/Room/LockroomSiren.ogg sounds/Siren.wav "${wav[@]}"
 convert SFX/Interact/Button.ogg sounds/Button.wav "${wav[@]}"
 convert SFX/Interact/Button2.ogg sounds/ButtonLocked.wav "${wav[@]}"
 convert GFX/handsymbol.png handsymbol.png -pix_fmt rgba

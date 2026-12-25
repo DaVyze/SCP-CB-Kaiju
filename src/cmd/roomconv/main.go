@@ -1,4 +1,4 @@
-// Command roomconv converts one original room to GLB and JSON.
+// Command roomconv converts one original room and its furniture to GLB and JSON.
 package main
 
 import (
@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"game/rmesh"
 	"game/roomconv"
@@ -50,6 +51,20 @@ func run(src, name, out, replace string) error {
 	for _, w := range r.Warnings {
 		fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
 	}
+	props := filepath.Join(dir, "Props")
+	files := map[string][]byte{}
+	for i := range r.Data.Models {
+		p := &r.Data.Models[i]
+		m, err := roomconv.ConvertProp(props, p.File, 1, append(textures, props)...)
+		if err != nil {
+			return fmt.Errorf("%s: %w", p.File, err)
+		}
+		for _, w := range m.Warnings {
+			fmt.Fprintf(os.Stderr, "%s: %s\n", p.File, w)
+		}
+		p.Low, p.High = m.Bounds()
+		files["prop_"+strings.TrimSuffix(strings.ToLower(p.File), ".x")+".glb"] = m.GLB
+	}
 	text, err := json.MarshalIndent(r.Data, "", "  ")
 	if err != nil {
 		return err
@@ -57,12 +72,12 @@ func run(src, name, out, replace string) error {
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
-	files := map[string][]byte{".glb": r.Visual, "_col.glb": r.Collision, ".json": append(text, '\n')}
+	files[name+".glb"], files[name+"_col.glb"], files[name+".json"] = r.Visual, r.Collision, append(text, '\n')
 	if r.MetalCollision != nil {
-		files["_col_metal.glb"] = r.MetalCollision
+		files[name+"_col_metal.glb"] = r.MetalCollision
 	}
-	for suffix, content := range files {
-		if err := os.WriteFile(filepath.Join(out, name+suffix), content, 0o644); err != nil {
+	for file, content := range files {
+		if err := os.WriteFile(filepath.Join(out, file), content, 0o644); err != nil {
 			return err
 		}
 	}

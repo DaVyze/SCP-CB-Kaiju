@@ -1,8 +1,17 @@
 {
   "id": "01a2a674-27c9-794d-96fd-4f06456ab41d",
   "files": {
+    "2_office_lamps_dif.jpg": {
+      "id": "01a2aae8-44b8-711e-bc09-2960afbf9dbf"
+    },
     "blinkicon.png": {
       "id": "01a2aacd-df49-70d9-97c8-191e2cd3ed08"
+    },
+    "boxfile_a.jpg": {
+      "id": "01a2aae8-4872-7c5b-af3b-f70781d4ba18"
+    },
+    "cabinet_a.jpg": {
+      "id": "01a2aae8-4c1d-7911-968e-465e9f741087"
     },
     "ceiling.jpg": {
       "id": "01a2a674-7445-71a2-84f2-06b6e4ad6d3b"
@@ -16,17 +25,35 @@
     "controlpanel.jpg": {
       "id": "01a2a674-7a06-7552-a73d-2f3467207516"
     },
+    "crtbev.jpg": {
+      "id": "01a2aae8-5035-7a13-af62-9ba7f2c2bd4a"
+    },
+    "crtrec.jpg": {
+      "id": "01a2aae8-53d8-7fb4-b18a-4cfe55cf71ff"
+    },
+    "crtroc.jpg": {
+      "id": "01a2aae8-5765-77f0-b925-1f83fd9f0107"
+    },
     "dirtymetal.jpg": {
       "id": "01a2a674-5618-7eea-9a9d-554c2bbb77eb"
     },
     "door01.jpg": {
       "id": "01a2a674-5e51-7ee8-b254-f1c5764738d4"
     },
+    "elecbox.jpg": {
+      "id": "01a2aae8-5af6-72af-ae78-37e05c8256d4"
+    },
+    "flat_monitor.jpg": {
+      "id": "01a2aae8-5f00-759a-aa3c-9c2d0c12887a"
+    },
     "glass.png": {
       "id": "01a2a674-6400-7dab-943b-a7aa2820ba0f"
     },
     "handsymbol.png": {
       "id": "01a2aa49-d7df-782d-953b-d9906165edec"
+    },
+    "keyboard.jpg": {
+      "id": "01a2aae8-6291-77b2-84f4-7fa6a68c3104"
     },
     "keypad.jpg": {
       "id": "01a2aa49-dcb4-7ee9-b5c0-8137e8786bba"
@@ -40,14 +67,26 @@
     "metal3.jpg": {
       "id": "01a2a674-6675-74a5-a5f5-62ade5e0bb50"
     },
+    "metalpanels.jpg": {
+      "id": "01a2aae8-663d-7862-97ea-c3ac147627e4"
+    },
     "metalpanels2.jpg": {
       "id": "01a2a674-775c-74b0-b9f9-bb2c08c24940"
     },
     "misc.jpg": {
       "id": "01a2a674-614a-7d7a-9c24-7d6f7e8fc017"
     },
+    "miscsigns.jpg": {
+      "id": "01a2aae8-6a03-7f4c-8a15-eaa4eb19546d"
+    },
+    "officeseat_a.jpg": {
+      "id": "01a2aae8-6dfd-7c5b-a4f4-0979a49d7ef7"
+    },
     "papertexture.jpg": {
       "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"
+    },
+    "pipes.jpg": {
+      "id": "01a2aae8-71d0-7835-be88-811735b3b094"
     },
     "red.jpg": {
       "id": "01a2a674-7cfd-71ba-941c-f1502006a841"

@@ -21,7 +21,7 @@ const lockedText = "Die Tür scheint abgeschlossen zu sein."
 
 // Interaction lets the player press the nearest button with the "use" action
 // or the left mouse button, and marks it with a hand. Its children are sound
-// objects: Button, Locked, Open1 to Open3 and Close1 to Close3.
+// objects: Button, Locked, Siren, Open1 to Open3 and Close1 to Close3.
 //
 //kaiju:component game.Interaction
 type Interaction struct {
@@ -101,6 +101,15 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 	if s.showTime -= float32(dt); s.showTime <= 0 {
 		s.Message = ""
 	}
+	for _, d := range Doors(host) {
+		if d.warned {
+			i.play(host, "Siren", d)
+		}
+		if d.fell {
+			i.playMove(host, d)
+		}
+		d.warned, d.fell = false, false
+	}
 	pressed := host.Input.Pressed("use")
 	if w := host.Window; w != nil {
 		// The click that gives the mouse to the game must not press anything.
@@ -140,8 +149,12 @@ func (i *Interaction) press(host *engine.Host, d *DoorState) {
 		i.state.Message, i.state.showTime = locale.T(lockedText), i.MessageSeconds
 		return
 	}
-	d.Open = !d.Open
+	d.Toggle(host)
 	i.state.Target = nil
+	i.playMove(host, d)
+}
+
+func (i *Interaction) playMove(host *engine.Host, d *DoorState) {
 	kind := "Close"
 	if d.Open {
 		kind = "Open"
