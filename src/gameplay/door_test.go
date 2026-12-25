@@ -110,7 +110,7 @@ func TestDoorwayPush(t *testing.T) {
 	} {
 		z := c.z
 		for range 100 {
-			z += doorwayPush(c.x, c.y, z, 1)
+			z += doorwayPush(c.x, c.y, z, doorHalfWidth, doorHalfDepth, 1)
 		}
 		if z < c.want-.005 || z > c.want+.005 {
 			t.Errorf("%s: ends at %v, want %v", name, z, c.want)

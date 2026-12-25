@@ -6,7 +6,7 @@
 
 A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Status: the anteroom of SCP-173 and the regular corridors of the first zone, 25
+Status: the anteroom of SCP-173 and the first zone including special rooms like SCP-914, 43
 rooms in a fixed layout.
 
 NOTE: This port is an unofficial fan project. It is not made or endorsed by the
@@ -92,7 +92,13 @@ tools/build_stage.sh       # overwrites the stage Main
 ----
 
 Parts that the original adds to a room in its code are listed there as `extras`.
-The fan has the component `game.Fan` (speed, axis, pauses).
+`cameras`, `monitors` and `lamps` add more, and `elevators` lists the elevators. These
+components can be adjusted in the editor:
+
+* `game.Fan`: fan (speed, axis, pauses)
+* `game.Elevator`: elevator between two doors (duration, cabin size)
+* `game.SecurityCamera`: turning camera (angle, speed)
+* `game.LoopCorridor`: the endless corridor of SCP-970 (length of one round)
 
 `go.work` belongs to the individual machine and is not part of the repository. If
 it is missing, open the project once with `kaiju -openproject .`.
@@ -122,8 +128,8 @@ the doors are closed.
 
 == Ray tracing and materials
 
-Kaiju only applies ray tracing to its stock materials. That is why 40 of the 44
-room materials (all except glass, light bulbs and lamp cables) have no graph in
+Kaiju only applies ray tracing to its stock materials. That is why 67 of the 83
+room materials (all except glass, screens, light bulbs and lamp cables) have no graph in
 Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
 textures are set in the material file, roughness and metalness in
 `Imports/room_orm.png` (green and blue).

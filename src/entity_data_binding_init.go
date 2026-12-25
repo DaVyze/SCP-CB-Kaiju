@@ -67,6 +67,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Elevator](kaijuEngine.ComponentHooks[binding0.Elevator]{
+		ID:    "game.Elevator",
+		Start: (*binding0.Elevator).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Elevator], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.FPSCounter](kaijuEngine.ComponentHooks[binding0.FPSCounter]{
 		ID:    "game.FPSCounter",
 		Start: (*binding0.FPSCounter).Start,
@@ -122,6 +133,17 @@ func init() {
 		ID:    "game.LightZone",
 		Start: (*binding0.LightZone).Start,
 	})
+	kaijuEngine.RegisterComponent[binding0.LoopCorridor](kaijuEngine.ComponentHooks[binding0.LoopCorridor]{
+		ID:    "game.LoopCorridor",
+		Start: (*binding0.LoopCorridor).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.LoopCorridor], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Menu](kaijuEngine.ComponentHooks[binding0.Menu]{
 		ID:    "game.Menu",
 		Start: (*binding0.Menu).Start,
@@ -141,6 +163,17 @@ func init() {
 		ID:    "game.Player",
 		Start: (*binding0.Player).Start,
 		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Player], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.SecurityCamera](kaijuEngine.ComponentHooks[binding0.SecurityCamera]{
+		ID:    "game.SecurityCamera",
+		Start: (*binding0.SecurityCamera).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.SecurityCamera], dt kaijuMatrix.Float) {
 			for _, b := range batches {
 				for _, i := range b.Active {
 					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)

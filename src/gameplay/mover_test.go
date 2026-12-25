@@ -111,7 +111,9 @@ type floorPlan struct {
 	Rooms []struct {
 		Name, Model string
 		Pos         [3]float32
-		Yaw         float32
+		Yaw, Drop   float32
+		Keep        []int
+		Lamps       [][3]float32
 		Zones       []struct {
 			Name     string
 			Min, Max [3]float32
@@ -119,11 +121,20 @@ type floorPlan struct {
 		Backdrops []struct{ Pos, Size [3]float32 }
 	}
 	Doors, Gates []struct {
+		Kind         string
 		Room         string
 		Pos          [3]float32
 		Yaw          float32
 		Locked, Open bool
 	}
+}
+
+// leafHalf is half the width of a closed door.
+func leafHalf(kind string) float32 {
+	if kind == "gate" {
+		return .956
+	}
+	return 102. / 256
 }
 
 func readPlan(t *testing.T) (plan floorPlan) {
@@ -176,7 +187,7 @@ func closeDoors(world box3d.WorldId, plan floorPlan, room int) {
 		if d.Open || inside && !d.Locked || here.Name == "Lager" && d.Pos[0] == -.9375 {
 			continue
 		}
-		addBox(world, local(d.Room, d.Pos), yaw[d.Room]+d.Yaw-here.Yaw, [3]float32{102. / 256, doorHeight / 2, doorHalfDepth})
+		addBox(world, local(d.Room, d.Pos), yaw[d.Room]+d.Yaw-here.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
 	}
 	for _, g := range plan.Gates {
 		addBox(world, local(g.Room, g.Pos), yaw[g.Room]+g.Yaw-here.Yaw, [3]float32{2, 1.5, .15})
@@ -243,6 +254,10 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	world := meshWorld(t, verts, tris)
 	closeDoors(world, plan, index)
 	t.Parallel() // the worlds are built one after the other, then used at once
+	bottom := verts[0].Y
+	for _, v := range verts {
+		bottom = min(bottom, v.Y)
+	}
 	points := room.Entities.Waypoints
 	if len(points) == 0 {
 		points = [][3]float32{{0, 66, 0}} // like CreateWaypoint for these rooms
@@ -258,7 +273,7 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 		for a := range 64 {
 			sin, cos := math.Sincos(float64(a) * math.Pi / 32)
 			p, _ := walk(world, floor, vec(float32(cos)*.045, -.05, float32(sin)*.045), 400)
-			if p.Y < -2 || p != p || math.Hypot(float64(p.X), float64(p.Z)) > 30 {
+			if p.Y < bottom-.1 || p != p || math.Hypot(float64(p.X), float64(p.Z)) > 30 {
 				t.Errorf("waypoint %d, direction %d: fell from %v to %v", i, a, floor, p)
 			}
 		}

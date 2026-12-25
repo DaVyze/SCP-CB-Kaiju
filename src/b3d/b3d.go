@@ -112,11 +112,14 @@ func (r *reader) mesh(c *cursor, at place) error {
 		switch name {
 		case "VRTS":
 			flags, sets, size := c.int(), c.int(), c.int()
-			if c.err == nil && (flags&1 == 0 || sets < 1 || size < 2 || sets*size > 64) {
-				return errors.New("vertices without normals or texture coordinates")
+			if c.err == nil && (sets < 1 || size < 2 || sets*size > 64) {
+				return errors.New("vertices without texture coordinates")
 			}
 			for len(c.data) > 0 && c.err == nil {
-				v := xmesh.Vertex{Pos: at.apply([3]float32(c.floats(3))), Normal: [3]float32(c.floats(3))}
+				v := xmesh.Vertex{Pos: at.apply([3]float32(c.floats(3)))}
+				if flags&1 != 0 {
+					v.Normal = [3]float32(c.floats(3))
+				}
 				if flags&2 != 0 {
 					c.skip(4 * 4) // colour
 				}
@@ -147,6 +150,7 @@ func (r *reader) add(texture string, verts []xmesh.Vertex, c *cursor) error {
 		r.index[key], r.parts = i, append(r.parts, xmesh.Part{Texture: texture})
 	}
 	part, used := &r.parts[i], map[int]int32{}
+	first := len(part.Tris)
 	for len(c.data) > 0 && c.err == nil {
 		var tri [3]int32
 		for k := range tri {
@@ -165,7 +169,27 @@ func (r *reader) add(texture string, verts []xmesh.Vertex, c *cursor) error {
 		}
 		part.Tris = append(part.Tris, tri)
 	}
+	if first < len(part.Tris) && part.Verts[part.Tris[first][0]].Normal == ([3]float32{}) {
+		addNormals(part.Verts, part.Tris[first:])
+	}
 	return c.err
+}
+
+// addNormals gives each vertex the mean direction of its triangles. Blitz3D
+// models wind clockwise.
+func addNormals(verts []xmesh.Vertex, tris [][3]int32) {
+	for _, tri := range tris {
+		a, b, c := verts[tri[0]].Pos, verts[tri[1]].Pos, verts[tri[2]].Pos
+		var u, v [3]float32
+		for k := range 3 {
+			u[k], v[k] = b[k]-a[k], c[k]-a[k]
+		}
+		for _, i := range tri {
+			for k := range 3 {
+				verts[i].Normal[k] += u[(k+1)%3]*v[(k+2)%3] - u[(k+2)%3]*v[(k+1)%3]
+			}
+		}
+	}
 }
 
 // cursor takes values from the front of its data. After the first error it

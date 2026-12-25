@@ -12,6 +12,13 @@ for n in 1 2 3; do
   convert "SFX/Door/DoorOpen$n.ogg" "sounds/DoorOpen$n.wav" "${wav[@]}"
   convert "SFX/Door/DoorClose$n.ogg" "sounds/DoorClose$n.wav" "${wav[@]}"
 done
+for kind in Open Close; do
+  for n in 1 2; do convert "SFX/Door/BigDoor$kind$n.ogg" "sounds/BigDoor$kind$n.wav" "${wav[@]}"; done
+  for n in 1 2 3; do convert "SFX/Door/Elevator$kind$n.ogg" "sounds/ElevatorDoor$kind$n.wav" "${wav[@]}"; done
+done
+convert SFX/General/Elevator/Moving.ogg sounds/ElevatorMove.wav "${wav[@]}"
+convert SFX/General/Elevator/Beep.ogg sounds/ElevatorBeep.wav "${wav[@]}"
+convert SFX/Interact/LeverFlip.ogg sounds/Lever.wav "${wav[@]}"
 convert SFX/Room/LockroomSiren.ogg sounds/Siren.wav "${wav[@]}"
 convert SFX/Interact/Button.ogg sounds/Button.wav "${wav[@]}"
 convert SFX/Interact/Button2.ogg sounds/ButtonLocked.wav "${wav[@]}"

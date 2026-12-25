@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
+	"strings"
 )
 
 type obj = map[string]any
@@ -56,12 +57,17 @@ func (g *glb) indices(t [][3]int32) int {
 }
 
 func (g *glb) image(name, mime string, data []byte) int {
-	g.images = append(g.images, obj{"name": name, "mimeType": mime, "bufferView": g.view(data, 0)})
+	g.images = append(g.images, obj{"name": plainName(name), "mimeType": mime, "bufferView": g.view(data, 0)})
 	g.textures = append(g.textures, obj{"source": len(g.images) - 1, "sampler": 0})
 	return len(g.textures) - 1
 }
 
+// plainName avoids spaces and hyphens. The names become files that shell scripts
+// handle, and Kaiju turns both into underscores for its surfaces.
+func plainName(name string) string { return strings.NewReplacer(" ", "_", "-", "_").Replace(name) }
+
 func (g *glb) node(name string, primitive obj) {
+	name = plainName(name)
 	g.meshes = append(g.meshes, obj{"name": name, "primitives": []obj{primitive}})
 	g.nodes = append(g.nodes, obj{"name": name, "mesh": len(g.meshes) - 1})
 }

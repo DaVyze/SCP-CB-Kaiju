@@ -28,7 +28,7 @@ func main() {
 	}
 	var err error
 	if *models != "" {
-		err = runModels(filepath.Join(*src, "GFX", "map"), strings.Split(*models, ","), *out)
+		err = runModels(filepath.Join(*src, "GFX", "map"), strings.Split(*models, ","), *out, *replace)
 	}
 	if err == nil && *room != "" {
 		err = run(*src, *room, *out, *replace)
@@ -39,12 +39,16 @@ func main() {
 	}
 }
 
-func runModels(dir string, files []string, out string) error {
+func runModels(dir string, files []string, out, replace string) error {
+	textures := []string{dir, filepath.Join(dir, "Props")}
+	if replace != "" {
+		textures = append([]string{replace}, textures...)
+	}
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
 	for _, file := range files {
-		m, err := roomconv.ConvertProp(dir, file, 1, dir, filepath.Join(dir, "Props"))
+		m, err := roomconv.ConvertProp(dir, file, 1, textures...)
 		if err != nil {
 			return fmt.Errorf("%s: %w", file, err)
 		}

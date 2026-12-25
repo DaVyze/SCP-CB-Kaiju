@@ -32,6 +32,9 @@ Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 | `Door_Gasschleuse_Innen_…` | offen, schließen sich beim Betreten | stehen offen |
 | Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
 
+Im Labortrakt gehen alle Türen ohne Zugangskarte auf, auch die, die im Original
+eine brauchen. Hebel bedient man wie Knöpfe mit einem Druck.
+
 Musik: `Menu`, `Intro` und `Credits` kommen aus dem Original. Dort beginnt das
 Intro erst mit dem Ereignis der Wachen, hier sofort. Bereichs- und
 Verfolgungsmusik folgt mit den Bereichen und Gegnern.
@@ -39,11 +42,27 @@ Verfolgungsmusik folgt mit den Bereichen und Gegnern.
 Zugangskarten und Codeschlösser fehlen noch.
 
 Räume südlich des Lagers: Das Tesla-Tor ist aus, in der Gasschleuse kommt kein
-Gas und eine Tür ist nie zufällig kaputt. An `Schleuse_West` zeigen die Monitore
-kein Kamerabild. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
+Gas und eine Tür ist nie zufällig kaputt. Die Monitore zeigen feste
+Bilder statt einer Kamera. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
 dafür ohne Schimmer durch die Wand.
 
 Räume hinter der Südtür: Im Original würfelt ein Kartengenerator sie zusammen,
 hier ist die Anordnung fest. In der Schleuse fehlen die zwei Kameras mit
 Monitoren und der Dampf, im Lager die Kamera und die Gegenstände (Gasmaske,
 Batterien, Zugangskarte, Dokumente).
+
+Labortrakt (südlich der `Infostelle`): Die SCPs selbst und alle Gegenstände fehlen.
+
+| Raum | Im Original | Hier |
+|---|---|---|
+| `SCP914` | veredelt Gegenstände | steht still, Tor und Raum sind begehbar |
+| `SCP970` | endloser Flur, der mit jeder Runde schlimmer wird | endloser Flur, bleibt immer gleich |
+| `SCP012` | ein Hebel lässt den Kasten herunter, die Partitur zwingt den Spieler | Kasten ist unten, keine Wirkung |
+| `SCP205` | Schatten auf der Leinwand | nur Scheinwerfer |
+| `SCP372`, `SCP1123`, `SCP1162` | Ereignisse | leer, das Obergeschoss von SCP-1123 ist nicht erreichbar |
+| `Lager939` | Keller mit drei SCP-939 | Aufzüge und Keller gehen, keine Gegner |
+| `Quarantaene_Eingang` | erst nach einem Ereignis offen | normale Tür |
+| `Leitstand` | ein Monitor zeigt eine Kamera | feste Bilder |
+
+Das Schild von SCP-1123 fehlt im Original als Datei, `tools/censor_label.sh`
+erzeugt ein eigenes. Die Überwachungskameras schwenken, zeichnen aber nichts auf.

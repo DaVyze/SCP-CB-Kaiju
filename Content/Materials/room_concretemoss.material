@@ -1,0 +1,31 @@
+{
+  "Name": "room_concretemoss",
+  "Shader": "pbr_opaque.shader",
+  "RenderPass": "opaque.renderpass",
+  "ShaderPipeline": "pbr_opaque.shaderpipeline",
+  "Textures": [
+    {
+      "Label": "Diffuse",
+      "Texture": "01a2ab47-3f81-7ec2-b4e3-f7613c0b7adc",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Normal",
+      "Texture": "pbr_default_normal.png",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Metallic Roughness",
+      "Texture": "01a2a91d-eefc-780a-a268-b91375da10a3",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Emissive",
+      "Texture": "blank_square.png",
+      "Filter": "Linear"
+    }
+  ],
+  "IsLit": true,
+  "CastsShadows": true,
+  "ReceivesShadows": true
+}

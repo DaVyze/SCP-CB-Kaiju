@@ -21,7 +21,8 @@ const lockedText = "Die Tür scheint abgeschlossen zu sein."
 
 // Interaction lets the player press the nearest button with the "use" action
 // or the left mouse button, and marks it with a hand. Its children are sound
-// objects: Button, Locked, Siren, Open1 to Open3 and Close1 to Close3.
+// objects: Button, Lever, Locked, Siren, Open1 to Open3 and Close1 to Close3,
+// and the last two again with the Sounds name of other doors, like BigOpen1.
 //
 //kaiju:component game.Interaction
 type Interaction struct {
@@ -105,10 +106,10 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 		if d.warned {
 			i.play(host, "Siren", d)
 		}
-		if d.fell {
+		if d.fell || d.rose {
 			i.playMove(host, d)
 		}
-		d.warned, d.fell = false, false
+		d.warned, d.fell, d.rose = false, false, false
 	}
 	pressed := host.Input.Pressed("use")
 	if w := host.Window; w != nil {
@@ -143,7 +144,17 @@ func (s *InteractionState) find(host *engine.Host, eye box3d.Vec3, reach float32
 }
 
 func (i *Interaction) press(host *engine.Host, d *DoorState) {
-	i.play(host, "Button", d)
+	if len(d.handles) > 0 && !d.Locked {
+		i.play(host, "Lever", d)
+	} else {
+		i.play(host, "Button", d)
+	}
+	if d.call != nil {
+		if text := d.call(); text != "" {
+			i.state.Message, i.state.showTime = locale.T(text), i.MessageSeconds
+		}
+		return
+	}
 	if d.Locked {
 		i.play(host, "Locked", d)
 		i.state.Message, i.state.showTime = locale.T(lockedText), i.MessageSeconds
@@ -159,7 +170,13 @@ func (i *Interaction) playMove(host *engine.Host, d *DoorState) {
 	if d.Open {
 		kind = "Open"
 	}
-	i.play(host, kind+strconv.Itoa(rand.IntN(3)+1), d)
+	count := 0 // some doors have fewer sounds
+	for i.clips[d.sounds+kind+strconv.Itoa(count+1)] != nil {
+		count++
+	}
+	if count > 0 {
+		i.play(host, d.sounds+kind+strconv.Itoa(rand.IntN(count)+1), d)
+	}
 }
 
 func (i *Interaction) play(host *engine.Host, name string, d *DoorState) {

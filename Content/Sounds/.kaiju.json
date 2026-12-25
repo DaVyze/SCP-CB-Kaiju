@@ -4,6 +4,18 @@
     "Alarm.wav": {
       "id": "01a2aae8-3475-7cc4-9050-c6a94add9dad"
     },
+    "BigDoorClose1.wav": {
+      "id": "01a2ab46-c202-7419-a805-e3c90fb3dcea"
+    },
+    "BigDoorClose2.wav": {
+      "id": "01a2ab46-c4e6-7499-b3c2-161c76bb6570"
+    },
+    "BigDoorOpen1.wav": {
+      "id": "01a2ab46-c7d8-7815-aaf0-1337e171b200"
+    },
+    "BigDoorOpen2.wav": {
+      "id": "01a2ab46-cad8-705a-a779-d8c39733a9cc"
+    },
     "Breath0.wav": {
       "id": "01a2aacd-ddce-7915-8cf2-73c3857860f9"
     },
@@ -40,6 +52,30 @@
     "DoorOpen3.wav": {
       "id": "01a2aa49-d75d-7ebc-b3b7-c89f55612b0e"
     },
+    "ElevatorBeep.wav": {
+      "id": "01a2ab46-cdf3-77eb-b49c-f7f1e234f21f"
+    },
+    "ElevatorDoorClose1.wav": {
+      "id": "01a2ab46-d10d-7d0a-a2f0-8f9da94f4ef9"
+    },
+    "ElevatorDoorClose2.wav": {
+      "id": "01a2ab46-d41a-75e3-9a78-5d21ebf4ee92"
+    },
+    "ElevatorDoorClose3.wav": {
+      "id": "01a2ab46-d71f-799c-9d0c-d864966c7aea"
+    },
+    "ElevatorDoorOpen1.wav": {
+      "id": "01a2ab46-da05-7c31-bfe3-ade075533578"
+    },
+    "ElevatorDoorOpen2.wav": {
+      "id": "01a2ab46-dcfb-79a5-86b1-91c2fed542ae"
+    },
+    "ElevatorDoorOpen3.wav": {
+      "id": "01a2ab46-dff3-7dbe-b874-ec068e9f45ae"
+    },
+    "ElevatorMove.wav": {
+      "id": "01a2ab46-e2e3-79c1-a92d-8ba0f7229d6c"
+    },
     "FanLoop.wav": {
       "id": "01a2ab33-bf6f-7967-adf5-c3fcb25e167d"
     },
@@ -48,6 +84,9 @@
     },
     "FanOn.wav": {
       "id": "01a2ab33-c256-77f9-9430-617d1601a44d"
+    },
+    "Lever.wav": {
+      "id": "01a2ab46-e5cc-71ab-b823-cbab06415847"
     },
     "Run1.wav": {
       "id": "01a2a676-f60d-7d31-9881-d4ec2dfc8b5e"

@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -77,7 +78,7 @@ func TestReadOriginals(t *testing.T) {
 	if src == "" {
 		t.Skip("SCPCB_DIR not set")
 	}
-	for _, name := range []string{"fan", "room2gw_pipes", "room2tesla_caution", "elevatordoor"} {
+	for _, name := range []string{"fan", "room2gw_pipes", "room2tesla_caution", "elevatordoor", "CamHead"} {
 		data, err := os.ReadFile(filepath.Join(src, "GFX", "map", name+".b3d"))
 		if err != nil {
 			t.Fatal(err)
@@ -88,9 +89,47 @@ func TestReadOriginals(t *testing.T) {
 		}
 		for _, p := range parts {
 			t.Log(name, p.Texture, len(p.Verts), len(p.Tris))
-			if p.Texture == "" {
+			for _, v := range p.Verts {
+				if v.Normal == ([3]float32{}) {
+					t.Errorf("%s: vertex without normal", name)
+					break
+				}
+			}
+			if p.Texture == "" && name != "CamHead" {
 				t.Errorf("%s: part without texture", name)
 			}
+		}
+	}
+}
+
+// The computed normals must agree with those the original models bring along.
+func TestNormalsPointOutwards(t *testing.T) {
+	src := os.Getenv("SCPCB_DIR")
+	if src == "" {
+		t.Skip("SCPCB_DIR not set")
+	}
+	data, err := os.ReadFile(filepath.Join(src, "GFX", "map", "fan.b3d"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	parts, err := Read(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range parts {
+		same, verts := 0, slices.Clone(p.Verts)
+		for i := range verts {
+			verts[i].Normal = [3]float32{}
+		}
+		addNormals(verts, p.Tris)
+		for i, v := range verts {
+			n := p.Verts[i].Normal
+			if v.Normal[0]*n[0]+v.Normal[1]*n[1]+v.Normal[2]*n[2] > 0 {
+				same++
+			}
+		}
+		if same*10 < len(verts)*9 {
+			t.Errorf("%s: only %d of %d normals agree", p.Texture, same, len(verts))
 		}
 	}
 }

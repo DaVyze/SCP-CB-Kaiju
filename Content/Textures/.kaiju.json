@@ -1,8 +1,17 @@
 {
   "id": "01a2a674-27c9-794d-96fd-4f06456ab41d",
   "files": {
+    "201_camera_diffuse1.png": {
+      "id": "01a2ab47-072f-7416-9958-5462013f1fd3"
+    },
     "2_office_lamps_dif.jpg": {
       "id": "01a2aae8-44b8-711e-bc09-2960afbf9dbf"
+    },
+    "914labels.jpg": {
+      "id": "01a2ab47-0f27-759a-8bd1-0f43e0f4038c"
+    },
+    "914panel.jpg": {
+      "id": "01a2ab47-172f-7125-ad31-99ea3311e052"
     },
     "blinkicon.png": {
       "id": "01a2aacd-df49-70d9-97c8-191e2cd3ed08"
@@ -16,14 +25,32 @@
     "cable_black.jpg": {
       "id": "01a2ab33-d818-773e-adb5-32fee94bfeb3"
     },
+    "cameratexture.jpg": {
+      "id": "01a2ab47-1f64-738d-a787-1e7c80e15260"
+    },
     "caution_tesla.jpg": {
       "id": "01a2ab33-dd2c-715c-bda1-b332f64085f9"
     },
     "ceiling.jpg": {
       "id": "01a2a674-7445-71a2-84f2-06b6e4ad6d3b"
     },
+    "chatscreen.jpg": {
+      "id": "01a2ab47-2f7f-7f8f-9c2e-9b9fdf1aa485"
+    },
+    "chatscreen2.jpg": {
+      "id": "01a2ab47-2772-7ee9-ae27-463639f43b64"
+    },
+    "cloth.jpg": {
+      "id": "01a2ab47-3770-7c0d-911c-67946b56ed71"
+    },
     "concretefloor.jpg": {
       "id": "01a2a674-6927-7e69-a519-bcd32a2ed24f"
+    },
+    "concretemoss.jpg": {
+      "id": "01a2ab47-3f81-7ec2-b4e3-f7613c0b7adc"
+    },
+    "concretewall.jpg": {
+      "id": "01a2ab47-4855-7c9a-9c11-0131f89640be"
     },
     "containment_doors.jpg": {
       "id": "01a2a674-27c9-7889-a0da-e05be4a4f7fd"
@@ -58,8 +85,14 @@
     "flat_monitor.jpg": {
       "id": "01a2aae8-5f00-759a-aa3c-9c2d0c12887a"
     },
+    "gears.jpg": {
+      "id": "01a2ab47-5151-7b4a-89d0-28218ef01a28"
+    },
     "glass.png": {
       "id": "01a2a674-6400-7dab-943b-a7aa2820ba0f"
+    },
+    "grass2.jpg": {
+      "id": "01a2ab47-5993-7431-b30d-adb7da8dfc4c"
     },
     "handsymbol.png": {
       "id": "01a2aa49-d7df-782d-953b-d9906165edec"
@@ -70,8 +103,29 @@
     "keypad.jpg": {
       "id": "01a2aa49-dcb4-7ee9-b5c0-8137e8786bba"
     },
+    "label012.jpg": {
+      "id": "01a2ab47-6220-73f0-827e-b191148d49d2"
+    },
+    "label1123.png": {
+      "id": "01a2ab49-10a9-79e8-a5a5-1221f68b1f6e"
+    },
     "label173.jpg": {
       "id": "01a2a674-6bd3-725d-b458-0ece7576dd6b"
+    },
+    "label205.jpg": {
+      "id": "01a2ab47-6f5b-7aa3-8f09-f27f71762198"
+    },
+    "label372.jpg": {
+      "id": "01a2ab47-7762-7458-a53e-57ac1bb5b173"
+    },
+    "label914.jpg": {
+      "id": "01a2ab47-7f7f-78bc-91fb-7b72d960cd49"
+    },
+    "lamp3.jpg": {
+      "id": "01a2ab47-87c6-7b35-a78a-5713c5a33b98"
+    },
+    "mat_glass.png": {
+      "id": "01a2ab47-8ff4-736f-8f89-5b0f905978d0"
     },
     "mechanical_lever.jpg": {
       "id": "01a2ab33-edc4-7ffb-8e77-e1f183ed9b27"
@@ -81,6 +135,9 @@
     },
     "metal3.jpg": {
       "id": "01a2a674-6675-74a5-a5f5-62ade5e0bb50"
+    },
+    "metal_darker.jpg": {
+      "id": "01a2ab47-97fc-73d3-a74f-d63029286f1a"
     },
     "metalpanels.jpg": {
       "id": "01a2aae8-663d-7862-97ea-c3ac147627e4"
@@ -96,6 +153,18 @@
     },
     "miscsigns2.jpg": {
       "id": "01a2ab33-f2bb-71ed-b55b-b23def0d1028"
+    },
+    "miscsigns3.jpg": {
+      "id": "01a2ab47-a0b9-739d-8f49-e3041ab4d804"
+    },
+    "miscsigns4.jpg": {
+      "id": "01a2ab47-a8f5-7b68-9daf-2d28dba7828e"
+    },
+    "monitortexture.jpg": {
+      "id": "01a2ab47-b115-76c4-bb06-80fe7a4decdf"
+    },
+    "navtexture.jpg": {
+      "id": "01a2ab47-b95f-7e5a-b554-a150b8068e40"
     },
     "officeseat_a.jpg": {
       "id": "01a2aae8-6dfd-7c5b-a4f4-0979a49d7ef7"
@@ -118,11 +187,56 @@
     "room_orm.png": {
       "id": "01a2a91d-eefc-780a-a268-b91375da10a3"
     },
+    "scp1162.jpg": {
+      "id": "01a2ab47-c986-7a93-88a2-67c5ace43209"
+    },
+    "scp1162wall.jpg": {
+      "id": "01a2ab47-d1e8-714f-9368-a4550994025e"
+    },
+    "scp_012_diffuse.png": {
+      "id": "01a2ab48-4ef9-7068-a2c3-7a0fc4e5b3b7"
+    },
     "scplogo.jpg": {
       "id": "01a2a674-5bc3-7571-b7c2-83ea840176cb"
     },
+    "screen_0.jpg": {
+      "id": "01a2ab4f-c1f2-7e54-b5f5-95a1fd7e7a97"
+    },
+    "screen_1.jpg": {
+      "id": "01a2ab4f-c9f5-7d87-9d13-e1f2de27ad96"
+    },
+    "screen_2.jpg": {
+      "id": "01a2ab4f-d1fb-74af-aa83-59f2da2161f1"
+    },
+    "screen_3.jpg": {
+      "id": "01a2ab4f-da23-75c9-a568-39afe1dc8a42"
+    },
+    "screen_4.jpg": {
+      "id": "01a2ab4f-e27b-74d8-b7fc-a8bc1abeee6a"
+    },
+    "screen_5.jpg": {
+      "id": "01a2ab4f-eaab-75ae-8d2b-246095b27a10"
+    },
+    "screen_6.jpg": {
+      "id": "01a2ab4f-f2c2-72e6-97d9-2c07b8e583b0"
+    },
+    "screen_7.jpg": {
+      "id": "01a2ab4f-fadb-77f1-8f5d-6e93feb3e9b8"
+    },
+    "screen_gate.jpg": {
+      "id": "01a2ab50-0313-7413-9914-9b6898b65688"
+    },
+    "screen_offline.jpg": {
+      "id": "01a2ab50-0b55-751c-b10b-0e833610c66c"
+    },
+    "slh_miscsigns.jpg": {
+      "id": "01a2ab47-da16-7f63-b67b-7f1c7424a084"
+    },
     "sneakicon.png": {
       "id": "01a2aacd-dfd8-7b2a-92b4-63ecdf02fc7a"
+    },
+    "soft_grey.jpg": {
+      "id": "01a2ab47-e236-7ec3-a1be-9eebe10d57c4"
     },
     "sprinticon.png": {
       "id": "01a2aacd-df91-73b3-9452-d64f56edbf4b"
@@ -138,6 +252,9 @@
     },
     "whitewall.jpg": {
       "id": "01a2a674-7197-79ef-a8ff-7e20b72fcf34"
+    },
+    "wood.jpg": {
+      "id": "01a2ab47-ea5e-7352-8abe-cf10fb33bb71"
     }
   }
 }

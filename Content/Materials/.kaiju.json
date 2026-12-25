@@ -1,8 +1,17 @@
 {
   "id": "01a2a674-502a-78f0-849c-a656a5bf33fc",
   "files": {
+    "room_201_camera_diffuse1.material": {
+      "id": "01a2ab47-0a12-734d-bd53-35e2d332b425"
+    },
     "room_2_office_lamps_dif.material": {
       "id": "01a2aae8-4588-7715-a00c-1d835b3f7336"
+    },
+    "room_914labels.material": {
+      "id": "01a2ab47-1229-760e-8689-e072e97af5e2"
+    },
+    "room_914panel.material": {
+      "id": "01a2ab47-1a51-7b11-804d-7bc742a66365"
     },
     "room_boxfile_a.material": {
       "id": "01a2aae8-4943-7990-9551-8bb69082244b"
@@ -13,14 +22,32 @@
     "room_cable_black.material": {
       "id": "01a2ab33-d988-7b06-9193-e6945cd6435c"
     },
+    "room_cameratexture.material": {
+      "id": "01a2ab47-2264-7d80-8479-e35fc90e6d6a"
+    },
     "room_caution_tesla.material": {
       "id": "01a2ab33-defc-7e6c-b07c-51f5b49cb04b"
     },
     "room_ceiling.material": {
       "id": "01a2a674-751d-78ca-bf7a-7e6177d3a718"
     },
+    "room_chatscreen.material": {
+      "id": "01a2ab47-3264-78e6-b37c-db04968bb58d"
+    },
+    "room_chatscreen2.material": {
+      "id": "01a2ab47-2a66-7f5e-95e1-3d55e39a35e6"
+    },
+    "room_cloth.material": {
+      "id": "01a2ab47-3a86-7a6f-9b84-f2eb52eb98ad"
+    },
     "room_concretefloor.material": {
       "id": "01a2a674-6985-7f32-8955-12e046350029"
+    },
+    "room_concretemoss.material": {
+      "id": "01a2ab47-433b-7934-9917-958958f540f5"
+    },
+    "room_concretewall.material": {
+      "id": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc"
     },
     "room_containment_doors.material": {
       "id": "01a2a674-4e00-7ec5-b574-50e9525983ee"
@@ -55,8 +82,14 @@
     "room_flat_monitor.material": {
       "id": "01a2aae8-5fc2-7ad5-b894-f65db27d26ad"
     },
+    "room_gears.material": {
+      "id": "01a2ab47-547b-7c22-a2d2-a604d6afc589"
+    },
     "room_glass.material": {
       "id": "01a2a674-6437-7ab7-919e-e0b5c8c38718"
+    },
+    "room_grass2.material": {
+      "id": "01a2ab47-5d0e-7aca-a170-c9016b0d2f16"
     },
     "room_keyboard.material": {
       "id": "01a2aae8-6353-7968-80aa-058b0b002a8f"
@@ -64,8 +97,26 @@
     "room_keypad.material": {
       "id": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9"
     },
+    "room_label012.material": {
+      "id": "01a2ab47-6522-7159-90a5-4d955f27f7e2"
+    },
+    "room_label1123.material": {
+      "id": "01a2ab49-1398-76e3-a36b-dbabfb03b183"
+    },
     "room_label173.material": {
       "id": "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
+    },
+    "room_label205.material": {
+      "id": "01a2ab47-725c-783b-b83a-108ec3b8a763"
+    },
+    "room_label372.material": {
+      "id": "01a2ab47-7a6b-7943-8f84-cc8d98f698f0"
+    },
+    "room_label914.material": {
+      "id": "01a2ab47-82ad-7500-b580-539fdca74eaa"
+    },
+    "room_lamp3.material": {
+      "id": "01a2ab47-8ac7-7ead-8308-66c6284c4797"
     },
     "room_lampbulb.material": {
       "id": "01a2ab09-9588-7600-8ec5-ad0385abd264"
@@ -76,6 +127,9 @@
     "room_lampcable.material": {
       "id": "01a2ab0c-1edb-7f76-adf7-03f9046ac4b2"
     },
+    "room_mat_glass.material": {
+      "id": "01a2ab47-92dc-7746-a70a-1c40374661ea"
+    },
     "room_mechanical_lever.material": {
       "id": "01a2ab33-ef3b-783d-b335-1a1307f82929"
     },
@@ -84,6 +138,9 @@
     },
     "room_metal3.material": {
       "id": "01a2a674-66e1-74ce-a7bf-01309355bf8c"
+    },
+    "room_metal_darker.material": {
+      "id": "01a2ab47-9b6d-7651-b52b-be6d8ffe8662"
     },
     "room_metalpanels.material": {
       "id": "01a2aae8-671c-763c-bd77-675572d83c0e"
@@ -99,6 +156,18 @@
     },
     "room_miscsigns2.material": {
       "id": "01a2ab33-f45b-7dde-8603-784d3cd79012"
+    },
+    "room_miscsigns3.material": {
+      "id": "01a2ab47-a3d3-7692-ad10-da708e446755"
+    },
+    "room_miscsigns4.material": {
+      "id": "01a2ab47-abfb-7c84-a0ee-d82a89f5ce90"
+    },
+    "room_monitortexture.material": {
+      "id": "01a2ab47-b433-7752-8481-432a54190eec"
+    },
+    "room_navtexture.material": {
+      "id": "01a2ab47-bc6c-78c0-bac8-ce58c6e0950b"
     },
     "room_officeseat_a.material": {
       "id": "01a2aae8-6eda-75b1-82d2-bf1893baa98b"
@@ -118,8 +187,53 @@
     "room_red.material": {
       "id": "01a2a674-7d37-767c-99eb-c8d9505ff7b9"
     },
+    "room_scp1162.material": {
+      "id": "01a2ab47-ccbb-721c-9d8c-30d27b2902d7"
+    },
+    "room_scp1162wall.material": {
+      "id": "01a2ab47-d4fb-7c3c-a3e2-b5d97b4667ef"
+    },
+    "room_scp_012_diffuse.material": {
+      "id": "01a2ab48-51f7-7bdc-8f40-9e808a3eea4f"
+    },
     "room_scplogo.material": {
       "id": "01a2a674-5c08-7cf2-b3ce-f154d18736bb"
+    },
+    "room_screen_0.material": {
+      "id": "01a2ab4f-c4ec-7c55-82b1-ec5e34dcbc2a"
+    },
+    "room_screen_1.material": {
+      "id": "01a2ab4f-ccf4-7e60-8e7a-6b849e51f7bb"
+    },
+    "room_screen_2.material": {
+      "id": "01a2ab4f-d502-7f42-93ba-cf68caef6431"
+    },
+    "room_screen_3.material": {
+      "id": "01a2ab4f-dd50-7585-907f-09506ea483a4"
+    },
+    "room_screen_4.material": {
+      "id": "01a2ab4f-e593-710c-9f50-5c3a9752c4e1"
+    },
+    "room_screen_5.material": {
+      "id": "01a2ab4f-edad-7489-81e7-3f6894cf9ab3"
+    },
+    "room_screen_6.material": {
+      "id": "01a2ab4f-f5bd-77cf-a8bc-713cd17f44f9"
+    },
+    "room_screen_7.material": {
+      "id": "01a2ab4f-fde7-7623-89fd-632ee81194a9"
+    },
+    "room_screen_gate.material": {
+      "id": "01a2ab50-0639-746a-a499-a2622540bc70"
+    },
+    "room_screen_offline.material": {
+      "id": "01a2ab50-0e85-7da3-97be-0da87d6025f3"
+    },
+    "room_slh_miscsigns.material": {
+      "id": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca"
+    },
+    "room_soft_grey.material": {
+      "id": "01a2ab47-e54d-7428-8611-b9548aac9d9a"
     },
     "room_tilefloor.material": {
       "id": "01a2a674-6f50-75cb-9f58-5bb07b24c614"
@@ -132,6 +246,9 @@
     },
     "room_whitewall.material": {
       "id": "01a2a674-71f7-7ae8-8006-20fe8017d434"
+    },
+    "room_wood.material": {
+      "id": "01a2ab47-eded-755a-948c-991ba9ed0321"
     },
     "sneak_edge.material": {
       "id": "01a2aadf-9a3c-7c47-9f65-02ea4bc53d27"

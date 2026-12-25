@@ -1,0 +1,36 @@
+{
+  "lights": [
+    {
+      "pos": [
+        -1,
+        1.4609375,
+        3
+      ],
+      "range": 0.4,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.96000004
+    },
+    {
+      "pos": [
+        -1,
+        1.4609375,
+        -1
+      ],
+      "range": 0.4,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.96000004
+    }
+  ],
+  "sounds": null,
+  "waypoints": [],
+  "triggers": null,
+  "models": null
+}

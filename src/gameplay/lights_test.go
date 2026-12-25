@@ -4,6 +4,7 @@ import (
 	"math/rand/v2"
 	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	"game/roomconv"
@@ -72,7 +73,7 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 	for _, d := range plan.Doors {
 		m := place[d.Room]
 		if !d.Open || !d.Locked { // open ones with a button can be shut
-			addBox(world, m.TransformPoint(matrix.Vec3(d.Pos)), yaw[d.Room]+d.Yaw, [3]float32{102. / 256, .64, doorHalfDepth}) // up to the frame
+			addBox(world, m.TransformPoint(matrix.Vec3(d.Pos)), yaw[d.Room]+d.Yaw, [3]float32{leafHalf(d.Kind), .64, doorHalfDepth}) // up to the frame
 		}
 	}
 	for _, r := range plan.Rooms {
@@ -94,11 +95,18 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 	for _, r := range plan.Rooms {
 		m := place[r.Name]
 		room, _, _ := solidRoom(t, dir, r.Model)
-		for n, l := range room.Entities.Lights {
-			at := roomconv.Pos(l.Pos)
-			if at[1] > 1 {
-				at[1] -= .6 // some are above the ceiling
+		lamps := r.Lamps
+		for _, n := range r.Keep {
+			at := roomconv.Pos(room.Entities.Lights[n].Pos)
+			at[1] -= r.Drop // some are above the ceiling
+			lamps = append(lamps, at)
+		}
+		for _, m := range room.Entities.Models {
+			if strings.EqualFold(m.File, "lamp2.x") {
+				lamps = append(lamps, roomconv.Pos(m.Pos))
 			}
+		}
+		for n, at := range lamps {
 			p := m.TransformPoint(matrix.Vec3(at))
 			home, eye, left := zoneAt(zones, p), engine.PhysicsVector(p), 0
 			if home < 0 {
@@ -115,6 +123,9 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 				}
 				next := box3d.Add(eye, box3d.MulSV(hit.Fraction*(.1+.88*rnd.Float32()), way))
 				q := matrix.NewVec3(matrix.Float(next.X), matrix.Float(next.Y), matrix.Float(next.Z))
+				if q.Y() > p.Y()+6 {
+					continue // high up in a shaft
+				}
 				if zoneAt(zones, q) != home {
 					left, from, to = left+1, eye, next
 					continue

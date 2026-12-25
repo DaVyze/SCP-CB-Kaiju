@@ -49,8 +49,19 @@ local function below(e, top)
   return false
 end
 
+-- Überwachungskamera aus zwei Teilen: Halter und geneigter Kopf, 8 cm darunter.
+local function camera(name, parent, pos, yaw, c)
+  local cam = s:create('entity', {name=name, parent=parent, worldPosition=pos, rotation=vec3(0, yaw, 0), scale=vec3(0.384, 0.384, 0.384),
+    components={['game.SecurityCamera']={Swing=c.swing or 45}}})
+  model('part_cambase', 'Halter', cam)
+  local head = s:create('entity', {name='Kopf', parent=cam, worldPosition=vec3(pos.x, pos.y - 0.083, pos.z),
+    rotation=vec3(-(c.pitch or 20), 0, 0), scale=vec3(6.667, 6.667, 6.667)})
+  model('part_camhead', 'Mesh', head)
+end
+
 local rooms = {}
 for _, r in ipairs(p.rooms) do
+  r.data.models = r.data.models or {}
   rooms[r.name] = r
   local root = s:create('entity', {name=r.name, position=v(r.pos), rotation=vec3(0, r.yaw, 0)})
   model(r.model, r.name .. '_Raum', root)
@@ -67,7 +78,7 @@ for _, r in ipairs(p.rooms) do
     local l = r.data.lights[i + 1]
     s:create('light', {name=string.format('%s_Light_%02d', r.name, i), parent=root,
       worldPosition=at(r.pos, r.yaw, {l.pos[1], l.pos[2] - (r.drop or 0), l.pos[3]}),
-      fields=light(l.color, l.intensity * r.light, 1)})
+      fields=light(l.color, l.intensity * (l.pos[2] < -10 and r.deep or r.light), 1)})
   end
 
   -- Streulicht vom Boden, das Kaiju nicht selbst rechnet: schwach, ohne Schatten.
@@ -89,6 +100,10 @@ for _, r in ipairs(p.rooms) do
       scale=v(b.size), material='Content/Materials/void.material'})
   end
 
+  -- Hängelampen, die das Original weglässt.
+  for _, pos in ipairs(r.lamps or {}) do
+    r.data.models[#r.data.models + 1] = {file='lamp2.x', pos=pos, rot={0, 0, 0}, scale={1, 1, 1}}
+  end
   for i, m in ipairs(r.data.models or {}) do
     local file = m.file:gsub('%.%w+$', ''):lower()
     local prop = s:create('entity', {name=string.format('%s_Prop_%02d_%s', r.name, i - 1, file), parent=root,
@@ -111,13 +126,30 @@ for _, r in ipairs(p.rooms) do
   -- Teile, die das Original erst im Code in den Raum stellt.
   for _, x in ipairs(r.extras or {}) do
     local e = s:create('entity', {name=r.name .. '_' .. x.name, parent=root, worldPosition=at(r.pos, r.yaw, x.pos),
-      rotation=vec3(0, x.yaw or 0, 0), scale=vec3(x.scale or 1, x.scale or 1, x.scale or 1),
+      rotation=vec3(x.pitch or 0, x.yaw or 0, 0), scale=vec3(x.scale or 1, x.scale or 1, x.scale or 1),
       components=x.fan and {['game.Fan']={}} or nil})
     model(x.model, x.fan and 'Rotor' or 'Mesh', e)
     for _, name in ipairs(x.fan and {'On', 'Off', 'Loop'} or {}) do
       s:create('sound', {name=name, parent=e, worldPosition=at(r.pos, r.yaw, x.pos), fields={
         SoundId='Content/Sounds/Fan' .. name .. '.wav', Trigger=name, Volume=1}})
     end
+  end
+
+  -- Monitore, das Bild sitzt als leuchtende Fläche davor.
+  for i, m in ipairs(r.monitors or {}) do
+    local e = s:create('entity', {name=string.format('%s_Monitor_%02d', r.name, i - 1), parent=root, worldPosition=at(r.pos, r.yaw, m.pos),
+      rotation=vec3(0, m.yaw, 0), scale=vec3(1.8, 1.8, 1.8)})
+    model('part_monitor', 'Mesh', e)
+    local front = at(m.pos, m.yaw, {0, 0, 0.008})
+    model('screen_' .. m.screen, 'Mesh', s:create('entity', {name='Bild', parent=e, worldPosition=at(r.pos, r.yaw, {front.x, front.y, front.z}),
+      scale=vec3(0.305, 0.206, 1)}))
+  end
+  for i, c in ipairs(r.cameras or {}) do
+    camera(r.name .. '_Kamera_' .. i, root, at(r.pos, r.yaw, c.pos), c.yaw, c)
+  end
+  if r.loop then
+    s:create('entity', {name=r.name .. '_Schleife', parent=root, worldPosition=at(r.pos, r.yaw, {0, 1, 0}),
+      components={['game.LoopCorridor']={Length=r.loop}}})
   end
 
   local sounds = {[2]='lowdrone', [4]='ventilation', [5]='drip', [6]='Alarm'} -- Nummern aus Data/rooms.ini
@@ -131,6 +163,17 @@ end
 
 -- Türen: ein Rahmen, zwei Flügel Rücken an Rücken und ein Knopf auf jeder Seite,
 -- Maße aus CreateDoor. Die Flügel stehen hier geschlossen, game.Door bewegt sie.
+-- Die Art legt Flügel, Kollision und Bewegung fest.
+local HALF = 156 / 256
+local KINDS = {
+  normal={leaves={'door_leaf', 'door_leaf'}, frame=true, gap=1 / 32, half={102 / 256, HALF, 8 / 256}, middle={0, HALF, 0}},
+  elevator={leaves={'door_elevator_leaf', 'door_elevator_leaf'}, frame=true, gap=0, half={0.1875, HALF, 0.055}, middle={0.1875, HALF, 0},
+    fields={Travel=0.354, Sounds='Elevator'}},
+  gate={leaves={'door_gate_left', 'door_gate_right'}, unturned=true, gap=0, half={0.478, 0.63, 0.1}, middle={0.478, 0.63, 0},
+    fields={Travel=0.796, Seconds=3.2, Width=1.6, Depth=0.2, Sounds='Big'}},
+  heavy={leaves={'part_heavydoor1', 'part_heavydoor2'}, frame=true, unturned=true, gap=0, half={0.375, HALF, 0.05}, middle={0, HALF, 0},
+    fields={Travel=0.67}},
+}
 local doors = {}
 for _, d in ipairs(p.doors) do
   local r = rooms[d.room]
@@ -138,13 +181,17 @@ for _, d in ipairs(p.doors) do
   local here = {pos.x, pos.y, pos.z}
   local door = s:create('entity', {name='Door_' .. d.name, position=pos, rotation=vec3(0, yaw, 0)})
   doors[d.name] = door
-  model('door_frame', 'Frame', door)
+  local kind = KINDS[d.kind or 'normal']
+  if kind.frame and d.frame ~= false then model('door_frame', 'Frame', door) end
   for n = 1, d.leaves or 2 do
     local side = n == 1 and 1 or -1
-    local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(here, yaw, {0, 0, -side / 32}),
+    local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(here, yaw, {0, 0, -side * kind.gap}),
       rotation=vec3(0, n == 1 and 0 or 180, 0),
-      components={rigidbody={Shape=0, BodyType=1, Extent={102 / 256, 156 / 256, 8 / 256}, BoxOffset={0, 156 / 256, 0}}}})
-    model('door_' .. (d.leaf or 'leaf'), 'Mesh', leaf)
+      components={rigidbody={Shape=0, BodyType=1, Extent=kind.half, BoxOffset=kind.middle}}})
+    if kind.unturned and n == 2 then -- schon als rechter Flügel gebaut
+      leaf = s:create('entity', {name='Gegendrehung', parent=leaf, rotation=vec3(0, 180, 0)})
+    end
+    model(kind.leaves[n], 'Mesh', leaf)
   end
   local depth = d.buttonDepth or 0.1
   for n, b in ipairs(d.buttons or {{}, {}}) do
@@ -152,12 +199,32 @@ for _, d in ipairs(p.doors) do
     local button = s:create('entity', {name='Button' .. n, parent=door,
       worldPosition=b.pos and at(r.pos, r.yaw, b.pos) or at(here, yaw, {side * 0.6, 0.7, side * depth}),
       rotation=vec3(0, b.yaw and b.yaw - d.yaw or (n == 1 and 0 or 180), 0)})
-    model('door_button', 'Mesh', button)
+    if b.lever then
+      -- Statt eines Knopfs ein Hebel: game.Door dreht den Griff "Handle".
+      local size = vec3(10.24, 10.24, 10.24)
+      model('part_leverbase', 'Mesh', s:create('entity', {name='Base', parent=button, scale=size}))
+      model('part_leverhandle', 'Mesh', s:create('entity', {name='Handle', parent=button, scale=size, rotation=vec3(0, 180, 0)}))
+    else
+      model('door_button', 'Mesh', button)
+    end
   end
 end
 for _, d in ipairs(p.doors) do
-  doors[d.name].components = {['game.Door']={Open=d.open or false, Locked=d.locked or false,
-    StaysOpen=d.staysOpen or 0, Linked=d.linked and doors[d.linked].id or nil}}
+  local fields = {Open=d.open or false, Locked=d.locked or false,
+    StaysOpen=d.staysOpen or 0, Linked=d.linked and doors[d.linked].id or nil}
+  for key, value in pairs(KINDS[d.kind or 'normal'].fields or {}) do fields[key] = value end
+  doors[d.name].components = {['game.Door']=fields}
+end
+
+-- Aufzüge verbinden zwei Türen. Cabin1 und Cabin2 liegen in der Mitte der Kabinenböden.
+for _, e in ipairs(p.elevators or {}) do
+  local r = rooms[e.room]
+  local lift = s:create('entity', {name='Elevator_' .. e.name, position=at(r.pos, r.yaw, e.cabins[1]),
+    components={['game.Elevator']={Door1=doors[e.doors[1]].id, Door2=doors[e.doors[2]].id}}})
+  for n, pos in ipairs(e.cabins) do s:create('entity', {name='Cabin' .. n, parent=lift, worldPosition=at(r.pos, r.yaw, pos)}) end
+  for _, name in ipairs{'Move', 'Beep'} do
+    s:create('sound', {name=name, parent=lift, fields={SoundId='Content/Sounds/Elevator' .. name .. '.wav', Trigger=name, Volume=1}})
+  end
 end
 
 -- Große Tore, die im Original nur mit Zugangskarte aufgehen. Hier stehen sie fest.
@@ -204,9 +271,11 @@ for _, a in ipairs(kaiju.assets.list('*')) do
   if a.path == 'Content/Textures/handsymbol.png' then hand = a.id end
 end
 local use = s:create('entity', {name='Interaction', components={['game.Interaction']={HandIcon=assert(hand, 'Handsymbol fehlt')}}})
-local doorSounds = {{'Button', 'Button'}, {'Locked', 'ButtonLocked'}, {'Siren', 'Siren'}}
-for _, kind in ipairs{'Open', 'Close'} do
-  for n = 1, 3 do doorSounds[#doorSounds + 1] = {kind .. n, 'Door' .. kind .. n} end
+local doorSounds = {{'Button', 'Button'}, {'Locked', 'ButtonLocked'}, {'Siren', 'Siren'}, {'Lever', 'Lever'}}
+for _, set in ipairs{{'', 3}, {'Big', 2}, {'Elevator', 3}} do
+  for _, kind in ipairs{'Open', 'Close'} do
+    for n = 1, set[2] do doorSounds[#doorSounds + 1] = {set[1] .. kind .. n, set[1] .. 'Door' .. kind .. n} end
+  end
 end
 for _, d in ipairs(doorSounds) do
   s:create('sound', {name=d[1], parent=use, fields={SoundId='Content/Sounds/' .. d[2] .. '.wav', Trigger=d[1], Volume=1}})

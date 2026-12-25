@@ -1,6 +1,451 @@
 {
   "id": "01a2a674-214a-77c1-8707-663c1cfc1c93",
   "files": {
+    "1123_opt.glb": {
+      "id": "01a2ab45-fbf4-7a31-9154-47ef9e27e83c",
+      "group": "01a2ab45-fbf4-7a31-9154-47ef9e27e83c",
+      "mesh": {
+        "ReimportSource": "Imports/1123_opt.glb",
+        "Submeshes": [
+          {
+            "Key": "surf_000_dirtymetal",
+            "Name": "surf_000_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_000_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_tilefloor",
+            "Name": "surf_001_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_001_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_concretefloor",
+            "Name": "surf_002_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_002_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_whitewall",
+            "Name": "surf_003_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_003_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_controlpanel",
+            "Name": "surf_004_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_004_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_papertexture",
+            "Name": "surf_005_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_005_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_metal",
+            "Name": "surf_006_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_006_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_dirtymetal",
+            "Name": "surf_007_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_007_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_misc",
+            "Name": "surf_008_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_008_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_metalpanels2",
+            "Name": "surf_009_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_009_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_glass",
+            "Name": "surf_010_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_010_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_metal3",
+            "Name": "surf_011_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_011_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_metalpanels",
+            "Name": "surf_012_metalpanels",
+            "Material": "01a2aae8-671c-763c-bd77-675572d83c0e",
+            "NodeName": "surf_012_metalpanels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_label1123",
+            "Name": "surf_013_label1123",
+            "Material": "01a2ab49-1398-76e3-a36b-dbabfb03b183",
+            "NodeName": "surf_013_label1123",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_chatscreen",
+            "Name": "surf_014_chatscreen",
+            "Material": "01a2ab47-3264-78e6-b37c-db04968bb58d",
+            "NodeName": "surf_014_chatscreen",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_concretemoss",
+            "Name": "surf_015_concretemoss",
+            "Material": "01a2ab47-433b-7934-9917-958958f540f5",
+            "NodeName": "surf_015_concretemoss",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_concretewall",
+            "Name": "surf_016_concretewall",
+            "Material": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc",
+            "NodeName": "surf_016_concretewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_cloth",
+            "Name": "surf_017_cloth",
+            "Material": "01a2ab47-3a86-7a6f-9b84-f2eb52eb98ad",
+            "NodeName": "surf_017_cloth",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "1123_opt_col.glb": {
+      "id": "01a2ab45-f8c2-7fa1-b68c-bc7ee3541932",
+      "group": "01a2ab45-f8c2-7fa1-b68c-bc7ee3541932",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "1123_opt_col_metal.glb": {
+      "id": "01a2ab45-fa5a-73ee-ab98-57156add73e9",
+      "group": "01a2ab45-fa5a-73ee-ab98-57156add73e9",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "173_opt.glb": {
       "id": "01a2a674-214a-772f-b186-e1fb2adca516",
       "group": "01a2a674-214a-772f-b186-e1fb2adca516",
@@ -1389,6 +1834,608 @@
         ]
       }
     },
+    "machineroom_opt.glb": {
+      "id": "01a2ab46-0653-7800-8547-8861d1204985",
+      "group": "01a2ab46-0653-7800-8547-8861d1204985",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_crtbev",
+            "Name": "surf_000_crtbev",
+            "Material": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a",
+            "NodeName": "surf_000_crtbev",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_containment_doors",
+            "Name": "surf_002_containment_doors",
+            "Material": "01a2a674-4e00-7ec5-b574-50e9525983ee",
+            "NodeName": "surf_002_containment_doors",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_concretefloor",
+            "Name": "surf_003_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_003_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_whitewall",
+            "Name": "surf_004_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_004_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_white",
+            "Name": "surf_005_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_005_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_dirtymetal",
+            "Name": "surf_006_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_006_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_crtbev",
+            "Name": "surf_007_crtbev",
+            "Material": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a",
+            "NodeName": "surf_007_crtbev",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_914panel",
+            "Name": "surf_008_914panel",
+            "Material": "01a2ab47-1a51-7b11-804d-7bc742a66365",
+            "NodeName": "surf_008_914panel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_door",
+            "Name": "surf_009_door",
+            "Material": "01a2ab33-ea2d-7b11-9d87-0402fafdb640",
+            "NodeName": "surf_009_door",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_navtexture",
+            "Name": "surf_010_navtexture",
+            "Material": "01a2ab47-bc6c-78c0-bac8-ce58c6e0950b",
+            "NodeName": "surf_010_navtexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_gears",
+            "Name": "surf_011_gears",
+            "Material": "01a2ab47-547b-7c22-a2d2-a604d6afc589",
+            "NodeName": "surf_011_gears",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_misc",
+            "Name": "surf_012_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_012_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_metal3",
+            "Name": "surf_013_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_013_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_metal",
+            "Name": "surf_014_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_014_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_papertexture",
+            "Name": "surf_015_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_015_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_red",
+            "Name": "surf_016_red",
+            "Material": "01a2a674-7d37-767c-99eb-c8d9505ff7b9",
+            "NodeName": "surf_016_red",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_label914",
+            "Name": "surf_017_label914",
+            "Material": "01a2ab47-82ad-7500-b580-539fdca74eaa",
+            "NodeName": "surf_017_label914",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_914labels",
+            "Name": "surf_018_914labels",
+            "Material": "01a2ab47-1229-760e-8689-e072e97af5e2",
+            "NodeName": "surf_018_914labels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_ceiling",
+            "Name": "surf_019_ceiling",
+            "Material": "01a2a674-751d-78ca-bf7a-7e6177d3a718",
+            "NodeName": "surf_019_ceiling",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "machineroom_opt_col.glb": {
+      "id": "01a2ab46-0315-79e6-a03d-4e8c0a128017",
+      "group": "01a2ab46-0315-79e6-a03d-4e8c0a128017",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "machineroom_opt_col_metal.glb": {
+      "id": "01a2ab46-04b0-7a42-9d6b-8e35f6f350dd",
+      "group": "01a2ab46-04b0-7a42-9d6b-8e35f6f350dd",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_914key.glb": {
+      "id": "01a2ab46-0da1-7d0c-8be9-779d2b4b8f7c",
+      "group": "01a2ab46-0da1-7d0c-8be9-779d2b4b8f7c",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_dirtymetal",
+            "Name": "surf_000_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_000_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_914knob.glb": {
+      "id": "01a2ab46-1013-7b95-b1ae-43d909d95286",
+      "group": "01a2ab46-1013-7b95-b1ae-43d909d95286",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_914panel",
+            "Name": "surf_000_914panel",
+            "Material": "01a2ab47-1a51-7b11-804d-7bc742a66365",
+            "NodeName": "surf_000_914panel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_dirtymetal",
+            "Name": "surf_001_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_001_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_cambase.glb": {
+      "id": "01a2ab46-12ae-7343-8b1d-f9164420501f",
+      "group": "01a2ab46-12ae-7343-8b1d-f9164420501f",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_dirtymetal",
+            "Name": "surf_000_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_000_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_camhead.glb": {
+      "id": "01a2ab46-151a-7895-8a7f-c8158b784cda",
+      "group": "01a2ab46-151a-7895-8a7f-c8158b784cda",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_cameratexture",
+            "Name": "surf_000_cameratexture",
+            "Material": "01a2ab47-2264-7d80-8479-e35fc90e6d6a",
+            "NodeName": "surf_000_cameratexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "part_fan.glb": {
       "id": "01a2ab33-6e43-7cc4-8a9f-4ba1904696f4",
       "group": "01a2ab33-6e43-7cc4-8a9f-4ba1904696f4",
@@ -1399,6 +2446,315 @@
             "Name": "surf_000_dirtymetal",
             "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
             "NodeName": "surf_000_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_heavydoor1.glb": {
+      "id": "01a2ab46-1702-79d6-9684-4b9ec14f43e6",
+      "group": "01a2ab46-1702-79d6-9684-4b9ec14f43e6",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_dirtymetal",
+            "Name": "surf_000_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_000_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_containment_doors",
+            "Name": "surf_001_containment_doors",
+            "Material": "01a2a674-4e00-7ec5-b574-50e9525983ee",
+            "NodeName": "surf_001_containment_doors",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_heavydoor2.glb": {
+      "id": "01a2ab46-1a47-77e0-b04a-287fbebfc4a5",
+      "group": "01a2ab46-1a47-77e0-b04a-287fbebfc4a5",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_containment_doors",
+            "Name": "surf_000_containment_doors",
+            "Material": "01a2a674-4e00-7ec5-b574-50e9525983ee",
+            "NodeName": "surf_000_containment_doors",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_dirtymetal",
+            "Name": "surf_001_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_001_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_leverbase.glb": {
+      "id": "01a2ab46-1da2-7f44-b568-640750ba5fa3",
+      "group": "01a2ab46-1da2-7f44-b568-640750ba5fa3",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_mechanical_lever",
+            "Name": "surf_000_mechanical_lever",
+            "Material": "01a2ab33-ef3b-783d-b335-1a1307f82929",
+            "NodeName": "surf_000_mechanical_lever",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_leverhandle.glb": {
+      "id": "01a2ab46-1f8c-7bbb-a031-17e62dc7807b",
+      "group": "01a2ab46-1f8c-7bbb-a031-17e62dc7807b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_mechanical_lever",
+            "Name": "surf_000_mechanical_lever",
+            "Material": "01a2ab33-ef3b-783d-b335-1a1307f82929",
+            "NodeName": "surf_000_mechanical_lever",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_monitor.glb": {
+      "id": "01a2ab4f-7b2c-7cf1-9c2b-47ed0dd3a3ba",
+      "group": "01a2ab4f-7b2c-7cf1-9c2b-47ed0dd3a3ba",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_monitortexture",
+            "Name": "surf_000_monitortexture",
+            "Material": "01a2ab47-b433-7752-8481-432a54190eec",
+            "NodeName": "surf_000_monitortexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_room012_2.glb": {
+      "id": "01a2ab46-2173-7139-a33f-6d87482b6c2b",
+      "group": "01a2ab46-2173-7139-a33f-6d87482b6c2b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_crtbev",
+            "Name": "surf_000_crtbev",
+            "Material": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a",
+            "NodeName": "surf_000_crtbev",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_dirtymetal",
+            "Name": "surf_001_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_001_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_metal",
+            "Name": "surf_002_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_002_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_cloth",
+            "Name": "surf_003_cloth",
+            "Material": "01a2ab47-3a86-7a6f-9b84-f2eb52eb98ad",
+            "NodeName": "surf_003_cloth",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "part_room012_3.glb": {
+      "id": "01a2ab46-24e7-7f8c-845b-9da0bf36fca4",
+      "group": "01a2ab46-24e7-7f8c-845b-9da0bf36fca4",
+      "mesh": {
+        "ReimportSource": "Imports/part_room012_3.glb",
+        "Submeshes": [
+          {
+            "Key": "surf_000_scp_012_diffuse",
+            "Name": "surf_000_scp_012_diffuse",
+            "Material": "01a2ab48-51f7-7bdc-8f40-9e808a3eea4f",
+            "NodeName": "surf_000_scp_012_diffuse",
             "Position": [
               0,
               0,
@@ -1478,6 +2834,35 @@
             "Name": "surf_000_caution_tesla",
             "Material": "01a2ab33-defc-7e6c-b07c-51f5b49cb04b",
             "NodeName": "surf_000_caution_tesla",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "prop_205.glb": {
+      "id": "01a2ab46-26d1-7410-883e-539e0ff43362",
+      "group": "01a2ab46-26d1-7410-883e-539e0ff43362",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_201_camera_diffuse1",
+            "Name": "surf_000_201_camera_diffuse1",
+            "Material": "01a2ab47-0a12-734d-bd53-35e2d332b425",
+            "NodeName": "surf_000_201_camera_diffuse1",
             "Position": [
               0,
               0,
@@ -1897,6 +3282,1131 @@
             "Name": "surf_000_officeseat_a",
             "Material": "01a2aae8-6eda-75b1-82d2-bf1893baa98b",
             "NodeName": "surf_000_officeseat_a",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room012_opt.glb": {
+      "id": "01a2ab46-2c91-71b2-b58c-570727b0287f",
+      "group": "01a2ab46-2c91-71b2-b58c-570727b0287f",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_elecbox",
+            "Name": "surf_000_elecbox",
+            "Material": "01a2aae8-5c27-7e6b-92ea-4fb92c7d29c3",
+            "NodeName": "surf_000_elecbox",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_concretefloor",
+            "Name": "surf_001_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_001_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_whitewall",
+            "Name": "surf_002_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_002_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_white",
+            "Name": "surf_003_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_003_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_dirtymetal",
+            "Name": "surf_004_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_004_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_metalpanels2",
+            "Name": "surf_005_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_005_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_misc",
+            "Name": "surf_006_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_006_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_tilefloor",
+            "Name": "surf_007_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_007_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_controlpanel",
+            "Name": "surf_008_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_008_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_metalpanels",
+            "Name": "surf_009_metalpanels",
+            "Material": "01a2aae8-671c-763c-bd77-675572d83c0e",
+            "NodeName": "surf_009_metalpanels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_metal",
+            "Name": "surf_010_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_010_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_vent",
+            "Name": "surf_011_vent",
+            "Material": "01a2a674-597d-76a0-80e0-0f4a4f134821",
+            "NodeName": "surf_011_vent",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_metal3",
+            "Name": "surf_012_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_012_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_chatscreen",
+            "Name": "surf_013_chatscreen",
+            "Material": "01a2ab47-3264-78e6-b37c-db04968bb58d",
+            "NodeName": "surf_013_chatscreen",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_miscsigns2",
+            "Name": "surf_014_miscsigns2",
+            "Material": "01a2ab33-f45b-7dde-8603-784d3cd79012",
+            "NodeName": "surf_014_miscsigns2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_label012",
+            "Name": "surf_015_label012",
+            "Material": "01a2ab47-6522-7159-90a5-4d955f27f7e2",
+            "NodeName": "surf_015_label012",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room012_opt_col.glb": {
+      "id": "01a2ab46-28c7-7646-9a01-7a4e621f4fa1",
+      "group": "01a2ab46-28c7-7646-9a01-7a4e621f4fa1",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room012_opt_col_metal.glb": {
+      "id": "01a2ab46-2aab-7c88-a983-5cd22af0aa4b",
+      "group": "01a2ab46-2aab-7c88-a983-5cd22af0aa4b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1162_opt.glb": {
+      "id": "01a2ab46-3731-7a43-ad9a-3ddd76dd07cf",
+      "group": "01a2ab46-3731-7a43-ad9a-3ddd76dd07cf",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_001_dirtymetal",
+            "Name": "surf_001_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_001_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_whitewall",
+            "Name": "surf_002_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_002_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_metalpanels2",
+            "Name": "surf_003_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_003_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_scp1162wall",
+            "Name": "surf_004_scp1162wall",
+            "Material": "01a2ab47-d4fb-7c3c-a3e2-b5d97b4667ef",
+            "NodeName": "surf_004_scp1162wall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_tilefloor",
+            "Name": "surf_005_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_005_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_concretefloor",
+            "Name": "surf_006_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_006_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_metal",
+            "Name": "surf_007_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_007_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_scp1162",
+            "Name": "surf_009_scp1162",
+            "Material": "01a2ab47-ccbb-721c-9d8c-30d27b2902d7",
+            "NodeName": "surf_009_scp1162",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_slh_miscsigns",
+            "Name": "surf_010_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_010_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1162_opt_col.glb": {
+      "id": "01a2ab46-331c-729a-8ced-c917c20b25c0",
+      "group": "01a2ab46-331c-729a-8ced-c917c20b25c0",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1162_opt_col_metal.glb": {
+      "id": "01a2ab46-351f-7945-aed3-b5baf42d897f",
+      "group": "01a2ab46-351f-7945-aed3-b5baf42d897f",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1archive_opt.glb": {
+      "id": "01a2ab46-4036-723a-9677-7f0ebe3cf4f9",
+      "group": "01a2ab46-4036-723a-9677-7f0ebe3cf4f9",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_metal",
+            "Name": "surf_000_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_000_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_whitewall",
+            "Name": "surf_001_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_001_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_dirtymetal",
+            "Name": "surf_002_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_002_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_misc",
+            "Name": "surf_003_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_003_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1archive_opt_col.glb": {
+      "id": "01a2ab46-3c18-7ece-8246-203b51118da3",
+      "group": "01a2ab46-3c18-7ece-8246-203b51118da3",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room1archive_opt_col_metal.glb": {
+      "id": "01a2ab46-3e23-7b6f-80ee-a528ad69ac1a",
+      "group": "01a2ab46-3e23-7b6f-80ee-a528ad69ac1a",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room205_opt.glb": {
+      "id": "01a2ab46-4825-7705-a6f3-3224497c7828",
+      "group": "01a2ab46-4825-7705-a6f3-3224497c7828",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_keyboard",
+            "Name": "surf_000_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_000_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_whitewall",
+            "Name": "surf_001_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_001_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_concretefloor",
+            "Name": "surf_002_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_002_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_tilefloor",
+            "Name": "surf_003_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_003_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_metal",
+            "Name": "surf_004_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_004_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_dirtymetal",
+            "Name": "surf_005_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_005_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_misc",
+            "Name": "surf_006_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_006_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_glass",
+            "Name": "surf_007_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_007_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_crtbev",
+            "Name": "surf_008_crtbev",
+            "Material": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a",
+            "NodeName": "surf_008_crtbev",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_label205",
+            "Name": "surf_009_label205",
+            "Material": "01a2ab47-725c-783b-b83a-108ec3b8a763",
+            "NodeName": "surf_009_label205",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_controlpanel",
+            "Name": "surf_010_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_010_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_chatscreen",
+            "Name": "surf_011_chatscreen",
+            "Material": "01a2ab47-3264-78e6-b37c-db04968bb58d",
+            "NodeName": "surf_011_chatscreen",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room205_opt_col.glb": {
+      "id": "01a2ab46-43e3-7f1f-8d25-737f43e5be1e",
+      "group": "01a2ab46-43e3-7f1f-8d25-737f43e5be1e",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room205_opt_col_metal.glb": {
+      "id": "01a2ab46-45fb-7acb-908b-a35db0eea112",
+      "group": "01a2ab46-45fb-7acb-908b-a35db0eea112",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
             "Position": [
               0,
               0,
@@ -4483,6 +6993,555 @@
         ]
       }
     },
+    "room2gw_b_opt.glb": {
+      "id": "01a2ab46-523a-7037-b9bd-1e1a28f63181",
+      "group": "01a2ab46-523a-7037-b9bd-1e1a28f63181",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_door01",
+            "Name": "surf_000_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_000_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_elecbox",
+            "Name": "surf_001_elecbox",
+            "Material": "01a2aae8-5c27-7e6b-92ea-4fb92c7d29c3",
+            "NodeName": "surf_001_elecbox",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_keypad",
+            "Name": "surf_002_keypad",
+            "Material": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9",
+            "NodeName": "surf_002_keypad",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_mechanical_lever",
+            "Name": "surf_003_mechanical_lever",
+            "Material": "01a2ab33-ef3b-783d-b335-1a1307f82929",
+            "NodeName": "surf_003_mechanical_lever",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_flat_monitor",
+            "Name": "surf_004_flat_monitor",
+            "Material": "01a2aae8-5fc2-7ad5-b894-f65db27d26ad",
+            "NodeName": "surf_004_flat_monitor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_keyboard",
+            "Name": "surf_005_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_005_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_white",
+            "Name": "surf_006_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_006_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_concretefloor",
+            "Name": "surf_007_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_007_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_tilefloor",
+            "Name": "surf_008_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_008_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_dirtymetal",
+            "Name": "surf_009_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_009_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_metal",
+            "Name": "surf_010_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_010_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_papertexture",
+            "Name": "surf_011_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_011_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_red",
+            "Name": "surf_012_red",
+            "Material": "01a2a674-7d37-767c-99eb-c8d9505ff7b9",
+            "NodeName": "surf_012_red",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_misc",
+            "Name": "surf_013_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_013_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_door",
+            "Name": "surf_014_door",
+            "Material": "01a2ab33-ea2d-7b11-9d87-0402fafdb640",
+            "NodeName": "surf_014_door",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_grass2",
+            "Name": "surf_015_grass2",
+            "Material": "01a2ab47-5d0e-7aca-a170-c9016b0d2f16",
+            "NodeName": "surf_015_grass2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_controlpanel",
+            "Name": "surf_016_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_016_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_metal3",
+            "Name": "surf_017_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_017_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_glass",
+            "Name": "surf_018_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_018_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_metalpanels",
+            "Name": "surf_019_metalpanels",
+            "Material": "01a2aae8-671c-763c-bd77-675572d83c0e",
+            "NodeName": "surf_019_metalpanels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_020_miscsigns2",
+            "Name": "surf_020_miscsigns2",
+            "Material": "01a2ab33-f45b-7dde-8603-784d3cd79012",
+            "NodeName": "surf_020_miscsigns2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_021_miscsigns",
+            "Name": "surf_021_miscsigns",
+            "Material": "01a2aae8-6b02-72f4-b270-e5ec2b719656",
+            "NodeName": "surf_021_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_022_vent",
+            "Name": "surf_022_vent",
+            "Material": "01a2a674-597d-76a0-80e0-0f4a4f134821",
+            "NodeName": "surf_022_vent",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2gw_b_opt_col.glb": {
+      "id": "01a2ab46-4dc0-7a80-a73a-d5b1ddf402b0",
+      "group": "01a2ab46-4dc0-7a80-a73a-d5b1ddf402b0",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2gw_b_opt_col_metal.glb": {
+      "id": "01a2ab46-4fef-75df-ab4b-12994d15d85b",
+      "group": "01a2ab46-4fef-75df-ab4b-12994d15d85b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "room2gw_opt.glb": {
       "id": "01a2ab33-95ee-7560-9a71-b8c04f56f2cb",
       "group": "01a2ab33-95ee-7560-9a71-b8c04f56f2cb",
@@ -5431,6 +8490,1572 @@
         ]
       }
     },
+    "room2scps2_opt.glb": {
+      "id": "01a2ab46-602c-71d2-803b-2c7e7bf57653",
+      "group": "01a2ab46-602c-71d2-803b-2c7e7bf57653",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_metal",
+            "Name": "surf_000_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_000_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_misc",
+            "Name": "surf_001_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_001_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_concretefloor",
+            "Name": "surf_002_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_002_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_whitewall",
+            "Name": "surf_003_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_003_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_metalpanels2",
+            "Name": "surf_004_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_004_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_white",
+            "Name": "surf_005_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_005_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_dirtymetal",
+            "Name": "surf_006_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_006_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_concretefloor",
+            "Name": "surf_007_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_007_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_metalpanels2",
+            "Name": "surf_008_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_008_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_whitewall",
+            "Name": "surf_009_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_009_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_white",
+            "Name": "surf_010_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_010_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_dirtymetal",
+            "Name": "surf_011_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_011_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_metal",
+            "Name": "surf_012_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_012_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_white",
+            "Name": "surf_013_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_013_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_concretefloor",
+            "Name": "surf_014_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_014_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_dirtymetal",
+            "Name": "surf_015_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_015_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_slh_miscsigns",
+            "Name": "surf_016_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_016_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_wood",
+            "Name": "surf_017_wood",
+            "Material": "01a2ab47-eded-755a-948c-991ba9ed0321",
+            "NodeName": "surf_017_wood",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_chatscreen2",
+            "Name": "surf_018_chatscreen2",
+            "Material": "01a2ab47-2a66-7f5e-95e1-3d55e39a35e6",
+            "NodeName": "surf_018_chatscreen2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2scps2_opt_col.glb": {
+      "id": "01a2ab46-5b96-7cf9-9d20-edf592e34110",
+      "group": "01a2ab46-5b96-7cf9-9d20-edf592e34110",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2scps2_opt_col_metal.glb": {
+      "id": "01a2ab46-5ddb-7be8-b5c7-4fc1259bd5c7",
+      "group": "01a2ab46-5ddb-7be8-b5c7-4fc1259bd5c7",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2scps_opt.glb": {
+      "id": "01a2ab46-6a89-7ef8-b759-6d7197d2df16",
+      "group": "01a2ab46-6a89-7ef8-b759-6d7197d2df16",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_white",
+            "Name": "surf_000_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_000_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_concretefloor",
+            "Name": "surf_001_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_001_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_whitewall",
+            "Name": "surf_002_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_002_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_misc",
+            "Name": "surf_003_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_003_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_metalpanels2",
+            "Name": "surf_004_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_004_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_dirtymetal",
+            "Name": "surf_005_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_005_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_miscsigns2",
+            "Name": "surf_006_miscsigns2",
+            "Material": "01a2ab33-f45b-7dde-8603-784d3cd79012",
+            "NodeName": "surf_006_miscsigns2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_door01",
+            "Name": "surf_007_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_007_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_metal",
+            "Name": "surf_008_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_008_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_wood",
+            "Name": "surf_009_wood",
+            "Material": "01a2ab47-eded-755a-948c-991ba9ed0321",
+            "NodeName": "surf_009_wood",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_controlpanel2",
+            "Name": "surf_010_controlpanel2",
+            "Material": "01a2ab33-e4a0-757b-9182-30fb32ba2246",
+            "NodeName": "surf_010_controlpanel2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_glass",
+            "Name": "surf_011_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_011_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_miscsigns3",
+            "Name": "surf_012_miscsigns3",
+            "Material": "01a2ab47-a3d3-7692-ad10-da708e446755",
+            "NodeName": "surf_012_miscsigns3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_cable_black",
+            "Name": "surf_013_cable_black",
+            "Material": "01a2ab33-d988-7b06-9193-e6945cd6435c",
+            "NodeName": "surf_013_cable_black",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2scps_opt_col.glb": {
+      "id": "01a2ab46-65b1-7620-a03b-7a00011e1c6d",
+      "group": "01a2ab46-65b1-7620-a03b-7a00011e1c6d",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2scps_opt_col_metal.glb": {
+      "id": "01a2ab46-6816-7a6c-af68-e11ce9a37a70",
+      "group": "01a2ab46-6816-7a6c-af68-e11ce9a37a70",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2sl_opt.glb": {
+      "id": "01a2ab46-768f-7a7a-a8b4-caa256580a40",
+      "group": "01a2ab46-768f-7a7a-a8b4-caa256580a40",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_mechanical_lever",
+            "Name": "surf_000_mechanical_lever",
+            "Material": "01a2ab33-ef3b-783d-b335-1a1307f82929",
+            "NodeName": "surf_000_mechanical_lever",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_keyboard",
+            "Name": "surf_001_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_001_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_monitortexture",
+            "Name": "surf_002_monitortexture",
+            "Material": "01a2ab47-b433-7752-8481-432a54190eec",
+            "NodeName": "surf_002_monitortexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_tilefloor",
+            "Name": "surf_003_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_003_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_whitewall",
+            "Name": "surf_004_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_004_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_white",
+            "Name": "surf_005_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_005_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_concretefloor",
+            "Name": "surf_006_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_006_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_miscsigns3",
+            "Name": "surf_007_miscsigns3",
+            "Material": "01a2ab47-a3d3-7692-ad10-da708e446755",
+            "NodeName": "surf_007_miscsigns3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_misc",
+            "Name": "surf_008_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_008_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_dirtymetal",
+            "Name": "surf_009_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_009_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_controlpanel",
+            "Name": "surf_010_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_010_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_metal",
+            "Name": "surf_011_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_011_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_concretefloor",
+            "Name": "surf_012_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_012_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_white",
+            "Name": "surf_013_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_013_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_controlpanel",
+            "Name": "surf_014_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_014_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_chatscreen",
+            "Name": "surf_016_chatscreen",
+            "Material": "01a2ab47-3264-78e6-b37c-db04968bb58d",
+            "NodeName": "surf_016_chatscreen",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_tilefloor",
+            "Name": "surf_017_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_017_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_dirtymetal",
+            "Name": "surf_018_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_018_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_metalpanels2",
+            "Name": "surf_019_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_019_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_020_miscsigns",
+            "Name": "surf_020_miscsigns",
+            "Material": "01a2aae8-6b02-72f4-b270-e5ec2b719656",
+            "NodeName": "surf_020_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_021_slh_miscsigns",
+            "Name": "surf_021_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_021_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_022_whitewall",
+            "Name": "surf_022_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_022_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2sl_opt_col.glb": {
+      "id": "01a2ab46-7189-702e-a5a7-fa0ecf836533",
+      "group": "01a2ab46-7189-702e-a5a7-fa0ecf836533",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2sl_opt_col_metal.glb": {
+      "id": "01a2ab46-7402-72a6-814c-6ed4431ecb99",
+      "group": "01a2ab46-7402-72a6-814c-6ed4431ecb99",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2storage_opt.glb": {
+      "id": "01a2ab46-82ad-7d5b-aa04-a81814c45d44",
+      "group": "01a2ab46-82ad-7d5b-aa04-a81814c45d44",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_white",
+            "Name": "surf_000_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_000_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_concretefloor",
+            "Name": "surf_001_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_001_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_whitewall",
+            "Name": "surf_002_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_002_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_metalpanels2",
+            "Name": "surf_003_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_003_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_dirtymetal",
+            "Name": "surf_004_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_004_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_misc",
+            "Name": "surf_005_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_005_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_metal",
+            "Name": "surf_006_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_006_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2storage_opt_col.glb": {
+      "id": "01a2ab46-7d8b-7d96-95ba-676fddcc0374",
+      "group": "01a2ab46-7d8b-7d96-95ba-676fddcc0374",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2storage_opt_col_metal.glb": {
+      "id": "01a2ab46-801d-7140-a26f-7a8446d60636",
+      "group": "01a2ab46-801d-7140-a26f-7a8446d60636",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "room2tesla_lcz_opt.glb": {
       "id": "01a2ab33-9fa8-7619-ac45-2c9bbe5402ae",
       "group": "01a2ab33-9fa8-7619-ac45-2c9bbe5402ae",
@@ -5702,6 +10327,408 @@
     "room2tesla_lcz_opt_col_metal.glb": {
       "id": "01a2ab33-9e6a-7f65-93e7-932de50e141c",
       "group": "01a2ab33-9e6a-7f65-93e7-932de50e141c",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2testroom2_opt.glb": {
+      "id": "01a2ab46-8ce6-73ca-b585-8f6d6df45b20",
+      "group": "01a2ab46-8ce6-73ca-b585-8f6d6df45b20",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_keyboard",
+            "Name": "surf_000_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_000_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_pipes_norust2",
+            "Name": "surf_001_pipes_norust2",
+            "Material": "01a2ab33-ff38-776a-aec3-26b8405be4b7",
+            "NodeName": "surf_001_pipes_norust2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_dirtymetal",
+            "Name": "surf_002_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_002_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_metal",
+            "Name": "surf_003_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_003_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_papertexture",
+            "Name": "surf_004_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_004_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_tilefloor",
+            "Name": "surf_005_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_005_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_whitewall",
+            "Name": "surf_006_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_006_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_misc",
+            "Name": "surf_007_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_007_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_metal",
+            "Name": "surf_008_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_008_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_dirtymetal",
+            "Name": "surf_009_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_009_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_controlpanel",
+            "Name": "surf_010_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_010_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_glass",
+            "Name": "surf_011_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_011_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_door01",
+            "Name": "surf_012_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_012_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_concretefloor",
+            "Name": "surf_013_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_013_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_controlpanel2",
+            "Name": "surf_014_controlpanel2",
+            "Material": "01a2ab33-e4a0-757b-9182-30fb32ba2246",
+            "NodeName": "surf_014_controlpanel2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_slh_miscsigns",
+            "Name": "surf_015_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_015_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2testroom2_opt_col.glb": {
+      "id": "01a2ab46-879a-78e9-ac94-d32de234283b",
+      "group": "01a2ab46-879a-78e9-ac94-d32de234283b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room2testroom2_opt_col_metal.glb": {
+      "id": "01a2ab46-8a41-7e3a-b5e3-3a2d1fa3cb7a",
+      "group": "01a2ab46-8a41-7e3a-b5e3-3a2d1fa3cb7a",
       "mesh": {
         "Submeshes": [
           {
@@ -6452,6 +11479,891 @@
         ]
       }
     },
+    "room3storage_opt.glb": {
+      "id": "01a2ab46-9a6e-7778-baad-c3716fbcfb50",
+      "group": "01a2ab46-9a6e-7778-baad-c3716fbcfb50",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_containment_doors",
+            "Name": "surf_000_containment_doors",
+            "Material": "01a2a674-4e00-7ec5-b574-50e9525983ee",
+            "NodeName": "surf_000_containment_doors",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_002_elecbox",
+            "Name": "surf_002_elecbox",
+            "Material": "01a2aae8-5c27-7e6b-92ea-4fb92c7d29c3",
+            "NodeName": "surf_002_elecbox",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_pipes",
+            "Name": "surf_003_pipes",
+            "Material": "01a2aae8-72bc-793c-ba01-63ccef646c8b",
+            "NodeName": "surf_003_pipes",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_metalpanels2",
+            "Name": "surf_004_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_004_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_dirtymetal",
+            "Name": "surf_005_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_005_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_metal",
+            "Name": "surf_006_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_006_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_concretewall",
+            "Name": "surf_007_concretewall",
+            "Material": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc",
+            "NodeName": "surf_007_concretewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_concretefloor",
+            "Name": "surf_008_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_008_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_metalpanels",
+            "Name": "surf_009_metalpanels",
+            "Material": "01a2aae8-671c-763c-bd77-675572d83c0e",
+            "NodeName": "surf_009_metalpanels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_metal3",
+            "Name": "surf_010_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_010_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_vent",
+            "Name": "surf_011_vent",
+            "Material": "01a2a674-597d-76a0-80e0-0f4a4f134821",
+            "NodeName": "surf_011_vent",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_concretewall",
+            "Name": "surf_012_concretewall",
+            "Material": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc",
+            "NodeName": "surf_012_concretewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_metalpanels2",
+            "Name": "surf_013_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_013_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_dirtymetal",
+            "Name": "surf_014_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_014_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_metal",
+            "Name": "surf_015_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_015_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_concretefloor",
+            "Name": "surf_016_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_016_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_metal3",
+            "Name": "surf_017_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_017_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_misc",
+            "Name": "surf_018_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_018_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_whitewall",
+            "Name": "surf_019_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_019_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_020_white",
+            "Name": "surf_020_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_020_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_021_tilefloor",
+            "Name": "surf_021_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_021_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_022_white",
+            "Name": "surf_022_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_022_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_023_whitewall",
+            "Name": "surf_023_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_023_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_024_metalpanels2",
+            "Name": "surf_024_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_024_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_025_misc",
+            "Name": "surf_025_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_025_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_026_dirtymetal",
+            "Name": "surf_026_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_026_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_027_metal",
+            "Name": "surf_027_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_027_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_028_concretefloor",
+            "Name": "surf_028_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_028_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_029_metal3",
+            "Name": "surf_029_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_029_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_030_tilefloor",
+            "Name": "surf_030_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_030_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_031_concretewall",
+            "Name": "surf_031_concretewall",
+            "Material": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc",
+            "NodeName": "surf_031_concretewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_032_vent",
+            "Name": "surf_032_vent",
+            "Material": "01a2a674-597d-76a0-80e0-0f4a4f134821",
+            "NodeName": "surf_032_vent",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_033_metal3",
+            "Name": "surf_033_metal3",
+            "Material": "01a2a674-66e1-74ce-a7bf-01309355bf8c",
+            "NodeName": "surf_033_metal3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_034_concretewall",
+            "Name": "surf_034_concretewall",
+            "Material": "01a2ab47-4bf5-771f-9eb5-0aec2921e2dc",
+            "NodeName": "surf_034_concretewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_035_concretefloor",
+            "Name": "surf_035_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_035_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_036_metalpanels2",
+            "Name": "surf_036_metalpanels2",
+            "Material": "01a2a674-77b8-7a6d-8638-cfc4f5fcd7c4",
+            "NodeName": "surf_036_metalpanels2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_037_misc",
+            "Name": "surf_037_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_037_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_038_dirtymetal",
+            "Name": "surf_038_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_038_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_039_slh_miscsigns",
+            "Name": "surf_039_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_039_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room3storage_opt_col.glb": {
+      "id": "01a2ab46-94cb-72c6-8a2c-48c9aacd8d70",
+      "group": "01a2ab46-94cb-72c6-8a2c-48c9aacd8d70",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room3storage_opt_col_metal.glb": {
+      "id": "01a2ab46-97a0-71d3-86b5-1f68dabc61ca",
+      "group": "01a2ab46-97a0-71d3-86b5-1f68dabc61ca",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "room4_2_opt.glb": {
       "id": "01a2ab33-b48f-7f69-b8b9-69026eb69437",
       "group": "01a2ab33-b48f-7f69-b8b9-69026eb69437",
@@ -7090,6 +13002,1373 @@
             "Name": "collision",
             "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
             "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room4info_opt.glb": {
+      "id": "01a2ab46-a930-7ebf-a758-90f487c33f3e",
+      "group": "01a2ab46-a930-7ebf-a758-90f487c33f3e",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_pipes_norust2",
+            "Name": "surf_000_pipes_norust2",
+            "Material": "01a2ab33-ff38-776a-aec3-26b8405be4b7",
+            "NodeName": "surf_000_pipes_norust2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_lamp3",
+            "Name": "surf_001_lamp3",
+            "Material": "01a2ab47-8ac7-7ead-8308-66c6284c4797",
+            "NodeName": "surf_001_lamp3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_dirtymetal",
+            "Name": "surf_003_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_003_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_metal",
+            "Name": "surf_004_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_004_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_keyboard",
+            "Name": "surf_006_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_006_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_papertexture",
+            "Name": "surf_007_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_007_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_ceiling",
+            "Name": "surf_008_ceiling",
+            "Material": "01a2a674-751d-78ca-bf7a-7e6177d3a718",
+            "NodeName": "surf_008_ceiling",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_whitewall",
+            "Name": "surf_009_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_009_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_white",
+            "Name": "surf_010_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_010_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_soft_grey",
+            "Name": "surf_011_soft_grey",
+            "Material": "01a2ab47-e54d-7428-8611-b9548aac9d9a",
+            "NodeName": "surf_011_soft_grey",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_metal",
+            "Name": "surf_012_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_012_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_tilefloor",
+            "Name": "surf_013_tilefloor",
+            "Material": "01a2a674-6f50-75cb-9f58-5bb07b24c614",
+            "NodeName": "surf_013_tilefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_misc",
+            "Name": "surf_014_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_014_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_metal_darker",
+            "Name": "surf_015_metal_darker",
+            "Material": "01a2ab47-9b6d-7651-b52b-be6d8ffe8662",
+            "NodeName": "surf_015_metal_darker",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_mat_glass",
+            "Name": "surf_016_mat_glass",
+            "Material": "01a2ab47-92dc-7746-a70a-1c40374661ea",
+            "NodeName": "surf_016_mat_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_glass",
+            "Name": "surf_017_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_017_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_papertexture",
+            "Name": "surf_018_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_018_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_door",
+            "Name": "surf_019_door",
+            "Material": "01a2ab33-ea2d-7b11-9d87-0402fafdb640",
+            "NodeName": "surf_019_door",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_020_dirtymetal",
+            "Name": "surf_020_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_020_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_021_controlpanel",
+            "Name": "surf_021_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_021_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_022_miscsigns3",
+            "Name": "surf_022_miscsigns3",
+            "Material": "01a2ab47-a3d3-7692-ad10-da708e446755",
+            "NodeName": "surf_022_miscsigns3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_023_miscsigns4",
+            "Name": "surf_023_miscsigns4",
+            "Material": "01a2ab47-abfb-7c84-a0ee-d82a89f5ce90",
+            "NodeName": "surf_023_miscsigns4",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_024_miscsigns",
+            "Name": "surf_024_miscsigns",
+            "Material": "01a2aae8-6b02-72f4-b270-e5ec2b719656",
+            "NodeName": "surf_024_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_025_slh_miscsigns",
+            "Name": "surf_025_slh_miscsigns",
+            "Material": "01a2ab47-dd2e-78a8-ba0d-4bf84a9686ca",
+            "NodeName": "surf_025_slh_miscsigns",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_026_metalpanels",
+            "Name": "surf_026_metalpanels",
+            "Material": "01a2aae8-671c-763c-bd77-675572d83c0e",
+            "NodeName": "surf_026_metalpanels",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_027_red",
+            "Name": "surf_027_red",
+            "Material": "01a2a674-7d37-767c-99eb-c8d9505ff7b9",
+            "NodeName": "surf_027_red",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room4info_opt_col.glb": {
+      "id": "01a2ab46-a355-7b64-96d1-567dd4686f47",
+      "group": "01a2ab46-a355-7b64-96d1-567dd4686f47",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "room4info_opt_col_metal.glb": {
+      "id": "01a2ab46-a638-7cd8-9ead-89cd87fe6a6a",
+      "group": "01a2ab46-a638-7cd8-9ead-89cd87fe6a6a",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "roompj_opt.glb": {
+      "id": "01a2ab46-b977-7402-9a2b-3c8787a7b038",
+      "group": "01a2ab46-b977-7402-9a2b-3c8787a7b038",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_crtrec",
+            "Name": "surf_000_crtrec",
+            "Material": "01a2aae8-5491-706d-afde-ba92d6289560",
+            "NodeName": "surf_000_crtrec",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_001_crtbev",
+            "Name": "surf_001_crtbev",
+            "Material": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a",
+            "NodeName": "surf_001_crtbev",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_003_containment_doors",
+            "Name": "surf_003_containment_doors",
+            "Material": "01a2a674-4e00-7ec5-b574-50e9525983ee",
+            "NodeName": "surf_003_containment_doors",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_004_keyboard",
+            "Name": "surf_004_keyboard",
+            "Material": "01a2aae8-6353-7968-80aa-058b0b002a8f",
+            "NodeName": "surf_004_keyboard",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_005_metal",
+            "Name": "surf_005_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_005_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_006_concretefloor",
+            "Name": "surf_006_concretefloor",
+            "Material": "01a2a674-6985-7f32-8955-12e046350029",
+            "NodeName": "surf_006_concretefloor",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_007_whitewall",
+            "Name": "surf_007_whitewall",
+            "Material": "01a2a674-71f7-7ae8-8006-20fe8017d434",
+            "NodeName": "surf_007_whitewall",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_008_white",
+            "Name": "surf_008_white",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "surf_008_white",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_009_metal",
+            "Name": "surf_009_metal",
+            "Material": "01a2a674-511c-7cb1-8534-70413ba0ab3a",
+            "NodeName": "surf_009_metal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_010_dirtymetal",
+            "Name": "surf_010_dirtymetal",
+            "Material": "01a2a674-56e6-7359-be27-b80e748b74da",
+            "NodeName": "surf_010_dirtymetal",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_011_red",
+            "Name": "surf_011_red",
+            "Material": "01a2a674-7d37-767c-99eb-c8d9505ff7b9",
+            "NodeName": "surf_011_red",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_012_papertexture",
+            "Name": "surf_012_papertexture",
+            "Material": "01a2a674-7fd8-7cb5-9a24-b1e886200855",
+            "NodeName": "surf_012_papertexture",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_013_misc",
+            "Name": "surf_013_misc",
+            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
+            "NodeName": "surf_013_misc",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_014_door",
+            "Name": "surf_014_door",
+            "Material": "01a2ab33-ea2d-7b11-9d87-0402fafdb640",
+            "NodeName": "surf_014_door",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_015_label372",
+            "Name": "surf_015_label372",
+            "Material": "01a2ab47-7a6b-7943-8f84-cc8d98f698f0",
+            "NodeName": "surf_015_label372",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_016_door01",
+            "Name": "surf_016_door01",
+            "Material": "01a2a674-5efd-77d5-ac23-6d933bf94ab4",
+            "NodeName": "surf_016_door01",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_017_controlpanel",
+            "Name": "surf_017_controlpanel",
+            "Material": "01a2a674-7ab4-7633-9b82-e6762a1acec9",
+            "NodeName": "surf_017_controlpanel",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_018_glass",
+            "Name": "surf_018_glass",
+            "Material": "01a2a674-6437-7ab7-919e-e0b5c8c38718",
+            "NodeName": "surf_018_glass",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_019_chatscreen",
+            "Name": "surf_019_chatscreen",
+            "Material": "01a2ab47-3264-78e6-b37c-db04968bb58d",
+            "NodeName": "surf_019_chatscreen",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "roompj_opt_col.glb": {
+      "id": "01a2ab46-b36b-7693-8ae3-79e72e7fa52a",
+      "group": "01a2ab46-b36b-7693-8ae3-79e72e7fa52a",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "roompj_opt_col_metal.glb": {
+      "id": "01a2ab46-b658-73a1-92cd-e33c974288d4",
+      "group": "01a2ab46-b658-73a1-92cd-e33c974288d4",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "collision",
+            "Name": "collision",
+            "Material": "01a2a674-53bb-7257-b49f-eb3e2a8269d8",
+            "NodeName": "collision",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_0.glb": {
+      "id": "01a2ab4f-7eed-730e-b356-cb4d6c7ef3b1",
+      "group": "01a2ab4f-7eed-730e-b356-cb4d6c7ef3b1",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_0",
+            "Name": "surf_000_screen_0",
+            "Material": "01a2ab4f-c4ec-7c55-82b1-ec5e34dcbc2a",
+            "NodeName": "surf_000_screen_0",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_1.glb": {
+      "id": "01a2ab4f-821d-7e77-b626-d02ba1808465",
+      "group": "01a2ab4f-821d-7e77-b626-d02ba1808465",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_1",
+            "Name": "surf_000_screen_1",
+            "Material": "01a2ab4f-ccf4-7e60-8e7a-6b849e51f7bb",
+            "NodeName": "surf_000_screen_1",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_2.glb": {
+      "id": "01a2ab4f-853c-703d-887f-b23e016cb6c4",
+      "group": "01a2ab4f-853c-703d-887f-b23e016cb6c4",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_2",
+            "Name": "surf_000_screen_2",
+            "Material": "01a2ab4f-d502-7f42-93ba-cf68caef6431",
+            "NodeName": "surf_000_screen_2",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_3.glb": {
+      "id": "01a2ab4f-885c-7f48-b516-a87361054775",
+      "group": "01a2ab4f-885c-7f48-b516-a87361054775",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_3",
+            "Name": "surf_000_screen_3",
+            "Material": "01a2ab4f-dd50-7585-907f-09506ea483a4",
+            "NodeName": "surf_000_screen_3",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_4.glb": {
+      "id": "01a2ab4f-8b80-7712-9728-09e8f367ef50",
+      "group": "01a2ab4f-8b80-7712-9728-09e8f367ef50",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_4",
+            "Name": "surf_000_screen_4",
+            "Material": "01a2ab4f-e593-710c-9f50-5c3a9752c4e1",
+            "NodeName": "surf_000_screen_4",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_5.glb": {
+      "id": "01a2ab4f-8ea3-7e6a-9816-cac700df765b",
+      "group": "01a2ab4f-8ea3-7e6a-9816-cac700df765b",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_5",
+            "Name": "surf_000_screen_5",
+            "Material": "01a2ab4f-edad-7489-81e7-3f6894cf9ab3",
+            "NodeName": "surf_000_screen_5",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_6.glb": {
+      "id": "01a2ab4f-91de-7078-825f-9831d159fbab",
+      "group": "01a2ab4f-91de-7078-825f-9831d159fbab",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_6",
+            "Name": "surf_000_screen_6",
+            "Material": "01a2ab4f-f5bd-77cf-a8bc-713cd17f44f9",
+            "NodeName": "surf_000_screen_6",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_7.glb": {
+      "id": "01a2ab4f-9526-763d-a0f1-81224a2011ac",
+      "group": "01a2ab4f-9526-763d-a0f1-81224a2011ac",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_7",
+            "Name": "surf_000_screen_7",
+            "Material": "01a2ab4f-fde7-7623-89fd-632ee81194a9",
+            "NodeName": "surf_000_screen_7",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_gate.glb": {
+      "id": "01a2ab4f-9854-72b5-84ba-b34ec02f9907",
+      "group": "01a2ab4f-9854-72b5-84ba-b34ec02f9907",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_gate",
+            "Name": "surf_000_screen_gate",
+            "Material": "01a2ab50-0639-746a-a499-a2622540bc70",
+            "NodeName": "surf_000_screen_gate",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "screen_offline.glb": {
+      "id": "01a2ab4f-9b88-79ef-9eac-b772397f4617",
+      "group": "01a2ab4f-9b88-79ef-9eac-b772397f4617",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_screen_offline",
+            "Name": "surf_000_screen_offline",
+            "Material": "01a2ab50-0e85-7da3-97be-0da87d6025f3",
+            "NodeName": "surf_000_screen_offline",
             "Position": [
               0,
               0,

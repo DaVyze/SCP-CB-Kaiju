@@ -44,13 +44,14 @@ done | sort -u | while read -r name texture blend tint; do
     import "Imports/textures/$texture" "$ref" </dev/null
   fi
   [ -e "$out" ] && continue
-  glow=null
+  glow=null glowMap=null
   case $name in
     lampbulb) glow=6 ;;
+    screen_*) tint=[0.05,0.05,0.05] glow=1.5 glowMap="\"$ref\"" ;; # Bildschirme leuchten schwach
     lampcable) tint=[0.45,0.45,0.45] glow=0.05 ;; # hebt sich immer von der dunklen Decke ab
   esac
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
-    --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint,\"glow\":$glow}"
+    --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint,\"glow\":$glow,\"glowMap\":$glowMap}"
   echo "$out"
 done
 [ -e Content/Materials/room_lampbulb_red.material ] || # rote Birne der Sackgasse

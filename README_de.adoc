@@ -7,7 +7,7 @@ link:README.adoc[English] | *Deutsch*
 
 Portierung von https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) auf die https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Stand: der Vorraum von SCP-173 und die normalen Gänge der ersten Zone, 25 Räume
+Stand: der Vorraum von SCP-173 und die normalen Gänge der ersten Zone samt Sonderräumen wie SCP-914, 43 Räume
 in fester Anordnung.
 
 NOTE: Dieser Port ist ein inoffizielles Fanprojekt. Er stammt nicht von den
@@ -92,7 +92,13 @@ tools/build_stage.sh       # überschreibt die Stage Main
 ----
 
 Teile, die das Original erst im Code in einen Raum stellt, stehen dort als
-`extras`. Der Ventilator hat die Komponente `game.Fan` (Drehzahl, Achse, Pausen).
+`extras`. Dazu kommen `cameras`, `monitors` und `lamps`,
+die Aufzüge stehen unter `elevators`. Diese Komponenten lassen sich im Editor einstellen:
+
+* `game.Fan`: Ventilator (Drehzahl, Achse, Pausen)
+* `game.Elevator`: Aufzug zwischen zwei Türen (Fahrzeit, Kabinengröße)
+* `game.SecurityCamera`: schwenkende Kamera (Winkel, Tempo)
+* `game.LoopCorridor`: endloser Flur von SCP-970 (Länge einer Runde)
 
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
 Datei, das Projekt einmal mit `kaiju -openproject .` öffnen.
@@ -122,8 +128,8 @@ geschlossenen Türen hindurchsehen kann.
 
 == Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 40 der
-44 Raummaterialien (alle außer Glas, Glühbirnen und Lampenkabel) keinen Graphen
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 67 der
+83 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
 im Material Studio. Das ist eine bewusste Ausnahme von den Regeln in `AGENTS.md`.
 Die Texturen stehen in der Materialdatei, Rauheit und Metall in
 `Imports/room_orm.png` (grün und blau).
