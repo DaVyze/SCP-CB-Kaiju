@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 source tools/env.sh
 models=() # Räume, Möbel und Türen
 for file in Imports/*.glb; do models+=("$(basename "$file" .glb)"); done
-later=$(mktemp); trap 'rm -f "$later"' EXIT
+later=$(mktemp) stripped=$(mktemp -d); trap 'rm -rf "$later" "$stripped"' EXIT
+python3 -I tools/strip_models.py "$stripped" Imports/*.glb # so liegen die Modelle in Content/
 tools/build.sh # Kaiju speichert nur, wenn alles Vorhandene schon umgewandelt ist
 import() { # Quelle Ziel
   cmp -s "$1" "$2" && return # Content/ enthält eine Kopie der Quelle
@@ -20,7 +21,8 @@ import() { # Quelle Ziel
 }
 mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music
 for model in "${models[@]}"; do
-  import "Imports/$model.glb" "Content/Models/$model.glb"
+  cmp -s "$stripped/$model.glb" "Content/Models/$model.glb" ||
+    import "Imports/$model.glb" "Content/Models/$model.glb"
 done
 for sound in Imports/sounds/*.wav; do
   import "$sound" "Content/Sounds/$(basename "$sound")"
@@ -65,4 +67,5 @@ done
 python3 -I tools/bind_materials.py
 python3 -I tools/stock_materials.py
 while read -r from && read -r to; do cp "$from" "$to"; done <"$later"
+python3 -I tools/strip_models.py Content/Models Imports/*.glb
 tools/build.sh # wandelt die neuen Assets für Editor und Spiel um
