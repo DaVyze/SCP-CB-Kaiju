@@ -211,7 +211,10 @@ for _, d in ipairs(p.doors) do
   local door = s:create('entity', {name='Door_' .. d.name, position=pos, rotation=vec3(0, yaw, 0)})
   doors[d.name] = door
   local kind = KINDS[d.kind or 'normal']
-  if kind.frame and d.frame ~= false then model('door_frame', 'Frame', door) end
+  if kind.frame and d.frame ~= false then
+    -- Etwas größer als im Original, sonst flackert er mit Flächen des Raums (tools/check_frames.py).
+    model('door_frame', 'Mesh', s:create('entity', {name='Frame', parent=door, worldPosition=pos, scale=vec3(p.frameScale[1], p.frameScale[2], p.frameScale[3])}))
+  end
   for n = 1, d.leaves or 2 do
     local side = n == 1 and 1 or -1
     local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(here, yaw, {0, 0, -side * kind.gap}),
