@@ -8,6 +8,12 @@ A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
 Status: milestone 1, the anteroom of SCP-173 and six rooms beyond it.
 
+The original is available https://store.steampowered.com/app/2178380/SCP_Containment_Breach/[for free on Steam],
+published by the SCP-CB Community Preservation Project.
+
+NOTE: This port is an unofficial fan project. It is not made or endorsed by the
+developers or publishers of the original.
+
 == Why this port?
 
 * To show what the Kaiju Engine can do.
