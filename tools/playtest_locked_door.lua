@@ -26,6 +26,8 @@ go('am Knopf der Nordtür', 'D', function(s) return s.target == 'Door_Nord' end)
 g.press('E')
 g.step(5)
 check('Nordtür ist abgeschlossen', st().message ~= '' and not door('Nord').open, st().message)
+local text = {de='Die Tür scheint abgeschlossen zu sein.', en='The door appears to be locked.'}
+check('Meldung in der eigenen Sprache', st().message == text[st().language], st().message)
 g.step(320)
 check('Meldung verschwindet', st().message == '', st().message)
 

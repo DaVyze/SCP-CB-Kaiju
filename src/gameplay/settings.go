@@ -5,8 +5,10 @@ import (
 	"path/filepath"
 	"slices"
 
+	"game/locale"
 	"game/options"
 	"kaijuengine.com/engine"
+	"kaijuengine.com/localization"
 	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/filesystem"
 	"kaijuengine.com/rendering"
@@ -25,12 +27,16 @@ func settingsPath() (string, error) {
 	return filepath.Join(dir, "options.json"), err
 }
 
+// Language gives the code of the language in use.
+func Language() string { return locale.Pick(Settings.Language, localization.String()) }
+
 // LoadSettings must run before the renderer starts, because ray tracing is
 // chosen together with the graphics device.
 func LoadSettings() {
 	if path, err := settingsPath(); err == nil {
 		Settings = options.Load(path)
 	}
+	locale.Use(Language())
 	startLevel = Settings.RayTracing
 	rendering.SetRayTracingDefaults(raySettings(startLevel))
 }

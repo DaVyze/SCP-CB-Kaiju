@@ -32,6 +32,7 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 		`{"rayTracing":true}`:    {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true}, // switch of older builds
 		`{"rayTracingLevel":0}`:  {VSync: true, Volume: 0.5, Music: 0.5, Upscaler: true},                // switched off by the player
 		`{"upscaler":false}`:     {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2},
+		`{"language":"en"}`:      {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Language: "en"},
 		`{"volume":7}`:           {VSync: true, Volume: 1, Music: 1, RayTracing: 2, Upscaler: true},
 		`{"volume":0.2}`:         {VSync: true, Volume: 0.2, Music: 0.2, RayTracing: 2, Upscaler: true}, // file of older builds
 		`{"musicVolume":0}`:      {VSync: true, Volume: 0.5, RayTracing: 2, Upscaler: true},

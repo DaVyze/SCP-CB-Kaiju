@@ -12,6 +12,7 @@ type Options struct {
 	Volume     float32 `json:"volume"`          // of sounds, 0 to 1
 	Music      float32 `json:"musicVolume"`     // 0 to 1
 	RayTracing int     `json:"rayTracingLevel"` // 0 is off, up to MaxRayTracing
+	Language   string  `json:"language"`        // like "de", empty follows the system
 	Upscaler   bool    `json:"upscaler"`        // smaller ray traced picture, rebuilt from several frames
 }
 

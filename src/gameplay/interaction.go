@@ -6,6 +6,7 @@ import (
 	"math/rand/v2"
 	"strconv"
 
+	"game/locale"
 	"kaijuengine.com/box3d"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/ui"
@@ -127,7 +128,7 @@ func (i *Interaction) press(host *engine.Host, d *DoorState) {
 	i.play(host, "Button", d)
 	if d.Locked {
 		i.play(host, "Locked", d)
-		i.state.Message, i.state.showTime = lockedText, i.MessageSeconds
+		i.state.Message, i.state.showTime = locale.T(lockedText), i.MessageSeconds
 		return
 	}
 	d.Open = !d.Open

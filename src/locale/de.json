@@ -1,0 +1,14 @@
+{
+  "name": "Deutsch",
+  "texts": {
+    "Programmers": "Programmierung",
+    "3D Modellers": "3D-Modelle",
+    "Sound Effects and Music": "Soundeffekte und Musik",
+    "Voice Actors": "Stimmen",
+    "Graphics and Sprites": "Grafiken und Sprites",
+    "Writers": "Texte",
+    "Testers": "Tests",
+    "Others": "Weitere",
+    "The game is based on the works of the SCP Foundation community.": "Das Spiel basiert auf Werken der SCP-Foundation-Community."
+  }
+}

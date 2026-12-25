@@ -71,6 +71,11 @@ for round = 1, 3 do
   click('options')
   click('vsyncRow/vsync')
   wait('VSync umgeschaltet', function() return g.state().gameplay.vsync == (round % 2 == 0) end)
+  local before = g.state().gameplay.language
+  click('languageRow/language')
+  wait('Sprache wechselt', function() return g.state().gameplay.language ~= before and control('languageRow/language') end)
+  click('languageRow/language')
+  wait('Sprache wieder zurück', function() return g.state().gameplay.language == before and control('languageRow/language') end)
   local scale = g.state().gameplay.renderScale
   check('Upscaler an', scale > 0, scale)
   click('upscalerRow/upscaler')

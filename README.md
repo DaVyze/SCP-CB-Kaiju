@@ -80,6 +80,9 @@ Die Seiten liegen in `Content/UI` und lassen sich im UI Studio bearbeiten, die
 Logik steht in `src/gameplay/menu.go`. Die Adresse für „Zum GitHub-Repo“ ist
 dort `repoURL`. Ist sie leer, wird der Eintrag ausgegraut.
 `tools/build_menu.sh` legt die Stage `Start` und das Pausenmenü neu an.
+Übersetzungen liegen in `src/locale`, je Sprache eine JSON-Datei. Für eine neue
+Sprache `en.json` kopieren, etwa nach `fr.json`, und die Werte übersetzen.
+`go test ./gameplay` in `src` meldet fehlende Texte.
 `tools/build_credits.py` erzeugt die Credits-Seite aus `CREDITS.txt`.
 
 ## Pakete und GitHub

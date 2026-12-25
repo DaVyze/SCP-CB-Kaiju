@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"slices"
 
+	"game/locale"
 	"game/options"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/ui"
@@ -151,7 +152,7 @@ func (m *menuState) openCredits() {
 
 func (m *menuState) openOptions() {
 	var c optionControls
-	m.show(string(m.Options), nil, map[string]func(){
+	m.show(string(m.Options), map[string]any{"languageName": locale.Name(Language())}, map[string]func(){
 		"changed": func() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
@@ -168,6 +169,11 @@ func (m *menuState) openOptions() {
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
 			}
+		},
+		"language": func() {
+			Settings.Language = locale.Next(Language())
+			locale.Use(Settings.Language)
+			m.openOptions() // again, in the new language
 		},
 		"back": m.back,
 	})
@@ -192,7 +198,7 @@ func (m *menuState) openOptions() {
 // showRay moves the knob to the exact step and names it.
 func (c *optionControls) showRay() {
 	c.Ray.SetValueWithoutEvent(float32(Settings.RayTracing) / options.MaxRayTracing)
-	c.RayText.SetText(rayText(Settings.RayTracing))
+	c.RayText.SetText(locale.T(rayText(Settings.RayTracing)))
 }
 
 func volumeText(v float32) string { return fmt.Sprintf("%.0f %%", v*100) }
@@ -234,6 +240,13 @@ func (m *menuState) show(id string, data map[string]any, actions map[string]func
 	if err != nil {
 		slog.Error("cannot open menu", "screen", id, "error", err)
 		return
+	}
+	for _, e := range page.Elements {
+		if label := e.InnerLabel(); label != nil {
+			if text := label.Text(); locale.T(text) != text {
+				label.SetText(locale.T(text))
+			}
+		}
 	}
 	m.page = page
 }
