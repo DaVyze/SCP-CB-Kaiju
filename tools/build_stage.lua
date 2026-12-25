@@ -34,8 +34,8 @@ local function light(c, intensity, kind)
     Cutoff=math.cos(math.rad(50)), OuterCutoff=math.cos(math.rad(80))}
 end
 local function nearest(lights, pos)
-  local best, least
-  for _, l in ipairs(lights) do
+  local best, least = {color={1, 1, 1}} -- manche Räume haben Lampen, aber kein Licht
+  for _, l in ipairs(lights or {}) do
     local d = (l.pos[1] - pos[1]) ^ 2 + (l.pos[2] - pos[2]) ^ 2 + (l.pos[3] - pos[3]) ^ 2
     if not least or d < least then best, least = l, d end
   end
@@ -55,7 +55,7 @@ for _, r in ipairs(p.rooms) do
   local root = s:create('entity', {name=r.name, position=v(r.pos), rotation=vec3(0, r.yaw, 0)})
   model(r.model, r.name .. '_Raum', root)
   -- Der Name "...Metal" sagt der Komponente Footsteps, wie der Boden klingt.
-  for name, file in pairs{Collision='_col', CollisionMetal='_col_metal'} do
+  for name, file in pairs{Collision='_col', CollisionMetal=r.metal and '_col_metal' or nil} do
     s:create('entity', {name=r.name .. '_' .. name, parent=root, components={rigidbody={
       Shape=5, BodyType=0, AssetKey='Content/Models/' .. r.model .. file .. '.glb'}}})
   end
@@ -108,7 +108,19 @@ for _, r in ipairs(p.rooms) do
     end
   end
 
-  local sounds = {[4]='ventilation', [6]='Alarm'} -- Nummern aus Data/rooms.ini
+  -- Teile, die das Original erst im Code in den Raum stellt.
+  for _, x in ipairs(r.extras or {}) do
+    local e = s:create('entity', {name=r.name .. '_' .. x.name, parent=root, worldPosition=at(r.pos, r.yaw, x.pos),
+      rotation=vec3(0, x.yaw or 0, 0), scale=vec3(x.scale or 1, x.scale or 1, x.scale or 1),
+      components=x.fan and {['game.Fan']={}} or nil})
+    model(x.model, x.fan and 'Rotor' or 'Mesh', e)
+    for _, name in ipairs(x.fan and {'On', 'Off', 'Loop'} or {}) do
+      s:create('sound', {name=name, parent=e, worldPosition=at(r.pos, r.yaw, x.pos), fields={
+        SoundId='Content/Sounds/Fan' .. name .. '.wav', Trigger=name, Volume=1}})
+    end
+  end
+
+  local sounds = {[2]='lowdrone', [4]='ventilation', [5]='drip', [6]='Alarm'} -- Nummern aus Data/rooms.ini
   for i, a in ipairs(r.data.sounds or {}) do
     s:create('sound', {name=string.format('%s_Ambience_%02d', r.name, i - 1), parent=root,
       worldPosition=at(r.pos, r.yaw, a.pos), fields={
@@ -132,7 +144,7 @@ for _, d in ipairs(p.doors) do
     local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(here, yaw, {0, 0, -side / 32}),
       rotation=vec3(0, n == 1 and 0 or 180, 0),
       components={rigidbody={Shape=0, BodyType=1, Extent={102 / 256, 156 / 256, 8 / 256}, BoxOffset={0, 156 / 256, 0}}}})
-    model('door_leaf', 'Mesh', leaf)
+    model('door_' .. (d.leaf or 'leaf'), 'Mesh', leaf)
   end
   local depth = d.buttonDepth or 0.1
   for n, b in ipairs(d.buttons or {{}, {}}) do

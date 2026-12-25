@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	"game/b3d"
 	"game/xmesh"
 )
 
@@ -26,10 +27,11 @@ func (m Model) Bounds() (lo, hi [3]float32) { return m.lo, m.hi }
 // Door holds the parts of the standard door. A door has one frame, two leaves
 // back to back and a button on each side.
 // The gate is the big door of the containment chambers.
-type Door struct{ Leaf, Frame, Button, GateLeft, GateRight Model }
+type Door struct{ Leaf, Frame, Button, GateLeft, GateRight, ElevatorLeaf Model }
 
 // ConvertDoor reads the door from GFX/map and scales it like CreateDoor.
 func ConvertDoor(dir string) (d Door, err error) {
+	room := func([3]float32) [3]float32 { return [3]float32{Scale, Scale, Scale} }
 	gate := func([3]float32) [3]float32 { return [3]float32{55 * Scale, 55 * Scale, 55 * Scale} }
 	for _, m := range []struct {
 		out   *Model
@@ -39,10 +41,11 @@ func ConvertDoor(dir string) (d Door, err error) {
 		{&d.Leaf, "Door01.x", func(s [3]float32) [3]float32 {
 			return [3]float32{204 * Scale / s[0], 312 * Scale / s[1], 16 * Scale / s[2]}
 		}},
-		{&d.Frame, "DoorFrame.x", func([3]float32) [3]float32 { return [3]float32{Scale, Scale, Scale} }},
+		{&d.Frame, "DoorFrame.x", room},
 		{&d.Button, "Button.x", func([3]float32) [3]float32 { return [3]float32{.03, .03, .03} }},
 		{&d.GateLeft, "ContDoorLeft.x", gate},
 		{&d.GateRight, "ContDoorRight.x", gate},
+		{&d.ElevatorLeaf, "elevatordoor.b3d", room},
 	} {
 		if *m.out, err = convertModel(dir, m.file, m.scale, dir); err != nil {
 			return d, fmt.Errorf("%s: %w", m.file, err)
@@ -59,11 +62,20 @@ func ConvertProp(dir, file string, size float32, texDirs ...string) (Model, erro
 }
 
 func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texDirs ...string) (Model, error) {
-	text, err := os.ReadFile(filepath.Join(dir, file))
+	found, ok := FindTexture(dir, file) // rooms spell some names differently
+	if !ok {
+		return Model{}, fmt.Errorf("%s: %w", filepath.Join(dir, file), os.ErrNotExist)
+	}
+	data, err := os.ReadFile(found)
 	if err != nil {
 		return Model{}, err
 	}
-	parts, err := xmesh.Read(string(text))
+	var parts []xmesh.Part
+	if strings.EqualFold(path.Ext(file), ".b3d") {
+		parts, err = b3d.Read(data)
+	} else {
+		parts, err = xmesh.Read(string(data))
+	}
 	if err != nil {
 		return Model{}, err
 	}

@@ -9,6 +9,7 @@ import (
 	"game/roomconv"
 	"kaijuengine.com/box3d"
 	"kaijuengine.com/engine"
+	"kaijuengine.com/engine_entity_data/engine_entity_data_light"
 	"kaijuengine.com/matrix"
 )
 
@@ -70,7 +71,7 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 	world := meshWorld(t, verts, tris)
 	for _, d := range plan.Doors {
 		m := place[d.Room]
-		if !d.Open {
+		if !d.Open || !d.Locked { // open ones with a button can be shut
 			addBox(world, m.TransformPoint(matrix.Vec3(d.Pos)), yaw[d.Room]+d.Yaw, [3]float32{102. / 256, .64, doorHalfDepth}) // up to the frame
 		}
 	}
@@ -95,7 +96,9 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 		room, _, _ := solidRoom(t, dir, r.Model)
 		for n, l := range room.Entities.Lights {
 			at := roomconv.Pos(l.Pos)
-			at[1] -= .6 // some are above the ceiling
+			if at[1] > 1 {
+				at[1] -= .6 // some are above the ceiling
+			}
 			p := m.TransformPoint(matrix.Vec3(at))
 			home, eye, left := zoneAt(zones, p), engine.PhysicsVector(p), 0
 			if home < 0 {
@@ -128,5 +131,21 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 				t.Errorf("%s: light %d in %s sees %s %d times, for example %v from %v", r.Name, n, names[home], other, left, to, from)
 			}
 		}
+	}
+}
+
+func TestDarkLampsLeaveTheSelection(t *testing.T) {
+	var place matrix.Transform
+	place.Initialize(nil)
+	home := matrix.NewVec3(1, 2, 3)
+	place.SetPosition(home)
+	l := zoneLamp{light: &engine_entity_data_light.LightModule{}, full: 3, place: &place, home: home}
+	l.shine(0)
+	if l.light.Data.Intensity != 0 || place.WorldPosition().Y() > -1000 {
+		t.Errorf("dark lamp: %v at %v", l.light.Data.Intensity, place.WorldPosition())
+	}
+	l.shine(.5)
+	if l.light.Data.Intensity != 1.5 || place.WorldPosition() != home {
+		t.Errorf("lit lamp: %v at %v", l.light.Data.Intensity, place.WorldPosition())
 	}
 }

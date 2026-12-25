@@ -28,7 +28,7 @@ type Door struct {
 	Seconds float32 `default:"1.286" tip:"Duration of the movement."`
 
 	StaysOpen float32         `tip:"Seconds until the open door shuts by itself, with a siren before. 0 leaves it open."`
-	Linked    engine.EntityId `tip:"Another door that opens and closes together with this one, for example in an airlock."`
+	Linked    engine.EntityId `tip:"Another door that moves together with this one. If one starts open and the other shut, they take turns."`
 
 	state *DoorState
 }
@@ -119,12 +119,13 @@ func (d *Door) Update(ctx engine.Context, dt matrix.Float) {
 	}
 }
 
-// Toggle opens or closes the door and the one linked to it.
+// Toggle moves the door and the one linked to it. Like in the original each of
+// them changes its own state, so an airlock can have one door open at a time.
 func (s *DoorState) Toggle(host *engine.Host) {
 	s.Open = !s.Open
 	for _, other := range Doors(host) {
 		if s.linked != "" && other.id == s.linked {
-			other.Open = s.Open
+			other.Open = !other.Open
 		}
 	}
 }

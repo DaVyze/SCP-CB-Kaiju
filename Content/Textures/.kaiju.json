@@ -13,6 +13,12 @@
     "cabinet_a.jpg": {
       "id": "01a2aae8-4c1d-7911-968e-465e9f741087"
     },
+    "cable_black.jpg": {
+      "id": "01a2ab33-d818-773e-adb5-32fee94bfeb3"
+    },
+    "caution_tesla.jpg": {
+      "id": "01a2ab33-dd2c-715c-bda1-b332f64085f9"
+    },
     "ceiling.jpg": {
       "id": "01a2a674-7445-71a2-84f2-06b6e4ad6d3b"
     },
@@ -25,6 +31,9 @@
     "controlpanel.jpg": {
       "id": "01a2a674-7a06-7552-a73d-2f3467207516"
     },
+    "controlpanel2.jpg": {
+      "id": "01a2ab33-e2ad-7e28-8c01-6b823411edb9"
+    },
     "crtbev.jpg": {
       "id": "01a2aae8-5035-7a13-af62-9ba7f2c2bd4a"
     },
@@ -36,6 +45,9 @@
     },
     "dirtymetal.jpg": {
       "id": "01a2a674-5618-7eea-9a9d-554c2bbb77eb"
+    },
+    "door.jpg": {
+      "id": "01a2ab33-e836-7bfd-b68e-ad4bc1874d8a"
     },
     "door01.jpg": {
       "id": "01a2a674-5e51-7ee8-b254-f1c5764738d4"
@@ -61,6 +73,9 @@
     "label173.jpg": {
       "id": "01a2a674-6bd3-725d-b458-0ece7576dd6b"
     },
+    "mechanical_lever.jpg": {
+      "id": "01a2ab33-edc4-7ffb-8e77-e1f183ed9b27"
+    },
     "metal.jpg": {
       "id": "01a2a674-5060-7178-9c11-c665286a12fe"
     },
@@ -79,14 +94,23 @@
     "miscsigns.jpg": {
       "id": "01a2aae8-6a03-7f4c-8a15-eaa4eb19546d"
     },
+    "miscsigns2.jpg": {
+      "id": "01a2ab33-f2bb-71ed-b55b-b23def0d1028"
+    },
     "officeseat_a.jpg": {
       "id": "01a2aae8-6dfd-7c5b-a4f4-0979a49d7ef7"
+    },
+    "officewall.jpg": {
+      "id": "01a2ab33-f7ca-79d6-889f-e0280457f951"
     },
     "papertexture.jpg": {
       "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"
     },
     "pipes.jpg": {
       "id": "01a2aae8-71d0-7835-be88-811735b3b094"
+    },
+    "pipes_norust2.jpg": {
+      "id": "01a2ab33-fd3f-74a9-8847-9df021a1486c"
     },
     "red.jpg": {
       "id": "01a2a674-7cfd-71ba-941c-f1502006a841"

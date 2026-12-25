@@ -6,7 +6,8 @@
 
 A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Status: milestone 1, the anteroom of SCP-173 and six rooms beyond it.
+Status: the anteroom of SCP-173 and the regular corridors of the first zone, 25
+rooms in a fixed layout.
 
 NOTE: This port is an unofficial fan project. It is not made or endorsed by the
 developers or publishers of the original.
@@ -67,6 +68,7 @@ tools/playtest.sh tools/playtest_doors.lua         # doors: button, movement, co
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # tour to the east
 # ... with --params '{"route":"west"}' through the airlock and the dead end
 # ... with --params '{"route":"keller"}' down and up the stairs in the storage room
+PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_zone1.lua --params '{"route":"ost"}'   # zone 1, the file lists the other routes
 tools/playtest.sh tools/playtest_locked_door.lua   # locked door
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # footsteps on the grate
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # clicks through the menus
@@ -82,12 +84,15 @@ German.
 
 [source,shell]
 ----
-(cd src && go run ./cmd/roomconv -src /path/to/scpcb -room 173_opt -out ../Imports -replace ../Imports/replacements)
+tools/convert_rooms.sh /path/to/scpcb  # all rooms of rooms.json, extra parts, ambience (needs ffmpeg)
 tools/convert_player.sh /path/to/scpcb # HUD icons and panting (needs ffmpeg and ImageMagick)
 tools/convert_door.sh /path/to/scpcb   # door model, door sounds, hand icon (needs ffmpeg)
 tools/build_materials.sh   # imports what is new or changed, keeps materials
 tools/build_stage.sh       # overwrites the stage Main
 ----
+
+Parts that the original adds to a room in its code are listed there as `extras`.
+The fan has the component `game.Fan` (speed, axis, pauses).
 
 `go.work` belongs to the individual machine and is not part of the repository. If
 it is missing, open the project once with `kaiju -openproject .`.
@@ -103,7 +108,8 @@ Studio. For each room, `tools/rooms.json` holds the brightness of the lamps
 (`lamp`), the numbers of the remaining original lights (`keep`) with their
 brightness (`light`), and faint bounce light (`bounce`).
 
-Kaiju only draws the 20 lights nearest to the camera. With more lights per room,
+Kaiju only draws the 20 lights nearest to the camera and counts dark ones too, so
+`ZoneLights` moves lamps far away while they are off. With more lights per room,
 the lamps of neighbouring rooms drop out.
 
 Lamps shine through walls in Kaiju, and even ray tracing does not stop them
@@ -116,7 +122,7 @@ the doors are closed.
 
 == Ray tracing and materials
 
-Kaiju only applies ray tracing to its stock materials. That is why 32 of the 36
+Kaiju only applies ray tracing to its stock materials. That is why 40 of the 44
 room materials (all except glass, light bulbs and lamp cables) have no graph in
 Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
 textures are set in the material file, roughness and metalness in

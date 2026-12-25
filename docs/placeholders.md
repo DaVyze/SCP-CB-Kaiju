@@ -25,9 +25,11 @@ Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 |---|---|---|
 | `Door_Steg` | offen und verschlossen | geschlossen, mit Knopf bedienbar |
 | `Door_Treppe` | ohne Knöpfe, geht per Ereignis auf | geschlossen, mit Knopf bedienbar |
-| `Door_Weiter` | führt in den nächsten Raum | verschlossen, bis es ihn gibt |
 | `Door_Schleuse_Sued` | innen kein Knopf, wer zu langsam ist, sitzt fest | ein Knopf innen an der Wand |
 | `Gate_Sackgasse` | geht mit Zugangskarte 6 auf | steht fest |
+| `Door_Schleuse_West_…` | verschlossen, dahinter liegt nichts | ebenso |
+| `Door_Aufzug_Kabine` | steht offen, ein Ereignis schließt sie | steht offen, der Aufzug fährt nicht |
+| `Door_Gasschleuse_Innen_…` | offen, schließen sich beim Betreten | stehen offen |
 | Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
 
 Musik: `Menu`, `Intro` und `Credits` kommen aus dem Original. Dort beginnt das
@@ -35,6 +37,11 @@ Intro erst mit dem Ereignis der Wachen, hier sofort. Bereichs- und
 Verfolgungsmusik folgt mit den Bereichen und Gegnern.
 
 Zugangskarten und Codeschlösser fehlen noch.
+
+Räume südlich des Lagers: Das Tesla-Tor ist aus, in der Gasschleuse kommt kein
+Gas und eine Tür ist nie zufällig kaputt. An `Schleuse_West` zeigen die Monitore
+kein Kamerabild. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
+dafür ohne Schimmer durch die Wand.
 
 Räume hinter der Südtür: Im Original würfelt ein Kartengenerator sie zusammen,
 hier ist die Anordnung fest. In der Schleuse fehlen die zwei Kameras mit

@@ -33,7 +33,7 @@ func run(src, out string) error {
 		return err
 	}
 	for name, m := range map[string]roomconv.Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button,
-		"gate_left": d.GateLeft, "gate_right": d.GateRight} {
+		"gate_left": d.GateLeft, "gate_right": d.GateRight, "elevator_leaf": d.ElevatorLeaf} {
 		for _, w := range m.Warnings {
 			fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)
 		}

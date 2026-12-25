@@ -33,6 +33,10 @@ func TestDoorSizes(t *testing.T) {
 	lo, hi = d.Button.Bounds()
 	near("button back", lo[2], 0)
 	near("button front", hi[2], 1.6878*.03)
+	lo, hi = d.ElevatorLeaf.Bounds()
+	if w, h := hi[0]-lo[0], hi[1]-lo[1]; w < .3 || w > 1 || h < 1.1 || h > 1.4 || lo[1] < -.05 {
+		t.Errorf("elevator leaf from %v to %v", lo, hi)
+	}
 	for name, m := range map[string]Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button} {
 		if len(m.Warnings) > 0 {
 			t.Errorf("%s: %v", name, m.Warnings)

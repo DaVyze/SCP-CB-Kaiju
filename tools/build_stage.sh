@@ -8,10 +8,11 @@ save=${SAVE:-true}
 args=()
 [ "$save" = true ] && args+=(--allow-save)
 params=$(python3 -I - "$save" "${SKY:-0.08}" <<'P'
-import json, sys
+import json, os, sys
 plan = json.load(open("tools/rooms.json"))
 for room in plan["rooms"]:
     room["data"] = json.load(open(f"Imports/{room['model']}.json"))
+    room["metal"] = os.path.exists(f"Imports/{room['model']}_col_metal.glb")
 print(json.dumps(plan | {"save": sys.argv[1] == "true", "sky": float(sys.argv[2])}))
 P
 )

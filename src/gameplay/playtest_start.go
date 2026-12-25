@@ -1,0 +1,29 @@
+//go:build ai_driver
+
+package gameplay
+
+import (
+	"fmt"
+	"log/slog"
+	"os"
+
+	"kaijuengine.com/matrix"
+)
+
+// Only builds for tools/playtest.sh have this: PLAYTEST_START="x y z yaw" lets
+// a test begin in any room.
+func init() {
+	playtestStart = func(t *matrix.Transform) {
+		text := os.Getenv("PLAYTEST_START")
+		if text == "" {
+			return
+		}
+		var x, y, z, yaw float32
+		if _, err := fmt.Sscan(text, &x, &y, &z, &yaw); err != nil {
+			slog.Error("PLAYTEST_START needs x y z yaw", "value", text, "error", err)
+			return
+		}
+		t.SetWorldPosition(matrix.NewVec3(matrix.Float(x), matrix.Float(y), matrix.Float(z)))
+		t.SetRotation(matrix.NewVec3(0, matrix.Float(yaw), 0))
+	}
+}

@@ -10,6 +10,12 @@
     "room_cabinet_a.material": {
       "id": "01a2aae8-4d4e-761c-8abd-dc90a99cd269"
     },
+    "room_cable_black.material": {
+      "id": "01a2ab33-d988-7b06-9193-e6945cd6435c"
+    },
+    "room_caution_tesla.material": {
+      "id": "01a2ab33-defc-7e6c-b07c-51f5b49cb04b"
+    },
     "room_ceiling.material": {
       "id": "01a2a674-751d-78ca-bf7a-7e6177d3a718"
     },
@@ -22,6 +28,9 @@
     "room_controlpanel.material": {
       "id": "01a2a674-7ab4-7633-9b82-e6762a1acec9"
     },
+    "room_controlpanel2.material": {
+      "id": "01a2ab33-e4a0-757b-9182-30fb32ba2246"
+    },
     "room_crtbev.material": {
       "id": "01a2aae8-510b-7e2d-9983-ac46a4b89c0a"
     },
@@ -33,6 +42,9 @@
     },
     "room_dirtymetal.material": {
       "id": "01a2a674-56e6-7359-be27-b80e748b74da"
+    },
+    "room_door.material": {
+      "id": "01a2ab33-ea2d-7b11-9d87-0402fafdb640"
     },
     "room_door01.material": {
       "id": "01a2a674-5efd-77d5-ac23-6d933bf94ab4"
@@ -64,6 +76,9 @@
     "room_lampcable.material": {
       "id": "01a2ab0c-1edb-7f76-adf7-03f9046ac4b2"
     },
+    "room_mechanical_lever.material": {
+      "id": "01a2ab33-ef3b-783d-b335-1a1307f82929"
+    },
     "room_metal.material": {
       "id": "01a2a674-511c-7cb1-8534-70413ba0ab3a"
     },
@@ -82,14 +97,23 @@
     "room_miscsigns.material": {
       "id": "01a2aae8-6b02-72f4-b270-e5ec2b719656"
     },
+    "room_miscsigns2.material": {
+      "id": "01a2ab33-f45b-7dde-8603-784d3cd79012"
+    },
     "room_officeseat_a.material": {
       "id": "01a2aae8-6eda-75b1-82d2-bf1893baa98b"
+    },
+    "room_officewall.material": {
+      "id": "01a2ab33-f9be-78d7-b8be-f823356e7f39"
     },
     "room_papertexture.material": {
       "id": "01a2a674-7fd8-7cb5-9a24-b1e886200855"
     },
     "room_pipes.material": {
       "id": "01a2aae8-72bc-793c-ba01-63ccef646c8b"
+    },
+    "room_pipes_norust2.material": {
+      "id": "01a2ab33-ff38-776a-aec3-26b8405be4b7"
     },
     "room_red.material": {
       "id": "01a2a674-7d37-767c-99eb-c8d9505ff7b9"

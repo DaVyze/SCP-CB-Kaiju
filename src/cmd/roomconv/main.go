@@ -1,4 +1,5 @@
-// Command roomconv converts one original room and its furniture to GLB and JSON.
+// Command roomconv converts one original room and its furniture to GLB and JSON,
+// or single models that the original adds to rooms in its code.
 package main
 
 import (
@@ -19,15 +20,43 @@ func main() {
 	room := flag.String("room", "", "room name without extension, for example 173_opt")
 	out := flag.String("out", "", "output folder")
 	replace := flag.String("replace", "", "folder with textures that replace originals of the same name")
+	models := flag.String("models", "", "comma separated models from GFX/map, for example fan.b3d")
 	flag.Parse()
-	if *src == "" || *room == "" || *out == "" {
+	if *src == "" || *room == "" && *models == "" || *out == "" {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if err := run(*src, *room, *out, *replace); err != nil {
+	var err error
+	if *models != "" {
+		err = runModels(filepath.Join(*src, "GFX", "map"), strings.Split(*models, ","), *out)
+	}
+	if err == nil && *room != "" {
+		err = run(*src, *room, *out, *replace)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "roomconv:", err)
 		os.Exit(1)
 	}
+}
+
+func runModels(dir string, files []string, out string) error {
+	if err := os.MkdirAll(out, 0o755); err != nil {
+		return err
+	}
+	for _, file := range files {
+		m, err := roomconv.ConvertProp(dir, file, 1, dir, filepath.Join(dir, "Props"))
+		if err != nil {
+			return fmt.Errorf("%s: %w", file, err)
+		}
+		for _, w := range m.Warnings {
+			fmt.Fprintf(os.Stderr, "%s: %s\n", file, w)
+		}
+		name := "part_" + strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file))) + ".glb"
+		if err := os.WriteFile(filepath.Join(out, name), m.GLB, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func run(src, name, out, replace string) error {

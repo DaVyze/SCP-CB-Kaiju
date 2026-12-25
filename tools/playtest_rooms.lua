@@ -99,7 +99,7 @@ else
     go('an der letzten Tür', 'x', 7.4, function() return st().target == 'Door_Weiter' end)
     press('Weiter')
     g.step(5)
-    check('Tür ins Unbekannte ist verschlossen', not door('Weiter').open and st().message ~= '', st().message)
+    check('Tür nach Süden geht auf', door('Weiter').open)
   end
 end
 check('im Haus geblieben', st().y > 0.2 and st().y < 0.5, st().y)

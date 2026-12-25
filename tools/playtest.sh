@@ -4,6 +4,7 @@
 # Startet in der Stage Main, mit STAGE=Start im Startmenü.
 # OPTIONS='{"rayTracingLevel":2}' gibt gespeicherte Optionen vor.
 # GAME_ARGS=-renderthread zeichnet wie unter Windows in einem eigenen Thread.
+# PLAYTEST_START="x y z yaw" beginnt an einer anderen Stelle der Karte.
 # Läuft unsichtbar und stumm (tools/headless.sh), mit VISIBLE=1 im Fenster.
 set -euo pipefail
 cd "$(dirname "$0")/.."

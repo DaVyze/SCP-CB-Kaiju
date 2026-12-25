@@ -6,6 +6,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"game/rmesh"
@@ -17,12 +18,18 @@ import (
 
 func vec(x, y, z float32) box3d.Vec3 { return box3d.Vec3{X: x, Y: y, Z: z} }
 
+var destroying sync.Mutex
+
 // meshWorld builds a world from static triangles, like converted rooms.
 func meshWorld(t *testing.T, verts []box3d.Vec3, tris []int32) box3d.WorldId {
 	t.Helper()
 	def := box3d.DefaultWorldDef()
 	world := box3d.CreateWorld(&def)
-	t.Cleanup(func() { box3d.DestroyWorld(world) })
+	t.Cleanup(func() {
+		destroying.Lock() // rooms are tested in parallel
+		defer destroying.Unlock()
+		box3d.DestroyWorld(world)
+	})
 	bodyDef := box3d.DefaultBodyDef()
 	body := box3d.CreateBody(world, &bodyDef)
 	mesh := box3d.CreateMesh(&box3d.MeshDef{Vertices: verts, Indices: tris, IdentifyEdges: true}, nil)
@@ -235,7 +242,12 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	room, verts, tris := solidRoom(t, dir, r.Model)
 	world := meshWorld(t, verts, tris)
 	closeDoors(world, plan, index)
-	for i, wp := range room.Entities.Waypoints {
+	t.Parallel() // the worlds are built one after the other, then used at once
+	points := room.Entities.Waypoints
+	if len(points) == 0 {
+		points = [][3]float32{{0, 66, 0}} // like CreateWaypoint for these rooms
+	}
+	for i, wp := range points {
 		q := roomconv.Pos(wp)
 		start := vec(q[0], q[1]+.3, q[2])
 		floor, ground := walk(world, start, vec(0, -.1, 0), 60)

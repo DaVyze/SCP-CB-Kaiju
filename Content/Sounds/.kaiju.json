@@ -40,6 +40,15 @@
     "DoorOpen3.wav": {
       "id": "01a2aa49-d75d-7ebc-b3b7-c89f55612b0e"
     },
+    "FanLoop.wav": {
+      "id": "01a2ab33-bf6f-7967-adf5-c3fcb25e167d"
+    },
+    "FanOff.wav": {
+      "id": "01a2ab33-c0dc-79dc-b0f0-87de6c502225"
+    },
+    "FanOn.wav": {
+      "id": "01a2ab33-c256-77f9-9430-617d1601a44d"
+    },
     "Run1.wav": {
       "id": "01a2a676-f60d-7d31-9881-d4ec2dfc8b5e"
     },
@@ -138,6 +147,12 @@
     },
     "StepMetal8.wav": {
       "id": "01a2a676-fcd7-7fea-9136-ac78def5c16f"
+    },
+    "drip.wav": {
+      "id": "01a2ab33-bdfd-7cc3-95f3-81e240673755"
+    },
+    "lowdrone.wav": {
+      "id": "01a2ab33-c3c8-7bb1-a6d1-477088aa563e"
     },
     "ventilation.wav": {
       "id": "01a2a676-fd10-7962-aed2-e42ab47f845c"

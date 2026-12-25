@@ -39,6 +39,23 @@ type zoneLamp struct {
 	light *engine_entity_data_light.LightModule
 	zone  int
 	full  float32 // brightness set in the editor
+	place *matrix.Transform
+	home  matrix.Vec3
+}
+
+// farAway is how dark lamps move, straight down. Kaiju draws the 20 lamps nearest to the
+// camera and counts dark ones too, so they would push out visible ones.
+var farAway = matrix.NewVec3(0, -10000, 0)
+
+func (l *zoneLamp) shine(share float32) {
+	l.light.Data.Intensity = l.full * share
+	at := l.home
+	if share == 0 {
+		at = at.Add(farAway)
+	}
+	if l.place.WorldPosition() != at {
+		l.place.SetWorldPosition(at)
+	}
 }
 
 type zoneBox struct {
@@ -80,8 +97,9 @@ func (z *ZoneLights) setup(host *engine.Host) {
 	visit = func(e *engine.Entity) {
 		for _, data := range e.NamedData("LightModule") {
 			if l, ok := data.(*engine_entity_data_light.LightModule); ok {
-				if zone := zoneAt(z.zones, e.Transform.WorldPosition()); zone >= 0 {
-					z.lamps = append(z.lamps, zoneLamp{l, zone, l.Data.Intensity})
+				home := e.Transform.WorldPosition()
+				if zone := zoneAt(z.zones, home); zone >= 0 {
+					z.lamps = append(z.lamps, zoneLamp{l, zone, l.Data.Intensity, &e.Transform, home})
 				}
 			}
 		}
@@ -123,8 +141,8 @@ func (z *ZoneLights) Update(ctx engine.Context, _ matrix.Float) {
 	at := matrix.NewVec3(matrix.Float(player.Pos.X), matrix.Float(player.Pos.Y), matrix.Float(player.Pos.Z))
 	here := zoneAt(z.zones, at)
 	if here < 0 { // outside of all zones nothing is hidden
-		for _, l := range z.lamps {
-			l.light.Data.Intensity = l.full
+		for i := range z.lamps {
+			z.lamps[i].shine(1)
 		}
 		return
 	}
@@ -138,7 +156,7 @@ func (z *ZoneLights) Update(ctx engine.Context, _ matrix.Float) {
 	for i, name := range z.names {
 		litZones[host][name] = reach[i]
 	}
-	for _, l := range z.lamps {
-		l.light.Data.Intensity = l.full * float32(reach[l.zone])
+	for i := range z.lamps {
+		z.lamps[i].shine(float32(reach[z.lamps[i].zone]))
 	}
 }

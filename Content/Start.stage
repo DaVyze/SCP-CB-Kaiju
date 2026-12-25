@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "73961533-87d1-4864-af41-32f77b2eac91",
+      "Id": "378a6f9e-ef40-4795-900b-3ff39b166778",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -40,7 +40,7 @@
       "ShaderData": {}
     },
     {
-      "Id": "4790b204-6677-4cfb-aa93-f2d888590676",
+      "Id": "5cb2fc92-eebb-466b-90da-7a7293476486",
       "TemplateId": "",
       "Name": "Music",
       "omitempty": false,

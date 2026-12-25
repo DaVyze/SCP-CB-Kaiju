@@ -7,7 +7,8 @@ link:README.adoc[English] | *Deutsch*
 
 Portierung von https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) auf die https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Stand: Etappe 1, der Vorraum von SCP-173 und sechs Räume dahinter.
+Stand: der Vorraum von SCP-173 und die normalen Gänge der ersten Zone, 25 Räume
+in fester Anordnung.
 
 NOTE: Dieser Port ist ein inoffizielles Fanprojekt. Er stammt nicht von den
 Entwicklern oder Herausgebern des Originals und wird nicht von ihnen unterstützt.
@@ -68,6 +69,7 @@ tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Ko
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # Rundgang nach Osten
 # ... mit --params '{"route":"west"}' durch Schleuse und Sackgasse
 # ... mit --params '{"route":"keller"}' die Treppe im Lager hinunter und hinauf
+PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_zone1.lua --params '{"route":"ost"}'   # Zone 1, weitere Strecken stehen in der Datei
 tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
@@ -82,12 +84,15 @@ Modell umwandeln und die Stage neu bauen. Jeder Raum ist 8 × 8 Meter groß.
 
 [source,shell]
 ----
-(cd src && go run ./cmd/roomconv -src /pfad/zu/scpcb -room 173_opt -out ../Imports -replace ../Imports/replacements)
+tools/convert_rooms.sh /pfad/zu/scpcb  # alle Räume aus rooms.json, Zusatzteile, Umgebungstöne (braucht ffmpeg)
 tools/convert_player.sh /pfad/zu/scpcb # Symbole der Anzeigen und Keuchen (braucht ffmpeg und ImageMagick)
 tools/convert_door.sh /pfad/zu/scpcb   # Türmodell, Türtöne, Handsymbol (braucht ffmpeg)
 tools/build_materials.sh   # übernimmt Neues und Geändertes, Materialien bleiben
 tools/build_stage.sh       # überschreibt die Stage Main
 ----
+
+Teile, die das Original erst im Code in einen Raum stellt, stehen dort als
+`extras`. Der Ventilator hat die Komponente `game.Fan` (Drehzahl, Achse, Pausen).
 
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
 Datei, das Projekt einmal mit `kaiju -openproject .` öffnen.
@@ -103,7 +108,8 @@ bearbeiten. In `tools/rooms.json` stehen je Raum die Stärke der Lampen (`lamp`)
 die Nummern der übrigen Lichter aus dem Original (`keep`) mit ihrer Stärke
 (`light`) und schwaches Streulicht (`bounce`).
 
-Kaiju zeichnet nur die 20 Lichter, die der Kamera am nächsten sind. Mehr Lichter
+Kaiju zeichnet nur die 20 Lichter, die der Kamera am nächsten sind, und zählt
+dunkle mit. `ZoneLights` schiebt ausgeschaltete Lampen deshalb weit weg. Mehr Lichter
 pro Raum lassen die Lampen der Nachbarräume ausfallen.
 
 Lampen scheinen in Kaiju durch Wände, auch Raytracing hält sie nicht ganz auf.
@@ -116,8 +122,8 @@ geschlossenen Türen hindurchsehen kann.
 
 == Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 32 der
-36 Raummaterialien (alle außer Glas, Glühbirnen und Lampenkabel) keinen Graphen
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 40 der
+44 Raummaterialien (alle außer Glas, Glühbirnen und Lampenkabel) keinen Graphen
 im Material Studio. Das ist eine bewusste Ausnahme von den Regeln in `AGENTS.md`.
 Die Texturen stehen in der Materialdatei, Rauheit und Metall in
 `Imports/room_orm.png` (grün und blau).

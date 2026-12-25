@@ -78,6 +78,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Fan](kaijuEngine.ComponentHooks[binding0.Fan]{
+		ID:    "game.Fan",
+		Start: (*binding0.Fan).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Fan], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Footsteps](kaijuEngine.ComponentHooks[binding0.Footsteps]{
 		ID:    "game.Footsteps",
 		Start: (*binding0.Footsteps).Start,

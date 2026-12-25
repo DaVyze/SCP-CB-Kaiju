@@ -84,10 +84,14 @@ func Active(host *engine.Host) *PlayerState {
 // Components start and update on the main thread, so a plain map is enough.
 var active = map[*engine.Host]*PlayerState{}
 
+// playtestStart moves the player for a test, see playtest_start.go.
+var playtestStart = func(*matrix.Transform) {}
+
 func (p *Player) Start(ctx engine.Context) {
 	host := ctx.Host
 	host.StartPhysics()
 	t := &ctx.Entity.Transform
+	playtestStart(t)
 	p.state = newPlayerState(engine.PhysicsVector(t.WorldPosition()), float64(t.WorldRotation().Y()), rand.Float64)
 	active[host] = p.state
 	ctx.Entity.OnDestroy.Add(func() { delete(active, host) })
