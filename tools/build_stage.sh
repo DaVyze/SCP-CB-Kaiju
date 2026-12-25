@@ -8,7 +8,18 @@ save=${SAVE:-true}
 args=()
 [ "$save" = true ] && args+=(--allow-save)
 # Als Argument wäre der Bauplan zu lang, daher steht er in einer eigenen Datei vor dem Skript.
-script=$(mktemp --suffix=.lua); trap 'rm -f "$script"' EXIT
+script=$(mktemp --suffix=.lua) old=$(mktemp)
+# Das Skript beginnt mit einer leeren Stage: Die alte erst in Lua zu löschen
+# sprengt bei dieser Größe Kaijus Grenze von 64 MB. Geht etwas schief, kommt
+# die alte zurück.
+stage=Content/Main.stage
+cp "$stage" "$old"
+trap 'rm -f "$script"; if [ -e "$old" ]; then cp "$old" "$stage"; rm -f "$old"; fi' EXIT
+python3 -I - "$stage" <<'P'
+import json, sys
+id = json.load(open(sys.argv[1]))["Id"]
+json.dump({"Id": id, "Entities": []}, open(sys.argv[1], "w"))
+P
 python3 -I - "$save" <<'P' > "$script"
 import json, os, sys
 plan = json.load(open("tools/rooms.json"))
@@ -26,6 +37,7 @@ print(open("tools/build_stage.lua").read())
 P
 kaiju run "$script" --project . --stage Main "${args[@]}" "$@"
 if [ "$save" = true ]; then
+  rm -f "$old"
   kaiju run tools/light_stage.lua --project . --stage Main --params "{\"sky\":${SKY:-16},\"save\":true}" --allow-save
   tools/build_hud.sh
   tools/build_menu.sh

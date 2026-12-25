@@ -136,6 +136,9 @@
     "room_grass2.material": {
       "id": "01a2ab47-5d0e-7aca-a170-c9016b0d2f16"
     },
+    "room_gravel.material": {
+      "id": "01a2ab99-2870-7774-bae0-1e86b543ab83"
+    },
     "room_keyboard.material": {
       "id": "01a2aae8-6353-7968-80aa-058b0b002a8f"
     },

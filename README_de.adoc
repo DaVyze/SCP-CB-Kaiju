@@ -7,7 +7,7 @@ link:README.adoc[English] | *Deutsch*
 
 Portierung von https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) auf die https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Stand: der Vorraum von SCP-173 und die normalen Gänge der drei Zonen samt Sonderräumen wie SCP-914 und SCP-106, 106 Räume
+Stand: der Vorraum von SCP-173 und die normalen Gänge der drei Zonen samt Sonderräumen wie SCP-914 und SCP-106 und der Oberfläche an beiden Ausgängen, 107 Räume
 in fester Anordnung.
 
 NOTE: Dieser Port ist ein inoffizielles Fanprojekt. Er stammt nicht von den
@@ -128,8 +128,8 @@ geschlossenen Türen hindurchsehen kann.
 
 == Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 106 der
-124 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 107 der
+125 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
 im Material Studio. Das ist eine bewusste Ausnahme von den Regeln in `AGENTS.md`.
 Die Texturen stehen in der Materialdatei, Rauheit und Metall in
 `Imports/room_orm.png` (grün und blau).

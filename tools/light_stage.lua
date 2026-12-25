@@ -11,6 +11,10 @@ end
 kaiju.render.configure{
   stage=true,
   skylight={mode='static', indoor=1, outdoor=1, intensity=p.sky, color={1, 0.93, 0.9}},
+  -- Nur das Mondlicht an der Oberfläche braucht diese Schatten. Ohne memoryMiB
+  -- übergeht Kaiju die übrigen Werte, dann kosten sie doppelt so viel. Weiter als 60 m
+  -- sieht man dort nicht.
+  shadows={near=15, distance=60, memoryMiB=64, cache=true, stable=true},
   reflections={enabled=false},
   atmosphere={enabled=false},
   post={enabled=true, exposure=0.5, contrast=1.05, saturation=0.9, vignette=0.25,

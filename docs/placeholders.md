@@ -73,7 +73,7 @@ Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs und Gegenstände
 |---|---|---|
 | `SCP079` | Computer spricht, Tore mit Karte | Computer ist aus, Tore gehen ohne Karte |
 | `SCP860` | Waldtür führt mit SCP-860 in den Wald, Gang daneben ist zu | Waldtür ist zu, der Gang daneben geht auf |
-| `Tor_A`, `Ausgang` | Aufzüge fahren zur Oberfläche | Aufzüge fahren nicht |
+| `Tor_A_Oberflaeche`, `Ausgang` oben | Tag, Wachen, Hubschrauber, Spielende | Nacht mit Mond, Flutern und zwei Suchscheinwerfern, niemand da |
 | `Aufzuege` | außer Betrieb | wie im Original |
 | `Bueros_Aktenlager`, `Bueros_Leitung` | Codeschlösser | gehen ohne Code |
 | `Buero_Strom` | Hebel schalten Licht und Türen | Hebel sind fest |
@@ -99,4 +99,8 @@ Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen SCPs und Gegenstände.
 | `Server`, `Sprengkopf` | Hebel schalten Strom und Sprengkopf | Hebel sind fest |
 | `Wartungsschleuse` | Aufzüge führen in ein zufälliges Tunnelnetz | Aufzüge fahren nicht, Tor geht ohne Code |
 | `Lagerschacht` | Leiche mit Ausrüstung | leer |
-| `Kontrollpunkt_2` | führt in Zone 3 | Südtür verschlossen, dahinter ist noch nichts |
+| `Kontrollpunkt_2` | führt in Zone 3 mit besserer Karte | geht ohne Karte |
+
+Noch nicht gebaut sind Orte, zu denen erst Ereignisse oder Gegenstände führen:
+Einleitung (`173bright`), Taschendimension von SCP-106, Welt von SCP-1499, Wald
+von SCP-860 und die Wartungstunnel.

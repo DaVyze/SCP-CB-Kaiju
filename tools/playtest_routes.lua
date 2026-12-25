@@ -11,7 +11,8 @@
 -- scp106 "25.6 0.3 152 0", ende "24 0.3 153.8 0"
 -- Zone 3: buero1 "24 0.3 162 0", buero2 "8 0.3 179.3 0", buero7 "8 0.3 203 0", strom "8 0.3 206 0", tora "0 0.3 208 0", serverkeller "6 0.3 176 0",
 -- scp079 "-1 0.3 176 0", buero3 "25 0.3 176 0", lager "42 0.3 176 0", buero4 "50 0.3 176 0", scp860 "56 0.3 181 0", cafeteria "24 0.3 177 0",
--- buero5 "23 0.3 200 0", buero6 "40 0.3 178 0", leitung "33 0.3 200 0", ausgang "43.5 0.3 200 0"
+-- buero5 "23 0.3 200 0", buero6 "40 0.3 178 0", leitung "33 0.3 200 0", ausgang "43.5 0.3 200 0",
+-- obena "-10 0.3 207 0" und obenb "61 0.3 202.8 0" fahren an die Oberfläche
 local g = kaiju.game
 local function st() return g.state().gameplay end
 local function door(name) return st().doors['Door_' .. name] end
@@ -535,6 +536,29 @@ elseif route == 'leitung' then
   lit('Leitung_Raum')
   go('zurück', 'z', 200)
   through('Bueros_Leitung_Ost', 'x', 35.5, 200, 0.5, 36.8)
+elseif route == 'obena' then
+  check('kein Mond in der Anlage', st().moons == 0, st().moons)
+  go('in den Aufzug', 'z', 204.6)
+  go('zum Knopf', 'x', -10.5, function() return st().target == 'Door_Tor_A_Aufzug' end)
+  ride('Tor_A_Aufzug', 'Tor_A_Aufzug_Oben')
+  check('an der Oberfläche', st().y > 40, st().y)
+  lit('Tor_A_Oberflaeche')
+  check('der Mond scheint', st().moons == 1, st().moons)
+  check('unten sind die Lampen aus', st().zones.Kreuzung_Nord == 0, st().zones.Kreuzung_Nord)
+  go('vor die Tür', 'x', -47.75)
+  go('auf den Hof', 'z', 208)
+  go('durch das Tor', 'x', -56)
+  go('auf den Platz', 'x', -64)
+elseif route == 'obenb' then
+  go('in den Aufzug', 'x', 62.3)
+  go('zum Knopf', 'z', 202.25, function() return st().target == 'Door_Ausgang_Aufzug' end)
+  ride('Ausgang_Aufzug', 'Ausgang_Aufzug_Oben')
+  check('an der Oberfläche', st().y > 42, st().y)
+  lit('Ausgang_Oberflaeche')
+  check('der Mond scheint', st().moons == 1, st().moons)
+  go('vor die Tür', 'z', 178.81)
+  go('auf den Steg', 'x', 48.8)
+  go('den Steg entlang', 'z', 187)
 elseif route == 'ausgang' then
   go('durch die offene Tür', 'x', 48)
   cross('Buero_Ostgang_Ost', 'E', 52, 200)
@@ -550,6 +574,6 @@ else
   lit('Ecke_Suedost')
 end
 local standing = false
-for _, floor in ipairs{0, 1.875, -3, -22, -5, 5.875, -13.75, -13.875, -2.98, -1.75, -2.75, 0.875, 3.5} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
+for _, floor in ipairs{0, 1.875, -3, -22, -5, 5.875, -13.75, -13.875, -2.98, -1.75, -2.75, 0.875, 3.5, 40, 42.125} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
 check('steht auf einem Boden', standing, st().y)
 return {ok=log, player=st()}

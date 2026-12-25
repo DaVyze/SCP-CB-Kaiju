@@ -121,7 +121,8 @@
     {"name": "Buero_Westgang", "model": "room2z3_2_opt", "pos": [0, 0, 208], "yaw": 90, "lamp": 3, "zones": [{"name": "Buero_Westgang", "min": [-4, -0.2, -4], "max": [4, 6, 4]}]},
     {"name": "Tor_A", "model": "gateaentrance_opt", "pos": [-8, 0, 208], "yaw": 90, "lamp": 4, "light": 4, "keep": [0, 2, 3], "zones": [{"name": "Tor_A_Halle", "min": [-3, -0.2, -5], "max": [5.5, 5.5, 1.41]}, {"name": "Tor_A", "min": [-4, -0.2, 1.41], "max": [4, 4, 4]}]},
     {"name": "Buero_Ostgang", "model": "room2z3_opt", "pos": [48, 0, 200], "yaw": 90, "lamp": 3, "zones": [{"name": "Buero_Ostgang", "min": [-4, -0.2, -4], "max": [4, 6, 4]}]},
-    {"name": "Ausgang", "model": "exit1_opt", "pos": [56, 0, 200], "yaw": 270, "light": 3, "lamp": 3, "zones": [{"name": "Ausgang_Halle", "min": [-4.4, -0.2, -8.1], "max": [4.1, 9, 1.25]}, {"name": "Ausgang", "min": [-4, -0.2, 1.25], "max": [4, 4, 4]}], "keep": [53, 54, 55, 56, 63], "blocks": [{"pos": [-1.17, 0.65, 1.25], "half": [0.2, 0.65, 0.1]}, {"pos": [1.17, 0.65, 1.25], "half": [0.2, 0.65, 0.1]}], "backdrops": [{"pos": [-4.4, 2, -1.7], "size": [0.05, 4.4, 5.4]}]}
+    {"name": "Ausgang", "model": "exit1_opt", "pos": [56, 0, 200], "yaw": 270, "light": 3, "lamp": 3, "zones": [{"name": "Ausgang_Halle", "min": [-4.4, -0.2, -8.1], "max": [4.1, 9, 1.25]}, {"name": "Ausgang", "min": [-4, -0.2, 1.25], "max": [4, 4, 4]}, {"name": "Ausgang_Oberflaeche", "min": [-35, 36, -29], "max": [36, 60, 33]}], "keep": [53, 54, 55, 56, 63, 57, 58, 59, 60], "blocks": [{"pos": [-1.17, 0.65, 1.25], "half": [0.2, 0.65, 0.1]}, {"pos": [1.17, 0.65, 1.25], "half": [0.2, 0.65, 0.1]}], "backdrops": [{"pos": [-4.4, 2, -1.7], "size": [0.05, 4.4, 5.4]}], "moon": {"zone": "Ausgang_Oberflaeche", "pos": [0, 56, 10], "yaw": 60, "tilt": 50, "power": 0.5}, "floods": [{"pos": [6, 44.4, 5.75], "yaw": 180, "tilt": 50}, {"pos": [12, 44.4, 5.75], "yaw": 180, "tilt": 50}], "lamps": [[-20, 43.44, 7.3], [-14, 43.44, 7.3], [-8, 43.44, 7.3], [-2, 43.44, 7.3], [17, 43.42, 0], [17, 42.97, -7], [13.2, 39.8, -22], [10.4, 39.68, -23.5]], "extras": [{"name": "Gelaende", "model": "part_exit1terrain", "pos": [17.015625, 38.152344, -10.109375], "solid": true}]},
+    {"name": "Tor_A_Oberflaeche", "model": "gatea_opt", "pos": [-48, 40, 208], "yaw": 90, "light": 3, "lamp": 4, "extras": [{"name": "Tunnel", "model": "part_gateatunnel", "pos": [0, 0, 0], "solid": true}, {"name": "Tunnelwand_1", "model": "part_gateawall1", "pos": [-16.828125, -4.082031, -2.125], "solid": true}, {"name": "Tunnelwand_2", "model": "part_gateawall2", "pos": [-14.921875, -4.082031, -2.125], "solid": true}, {"name": "Bruecke", "model": "part_gatea_hitbox1", "pos": [0, 0, 0], "solid": true, "hidden": true}], "zones": [{"name": "Tor_A_Oberflaeche", "min": [-27, -7.5, -31], "max": [25, 12, 5]}], "keep": [1, 2, 3, 4], "moon": {"zone": "Tor_A_Oberflaeche", "pos": [0, 9, -20], "yaw": 60, "tilt": 50, "power": 0.5}, "lamps": [[-15.875, -3.62, -11], [-15.875, -3.62, -4], [-15.875, -3.62, 3], [-5.65, -0.65, -10.8], [-5.65, -0.65, -15.2]], "floods": [{"pos": [-5.85, 2.4, -5.5], "yaw": -90, "tilt": 55}, {"pos": [5.5, 2.4, -6], "yaw": 90, "tilt": 55}, {"pos": [0, 2.6, -8.5], "yaw": 180, "tilt": 40}, {"pos": [-4, 2.4, -9.75], "yaw": 0, "tilt": 55}, {"pos": [4, 2.4, -9.75], "yaw": 0, "tilt": 55}, {"pos": [7, 7.2, -18.85], "yaw": 60, "tilt": 55, "swing": 40, "power": 14, "angle": 32, "quadratic": 0.012, "linear": 0.05, "size": 1.8}, {"pos": [-19.6, 6.8, -19.35], "yaw": -60, "tilt": 55, "swing": 40, "power": 14, "angle": 32, "quadratic": 0.012, "linear": 0.05, "size": 1.8}]}
   ],
   "doors": [
     {"name": "West", "room": "Vorraum", "pos": [-2.5, 1.5, -0.25], "yaw": 90, "locked": true},
@@ -322,10 +323,10 @@
     {"name": "SCP079_Tor", "room": "SCP079", "pos": [0.0, -1.75, -4.4375], "yaw": 0, "kind": "gate", "buttons": [{"pos": [-0.9375, -1.05, -5.335938], "yaw": 90}, {"pos": [0.875, -1.05, -3.585938], "yaw": 270}]},
     {"name": "SCP079_Kammer", "room": "SCP079", "pos": [5.6875, -1.75, -3.8125], "yaw": 0, "kind": "gate", "buttons": [{"pos": [6.875, -1.05, -2.890625], "yaw": 270}, {"pos": [6.875, -1.05, -4.828125], "yaw": 270}]},
     {"name": "SCP079_Zu", "room": "SCP079", "pos": [4.46875, -1.75, -2.75], "yaw": 90, "locked": true},
-    {"name": "Tor_A_Aufzug", "room": "Tor_A", "pos": [2.90625, 0.0, -2.0], "yaw": 90, "kind": "elevator", "open": true, "locked": true, "buttons": [{"pos": [3.0625, 0.7, -2.5625], "yaw": 90}, {"pos": [2.6875, 0.7, -1.4375], "yaw": 270}]},
+    {"name": "Tor_A_Aufzug", "room": "Tor_A", "pos": [2.90625, 0.0, -2.0], "yaw": 90, "kind": "elevator", "open": true, "buttons": [{"pos": [3.0625, 0.7, -2.5625], "yaw": 90}, {"pos": [2.6875, 0.7, -1.4375], "yaw": 270}]},
     {"name": "Tor_A", "room": "Tor_A", "pos": [0.0, 0.0, 1.40625], "yaw": 0, "kind": "gate", "buttons": [{"pos": [1.625, 0.7, 2.25], "yaw": 270}]},
     {"name": "Ausgang_Tor", "room": "Ausgang", "pos": [0.0, 0.0, 1.25], "yaw": 0, "kind": "gate", "buttons": [{"pos": [1.375, 0.7, 2.0625], "yaw": 270}]},
-    {"name": "Ausgang_Aufzug", "room": "Ausgang", "pos": [2.8125, 0.0, -5.59375], "yaw": 0, "kind": "elevator", "open": true, "locked": true, "buttons": [{"pos": [3.4125, 0.7, -5.579688], "yaw": 0}, {"pos": [2.2125, 0.7, -5.607812], "yaw": 180}]},
+    {"name": "Ausgang_Aufzug", "room": "Ausgang", "pos": [2.8125, 0.0, -5.59375], "yaw": 0, "kind": "elevator", "open": true, "buttons": [{"pos": [3.4125, 0.7, -5.579688], "yaw": 0}, {"pos": [2.2125, 0.7, -5.607812], "yaw": 180}]},
     {"name": "Krankenstation", "room": "Krankenstation", "pos": [-1.03125, 0.0, -2.5], "yaw": 90},
     {"name": "Buero_Strom", "room": "Buero_Strom", "pos": [0.25, 0.0, -1.4375], "yaw": 180},
     {"name": "Bueros_Galerie", "room": "Bueros_Galerie", "pos": [-4.125, 1.5, -1.132812], "yaw": 90, "open": true, "buttons": [{"pos": [-4.025, 2.2, -0.628906], "yaw": 90}, {"pos": [-4.225, 2.2, -0.628906], "yaw": 270}]},
@@ -377,14 +378,26 @@
     {"name": "SCP860_Sued", "room": "SCP860", "pos": [0.0, 0, 4.0], "yaw": 0},
     {"name": "Buero_Westgang_Ost", "room": "Buero_Westgang", "pos": [0.0, 0, 4.0], "yaw": 0},
     {"name": "Tor_A_Ost", "room": "Tor_A", "pos": [0.0, 0, 4.0], "yaw": 0},
-    {"name": "Buero_Ostgang_Ost", "room": "Buero_Ostgang", "pos": [0.0, 0, 4.0], "yaw": 0}
+    {"name": "Buero_Ostgang_Ost", "room": "Buero_Ostgang", "pos": [0.0, 0, 4.0], "yaw": 0},
+    {"name": "Tor_A_Aufzug_Oben", "room": "Tor_A_Oberflaeche", "pos": [6.03125, 0.0, 0.25], "yaw": 90, "kind": "elevator", "buttons": [{"pos": [6.1875, 0.7, -0.3125], "yaw": 90}, {"pos": [5.6875, 0.7, 0.8125], "yaw": 270}]},
+    {"name": "Tor_A_Tunnel", "room": "Tor_A_Oberflaeche", "pos": [-15.875, -5.0, -15.4375], "yaw": 0},
+    {"name": "Tor_A_Zu", "room": "Tor_A_Oberflaeche", "pos": [0.0, 0.0, 4.0], "yaw": 0, "locked": true},
+    {"name": "Tor_A_Tunnel_Nord", "room": "Tor_A_Oberflaeche", "pos": [-5.625, -1.875, -9.09375], "yaw": 0, "buttons": [{"pos": [-5.15625, -1.175, -8.9375], "yaw": 0}, {"pos": [-6.1875, -1.175, -9.71875], "yaw": 90}]},
+    {"name": "Tor_A_Tunnel_Sued", "room": "Tor_A_Oberflaeche", "pos": [-5.625, -1.875, -17.0], "yaw": 0, "buttons": [{"pos": [-5.15625, -1.175, -17.125], "yaw": 180}, {"pos": [-6.1875, -1.175, -16.53125], "yaw": 90}]},
+    {"name": "Ausgang_Aufzug_Oben", "room": "Ausgang", "pos": [-21.1875, 42.125, 5.390625], "yaw": 0, "kind": "elevator", "buttons": [{"pos": [-20.5875, 42.825, 5.404687], "yaw": 0}, {"pos": [-21.7875, 42.825, 5.376563], "yaw": 180}]},
+    {"name": "Ausgang_Schleuse_1", "room": "Ausgang", "pos": [17, 42.125, 1.921875], "yaw": 0},
+    {"name": "Ausgang_Schleuse_2", "room": "Ausgang", "pos": [17, 42.125, -1.953125], "yaw": 0},
+    {"name": "Ausgang_Wache_Hinten", "room": "Ausgang", "pos": [12.6875, 38.5, -25], "yaw": 0},
+    {"name": "Ausgang_Wache", "room": "Ausgang", "pos": [12, 38.5, -22.65625], "yaw": 90}
   ],
   "elevators": [
     {"name": "Lager939_1", "room": "Lager939", "doors": ["Lager939_Aufzug_1", "Lager939_Aufzug_1_Keller"], "cabins": [[0, 0, -2.9375], [22.8125, -22, -5.3125]]},
     {"name": "Lager939_2", "room": "Lager939", "doors": ["Lager939_Aufzug_2", "Lager939_Aufzug_2_Keller"], "cabins": [[2.375, 0, 2.4375], [-1.78125, -22, 4.4375]]},
     {"name": "SCP049_1", "room": "SCP049", "doors": ["SCP049_Aufzug_1", "SCP049_Aufzug_1_Keller"], "cabins": [[2.5, 0.0, -2.5625], [12.542969, -13.75, -7.125]]},
     {"name": "SCP049_2", "room": "SCP049", "doors": ["SCP049_Aufzug_2", "SCP049_Aufzug_2_Keller"], "cabins": [[-2.625, 0.0, 0.363281], [-10.804688, -13.75, 4.988281]]},
-    {"name": "Sprengkopf", "room": "Sprengkopf", "doors": ["Sprengkopf_Aufzug", "Sprengkopf_Aufzug_Oben"], "cabins": [[5.84375, 0.0, 0.0], [3.84375, 5.875, 0.0]]}
+    {"name": "Sprengkopf", "room": "Sprengkopf", "doors": ["Sprengkopf_Aufzug", "Sprengkopf_Aufzug_Oben"], "cabins": [[5.84375, 0.0, 0.0], [3.84375, 5.875, 0.0]]},
+    {"name": "Tor_A", "room": "Tor_A", "doors": ["Tor_A_Aufzug", "Tor_A_Aufzug_Oben"], "cabins": [[4.09375, 0, -2], [7.21875, 40, -39.75]]},
+    {"name": "Ausgang", "room": "Ausgang", "doors": ["Ausgang_Aufzug", "Ausgang_Aufzug_Oben"], "cabins": [[2.8125, 0, -6.8125], [-21.1875, 42.125, 4.171875]]}
   ],
   "gates": [{"name": "Sackgasse", "room": "Sackgasse", "pos": [0, 0, -4.4375], "yaw": 0}],
   "start": {"room": "Vorraum", "player": 8, "scp173": 7}

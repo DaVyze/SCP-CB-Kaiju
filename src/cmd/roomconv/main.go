@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"game/rmesh"
@@ -20,6 +21,7 @@ func main() {
 	room := flag.String("room", "", "room name without extension, for example 173_opt")
 	out := flag.String("out", "", "output folder")
 	replace := flag.String("replace", "", "folder with textures that replace originals of the same name")
+	solid := flag.String("solid", "", "those of the models that also need a mesh for collision")
 	models := flag.String("models", "", "comma separated models from GFX/map, for example fan.b3d or forest/door.b3d")
 	flag.Parse()
 	if *src == "" || *room == "" && *models == "" || *out == "" {
@@ -28,7 +30,7 @@ func main() {
 	}
 	var err error
 	if *models != "" {
-		err = runModels(filepath.Join(*src, "GFX", "map"), strings.Split(*models, ","), *out, *replace)
+		err = runModels(filepath.Join(*src, "GFX", "map"), strings.Split(*models, ","), strings.Split(*solid, ","), *out, *replace)
 	}
 	if err == nil && *room != "" {
 		err = run(*src, *room, *out, *replace)
@@ -39,7 +41,7 @@ func main() {
 	}
 }
 
-func runModels(dir string, files []string, out, replace string) error {
+func runModels(dir string, files, solid []string, out, replace string) error {
 	textures := []string{dir, filepath.Join(dir, "Props"), filepath.Join(dir, "forest")}
 	if replace != "" {
 		textures = append([]string{replace}, textures...)
@@ -55,9 +57,14 @@ func runModels(dir string, files []string, out, replace string) error {
 		for _, w := range m.Warnings {
 			fmt.Fprintf(os.Stderr, "%s: %s\n", file, w)
 		}
-		name := "part_" + strings.ReplaceAll(strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file))), "/", "_") + ".glb"
-		if err := os.WriteFile(filepath.Join(out, name), m.GLB, 0o644); err != nil {
+		name := "part_" + strings.ReplaceAll(strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file))), "/", "_")
+		if err := os.WriteFile(filepath.Join(out, name+".glb"), m.GLB, 0o644); err != nil {
 			return err
+		}
+		if slices.Contains(solid, file) {
+			if err := os.WriteFile(filepath.Join(out, name+"_col.glb"), m.Collision, 0o644); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

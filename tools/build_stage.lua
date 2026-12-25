@@ -2,10 +2,6 @@
 local p = PLAN -- setzt tools/build_stage.sh davor
 local s = kaiju.stage.current()
 
-for _, e in ipairs(s:find('*')) do
-  if e.parent == '' then e:delete() end
-end
-
 local function v(t) return vec3(t[1], t[2], t[3]) end
 local function model(file, name, parent)
   return kaiju.assets.place_model{id='Content/Models/' .. file .. '.glb', name=name, parent=parent.id}
@@ -127,12 +123,37 @@ for _, r in ipairs(p.rooms) do
   for _, x in ipairs(r.extras or {}) do
     local e = s:create('entity', {name=r.name .. '_' .. x.name, parent=root, worldPosition=at(r.pos, r.yaw, x.pos),
       rotation=vec3(x.pitch or 0, x.yaw or 0, 0), scale=type(x.scale) == 'table' and v(x.scale) or vec3(x.scale or 1, x.scale or 1, x.scale or 1),
-      components=x.fan and {['game.Fan']={}} or x.solid and {rigidbody={Shape=5, BodyType=0, AssetKey='Content/Models/' .. x.model .. '.glb'}} or nil})
+      components=x.fan and {['game.Fan']={}} or x.solid and {rigidbody={Shape=5, BodyType=0, AssetKey='Content/Models/' .. x.model .. '_col.glb'}} or nil})
     if not x.hidden then model(x.model, x.fan and 'Rotor' or 'Mesh', e) end
     for _, name in ipairs(x.fan and {'On', 'Off', 'Loop'} or {}) do
       s:create('sound', {name=name, parent=e, worldPosition=at(r.pos, r.yaw, x.pos), fields={
         SoundId='Content/Sounds/Fan' .. name .. '.wav', Trigger=name, Volume=1}})
     end
+  end
+
+  -- Fluter: Gehäuse, Leuchtfläche und Kegel. "tilt" zählt ab senkrecht nach unten,
+  -- mit "swing" schwenkt der Fluter wie eine Überwachungskamera hin und her.
+  for i, f in ipairs(r.floods or {}) do
+    local head = s:create('entity', {name=r.name .. '_Fluter_' .. i, parent=root, worldPosition=at(r.pos, r.yaw, f.pos),
+      rotation=vec3(0, f.yaw, 0), components=f.swing and {['game.SecurityCamera']={Swing=f.swing}} or nil})
+    local a, size = math.rad(f.tilt), f.size or 1
+    local tilted = s:create('entity', {name='Kopf', parent=head, rotation=vec3(f.tilt, 0, 0)})
+    local function part(name, d, sx, sy, sz, material)
+      s:create('cube', {name=name, parent=tilted, position=vec3(0, -d * size, 0),
+        scale=vec3(sx * size, sy * size, sz * size), material='Content/Materials/' .. material .. '.material'})
+    end
+    part('Gehaeuse', 0, 0.34, 0.1, 0.22, 'room_metal_darker')
+    part('Glas', 0.052, 0.3, 0.01, 0.18, 'room_lampbulb')
+    local fields = light(f.color or {1, 0.93, 0.8}, f.power or 5, 2)
+    fields.Linear, fields.Quadratic = f.linear or 0.1, f.quadratic or 0.05
+    fields.Cutoff, fields.OuterCutoff = math.cos(math.rad((f.angle or 60) * 0.6)), math.cos(math.rad(f.angle or 60))
+    s:create('light', {name='Licht', parent=tilted, position=vec3(0, -0.08 * size, 0), fields=fields})
+  end
+
+  -- Mondlicht für Orte unter freiem Himmel, geht mit seinem Lichtbereich aus.
+  if r.moon then
+    s:create('entity', {name=r.name .. '_Mond', parent=root, worldPosition=at(r.pos, r.yaw, r.moon.pos),
+      rotation=vec3(r.moon.tilt, r.moon.yaw, 0), components={['game.Moonlight']={Zone=r.moon.zone, Intensity=r.moon.power}}})
   end
 
   -- Unsichtbare Sperren, Maße sind die halben Kanten.

@@ -315,6 +315,22 @@ func normals(pos [][3]float32, tris [][3]int32) [][3]float32 {
 	return out
 }
 
+// trustedNormals replaces the normals of a mesh if most of them point away from
+// their own faces. The terrain of the original has such ones.
+func trustedNormals(pos [][3]float32, tris [][3]int32, normal [][3]float32) [][3]float32 {
+	own := normals(pos, tris)
+	wrong := 0
+	for i, n := range normal {
+		if n[0]*own[i][0]+n[1]*own[i][1]+n[2]*own[i][2] < 0 {
+			wrong++
+		}
+	}
+	if 2*wrong > len(normal) {
+		return own
+	}
+	return normal
+}
+
 // unit gives a vector the length 1. Vectors without a direction point up.
 func unit(v [3]float64) [3]float32 {
 	l := math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])

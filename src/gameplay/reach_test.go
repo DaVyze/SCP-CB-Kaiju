@@ -49,6 +49,40 @@ func reach(world box3d.WorldId, lifts [][2]box3d.Vec3, starts ...box3d.Vec3) []b
 	return places
 }
 
+// roomWorld builds a room with its extra parts and the doors nobody can open.
+// It also gives the places before its exits and the cabins of its lifts.
+func roomWorld(t *testing.T, dir string, plan floorPlan, r planRoom) (world box3d.WorldId, exits []box3d.Vec3, lifts [][2]box3d.Vec3) {
+	t.Helper()
+	place, yaw := plan.places()
+	_, verts, tris := solidRoom(t, dir, r.Model)
+	verts, tris = addExtras(t, dir, r, verts, tris)
+	world = meshWorld(t, verts, tris)
+	for _, b := range r.Blocks {
+		addBox(world, matrix.NewVec3(matrix.Float(b.Pos[0]), matrix.Float(b.Pos[1]-b.Half[1]), matrix.Float(b.Pos[2])), 0, b.Half)
+	}
+	back := place[r.Name]
+	back.Inverse()
+	for _, d := range plan.Doors {
+		m := place[d.Room]
+		p := back.TransformPoint(m.TransformPoint(matrix.Vec3(d.Pos)))
+		x, y, z := float32(p.X()), float32(p.Y()), float32(p.Z())
+		near := func(a, b float32) bool { return math.Abs(float64(a-b)) < .01 }
+		if near(y, 0) && (near(x, 0) && near(float32(math.Abs(float64(z))), 4) || near(z, 0) && near(float32(math.Abs(float64(x))), 4)) {
+			addBox(world, p, yaw[d.Room]+d.Yaw-r.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
+			exits = append(exits, vec(x*.87, .3, z*.87))
+		} else if d.Room == r.Name && d.Locked && !d.Open {
+			addBox(world, p, d.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
+		}
+	}
+	for _, e := range plan.Elevators {
+		if e.Room == r.Name {
+			a, b := e.Cabins[0], e.Cabins[1]
+			lifts = append(lifts, [2]box3d.Vec3{vec(a[0], a[1]+.3, a[2]), vec(b[0], b[1]+.3, b[2])})
+		}
+	}
+	return world, exits, lifts
+}
+
 // All exits of a room must lead to each other. Doors with a working button
 // count as open.
 func TestExitsConnected(t *testing.T) {
@@ -57,37 +91,9 @@ func TestExitsConnected(t *testing.T) {
 		t.Skip("SCPCB_DIR not set")
 	}
 	plan := readPlan(t)
-	place, yaw := plan.places()
 	for _, r := range plan.Rooms {
 		t.Run(r.Name, func(t *testing.T) {
-			_, verts, tris := solidRoom(t, dir, r.Model)
-			verts, tris = addExtras(t, dir, r, verts, tris)
-			world := meshWorld(t, verts, tris)
-			for _, b := range r.Blocks {
-				addBox(world, matrix.NewVec3(matrix.Float(b.Pos[0]), matrix.Float(b.Pos[1]-b.Half[1]), matrix.Float(b.Pos[2])), 0, b.Half)
-			}
-			back := place[r.Name]
-			back.Inverse()
-			var exits []box3d.Vec3
-			for _, d := range plan.Doors {
-				m := place[d.Room]
-				p := back.TransformPoint(m.TransformPoint(matrix.Vec3(d.Pos)))
-				x, y, z := float32(p.X()), float32(p.Y()), float32(p.Z())
-				near := func(a, b float32) bool { return math.Abs(float64(a-b)) < .01 }
-				if near(y, 0) && (near(x, 0) && near(float32(math.Abs(float64(z))), 4) || near(z, 0) && near(float32(math.Abs(float64(x))), 4)) {
-					addBox(world, p, yaw[d.Room]+d.Yaw-r.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
-					exits = append(exits, vec(x*.87, .3, z*.87))
-				} else if d.Room == r.Name && d.Locked && !d.Open {
-					addBox(world, p, d.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
-				}
-			}
-			var lifts [][2]box3d.Vec3
-			for _, e := range plan.Elevators {
-				if e.Room == r.Name {
-					a, b := e.Cabins[0], e.Cabins[1]
-					lifts = append(lifts, [2]box3d.Vec3{vec(a[0], a[1]+.3, a[2]), vec(b[0], b[1]+.3, b[2])})
-				}
-			}
+			world, exits, lifts := roomWorld(t, dir, plan, r)
 			t.Parallel()
 			if len(exits) < 2 {
 				return
@@ -101,6 +107,36 @@ func TestExitsConnected(t *testing.T) {
 				if want := notThrough[r.Name] == ""; ok != want {
 					t.Errorf("%d places, way from %v to %v: %v", len(places), exits[0], e, ok)
 				}
+			}
+		})
+	}
+}
+
+// The lifts must lead to more than a cabin: from the upper doors there are ways
+// into the tunnel of gate A and to the guard room of gate B.
+func TestSurfacesReachable(t *testing.T) {
+	dir := os.Getenv("SCPCB_DIR")
+	if dir == "" {
+		t.Skip("SCPCB_DIR not set")
+	}
+	plan := readPlan(t)
+	for _, r := range plan.Rooms {
+		way, ok := map[string][2]box3d.Vec3{
+			"Tor_A_Oberflaeche": {vec(5.2, .3, .25), vec(-15.9, -4.7, 6)},
+			"Ausgang":           {vec(-21.19, 42.4, 6.8), vec(14, 38.8, -22)},
+		}[r.Name]
+		if !ok {
+			continue
+		}
+		t.Run(r.Name, func(t *testing.T) {
+			world, _, _ := roomWorld(t, dir, plan, r)
+			t.Parallel()
+			places, best := reach(world, nil, way[0]), float32(math.MaxFloat32)
+			for _, p := range places {
+				best = min(best, box3d.Length(box3d.Sub(p, way[1])))
+			}
+			if best > .5 {
+				t.Errorf("%d places, the nearest is %v m from %v", len(places), best, way[1])
 			}
 		})
 	}

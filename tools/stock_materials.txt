@@ -42,6 +42,7 @@ Content/Materials/room_fire_extinguisher.material
 Content/Materials/room_flat_monitor.material
 Content/Materials/room_gears.material
 Content/Materials/room_grass2.material
+Content/Materials/room_gravel.material
 Content/Materials/room_keyboard.material
 Content/Materials/room_keypad.material
 Content/Materials/room_label008.material

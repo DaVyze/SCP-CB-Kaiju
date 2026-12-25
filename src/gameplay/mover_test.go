@@ -326,7 +326,7 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	for i, wp := range points {
 		q := roomconv.Pos(wp)
 		start := vec(q[0], q[1]+.3, q[2])
-		if !r.open(start) {
+		if !r.open(start) || r.Name == "Ausgang" && start.Y > 46 { // the roofs are for guards
 			continue // no way leads there yet
 		}
 		floor, ground := walk(world, start, vec(0, -.1, 0), 60)
@@ -337,7 +337,8 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 		for a := range 64 {
 			sin, cos := math.Sincos(float64(a) * math.Pi / 32)
 			p, _ := walk(world, floor, vec(float32(cos)*.045, -.05, float32(sin)*.045), 400)
-			if p.Y < bottom-.1 || p != p || math.Hypot(float64(p.X), float64(p.Z)) > 30 {
+			later, _ := walk(world, p, vec(0, -.1, 0), 40)
+			if p.Y < bottom-.1 || p != p || later.Y < p.Y-3.9 { // nothing below stops the fall
 				t.Errorf("waypoint %d, direction %d: fell from %v to %v", i, a, floor, p)
 			}
 		}

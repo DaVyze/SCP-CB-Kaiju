@@ -4,6 +4,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"kaijuengine.com/matrix"
@@ -54,6 +55,44 @@ func TestConvertProps(t *testing.T) {
 		lo, hi := m.Bounds()
 		if len(m.Warnings) > 0 || hi[0]-lo[0] > 2 || hi[1]-lo[1] < .001 {
 			t.Errorf("%s: %v to %v, %v", name, lo, hi, m.Warnings)
+		}
+	}
+}
+
+// Kaiju collides only with the first mesh of a model.
+func TestPropCollisionHasAllParts(t *testing.T) {
+	src := os.Getenv("SCPCB_DIR")
+	if src == "" {
+		t.Skip("SCPCB_DIR not set")
+	}
+	dir := filepath.Join(src, "GFX", "map")
+	m, err := ConvertProp(dir, "gateatunnel.b3d", 1, dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	count := func(d doc) (n int) {
+		for _, m := range d.Meshes {
+			n += d.Accessors[m.Primitives[0].Indices].Count
+		}
+		return n
+	}
+	visual, _ := parse(t, m.GLB)
+	solid, _ := parse(t, m.Collision)
+	if len(visual.Meshes) < 2 || len(solid.Meshes) != 1 || count(solid) != count(visual) {
+		t.Errorf("%d meshes with %d corners became %d meshes with %d", len(visual.Meshes), count(visual), len(solid.Meshes), count(solid))
+	}
+}
+
+func TestWrongNormalsAreReplaced(t *testing.T) {
+	pos := [][3]float32{{0, 0, 0}, {0, 0, 1}, {1, 0, 0}} // faces up
+	tris := [][3]int32{{0, 1, 2}}
+	up, tilted := [3]float32{0, 1, 0}, unit([3]float64{1, 1, 0})
+	for _, c := range [][2][][3]float32{
+		{{tilted, tilted, tilted}, {tilted, tilted, tilted}},
+		{{{0, -1, 0}, {0, -1, 0}, tilted}, {up, up, up}},
+	} {
+		if got := trustedNormals(pos, tris, c[0]); !slices.Equal(got, c[1]) {
+			t.Errorf("%v became %v, want %v", c[0], got, c[1])
 		}
 	}
 }

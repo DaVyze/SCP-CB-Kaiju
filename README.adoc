@@ -6,7 +6,7 @@
 
 A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Status: the anteroom of SCP-173 and all three zones including special rooms like SCP-914 and SCP-106, 106
+Status: the anteroom of SCP-173 and all three zones including special rooms like SCP-914 and SCP-106 and the surface at both exits, 107
 rooms in a fixed layout.
 
 NOTE: This port is an unofficial fan project. It is not made or endorsed by the
@@ -128,7 +128,7 @@ the doors are closed.
 
 == Ray tracing and materials
 
-Kaiju only applies ray tracing to its stock materials. That is why 106 of the 124
+Kaiju only applies ray tracing to its stock materials. That is why 107 of the 125
 room materials (all except glass, screens, light bulbs and lamp cables) have no graph in
 Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
 textures are set in the material file, roughness and metalness in

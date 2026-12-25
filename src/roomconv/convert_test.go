@@ -42,6 +42,7 @@ type doc struct {
 	Meshes []struct {
 		Primitives []struct {
 			Attributes map[string]int
+			Indices    int
 			Material   *int
 		}
 	}

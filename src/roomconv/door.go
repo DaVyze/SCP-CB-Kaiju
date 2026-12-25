@@ -15,8 +15,9 @@ import (
 
 // Model is a converted prop.
 type Model struct {
-	GLB      []byte
-	Warnings []string
+	GLB       []byte
+	Collision []byte // all parts as one mesh, Kaiju collides only with the first
+	Warnings  []string
 
 	lo, hi [3]float32
 }
@@ -88,6 +89,7 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 	lo, hi := bounds(all)
 	by := scale([3]float32{hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]})
 	var out glb
+	var solid solidMesh
 	mats := materials{glb: &out, dirs: texDirs, byKey: map[string]int{}}
 	all = all[:0]
 	for i, p := range parts {
@@ -99,6 +101,8 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 			normal[j] = unit([3]float64{float64(v.Normal[0] / by[0]), float64(v.Normal[1] / by[1]), float64(-v.Normal[2] / by[2])})
 			uv[j] = v.UV
 		}
+		normal = trustedNormals(pos, convertTris(p.Tris), normal)
+		solid.add(pos, convertTris(p.Tris))
 		texture := strings.ToLower(strings.TrimSuffix(p.Texture, path.Ext(p.Texture)))
 		if texture == "" {
 			texture = "blank"
@@ -135,6 +139,9 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 	}
 	m := Model{Warnings: mats.warnings}
 	m.lo, m.hi = bounds(all)
-	m.GLB, err = out.encode()
+	if m.GLB, err = out.encode(); err != nil {
+		return m, err
+	}
+	m.Collision, err = solid.encode()
 	return m, err
 }
