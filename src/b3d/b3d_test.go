@@ -3,6 +3,7 @@ package b3d
 import (
 	"bytes"
 	"encoding/binary"
+	"math"
 	"os"
 	"path/filepath"
 	"slices"
@@ -61,10 +62,28 @@ func TestRead(t *testing.T) {
 	}
 }
 
+func TestReadTurned(t *testing.T) {
+	parts, err := Read(sample([4]float32{math.Sqrt2 / 2, math.Sqrt2 / 2, 0, 0}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := parts[0].Verts[2]
+	for k, want := range [3]float32{2, 14, 0} {
+		if math.Abs(float64(v.Pos[k]-want)) > 1e-5 {
+			t.Errorf("position %v", v.Pos)
+		}
+	}
+	for k, want := range [3]float32{0, 0, -1} {
+		if math.Abs(float64(v.Normal[k]-want)) > 1e-5 {
+			t.Errorf("normal %v", v.Normal)
+		}
+	}
+}
+
 func TestReadRejects(t *testing.T) {
 	good := sample([4]float32{1, 0, 0, 0})
 	for name, data := range map[string][]byte{
-		"empty": nil, "other file": []byte("xof 0303txt 0032"), "turned node": sample([4]float32{0, 1, 0, 0}),
+		"empty": nil, "other file": []byte("xof 0303txt 0032"),
 		"cut off": good[:len(good)-20], "no mesh": chunk("BB3D", int32(1)),
 	} {
 		if _, err := Read(data); err == nil {

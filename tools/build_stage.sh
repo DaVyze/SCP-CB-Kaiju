@@ -26,7 +26,7 @@ print(open("tools/build_stage.lua").read())
 P
 kaiju run "$script" --project . --stage Main "${args[@]}" "$@"
 if [ "$save" = true ]; then
-  kaiju run tools/light_stage.lua --project . --stage Main --params "{\"sky\":${SKY:-0.08},\"save\":true}" --allow-save
+  kaiju run tools/light_stage.lua --project . --stage Main --params "{\"sky\":${SKY:-16},\"save\":true}" --allow-save
   tools/build_hud.sh
   tools/build_menu.sh
 fi

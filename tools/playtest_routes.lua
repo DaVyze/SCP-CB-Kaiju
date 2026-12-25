@@ -1,4 +1,4 @@
--- Läuft durch die Räume der Zonen 1 und 2. Jede Strecke hat ihren Start:
+-- Läuft durch die Räume der Zonen 1 bis 3. Jede Strecke hat ihren Start:
 -- PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params '{"route":"ost"}'
 -- PLAYTEST_START="8 0.3 34 0" ... '{"route":"mitte"}'
 -- PLAYTEST_START="8 0.3 32 0" ... '{"route":"west"}'
@@ -9,6 +9,9 @@
 -- server "24 0.3 122 0", sprengkopf "21.5 0.3 136 0", scp895 "-8 0.3 130 0", scp049 "-8 0.3 138.9 0", scp049b "-8 -13.4 137 0",
 -- scp035 "-8 0.3 152 0", lagerschacht "-7 0.3 152 0", scp513 "0 0.3 152 0", wartung "8 0.3 150.5 0",
 -- scp106 "25.6 0.3 152 0", ende "24 0.3 153.8 0"
+-- Zone 3: buero1 "24 0.3 162 0", buero2 "8 0.3 179.3 0", buero7 "8 0.3 203 0", strom "8 0.3 206 0", tora "0 0.3 208 0", serverkeller "6 0.3 176 0",
+-- scp079 "-1 0.3 176 0", buero3 "25 0.3 176 0", lager "42 0.3 176 0", buero4 "50 0.3 176 0", scp860 "56 0.3 181 0", cafeteria "24 0.3 177 0",
+-- buero5 "23 0.3 200 0", buero6 "40 0.3 178 0", leitung "33 0.3 200 0", ausgang "43.5 0.3 200 0"
 local g = kaiju.game
 local function st() return g.state().gameplay end
 local function door(name) return st().doors['Door_' .. name] end
@@ -46,6 +49,7 @@ local function through(name, axis, front, mid, side, to)
   go('neben ' .. name, other, mid + side, function() return st().target == 'Door_' .. name end)
   press(name)
   g.step(95)
+  for _ = 1, 4 do if door(name).moving then g.step(30) end end -- Tore brauchen länger
   check(name .. ' ist offen', door(name).open and not door(name).moving, door(name).fraction)
   go('Mitte ' .. name, other, mid)
   go('durch ' .. name, axis, to)
@@ -419,6 +423,123 @@ elseif route == 'scp106' then
 elseif route == 'ende' then
   cross('Schacht_Sued_Sued', 'S', 156, 24)
   through('Kontrollpunkt_2_West', 'z', 158.1, 23.81, 0.78, 161)
+elseif route == 'buero1' then
+  cross('Kontrollpunkt_2_Sued', 'S', 164, 24)
+  cross('Buero_Eingang_Sued', 'S', 172, 24)
+  go('zur Mitte', 'z', 176)
+  lit('Buero_Kreuzung')
+  cross('Bueros_Aktenlager_Ost', 'W', 20, 176)
+  through('Aktenlager_2', 'z', 175.6, 18.25, 0.5, 173.9)
+  lit('Aktenlager_2')
+  go('zurück', 'z', 176)
+  cross('Buero_Server_1_Ost', 'W', 12, 176)
+  lit('Buero_Server_1')
+elseif route == 'buero2' then
+  cross('Buero_Server_1_Sued', 'S', 180, 8)
+  cross('Bueros_Galerie_Sued', 'S', 188, 8)
+  lit('Bueros_Tief')
+  cross('Bueros_Tief_Sued', 'S', 196, 8)
+  go('zum Durchgang', 'x', 6.7)
+  go('durch die Gasschleuse', 'z', 202)
+elseif route == 'buero7' then
+  cross('Buero_Gasschleuse_Sued', 'S', 204, 8)
+  go('zur Mitte', 'z', 208)
+  cross('Buero_Westgang_Ost', 'W', 4, 208)
+  lit('Buero_Westgang')
+elseif route == 'strom' then
+  through('Buero_Strom', 'z', 208.8, 7.75, -0.5, 210.5)
+  go('die Treppe hinauf', 'z', 214.4)
+  go('weiter hinauf', 'x', 14.5)
+  go('in den Stromraum', 'z', 211)
+  check('oben', st().y > 3.6, st().y)
+  lit('Strom_Oben')
+elseif route == 'tora' then
+  cross('Tor_A_Ost', 'W', -4, 208)
+  through('Tor_A', 'x', -5.6, 208, -1, -9)
+  lit('Tor_A_Halle')
+elseif route == 'serverkeller' then
+  go('durch die offene Tür', 'x', 0)
+  through('Server_3_Treppe', 'z', 175.6, -2.62, 0.5, 174.3)
+  go('zur Treppe', 'z', 173.5)
+  go('die Treppe hinunter', 'x', 2.9)
+  go('zurück unter den Gang', 'z', 177)
+  through('Server_3_Keller', 'x', 1.9, 178, -0.5, 0)
+  check('unten', st().y < -2.5, st().y)
+  lit('Server_3_Keller')
+elseif route == 'scp079' then
+  cross('Buero_Ecke_Ost', 'W', -4, 176)
+  go('zur Mitte', 'x', -8)
+  cross('Buero_Ecke_Sued', 'S', 180, -8)
+  through('SCP079_Tor', 'z', 187.6, -8, -0.5, 190.2)
+  go('zur Kammer', 'x', -13.69)
+  through('SCP079_Kammer', 'z', 188.9, -13.69, -0.9, 185.5)
+  go('zum Computer', 'z', 183)
+  lit('SCP079')
+elseif route == 'buero3' then
+  cross('Buero_Kreuzung_Ost', 'E', 28, 176)
+  cross('Bueros_Gross_Ost', 'E', 36, 176)
+  through('Bueros_Offen', 'z', 175.7, 42.88, 0.5, 174)
+  go('zurück', 'z', 176)
+  lit('Bueros_Offen')
+elseif route == 'lager' then
+  cross('Bueros_Offen_Ost', 'E', 44, 176)
+  go('zum Lager', 'x', 47.88)
+  go('die Stufen hinauf', 'z', 171.5)
+  through('Buero_Lager', 'z', 170.9, 47.88, 0.5, 169)
+  lit('Buero_Lager_Raum')
+elseif route == 'buero4' then
+  through('Buero_Lager_Ost', 'x', 51.5, 176, 0.5, 52.9)
+  go('nach Norden', 'z', 173.3)
+  go('in die Schleuse', 'x', 54.5)
+  go('nach Süden', 'z', 177.4)
+  go('aus der Schleuse', 'x', 58.8)
+  go('zum Ausgang', 'z', 179.2)
+  go('zur Mitte', 'x', 56)
+  through('Buero_Schleuse_Sued', 'z', 179.5, 56, -0.5, 181)
+  lit('SCP860_Nord')
+elseif route == 'scp860' then
+  through('SCP860_Kammer_Nord', 'z', 181, 57.62, -0.5, 182.5)
+  lit('SCP860')
+  go('zurück', 'z', 181)
+  through('SCP860_Gang_Nord', 'z', 181, 59.62, -0.5, 182.5)
+  go('durch die offene Tür', 'z', 187.2)
+  go('zur Mitte', 'x', 56)
+  cross('SCP860_Sued', 'S', 188, 56)
+  lit('Aufzuege')
+elseif route == 'cafeteria' then
+  go('durch die Cafeteria', 'z', 184)
+  cross('Cafeteria_Sued', 'S', 188, 24)
+  through('Krankenstation', 'x', 23.5, 189.5, -0.5, 21.8)
+  lit('Krankenzimmer')
+  go('zurück', 'x', 24)
+  cross('Krankenstation_Sued', 'S', 196, 24)
+  go('zur Mitte', 'z', 200)
+  cross('Buero_Kreuzung_Sued_Ost', 'E', 28, 200)
+  lit('Bueros_Leitung')
+elseif route == 'buero5' then
+  cross('Tesla_Buero_Ost', 'W', 20, 200)
+  lit('Tesla_Buero')
+  cross('Buero_Gasschleuse_Ost', 'W', 12, 200)
+  lit('Buero_Gasschleuse')
+elseif route == 'buero6' then
+  cross('Bueros_Offen_Sued', 'S', 180, 40)
+  lit('Toiletten')
+  go('durch die offene Tür', 'z', 188.5)
+  go('zur Senke', 'z', 192)
+  through('Bueros_Senke', 'x', 40.4, 192, 0.5, 42)
+  go('zurück', 'x', 40)
+  through('Bueros_Senke_Sued', 'z', 195.5, 40, -0.5, 196.8)
+  lit('Buero_Server_2')
+elseif route == 'leitung' then
+  through('Leitung', 'z', 199.6, 31.81, -0.5, 198.3)
+  lit('Leitung_Raum')
+  go('zurück', 'z', 200)
+  through('Bueros_Leitung_Ost', 'x', 35.5, 200, 0.5, 36.8)
+elseif route == 'ausgang' then
+  go('durch die offene Tür', 'x', 48)
+  cross('Buero_Ostgang_Ost', 'E', 52, 200)
+  through('Ausgang_Tor', 'x', 53.7, 200, 0.9, 57)
+  lit('Ausgang_Halle')
 else
   go('zur Mitte', 'z', 48)
   through('Gasschleuse_Nord', 'z', 51.5, 24, -0.5, 53.2)
@@ -429,6 +550,6 @@ else
   lit('Ecke_Suedost')
 end
 local standing = false
-for _, floor in ipairs{0, 1.875, -3, -22, -5, 5.875, -13.75, -13.875, -2.98} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
+for _, floor in ipairs{0, 1.875, -3, -22, -5, 5.875, -13.75, -13.875, -2.98, -1.75, -2.75, 0.875, 3.5} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
 check('steht auf einem Boden', standing, st().y)
 return {ok=log, player=st()}

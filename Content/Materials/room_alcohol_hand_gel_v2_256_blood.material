@@ -1,0 +1,31 @@
+{
+  "Name": "room_alcohol_hand_gel_v2_256_blood",
+  "Shader": "pbr_opaque.shader",
+  "RenderPass": "opaque.renderpass",
+  "ShaderPipeline": "pbr_opaque.shaderpipeline",
+  "Textures": [
+    {
+      "Label": "Diffuse",
+      "Texture": "01a2ab79-5cdd-72a0-87e1-362c3d3b554e",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Normal",
+      "Texture": "pbr_default_normal.png",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Metallic Roughness",
+      "Texture": "01a2a91d-eefc-780a-a268-b91375da10a3",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Emissive",
+      "Texture": "blank_square.png",
+      "Filter": "Linear"
+    }
+  ],
+  "IsLit": true,
+  "CastsShadows": true,
+  "ReceivesShadows": true
+}

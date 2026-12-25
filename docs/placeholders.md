@@ -67,6 +67,23 @@ Labortrakt (südlich der `Infostelle`): Die SCPs selbst und alle Gegenstände fe
 Das Schild von SCP-1123 fehlt im Original als Datei, `tools/censor_label.sh`
 erzeugt ein eigenes. Die Überwachungskameras schwenken, zeichnen aber nichts auf.
 
+Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs und Gegenstände.
+
+| Raum | Im Original | Hier |
+|---|---|---|
+| `SCP079` | Computer spricht, Tore mit Karte | Computer ist aus, Tore gehen ohne Karte |
+| `SCP860` | Waldtür führt mit SCP-860 in den Wald, Gang daneben ist zu | Waldtür ist zu, der Gang daneben geht auf |
+| `Tor_A`, `Ausgang` | Aufzüge fahren zur Oberfläche | Aufzüge fahren nicht |
+| `Aufzuege` | außer Betrieb | wie im Original |
+| `Bueros_Aktenlager`, `Bueros_Leitung` | Codeschlösser | gehen ohne Code |
+| `Buero_Strom` | Hebel schalten Licht und Türen | Hebel sind fest |
+| `Tesla_Buero`, `Buero_Gasschleuse` | Tesla-Tor, Gas | aus, wie in Zone 1 |
+| `Cafeteria` | SCP-294 gibt Getränke aus | Automat ist Deko |
+| `Krankenstation`, `Toiletten` | Ereignisse | leer |
+
+Zwei Wandbilder zeigen im Original Fotos echter Menschen mit unklaren Rechten.
+`tools/make_portraits.sh` zeichnet dafür Umrisse.
+
 Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen SCPs und Gegenstände.
 
 | Raum | Im Original | Hier |

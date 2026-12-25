@@ -6,9 +6,11 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 
+	"game/b3d"
 	"game/rmesh"
 	"game/roomconv"
 	"kaijuengine.com/box3d"
@@ -107,18 +109,41 @@ func TestOnGround(t *testing.T) {
 }
 
 // addDoors closes the locked doors. All others count as open.
-type floorPlan struct {
-	Rooms []struct {
-		Name, Model string
-		Pos         [3]float32
-		Yaw, Drop   float32
-		Keep        []int
-		Lamps       [][3]float32
-		Zones       []struct {
-			Name     string
-			Min, Max [3]float32
+type planRoom struct {
+	Name, Model string
+	Pos         [3]float32
+	Yaw, Drop   float32
+	Keep        []int
+	Lamps       [][3]float32
+	Zones       []struct {
+		Name     string
+		Min, Max [3]float32
+	}
+	Backdrops []struct{ Pos, Size [3]float32 }
+	Blocks    []struct{ Pos, Half [3]float32 }
+	Extras    []struct {
+		Model string
+		Pos   [3]float32
+		Solid bool
+	}
+}
+
+// open reports whether a place lies in a light zone. Places outside, like the
+// surface above the exit, are still closed.
+func (r planRoom) open(p box3d.Vec3) bool {
+	for _, z := range r.Zones {
+		if p.X >= z.Min[0] && p.X <= z.Max[0] && p.Y >= z.Min[1] && p.Y <= z.Max[1] && p.Z >= z.Min[2] && p.Z <= z.Max[2] {
+			return true
 		}
-		Backdrops []struct{ Pos, Size [3]float32 }
+	}
+	return len(r.Zones) == 0
+}
+
+type floorPlan struct {
+	Rooms     []planRoom
+	Elevators []struct {
+		Room   string
+		Cabins [2][3]float32
 	}
 	Doors, Gates []struct {
 		Kind         string
@@ -249,11 +274,46 @@ func TestOriginalRooms(t *testing.T) {
 	}
 }
 
+// addExtras adds the solid models that the plan puts into a room.
+func addExtras(t *testing.T, dir string, r planRoom, verts []box3d.Vec3, tris []int32) ([]box3d.Vec3, []int32) {
+	t.Helper()
+	for _, x := range r.Extras {
+		if !x.Solid {
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join(dir, "GFX/map", strings.TrimPrefix(x.Model, "part_")+".b3d"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		parts, err := b3d.Read(data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range parts {
+			base := int32(len(verts))
+			for _, v := range p.Verts {
+				q := roomconv.Pos(v.Pos)
+				verts = append(verts, vec(q[0]+x.Pos[0], q[1]+x.Pos[1], q[2]+x.Pos[2]))
+			}
+			for _, tr := range p.Tris {
+				for _, i := range roomconv.Tri(tr) {
+					tris = append(tris, i+base)
+				}
+			}
+		}
+	}
+	return verts, tris
+}
+
 func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	r := plan.Rooms[index]
 	room, verts, tris := solidRoom(t, dir, r.Model)
+	verts, tris = addExtras(t, dir, r, verts, tris)
 	world := meshWorld(t, verts, tris)
 	closeDoors(world, plan, index)
+	for _, b := range r.Blocks {
+		addBox(world, matrix.NewVec3(matrix.Float(b.Pos[0]), matrix.Float(b.Pos[1]-b.Half[1]), matrix.Float(b.Pos[2])), 0, b.Half)
+	}
 	t.Parallel() // the worlds are built one after the other, then used at once
 	bottom := verts[0].Y
 	for _, v := range verts {
@@ -266,6 +326,9 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	for i, wp := range points {
 		q := roomconv.Pos(wp)
 		start := vec(q[0], q[1]+.3, q[2])
+		if !r.open(start) {
+			continue // no way leads there yet
+		}
 		floor, ground := walk(world, start, vec(0, -.1, 0), 60)
 		if !ground {
 			t.Errorf("waypoint %d %v: no floor, ended at %v", i, start, floor)

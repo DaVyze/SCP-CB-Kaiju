@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
-	"fmt"
 	"math"
 	"slices"
 	"strings"
@@ -45,13 +44,35 @@ type reader struct {
 	index    map[string]int
 }
 
-type place struct{ pos, scale [3]float32 }
+// place holds where the three axes of a node point, stretched by its scale.
+type place struct {
+	axes [3][3]float32
+	pos  [3]float32
+}
+
+func (p place) turn(v [3]float32) (out [3]float32) {
+	for k := range 3 {
+		out[k] = v[0]*p.axes[0][k] + v[1]*p.axes[1][k] + v[2]*p.axes[2][k]
+	}
+	return out
+}
 
 func (p place) apply(v [3]float32) [3]float32 {
+	v = p.turn(v)
 	for k := range 3 {
-		v[k] = v[k]*p.scale[k] + p.pos[k]
+		v[k] += p.pos[k]
 	}
 	return v
+}
+
+// turned gives the axes after a rotation, like Blitz3D reads it: w, x, y, z.
+func turned(q []float32) [3][3]float32 {
+	w, x, y, z := q[0], q[1], q[2], q[3]
+	return [3][3]float32{
+		{1 - 2*(y*y+z*z), 2 * (x*y - w*z), 2 * (x*z + w*y)},
+		{2 * (x*y + w*z), 1 - 2*(x*x+z*z), 2 * (y*z - w*x)},
+		{2 * (x*z - w*y), 2 * (y*z + w*x), 1 - 2*(x*x+y*y)},
+	}
 }
 
 func (r *reader) top(name string, c *cursor) error {
@@ -79,20 +100,23 @@ func (r *reader) top(name string, c *cursor) error {
 			r.brushes = append(r.brushes, texture)
 		}
 	case "NODE":
-		return r.node(c, place{scale: [3]float32{1, 1, 1}})
+		return r.node(c, place{axes: [3][3]float32{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}})
 	}
 	return c.err
 }
 
 func (r *reader) node(c *cursor, outer place) error {
-	name := c.text()
+	c.text()
 	pos, scale, turn := [3]float32(c.floats(3)), [3]float32(c.floats(3)), c.floats(4)
-	if math.Abs(float64(turn[0])) < .9999 && c.err == nil {
-		return fmt.Errorf("node %q is turned, which is not supported", name)
+	if c.err != nil {
+		return c.err
 	}
 	here := place{pos: outer.apply(pos)}
-	for k := range 3 {
-		here.scale[k] = outer.scale[k] * scale[k]
+	for k, axis := range turned(turn) {
+		for i := range axis {
+			axis[i] *= scale[k]
+		}
+		here.axes[k] = outer.turn(axis)
 	}
 	return c.chunks(func(name string, c *cursor) error {
 		switch name {
@@ -118,7 +142,7 @@ func (r *reader) mesh(c *cursor, at place) error {
 			for len(c.data) > 0 && c.err == nil {
 				v := xmesh.Vertex{Pos: at.apply([3]float32(c.floats(3)))}
 				if flags&1 != 0 {
-					v.Normal = [3]float32(c.floats(3))
+					v.Normal = unit(at.turn([3]float32(c.floats(3))))
 				}
 				if flags&2 != 0 {
 					c.skip(4 * 4) // colour
@@ -250,4 +274,13 @@ func (c *cursor) chunks(read func(name string, c *cursor) error) error {
 		}
 	}
 	return c.err
+}
+
+func unit(v [3]float32) [3]float32 {
+	if l := float32(math.Sqrt(float64(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]))); l > 0 {
+		for k := range v {
+			v[k] /= l
+		}
+	}
+	return v
 }

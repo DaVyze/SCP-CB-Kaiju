@@ -70,6 +70,12 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 		}
 	}
 	world := meshWorld(t, verts, tris)
+	for _, r := range plan.Rooms {
+		for _, b := range r.Blocks {
+			pos := place[r.Name].TransformPoint(matrix.NewVec3(matrix.Float(b.Pos[0]), matrix.Float(b.Pos[1]-b.Half[1]), matrix.Float(b.Pos[2])))
+			addBox(world, pos, r.Yaw, b.Half)
+		}
+	}
 	for _, d := range plan.Doors {
 		m := place[d.Room]
 		if !d.Open || !d.Locked { // open ones with a button can be shut
@@ -119,7 +125,7 @@ func TestZonesCannotSeeEachOther(t *testing.T) {
 				way = box3d.MulSV(30/box3d.Length(way), way)
 				hit := box3d.WorldCastRayClosest(world, eye, way, filter)
 				if !hit.Hit {
-					continue // a gap, there is nothing behind it to see
+					continue // a gap, the sky behind it is black
 				}
 				next := box3d.Add(eye, box3d.MulSV(hit.Fraction*(.1+.88*rnd.Float32()), way))
 				q := matrix.NewVec3(matrix.Float(next.X), matrix.Float(next.Y), matrix.Float(next.Z))

@@ -1,8 +1,26 @@
 {
   "id": "01a2a674-27c9-794d-96fd-4f06456ab41d",
   "files": {
+    "079_computer_1.jpg": {
+      "id": "01a2ab73-e95d-7cbd-8980-538050309262"
+    },
+    "079_computer_2.jpg": {
+      "id": "01a2ab73-fb57-7840-bb73-4adf7a5b3c41"
+    },
+    "079_monitor.jpg": {
+      "id": "01a2ab74-0d26-7761-b0a0-e48f12c9b0d0"
+    },
+    "079_monitor_screen.jpg": {
+      "id": "01a2ab74-1f19-79f2-a921-cbe52a207aca"
+    },
+    "079_peripherals.jpg": {
+      "id": "01a2ab74-305b-7a63-b60a-8e0e950fe180"
+    },
     "201_camera_diffuse1.png": {
       "id": "01a2ab47-072f-7416-9958-5462013f1fd3"
+    },
+    "294.jpg": {
+      "id": "01a2ab74-41f6-7d21-ba1c-7dde45307bf4"
     },
     "2_office_lamps_dif.jpg": {
       "id": "01a2aae8-44b8-711e-bc09-2960afbf9dbf"
@@ -13,8 +31,17 @@
     "914panel.jpg": {
       "id": "01a2ab47-172f-7125-ad31-99ea3311e052"
     },
+    "alcohol_hand_gel_v2_256_blood.jpg": {
+      "id": "01a2ab79-5cdd-72a0-87e1-362c3d3b554e"
+    },
+    "bed_table.jpg": {
+      "id": "01a2ab79-6ee2-72bf-b968-4daf93dbfb4a"
+    },
     "blinkicon.png": {
       "id": "01a2aacd-df49-70d9-97c8-191e2cd3ed08"
+    },
+    "bowl_blood.jpg": {
+      "id": "01a2ab79-8a76-732b-ba5f-74e47d91e5a8"
     },
     "boxfile_a.jpg": {
       "id": "01a2aae8-4872-7c5b-af3b-f70781d4ba18"
@@ -76,8 +103,14 @@
     "ctwalls2.png": {
       "id": "01a2ab5b-d37d-7f38-ad72-4193e67af6aa"
     },
+    "diff_trolley.jpg": {
+      "id": "01a2ab79-9c0d-7abd-a69c-97fa2dd9d6e7"
+    },
     "dirtymetal.jpg": {
       "id": "01a2a674-5618-7eea-9a9d-554c2bbb77eb"
+    },
+    "doctors.jpg": {
+      "id": "01a2ab74-53be-7ef1-91cd-5c0089206a4f"
     },
     "door.jpg": {
       "id": "01a2ab33-e836-7bfd-b68e-ad4bc1874d8a"
@@ -87,6 +120,9 @@
     },
     "elecbox.jpg": {
       "id": "01a2aae8-5af6-72af-ae78-37e05c8256d4"
+    },
+    "fire_extinguisher.jpg": {
+      "id": "01a2ab79-ad93-73c2-86a8-136a38c21aec"
     },
     "flat_monitor.jpg": {
       "id": "01a2aae8-5f00-759a-aa3c-9c2d0c12887a"
@@ -121,6 +157,9 @@
     "label049.jpg": {
       "id": "01a2ab5c-05eb-7a21-8dfe-3533fc19c4eb"
     },
+    "label079.jpg": {
+      "id": "01a2ab74-655b-7321-bc11-6ec3393f8a26"
+    },
     "label106.jpg": {
       "id": "01a2ab5c-1299-78ab-a751-f17e9853faa4"
     },
@@ -148,14 +187,29 @@
     "label966.jpg": {
       "id": "01a2ab5c-38bf-7546-bff7-66c2a312653f"
     },
+    "labelmedicalbay.jpg": {
+      "id": "01a2ab74-76e0-7597-b6d5-e9bf2509bff8"
+    },
+    "lamp.jpg": {
+      "id": "01a2ab79-bf4b-716a-af5a-2db3ef28e641"
+    },
     "lamp3.jpg": {
       "id": "01a2ab47-87c6-7b35-a78a-5713c5a33b98"
+    },
+    "larry.jpg": {
+      "id": "01a2ab74-88d7-717b-ab2b-f617e80860b3"
+    },
+    "logo_of_the_scp_foundation.png": {
+      "id": "01a2ab74-9a91-7eab-ba77-bd1a51fedfa1"
     },
     "mat_glass.png": {
       "id": "01a2ab47-8ff4-736f-8f89-5b0f905978d0"
     },
     "mechanical_lever.jpg": {
       "id": "01a2ab33-edc4-7ffb-8e77-e1f183ed9b27"
+    },
+    "medibay.jpg": {
+      "id": "01a2ab74-abd0-7e5a-bcee-f80a732222cf"
     },
     "metal.jpg": {
       "id": "01a2a674-5060-7178-9c11-c665286a12fe"
@@ -171,6 +225,9 @@
     },
     "metalpanels2.jpg": {
       "id": "01a2a674-775c-74b0-b9f9-bb2c08c24940"
+    },
+    "microscope.jpg": {
+      "id": "01a2ab79-d0e4-7be9-9f61-bf9982545837"
     },
     "misc.jpg": {
       "id": "01a2a674-614a-7d7a-9c24-7d6f7e8fc017"
@@ -190,6 +247,9 @@
     "monitortexture.jpg": {
       "id": "01a2ab47-b115-76c4-bb06-80fe7a4decdf"
     },
+    "monitortexture2.jpg": {
+      "id": "01a2ab74-bd34-75ba-8f39-a195faf4a955"
+    },
     "navtexture.jpg": {
       "id": "01a2ab47-b95f-7e5a-b554-a150b8068e40"
     },
@@ -198,6 +258,15 @@
     },
     "officewall.jpg": {
       "id": "01a2ab33-f7ca-79d6-889f-e0280457f951"
+    },
+    "op_table_light_blood.jpg": {
+      "id": "01a2ab79-e2df-7a90-8379-a077dc2cbf6e"
+    },
+    "ox_cy_tray.jpg": {
+      "id": "01a2ab79-f496-7d16-b62a-919f3eacf8f5"
+    },
+    "oxygen_cylinder.jpg": {
+      "id": "01a2ab7a-0660-763e-a06f-9ed4d63beb87"
     },
     "papertexture.jpg": {
       "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"
@@ -214,6 +283,9 @@
     "red.jpg": {
       "id": "01a2a674-7cfd-71ba-941c-f1502006a841"
     },
+    "rockmoss.jpg": {
+      "id": "01a2ab7a-17c1-71ae-ab96-bde74b2db32c"
+    },
     "room_orm.png": {
       "id": "01a2a91d-eefc-780a-a268-b91375da10a3"
     },
@@ -226,8 +298,14 @@
     "scp_012_diffuse.png": {
       "id": "01a2ab48-4ef9-7068-a2c3-7a0fc4e5b3b7"
     },
+    "scp_860_testingdoor_diffuse.png": {
+      "id": "01a2ab7a-2a08-75c8-a016-0cefffae3bad"
+    },
     "scplogo.jpg": {
       "id": "01a2a674-5bc3-7571-b7c2-83ea840176cb"
+    },
+    "screen.jpg": {
+      "id": "01a2ab7a-3ba2-7aa3-b76c-d4923a3a0bdf"
     },
     "screen_0.jpg": {
       "id": "01a2ab4f-c1f2-7e54-b5f5-95a1fd7e7a97"
@@ -258,6 +336,9 @@
     },
     "screen_offline.jpg": {
       "id": "01a2ab50-0b55-751c-b10b-0e833610c66c"
+    },
+    "servers1.jpg": {
+      "id": "01a2ab7a-4db9-7942-8199-14372be81607"
     },
     "slh_miscsigns.jpg": {
       "id": "01a2ab47-da16-7f63-b67b-7f1c7424a084"
@@ -291,6 +372,9 @@
     },
     "wood.jpg": {
       "id": "01a2ab47-ea5e-7352-8abe-cf10fb33bb71"
+    },
+    "zimmerframe1.jpg": {
+      "id": "01a2ab7a-6059-736d-899b-23283fa6782e"
     }
   }
 }

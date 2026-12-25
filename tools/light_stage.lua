@@ -1,5 +1,6 @@
 -- Licht und Nebel der Stage. Aufruf: tools/build_stage.sh
 local p = kaiju.params()
+-- sky: Kaiju erlaubt höchstens 16. Mal 0.005 aus src/game_host ergibt das Umgebungslicht 0.08.
 
 -- Innenraum: schwaches Umgebungslicht statt Himmel, wie AmbientLight im Original.
 -- Kein Nebel: Kaijus Atmosphäre würde das Umgebungslicht überschreiben.

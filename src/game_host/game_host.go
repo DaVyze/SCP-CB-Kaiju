@@ -42,9 +42,10 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 		view.SetClusteredLighting(true)
 		// Kaiju applies the skylight of the lighting profile only to views with
 		// a sky. This neutral one switches it on, color and intensity are tuned
-		// in Lighting (tools/light_stage.lua).
-		white := matrix.Vec3One()
-		view.SetSkyEnvironment(rendering.SkyEnvironment{Zenith: white, Horizon: white, Ground: white, Exposure: 1})
+		// in Lighting (tools/light_stage.lua). It is nearly black, so cracks in
+		// the rooms do not shine, and the profile makes up for it.
+		dark := matrix.NewVec3(.005, .005, .005)
+		view.SetSkyEnvironment(rendering.SkyEnvironment{Zenith: dark, Horizon: dark, Ground: dark, Exposure: 1})
 	} else {
 		slog.Error("no default view, lamps will pop while walking")
 	}

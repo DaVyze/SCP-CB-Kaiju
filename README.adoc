@@ -6,7 +6,7 @@
 
 A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Status: the anteroom of SCP-173 and the first two zones including special rooms like SCP-914 and SCP-106, 77
+Status: the anteroom of SCP-173 and all three zones including special rooms like SCP-914 and SCP-106, 106
 rooms in a fixed layout.
 
 NOTE: This port is an unofficial fan project. It is not made or endorsed by the
@@ -68,7 +68,7 @@ tools/playtest.sh tools/playtest_doors.lua         # doors: button, movement, co
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # tour to the east
 # ... with --params '{"route":"west"}' through the airlock and the dead end
 # ... with --params '{"route":"keller"}' down and up the stairs in the storage room
-PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params '{"route":"ost"}'   # zones 1 and 2, the file lists the other routes
+PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params '{"route":"ost"}'   # the file lists the other routes
 tools/playtest.sh tools/playtest_locked_door.lua   # locked door
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # footsteps on the grate
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # clicks through the menus
@@ -128,7 +128,7 @@ the doors are closed.
 
 == Ray tracing and materials
 
-Kaiju only applies ray tracing to its stock materials. That is why 79 of the 95
+Kaiju only applies ray tracing to its stock materials. That is why 106 of the 124
 room materials (all except glass, screens, light bulbs and lamp cables) have no graph in
 Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
 textures are set in the material file, roughness and metalness in

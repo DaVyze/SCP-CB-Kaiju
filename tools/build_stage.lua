@@ -126,13 +126,19 @@ for _, r in ipairs(p.rooms) do
   -- Teile, die das Original erst im Code in den Raum stellt.
   for _, x in ipairs(r.extras or {}) do
     local e = s:create('entity', {name=r.name .. '_' .. x.name, parent=root, worldPosition=at(r.pos, r.yaw, x.pos),
-      rotation=vec3(x.pitch or 0, x.yaw or 0, 0), scale=vec3(x.scale or 1, x.scale or 1, x.scale or 1),
-      components=x.fan and {['game.Fan']={}} or nil})
-    model(x.model, x.fan and 'Rotor' or 'Mesh', e)
+      rotation=vec3(x.pitch or 0, x.yaw or 0, 0), scale=type(x.scale) == 'table' and v(x.scale) or vec3(x.scale or 1, x.scale or 1, x.scale or 1),
+      components=x.fan and {['game.Fan']={}} or x.solid and {rigidbody={Shape=5, BodyType=0, AssetKey='Content/Models/' .. x.model .. '.glb'}} or nil})
+    if not x.hidden then model(x.model, x.fan and 'Rotor' or 'Mesh', e) end
     for _, name in ipairs(x.fan and {'On', 'Off', 'Loop'} or {}) do
       s:create('sound', {name=name, parent=e, worldPosition=at(r.pos, r.yaw, x.pos), fields={
         SoundId='Content/Sounds/Fan' .. name .. '.wav', Trigger=name, Volume=1}})
     end
+  end
+
+  -- Unsichtbare Sperren, Maße sind die halben Kanten.
+  for i, b in ipairs(r.blocks or {}) do
+    s:create('entity', {name=r.name .. '_Sperre_' .. i, parent=root, worldPosition=at(r.pos, r.yaw, b.pos),
+      components={rigidbody={Shape=0, BodyType=0, Extent=b.half}}})
   end
 
   -- Monitore, das Bild sitzt als leuchtende Fläche davor.
@@ -152,7 +158,7 @@ for _, r in ipairs(p.rooms) do
       components={['game.LoopCorridor']={Length=r.loop}}})
   end
 
-  local sounds = {[1]='rumble', [2]='lowdrone', [3]='pulsing', [4]='ventilation', [5]='drip', [6]='Alarm', [7]='895'} -- Nummern aus Data/rooms.ini
+  local sounds = {[1]='rumble', [2]='lowdrone', [3]='pulsing', [4]='ventilation', [5]='drip', [6]='Alarm', [7]='895', [8]='fuelpump'} -- Nummern aus Data/rooms.ini
   for i, a in ipairs(r.data.sounds or {}) do
     s:create('sound', {name=string.format('%s_Ambience_%02d', r.name, i - 1), parent=root,
       worldPosition=at(r.pos, r.yaw, a.pos), fields={

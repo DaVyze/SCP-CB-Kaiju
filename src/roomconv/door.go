@@ -100,6 +100,9 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 			uv[j] = v.UV
 		}
 		texture := strings.ToLower(strings.TrimSuffix(p.Texture, path.Ext(p.Texture)))
+		if texture == "" {
+			texture = "blank"
+		}
 		groups := map[string][][3]int32{texture: convertTris(p.Tris)}
 		if strings.EqualFold(file, lampFile) {
 			groups = map[string][][3]int32{}

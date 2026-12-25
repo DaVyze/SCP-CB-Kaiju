@@ -20,7 +20,7 @@ func main() {
 	room := flag.String("room", "", "room name without extension, for example 173_opt")
 	out := flag.String("out", "", "output folder")
 	replace := flag.String("replace", "", "folder with textures that replace originals of the same name")
-	models := flag.String("models", "", "comma separated models from GFX/map, for example fan.b3d")
+	models := flag.String("models", "", "comma separated models from GFX/map, for example fan.b3d or forest/door.b3d")
 	flag.Parse()
 	if *src == "" || *room == "" && *models == "" || *out == "" {
 		flag.Usage()
@@ -40,7 +40,7 @@ func main() {
 }
 
 func runModels(dir string, files []string, out, replace string) error {
-	textures := []string{dir, filepath.Join(dir, "Props")}
+	textures := []string{dir, filepath.Join(dir, "Props"), filepath.Join(dir, "forest")}
 	if replace != "" {
 		textures = append([]string{replace}, textures...)
 	}
@@ -48,14 +48,14 @@ func runModels(dir string, files []string, out, replace string) error {
 		return err
 	}
 	for _, file := range files {
-		m, err := roomconv.ConvertProp(dir, file, 1, textures...)
+		m, err := roomconv.ConvertProp(filepath.Join(dir, filepath.Dir(file)), filepath.Base(file), 1, textures...)
 		if err != nil {
 			return fmt.Errorf("%s: %w", file, err)
 		}
 		for _, w := range m.Warnings {
 			fmt.Fprintf(os.Stderr, "%s: %s\n", file, w)
 		}
-		name := "part_" + strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file))) + ".glb"
+		name := "part_" + strings.ReplaceAll(strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file))), "/", "_") + ".glb"
 		if err := os.WriteFile(filepath.Join(out, name), m.GLB, 0o644); err != nil {
 			return err
 		}

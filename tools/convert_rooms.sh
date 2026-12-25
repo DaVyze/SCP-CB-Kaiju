@@ -9,14 +9,14 @@ conv=$(mktemp); trap 'rm -f "$conv"' EXIT
 (cd src && go build -o "$conv" ./cmd/roomconv)
 # Das Blatt von SCP-012 nennt eine Textur, die es im Original nicht gibt.
 ffmpeg -nostdin -v error -y -i "$src/GFX/map/scp-012_0.jpg" -map_metadata -1 -bitexact Imports/replacements/scp-012_diffuse.png
-python3 -I - $(cd "$src/GFX/map" && ls -- *.b3d *.x) <<'P' | while read -r kind name; do
+python3 -I - $(cd "$src/GFX/map" && ls -- *.b3d *.x forest/*.b3d) <<'P' | while read -r kind name; do
 import json, sys
 plan = json.load(open("tools/rooms.json"))
 for model in sorted({r["model"] for r in plan["rooms"]}):
     print("room", model)
-files = {f.lower(): f for f in sys.argv[1:]}
+files = {f.lower().replace("/", "_"): f for f in sys.argv[1:]}
 parts = {"cambase.x", "camhead.b3d", "leverbase.x", "leverhandle.x", "heavydoor1.x", "heavydoor2.x", "monitor.b3d"} # für Kameras, Hebel, Türen
-parts |= {x["model"][5:] + (".b3d" if x["model"][5:] + ".b3d" in files else ".x") for r in plan["rooms"] for x in r.get("extras", []) if x["model"].startswith("part_")}
+parts |= {files.get(x["model"][5:] + ".b3d", x["model"][5:] + ".x") for r in plan["rooms"] for x in r.get("extras", []) if x["model"].startswith("part_")}
 if parts:
     print("models", ",".join(sorted(parts)))
 P
@@ -29,6 +29,7 @@ convert drip drip
 convert rumble rumble
 convert pulsing pulsing
 convert 895 895
+convert fuelpump fuelpump
 convert FanOn FanOn
 convert FanOff FanOff
 convert Fan FanLoop
