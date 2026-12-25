@@ -39,7 +39,7 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 	// can set it in the lighting profile (shadows.clustered), this one cannot.
 	if view, ok := host.RenderViews.Default(); ok {
 		view.SetClusteredLighting(true)
-		gameplay.ApplyRenderScale(host, view)
+		gameplay.ApplyRenderScale(host)
 		// Kaiju applies the skylight of the lighting profile only to views with
 		// a sky. This neutral one switches it on, color and intensity are tuned
 		// in Lighting (tools/light_stage.lua).
@@ -60,7 +60,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 	track, gain := gameplay.NowPlaying(g.host)
 	maps.Copy(state, map[string]any{
 		"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
-		"rayTracing": gameplay.Settings.RayTracing, "track": track, "trackGain": gain,
+		"rayTracing": gameplay.Settings.RayTracing, "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
 	})
 	return state
 }
@@ -91,7 +91,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
-		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
+		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
 	}
 }

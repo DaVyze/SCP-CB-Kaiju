@@ -3,6 +3,7 @@ package gameplay
 import (
 	"fmt"
 	"log/slog"
+	"math"
 	"math/rand/v2"
 	"strings"
 
@@ -74,10 +75,35 @@ func (f *Footsteps) LateUpdate(ctx engine.Context, _ matrix.Float) {
 	}
 }
 
-// onMetal looks for a collision body named "...Metal" below the player.
+// OnMetal tells the tests how the next step of the player sounds.
+func OnMetal(host *engine.Host, player *PlayerState) bool { return onMetal(host, player.Pos) }
+
+// footRadius keeps a foot from slipping through the gaps of a grate.
+const footRadius = 0.12
+
+// onMetal looks for a collision body named "...Metal" below the player. It
+// tests a whole foot, because grates are single bars lying on the floor.
 func onMetal(host *engine.Host, pos box3d.Vec3) bool {
 	physics := host.Physics()
-	hit := box3d.WorldCastRayClosest(physics.World(), pos, box3d.Vec3{Y: -1}, box3d.DefaultQueryFilter())
-	entry, ok := physics.FindHit(hit)
-	return ok && strings.HasSuffix(entry.Entity.Name(), "Metal")
+	below := func(dx, dz float64) (metal bool, height float32, ok bool) {
+		from := pos
+		from.X += float32(dx)
+		from.Z += float32(dz)
+		hit := box3d.WorldCastRayClosest(physics.World(), from, box3d.Vec3{Y: -1}, box3d.DefaultQueryFilter())
+		entry, ok := physics.FindHit(hit)
+		return ok && strings.HasSuffix(entry.Entity.Name(), "Metal"), hit.Point.Y, ok
+	}
+	metal, floor, ok := below(0, 0)
+	if metal || !ok {
+		return metal
+	}
+	for i := range 16 {
+		sin, cos := math.Sincos(float64(i) * math.Pi / 4)
+		r := footRadius / float64(1+i/8) // an outer and an inner ring
+		// Metal at another height is a rail or a step beside the foot.
+		if metal, height, _ := below(r*cos, r*sin); metal && math.Abs(float64(height-floor)) < 0.05 {
+			return true
+		}
+	}
+	return false
 }

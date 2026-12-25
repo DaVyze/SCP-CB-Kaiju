@@ -46,11 +46,14 @@ func TestRayTracingLevels(t *testing.T) {
 
 func TestRenderScale(t *testing.T) {
 	for level, want := range []float32{0, .5, .67, 1} {
-		if got := renderScale(level, true); got != want {
+		if got := renderScale(level, true, true); got != want {
 			t.Errorf("level %d: %v, want %v", level, got, want)
 		}
-		if got := renderScale(level, false); got != 0 {
+		if got := renderScale(level, false, true); got != 0 {
 			t.Errorf("level %d without ray tracing hardware: %v", level, got)
+		}
+		if got := renderScale(level, true, false); got != 0 {
+			t.Errorf("level %d with the upscaler switched off: %v", level, got)
 		}
 	}
 }

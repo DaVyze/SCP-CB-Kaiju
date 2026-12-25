@@ -84,8 +84,12 @@ func playMusic(host *engine.Host, t track) (stop func()) {
 		jukeboxes[host] = j
 		// The game clock stands still while paused, the UI clock does not.
 		host.UIUpdater.AddUpdate(func(dt float64) {
-			// Loading a stage takes one long frame, which must not skip the fade.
-			j.update(host, min(float32(dt), 0.1))
+			// UI updates run side by side, and the options page changes the
+			// volume in one of them. The mixer allows only one at a time.
+			host.RunNextFrame(func() {
+				// Loading a stage takes one long frame, which must not skip the fade.
+				j.update(host, min(float32(dt), 0.1))
+			})
 		})
 	}
 	j.request(&t)

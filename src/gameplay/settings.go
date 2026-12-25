@@ -17,6 +17,9 @@ import (
 // Settings are the active options. LoadSettings fills them before the start.
 var Settings = options.Defaults
 
+// startLevel is the ray tracing level in use, it changes only with a restart.
+var startLevel int
+
 func settingsPath() (string, error) {
 	dir, err := filesystem.GameDirectory()
 	return filepath.Join(dir, "options.json"), err
@@ -28,7 +31,8 @@ func LoadSettings() {
 	if path, err := settingsPath(); err == nil {
 		Settings = options.Load(path)
 	}
-	rendering.SetRayTracingDefaults(raySettings(Settings.RayTracing))
+	startLevel = Settings.RayTracing
+	rendering.SetRayTracingDefaults(raySettings(startLevel))
 }
 
 // rayLevels are the steps of the option. Kaiju traces the nearest lamps first
@@ -60,18 +64,21 @@ func raySettings(level int) rendering.RayTracingSettings {
 
 // renderScale is the part of the resolution to render at, 0 for the plain
 // picture without reconstruction.
-func renderScale(level int, rays bool) float32 {
-	if !rays {
+func renderScale(level int, rays, upscaler bool) float32 {
+	if !rays || !upscaler {
 		return 0
 	}
 	return rayLevels[level].scale
 }
 
-// ApplyRenderScale must run after the start with the level that LoadSettings
-// used, because ray tracing itself cannot change until the next start.
-func ApplyRenderScale(host *engine.Host, view *rendering.RenderView) {
+// ApplyRenderScale follows the upscaler option at once.
+func ApplyRenderScale(host *engine.Host) {
+	view, ok := host.RenderViews.Default()
+	if !ok {
+		return
+	}
 	rays := host.Window != nil && host.Window.GpuInstance.PrimaryDevice().LogicalDevice.RayQueriesEnabled()
-	scale := renderScale(Settings.RayTracing, rays)
+	scale := renderScale(startLevel, rays, Settings.Upscaler)
 	view.SetTemporalAA(scale > 0)
 	if err := view.SetTemporalScale(matrix.Float(scale)); err != nil {
 		slog.Error("cannot set the render scale", "error", err)

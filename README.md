@@ -26,6 +26,7 @@ F3 blendet die Bildrate ein und aus.
     tools/playtest.sh          # steuert das Spiel automatisch, unsichtbar (braucht weston; VISIBLE=1 zeigt es)
     tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Kollision
     tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
+    OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
     STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
     tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 

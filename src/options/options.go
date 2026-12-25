@@ -12,12 +12,13 @@ type Options struct {
 	Volume     float32 `json:"volume"`          // of sounds, 0 to 1
 	Music      float32 `json:"musicVolume"`     // 0 to 1
 	RayTracing int     `json:"rayTracingLevel"` // 0 is off, up to MaxRayTracing
+	Upscaler   bool    `json:"upscaler"`        // smaller ray traced picture, rebuilt from several frames
 }
 
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2}
+var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true}
 
 // Load never fails: unreadable files and missing values give the defaults.
 func Load(path string) Options {

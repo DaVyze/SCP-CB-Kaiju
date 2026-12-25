@@ -25,6 +25,8 @@ passende Grafikkarte, kostet Leistung und gilt nach einem Neustart. Stufen: Aus,
 Niedrig, Medium, Hoch. Ohne passende Karte bleibt das normale Bild.
 Niedrig und Medium rechnen das Bild kleiner und setzen es aus mehreren
 Bildern scharf zusammen. Hoch rechnet voll und braucht am meisten Leistung.
+Stört dich dieses Zusammensetzen, schalte den Upscaler aus. Das wirkt sofort,
+kostet bei Niedrig und Medium aber deutlich Bildrate.
 
 NOCH NICHT FERTIG
 Die Türen nach draußen sind verschlossen, dahinter kommt noch nichts.

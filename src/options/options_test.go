@@ -23,19 +23,20 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 		t.Errorf("missing file: %+v", got)
 	}
 	for text, want := range map[string]Options{
-		"":                       {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2},
-		"{broken":                {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2},
-		`{"vsync":false}`:        {VSync: false, Volume: 0.5, Music: 0.5, RayTracing: 2},
-		`{"rayTracingLevel":3}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3},
-		`{"rayTracingLevel":9}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3},
-		`{"rayTracingLevel":-1}`: {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 0},
-		`{"rayTracing":true}`:    {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2}, // switch of older builds
-		`{"rayTracingLevel":0}`:  {VSync: true, Volume: 0.5, Music: 0.5},                // switched off by the player
-		`{"volume":7}`:           {VSync: true, Volume: 1, Music: 1, RayTracing: 2},
-		`{"volume":0.2}`:         {VSync: true, Volume: 0.2, Music: 0.2, RayTracing: 2}, // file of older builds
-		`{"musicVolume":0}`:      {VSync: true, Volume: 0.5, RayTracing: 2},
-		`{"musicVolume":7}`:      {VSync: true, Volume: 0.5, Music: 1, RayTracing: 2},
-		`{"volume":-1}`:          {VSync: true, Volume: 0, Music: 0, RayTracing: 2},
+		"":                       {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
+		"{broken":                {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
+		`{"vsync":false}`:        {VSync: false, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true},
+		`{"rayTracingLevel":3}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3, Upscaler: true},
+		`{"rayTracingLevel":9}`:  {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 3, Upscaler: true},
+		`{"rayTracingLevel":-1}`: {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 0, Upscaler: true},
+		`{"rayTracing":true}`:    {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true}, // switch of older builds
+		`{"rayTracingLevel":0}`:  {VSync: true, Volume: 0.5, Music: 0.5, Upscaler: true},                // switched off by the player
+		`{"upscaler":false}`:     {VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2},
+		`{"volume":7}`:           {VSync: true, Volume: 1, Music: 1, RayTracing: 2, Upscaler: true},
+		`{"volume":0.2}`:         {VSync: true, Volume: 0.2, Music: 0.2, RayTracing: 2, Upscaler: true}, // file of older builds
+		`{"musicVolume":0}`:      {VSync: true, Volume: 0.5, RayTracing: 2, Upscaler: true},
+		`{"musicVolume":7}`:      {VSync: true, Volume: 0.5, Music: 1, RayTracing: 2, Upscaler: true},
+		`{"volume":-1}`:          {VSync: true, Volume: 0, Music: 0, RayTracing: 2, Upscaler: true},
 	} {
 		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 			t.Fatal(err)

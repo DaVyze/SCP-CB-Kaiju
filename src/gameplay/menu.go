@@ -53,6 +53,7 @@ type menuState struct {
 type optionControls struct {
 	Vsync      *ui.Checkbox
 	Volume     *ui.Slider
+	Upscaler   *ui.Checkbox
 	Ray        *ui.Slider
 	RayText    *ui.Label
 	VolumeText *ui.Label
@@ -70,7 +71,13 @@ func (c *Menu) Start(ctx engine.Context) {
 	// The game clock stands still while paused, the UI clock does not.
 	id := m.host.UIUpdater.AddUpdate(func(dt float64) {
 		if m.roll != nil {
-			m.roll.SetScrollY(m.roll.ScrollY() + m.CreditsSpeed*float32(dt))
+			// UI updates run side by side. Kaiju loses a scroll that meets its
+			// own update of the page, so this waits for the main thread.
+			m.later(func() {
+				if m.roll != nil {
+					m.roll.SetScrollY(m.roll.ScrollY() + m.CreditsSpeed*float32(dt))
+				}
+			})
 		}
 		if m.page != nil && escapePressed(&m.host.Window.Keyboard) {
 			m.later(m.escape)
@@ -155,6 +162,10 @@ func (m *menuState) openOptions() {
 			Settings.RayTracing = int(math.Round(float64(c.Ray.Value() * options.MaxRayTracing)))
 			c.showRay()
 			applyVolume(m.host)
+			if on := c.Upscaler.IsChecked(); on != Settings.Upscaler {
+				Settings.Upscaler = on
+				ApplyRenderScale(m.host)
+			}
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
 			}
@@ -171,6 +182,7 @@ func (m *menuState) openOptions() {
 	}
 	m.leave = m.back
 	c.Vsync.SetCheckedWithoutEvent(Settings.VSync)
+	c.Upscaler.SetCheckedWithoutEvent(Settings.Upscaler)
 	c.showRay()
 	c.Volume.SetValueWithoutEvent(Settings.Volume)
 	c.VolumeText.SetText(volumeText(Settings.Volume))
