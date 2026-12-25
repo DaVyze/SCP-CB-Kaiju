@@ -114,14 +114,15 @@ func Active(host *engine.Host) *PlayerState {
 var active = map[*engine.Host]*PlayerState{}
 
 // playtestStart moves the player for a test, see playtest_start.go.
-var playtestStart = func(*matrix.Transform) {}
+var playtestStart = func(*matrix.Transform) float64 { return 0 }
 
 func (p *Player) Start(ctx engine.Context) {
 	host := ctx.Host
 	host.StartPhysics()
 	t := &ctx.Entity.Transform
-	playtestStart(t)
+	pitch := playtestStart(t)
 	p.state = newPlayerState(engine.PhysicsVector(t.WorldPosition()), float64(t.WorldRotation().Y()), rand.Float64)
+	p.state.Pitch = pitch
 	active[host] = p.state
 	ctx.Entity.OnDestroy.Add(func() { delete(active, host) })
 	host.PrimaryCamera().SetFOV(p.FOV)

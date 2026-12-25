@@ -35,6 +35,10 @@ func TestRayTracingLevels(t *testing.T) {
 	}
 	for level, want := range map[int][2]int{1: {4, 1}, 2: {8, 1}, 3: {8, 2}} {
 		s := raySettings(level)
+		// With few rays per pixel larger lamps draw stripes into soft shadows.
+		if s.LocalRadius <= 0 || s.LocalRadius > .01 {
+			t.Errorf("level %d: lamps have a radius of %v m", level, s.LocalRadius)
+		}
 		if got := [2]int{s.MaxLights, s.Samples}; got != want || !s.LocalShadows || !s.AmbientOcclusion || s.Reflections {
 			t.Errorf("level %d: %+v", level, s)
 		}

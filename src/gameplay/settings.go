@@ -47,6 +47,11 @@ var rayLevels = [options.MaxRayTracing + 1]struct {
 
 func rayText(level int) string { return rayLevels[level].name }
 
+// lampRadius is the size of the lamps for ray tracing, in metres. Larger ones
+// have softer shadows, but Kaiju casts its few rays per pixel in a fixed pattern
+// that shows as stripes there. The default of 0.06 needs four rays or more.
+const lampRadius = .01
+
 // raySettings gives the engine settings of a level. Graphics cards without
 // ray tracing keep the normal picture.
 func raySettings(level int) rendering.RayTracingSettings {
@@ -59,6 +64,7 @@ func raySettings(level int) rendering.RayTracingSettings {
 		return rendering.RayTracingSettings{}
 	}
 	p.MaxLights, p.Samples = rayLevels[level].lamps, rayLevels[level].rays
+	p.LocalRadius = lampRadius
 	return rendering.RayTracingProfile(p)
 }
 
