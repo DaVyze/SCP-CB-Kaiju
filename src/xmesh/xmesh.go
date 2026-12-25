@@ -89,7 +89,7 @@ func (p *parser) block(root bool) (*block, error) {
 			b.children = append(b.children, child)
 		case c == '"':
 			b.texts = append(b.texts, strings.Trim(t, `"`))
-		case c == '-' || c >= '0' && c <= '9':
+		case (c == '-' || c >= '0' && c <= '9') && !strings.Contains(t, "_"):
 			v, err := strconv.ParseFloat(t, 64)
 			if err != nil {
 				return nil, err

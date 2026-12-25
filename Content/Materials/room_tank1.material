@@ -1,0 +1,31 @@
+{
+  "Name": "room_tank1",
+  "Shader": "pbr_opaque.shader",
+  "RenderPass": "opaque.renderpass",
+  "ShaderPipeline": "pbr_opaque.shaderpipeline",
+  "Textures": [
+    {
+      "Label": "Diffuse",
+      "Texture": "01a2ab5c-5248-7e51-9181-a0fb8797ee1e",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Normal",
+      "Texture": "pbr_default_normal.png",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Metallic Roughness",
+      "Texture": "01a2a91d-eefc-780a-a268-b91375da10a3",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Emissive",
+      "Texture": "blank_square.png",
+      "Filter": "Linear"
+    }
+  ],
+  "IsLit": true,
+  "CastsShadows": true,
+  "ReceivesShadows": true
+}

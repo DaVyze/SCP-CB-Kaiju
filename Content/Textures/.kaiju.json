@@ -70,6 +70,12 @@
     "crtroc.jpg": {
       "id": "01a2aae8-5765-77f0-b925-1f83fd9f0107"
     },
+    "ctwalls.png": {
+      "id": "01a2ab5b-e01d-7437-869b-7e2af5073085"
+    },
+    "ctwalls2.png": {
+      "id": "01a2ab5b-d37d-7f38-ad72-4193e67af6aa"
+    },
     "dirtymetal.jpg": {
       "id": "01a2a674-5618-7eea-9a9d-554c2bbb77eb"
     },
@@ -103,8 +109,20 @@
     "keypad.jpg": {
       "id": "01a2aa49-dcb4-7ee9-b5c0-8137e8786bba"
     },
+    "label008.jpg": {
+      "id": "01a2ab5b-eca0-7edf-85e7-f127ab01b1d8"
+    },
     "label012.jpg": {
       "id": "01a2ab47-6220-73f0-827e-b191148d49d2"
+    },
+    "label035.jpg": {
+      "id": "01a2ab5b-f958-7cf5-9b1a-cd18c86e1b12"
+    },
+    "label049.jpg": {
+      "id": "01a2ab5c-05eb-7a21-8dfe-3533fc19c4eb"
+    },
+    "label106.jpg": {
+      "id": "01a2ab5c-1299-78ab-a751-f17e9853faa4"
     },
     "label1123.png": {
       "id": "01a2ab49-10a9-79e8-a5a5-1221f68b1f6e"
@@ -118,8 +136,17 @@
     "label372.jpg": {
       "id": "01a2ab47-7762-7458-a53e-57ac1bb5b173"
     },
+    "label513.jpg": {
+      "id": "01a2ab5c-1f5a-7dc2-aaf2-2ac2440966f8"
+    },
+    "label895.jpg": {
+      "id": "01a2ab5c-2c13-7b3b-a802-45aec78a2a59"
+    },
     "label914.jpg": {
       "id": "01a2ab47-7f7f-78bc-91fb-7b72d960cd49"
+    },
+    "label966.jpg": {
+      "id": "01a2ab5c-38bf-7546-bff7-66c2a312653f"
     },
     "lamp3.jpg": {
       "id": "01a2ab47-87c6-7b35-a78a-5713c5a33b98"
@@ -174,6 +201,9 @@
     },
     "papertexture.jpg": {
       "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"
+    },
+    "pdwall.jpg": {
+      "id": "01a2ab5c-457c-7ec9-aa7d-e426f295e2e6"
     },
     "pipes.jpg": {
       "id": "01a2aae8-71d0-7835-be88-811735b3b094"
@@ -240,6 +270,12 @@
     },
     "sprinticon.png": {
       "id": "01a2aacd-df91-73b3-9452-d64f56edbf4b"
+    },
+    "tank1.jpg": {
+      "id": "01a2ab5c-5248-7e51-9181-a0fb8797ee1e"
+    },
+    "tank2.jpg": {
+      "id": "01a2ab5c-5f65-7b57-9aa6-207ea0cc2af1"
     },
     "tilefloor.jpg": {
       "id": "01a2a674-6e89-7719-83c5-dc7bbfa6d79c"

@@ -136,7 +136,7 @@ func (s *InteractionState) find(host *engine.Host, eye box3d.Vec3, reach float32
 		}
 		for _, b := range d.Buttons {
 			at := buttonFront(b)
-			if canReach(host.Physics().World(), eye, at, reach) {
+			if canPress(host.Physics().World(), eye, b, reach) {
 				s.Target, s.button, reach = d, at, box3d.Length(box3d.Sub(at, eye))
 			}
 		}
@@ -240,6 +240,26 @@ func canReach(world box3d.WorldId, eye, button box3d.Vec3, reach float32) bool {
 		return false
 	}
 	return !box3d.WorldCastRayClosest(world, eye, way, box3d.DefaultQueryFilter()).Hit
+}
+
+// edgeDepth is how far a button may lie behind something solid. The tunnels have
+// unseen walls that stand out in front of the buttons.
+const edgeDepth = .25
+
+// canPress reports whether a button can be used from here: from its front side,
+// with at most an edge in the way.
+func canPress(world box3d.WorldId, eye box3d.Vec3, button *matrix.Transform, reach float32) bool {
+	front := buttonFront(button)
+	if canReach(world, eye, front, reach) {
+		return true
+	}
+	way := box3d.Sub(front, eye)
+	length := box3d.Length(way)
+	if length > reach || box3d.Dot(way, engine.PhysicsVector(worldDirection(button, matrix.NewVec3(0, 0, 1)))) > -.1 {
+		return false
+	}
+	hit := box3d.WorldCastRayClosest(world, eye, way, box3d.DefaultQueryFilter())
+	return length*(1-hit.Fraction) <= edgeDepth
 }
 
 // handOffset places the hand like the original: over the button while the

@@ -184,7 +184,8 @@ func closeDoors(world box3d.WorldId, plan floorPlan, room int) {
 	}
 	for _, d := range plan.Doors {
 		inside := here.Name == "Vorraum" && d.Room == here.Name && d.Pos[1] > 0
-		if d.Open || inside && !d.Locked || here.Name == "Lager" && d.Pos[0] == -.9375 {
+		border := matrix.Abs(matrix.Float(d.Pos[0])) == 4 || matrix.Abs(matrix.Float(d.Pos[2])) == 4 // the next room is not there
+		if d.Open && !border || inside && !d.Locked || here.Name == "Lager" && d.Pos[0] == -.9375 {
 			continue
 		}
 		addBox(world, local(d.Room, d.Pos), yaw[d.Room]+d.Yaw-here.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})

@@ -117,3 +117,21 @@ func TestDoorwayPush(t *testing.T) {
 		}
 	}
 }
+
+// The tunnels have unseen walls 10 cm in front of the edge of the buttons.
+func TestButtonBehindUnseenEdge(t *testing.T) {
+	w := testRoom(t) // walls at x=2 and z=-2
+	var button matrix.Transform
+	button.Initialize(nil)
+	button.SetPosition(matrix.NewVec3(2.1, 1, -1.8))
+	if !canPress(w, vec(1.85, 1.1, -1.4), &button, .7) {
+		t.Error("the edge hides the button")
+	}
+	if canPress(w, vec(1.85, 1.1, -1.95), &button, .7) {
+		t.Error("reached from behind")
+	}
+	button.SetPosition(matrix.NewVec3(2.4, 1, -1.8))
+	if canPress(w, vec(1.85, 1.1, -1.4), &button, .7) {
+		t.Error("reached far through the wall")
+	}
+}

@@ -1,6 +1,9 @@
 {
   "id": "01a2a676-f60d-7dd2-8252-9eb84ba363db",
   "files": {
+    "895.wav": {
+      "id": "01a2ab5b-8860-7a85-970a-c1e6f5dc3b90"
+    },
     "Alarm.wav": {
       "id": "01a2aae8-3475-7cc4-9050-c6a94add9dad"
     },
@@ -192,6 +195,12 @@
     },
     "lowdrone.wav": {
       "id": "01a2ab33-c3c8-7bb1-a6d1-477088aa563e"
+    },
+    "pulsing.wav": {
+      "id": "01a2ab5b-9084-7639-8ace-d4cd1d17413b"
+    },
+    "rumble.wav": {
+      "id": "01a2ab5b-983c-7a65-848c-ab124e439b00"
     },
     "ventilation.wav": {
       "id": "01a2a676-fd10-7962-aed2-e42ab47f845c"

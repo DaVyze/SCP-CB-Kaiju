@@ -67,6 +67,12 @@
     "room_crtroc.material": {
       "id": "01a2aae8-5820-7789-9db8-6fbe466c8574"
     },
+    "room_ctwalls.material": {
+      "id": "01a2ab5b-e54e-75aa-ac80-51ee08340b6f"
+    },
+    "room_ctwalls2.material": {
+      "id": "01a2ab5b-d8b7-715c-bd6e-8d59479441f7"
+    },
     "room_dirtymetal.material": {
       "id": "01a2a674-56e6-7359-be27-b80e748b74da"
     },
@@ -97,8 +103,20 @@
     "room_keypad.material": {
       "id": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9"
     },
+    "room_label008.material": {
+      "id": "01a2ab5b-f1e2-7188-aeed-46db16df5da6"
+    },
     "room_label012.material": {
       "id": "01a2ab47-6522-7159-90a5-4d955f27f7e2"
+    },
+    "room_label035.material": {
+      "id": "01a2ab5b-feb2-7054-8d02-6d2332515552"
+    },
+    "room_label049.material": {
+      "id": "01a2ab5c-0b35-735f-82e3-8fb3b7ad941d"
+    },
+    "room_label106.material": {
+      "id": "01a2ab5c-17f8-7dbc-9321-db37451abf38"
     },
     "room_label1123.material": {
       "id": "01a2ab49-1398-76e3-a36b-dbabfb03b183"
@@ -112,8 +130,17 @@
     "room_label372.material": {
       "id": "01a2ab47-7a6b-7943-8f84-cc8d98f698f0"
     },
+    "room_label513.material": {
+      "id": "01a2ab5c-24aa-77f3-8a6e-b2d7f0946361"
+    },
+    "room_label895.material": {
+      "id": "01a2ab5c-317e-7f7f-8588-2d265e85519b"
+    },
     "room_label914.material": {
       "id": "01a2ab47-82ad-7500-b580-539fdca74eaa"
+    },
+    "room_label966.material": {
+      "id": "01a2ab5c-3e01-7256-81f4-30b36ebdfb66"
     },
     "room_lamp3.material": {
       "id": "01a2ab47-8ac7-7ead-8308-66c6284c4797"
@@ -178,6 +205,9 @@
     "room_papertexture.material": {
       "id": "01a2a674-7fd8-7cb5-9a24-b1e886200855"
     },
+    "room_pdwall.material": {
+      "id": "01a2ab5c-4aee-7308-accc-fa38fb07abd6"
+    },
     "room_pipes.material": {
       "id": "01a2aae8-72bc-793c-ba01-63ccef646c8b"
     },
@@ -234,6 +264,12 @@
     },
     "room_soft_grey.material": {
       "id": "01a2ab47-e54d-7428-8611-b9548aac9d9a"
+    },
+    "room_tank1.material": {
+      "id": "01a2ab5c-579e-7b4f-9eea-f8b04aa6b611"
+    },
+    "room_tank2.material": {
+      "id": "01a2ab5c-6603-7c32-b8d5-d27bab97504f"
     },
     "room_tilefloor.material": {
       "id": "01a2a674-6f50-75cb-9f58-5bb07b24c614"

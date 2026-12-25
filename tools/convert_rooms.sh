@@ -26,6 +26,9 @@ python3 -I tools/make_screens.py "$src/GFX" Imports
 convert() { ffmpeg -nostdin -v error -y -i "$src/SFX/Ambient/Room ambience/$1.ogg" -map_metadata -1 -bitexact -ac 1 -ar 48000 -c:a pcm_s16le "Imports/sounds/$2.wav"; }
 convert lowdrone lowdrone
 convert drip drip
+convert rumble rumble
+convert pulsing pulsing
+convert 895 895
 convert FanOn FanOn
 convert FanOff FanOff
 convert Fan FanLoop

@@ -1,5 +1,5 @@
 -- Baut die Stage "Main" aus dem Bauplan tools/rooms.json und den Daten des Konverters. Aufruf: tools/build_stage.sh
-local p = kaiju.params()
+local p = PLAN -- setzt tools/build_stage.sh davor
 local s = kaiju.stage.current()
 
 for _, e in ipairs(s:find('*')) do
@@ -152,7 +152,7 @@ for _, r in ipairs(p.rooms) do
       components={['game.LoopCorridor']={Length=r.loop}}})
   end
 
-  local sounds = {[2]='lowdrone', [4]='ventilation', [5]='drip', [6]='Alarm'} -- Nummern aus Data/rooms.ini
+  local sounds = {[1]='rumble', [2]='lowdrone', [3]='pulsing', [4]='ventilation', [5]='drip', [6]='Alarm', [7]='895'} -- Nummern aus Data/rooms.ini
   for i, a in ipairs(r.data.sounds or {}) do
     s:create('sound', {name=string.format('%s_Ambience_%02d', r.name, i - 1), parent=root,
       worldPosition=at(r.pos, r.yaw, a.pos), fields={
@@ -176,7 +176,7 @@ local KINDS = {
 }
 local doors = {}
 for _, d in ipairs(p.doors) do
-  local r = rooms[d.room]
+  local r = assert(rooms[d.room], d.room)
   local pos, yaw = at(r.pos, r.yaw, d.pos), r.yaw + d.yaw
   local here = {pos.x, pos.y, pos.z}
   local door = s:create('entity', {name='Door_' .. d.name, position=pos, rotation=vec3(0, yaw, 0)})

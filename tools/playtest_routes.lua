@@ -1,10 +1,14 @@
--- Läuft durch die Räume südlich des Lagers. Jede Strecke hat ihren Start:
--- PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_zone1.lua --params '{"route":"ost"}'
+-- Läuft durch die Räume der Zonen 1 und 2. Jede Strecke hat ihren Start:
+-- PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params '{"route":"ost"}'
 -- PLAYTEST_START="8 0.3 34 0" ... '{"route":"mitte"}'
 -- PLAYTEST_START="8 0.3 32 0" ... '{"route":"west"}'
 -- PLAYTEST_START="24 0.3 46 0" ... '{"route":"gas"}'
 -- Labore: labor "8 0.3 65 0", scp914 "-8 0.3 79 0", scp372 "-9 0.3 80 0", scp012 "-8 0.3 81 0",
 -- zellen "7 0.3 80 0", scp970 "-7 0.3 96 0", aufzug "8 0.3 96 0", leitstand "9 0.3 80 0"
+-- Zone 2, zu lange Strecken sind geteilt, weil Kaiju nach 30 s abbricht: kontrolle "-8 0.3 97 0", scp008 "-21 0.3 120 0", schacht "-8 0.3 120 0", pruefraum "8 0.3 122.5 0",
+-- server "24 0.3 122 0", sprengkopf "21.5 0.3 136 0", scp895 "-8 0.3 130 0", scp049 "-8 0.3 138.9 0", scp049b "-8 -13.4 137 0",
+-- scp035 "-8 0.3 152 0", lagerschacht "-7 0.3 152 0", scp513 "0 0.3 152 0", wartung "8 0.3 150.5 0",
+-- scp106 "25.6 0.3 152 0", ende "24 0.3 153.8 0"
 local g = kaiju.game
 local function st() return g.state().gameplay end
 local function door(name) return st().doors['Door_' .. name] end
@@ -45,6 +49,19 @@ local function through(name, axis, front, mid, side, to)
   check(name .. ' ist offen', door(name).open and not door(name).moving, door(name).fraction)
   go('Mitte ' .. name, other, mid)
   go('durch ' .. name, axis, to)
+end
+
+-- Durch eine Tür an der Raumgrenze b nach Norden, Osten, Süden oder Westen.
+local function cross(name, heading, b, mid)
+  local dir = (heading == 'E' or heading == 'S') and 1 or -1
+  local side = (heading == 'E' or heading == 'N') and 0.5 or -0.5
+  through(name, (heading == 'E' or heading == 'W') and 'x' or 'z', b - dir * 0.5, mid, side, b + dir * 1.5)
+end
+-- Fährt mit einem Aufzug, vor dessen Knopf man schon steht.
+local function ride(name, other)
+  press(name)
+  g.step(700)
+  check('Aufzug ist da: ' .. other, door(other).fraction == 1 and door(name).fraction == 0, door(other).fraction)
 end
 
 local function lit(zone) check('Licht an in ' .. zone, st().zones[zone] == 1, st().zones[zone]) end
@@ -221,6 +238,187 @@ elseif route == 'leitstand' then
   go('die Treppe hinauf', 'z', 86)
   check('oben', st().y > 1.5, st().y)
   lit('Leitstand')
+elseif route == 'kontrolle' then
+  cross('Kontrollpunkt_1_Nord', 'S', 100, -8)
+  through('Kontrollpunkt_1_Ost', 'z', 103.1, -7.81, -0.78, 106)
+  cross('Kontrollpunkt_1_Sued', 'S', 108, -8)
+  cross('Rohre_Nord_Sued', 'S', 116, -8)
+  lit('Kreuzung_Tunnel')
+  go('zur Kreuzung', 'z', 120)
+  cross('Tunnel_SCP008_Ost', 'W', -12, 120)
+  through('SCP008_Ost', 'x', -19.5, 120, -0.5, -21)
+  lit('SCP008_Vorraum')
+elseif route == 'scp008' then
+  go('vor die Schleuse', 'z', 118.84)
+  go('in die Schleuse', 'x', -22.6)
+  go('zum Knopf', 'z', 118.4, function() return st().target == 'Door_SCP008_Kammer' end)
+  press('SCP008_Kammer')
+  g.step(98)
+  check('Schleuse hat getauscht', door('SCP008_Kammer').fraction == 1 and door('SCP008_Schleuse').fraction == 0)
+  go('vor die Tür', 'z', 118.84)
+  go('in die Kammer', 'x', -25)
+  lit('SCP008')
+elseif route == 'schacht' then
+  cross('Kreuzung_Tunnel_Ost', 'E', -4, 120)
+  cross('Schacht_Nord_Ost', 'E', 4, 120)
+  go('zum Pfeiler', 'x', 6.4)
+  go('um den Pfeiler', 'z', 121.6)
+  go('am Pfeiler vorbei', 'x', 9.6)
+  go('zurück zur Mitte', 'z', 120)
+  go('durch die offene Tür', 'x', 14)
+  lit('Tunnel_Nordost')
+  cross('Tunnel_Nordost_Ost', 'E', 20, 120)
+  cross('Abzweig_Nordost_Ost', 'E', 28, 120)
+  lit('Sackgasse_Ost')
+elseif route == 'pruefraum' then
+  through('Schacht_Abzweig_Sued', 'z', 123.5, 8, -0.5, 125)
+  lit('Pruefraum')
+    go('ins Treppenhaus', 'x', 5.15)
+  for _ = 1, 2 do
+    go('Treppe hinunter', 'z', 127.1)
+    go('Absatz', 'x', 4.5)
+    go('Treppe hinunter', 'z', 124.6)
+    go('Absatz', 'x', 5.15)
+  end
+  go('Treppe hinunter', 'z', 127.1)
+  check('unten', st().y < -4.5, st().y)
+elseif route == 'server' then
+  cross('Abzweig_Nordost_Sued', 'S', 124, 24)
+  go('neben die Halle', 'z', 125.12)
+  go('in die Halle', 'x', 25.15)
+  lit('Server')
+  go('durch die Halle', 'z', 130.88)
+  go('zurück in den Gang', 'x', 24)
+  cross('Server_Sued', 'S', 132, 24)
+  through('SCP966_Labor', 'z', 133.9, 24, -0.5, 135.9)
+  lit('SCP966_Labor')
+  through('SCP966_Eingang', 'x', 22.6, 136, -0.5, 21)
+  lit('SCP966')
+elseif route == 'sprengkopf' then
+  cross('Sprengkopf_Ost', 'W', 20, 136)
+  go('zur Mitte', 'x', 16)
+  go('zur Tür', 'z', 137.7, function() return st().target == 'Door_Sprengkopf_Treppe' end)
+  press('Sprengkopf_Treppe')
+  g.step(95)
+  go('vor die Tür', 'x', 16.6)
+  go('durch die Tür', 'z', 139.5)
+  go('zur Mitte', 'x', 16)
+  go('in den Aufzug', 'z', 141.8)
+  go('zur Seite', 'x', 16.6)
+  go('zum Knopf', 'z', 141.1, function() return st().target == 'Door_Sprengkopf_Aufzug' end)
+  ride('Sprengkopf_Aufzug', 'Sprengkopf_Aufzug_Oben')
+  check('oben', st().y > 5.8, st().y)
+  go('vor die Tür', 'x', 16)
+  go('aus dem Aufzug', 'z', 138.1)
+  lit('Sprengkopf')
+elseif route == 'scp895' then
+  cross('Tesla_HCZ_Sued', 'S', 132, -8)
+  lit('Schacht_Mitte')
+  go('zum Pfeiler', 'z', 134.6)
+  go('um den Pfeiler', 'x', -9.4)
+  go('zur Tür', 'z', 136)
+  cross('Rohre_Sarg_Ost', 'W', -12, 136)
+  cross('SCP895_Ost', 'W', -20, 136)
+  go('zum Torknopf', 'z', 134.6, function() return st().target == 'Door_SCP895_Tor' end)
+  press('SCP895_Tor')
+  g.step(240)
+  go('vor das Tor', 'z', 136)
+  go('durch das Tor', 'x', -23)
+  lit('SCP895')
+elseif route == 'scp049' then
+  cross('Schacht_Mitte_Sued', 'S', 140, -8)
+  go('vor den Aufzug', 'z', 141.44)
+  go('in den Aufzug', 'x', -5.4)
+  go('neben die Tür', 'z', 140.8)
+  go('zum Knopf', 'x', -6.2, function() return st().target == 'Door_SCP049_Aufzug_1' end)
+  ride('SCP049_Aufzug_1', 'SCP049_Aufzug_1_Keller')
+  check('im Keller', st().y < -13, st().y)
+  go('vor die Tür', 'z', 136.88)
+  go('durch den Kellergang', 'x', -3)
+  go('weiter durch den Kellergang', 'x', -8)
+  lit('SCP049_Keller')
+elseif route == 'scp049b' then
+  go('nach Süden', 'z', 144)
+  go('weiter nach Süden', 'z', 151.12)
+  go('nach Westen', 'x', -13)
+  go('weiter nach Westen', 'x', -18.1)
+  go('zum Aufzugknopf', 'z', 150.7, function() return st().target == 'Door_SCP049_Aufzug_2_Keller' end)
+  press('SCP049_Aufzug_2_Keller')
+  g.step(700)
+  check('Aufzug ist gekommen', door('SCP049_Aufzug_2_Keller').fraction == 1)
+  go('vor die Tür', 'x', -18.8)
+  go('in den Aufzug', 'z', 149)
+  go('zur Seite', 'x', -19.5)
+  go('zum Knopf', 'z', 149.8, function() return st().target == 'Door_SCP049_Aufzug_2_Keller' end)
+  ride('SCP049_Aufzug_2_Keller', 'SCP049_Aufzug_2')
+  check('wieder oben', st().y > 0, st().y)
+  go('vor die Tür', 'x', -10.63)
+  go('aus dem Aufzug', 'z', 146.5)
+  go('zurück in den Gang', 'x', -8)
+  cross('SCP049_Sued', 'S', 148, -8)
+  lit('Abzweig_Tunnel')
+elseif route == 'scp035' then
+  cross('Schacht_Ecke_Ost', 'W', -12, 152)
+  go('zum Pfeiler', 'x', -14.4)
+  go('um den Pfeiler', 'z', 153.6)
+  go('zur Mitte', 'x', -16)
+  cross('Schacht_Ecke_Sued', 'S', 156, -16)
+  go('um die Ecke', 'z', 160)
+  through('SCP035_Ost', 'x', -19.5, 160, -0.5, -21)
+  through('SCP035_Labor', 'x', -20.9, 158.5, -0.5, -23.2)
+  go('zum Hebel', 'z', 159, function() return st().target == 'Door_SCP035_Kammer' end)
+  press('SCP035_Kammer')
+  g.step(98)
+  check('Schleuse hat getauscht', door('SCP035_Kammer').fraction == 1 and door('SCP035_Schleuse').fraction == 0)
+elseif route == 'lagerschacht' then
+  cross('Abzweig_Tunnel_Ost', 'E', -4, 152)
+  through('Lagerschacht', 'z', 151.5, -2.9, 0.5, 149.8)
+  go('durch den hinteren Gang', 'z', 146.4)
+  through('Lagerschacht_Hinten', 'x', -2.6, 145.94, 0.5, -1)
+  lit('Lagerschacht_Halle')
+  go('ans Geländer', 'x', 0.5, function() return st().x > -0.4 end)
+  check('nicht in den Schacht gefallen', st().y > 0, st().y)
+elseif route == 'scp513' then
+  cross('Lagerschacht_Ost', 'E', 4, 152)
+  go('zur Mitte', 'x', 8)
+  go('durch die kaputte Wand', 'z', 153.5)
+  go('am Glaskasten vorbei', 'x', 9.2)
+  go('zur Türseite', 'z', 154.3)
+  go('zur Tür', 'x', 10.75)
+  through('SCP513', 'z', 153.7, 10.75, 0.6, 152.2)
+  go('zur Mitte', 'z', 152)
+  cross('SCP513_Ost', 'E', 12, 152)
+  cross('Tunnel_Sued_Ost', 'E', 20, 152)
+  lit('Schacht_Sued')
+elseif route == 'wartung' then
+  cross('Wartungsschleuse_Sued', 'N', 148, 8)
+  go('zum Torknopf', 'z', 145.6)
+  go('an den Torknopf', 'x', 8.5, function() return st().target == 'Door_Wartung_Tor' end)
+  press('Wartung_Tor')
+  g.step(240)
+  go('vor das Tor', 'x', 8)
+  go('durch das Tor', 'z', 142)
+  cross('Kreuzung_Zone2_Sued', 'N', 140, 8)
+  go('zur Kreuzung', 'z', 136)
+  cross('Kreuzung_Zone2_Ost', 'E', 12, 136)
+  lit('Sprengkopf')
+elseif route == 'scp106' then
+  cross('Schacht_Sued_Ost', 'E', 28, 152)
+  cross('Tunnel_SCP106_Ost', 'E', 36, 152)
+  through('SCP106_Eingang', 'x', 37.7, 152, 0.6, 40)
+  lit('SCP106')
+  go('über den Steg', 'x', 48.8)
+  go('zum Durchgang', 'z', 153.9)
+  go('ins Treppenhaus', 'x', 49.7)
+  go('die Treppe hinunter', 'z', 156.6)
+  go('Absatz', 'x', 50.5)
+  go('die Treppe hinunter', 'z', 153.7)
+  go('Absatz', 'x', 49.7)
+  go('die Treppe hinunter', 'z', 156.6)
+  check('unten', st().y < -2.5, st().y)
+elseif route == 'ende' then
+  cross('Schacht_Sued_Sued', 'S', 156, 24)
+  through('Kontrollpunkt_2_West', 'z', 158.1, 23.81, 0.78, 161)
 else
   go('zur Mitte', 'z', 48)
   through('Gasschleuse_Nord', 'z', 51.5, 24, -0.5, 53.2)
@@ -231,6 +429,6 @@ else
   lit('Ecke_Suedost')
 end
 local standing = false
-for _, floor in ipairs{0, 1.875, -3, -22} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
+for _, floor in ipairs{0, 1.875, -3, -22, -5, 5.875, -13.75, -13.875, -2.98} do standing = standing or st().y > floor + 0.1 and st().y < floor + 0.5 end
 check('steht auf einem Boden', standing, st().y)
 return {ok=log, player=st()}

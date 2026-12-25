@@ -7,7 +7,7 @@ link:README.adoc[English] | *Deutsch*
 
 Portierung von https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) auf die https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Stand: der Vorraum von SCP-173 und die normalen Gänge der ersten Zone samt Sonderräumen wie SCP-914, 43 Räume
+Stand: der Vorraum von SCP-173 und die normalen Gänge der ersten beiden Zonen samt Sonderräumen wie SCP-914 und SCP-106, 77 Räume
 in fester Anordnung.
 
 NOTE: Dieser Port ist ein inoffizielles Fanprojekt. Er stammt nicht von den
@@ -69,7 +69,7 @@ tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Ko
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # Rundgang nach Osten
 # ... mit --params '{"route":"west"}' durch Schleuse und Sackgasse
 # ... mit --params '{"route":"keller"}' die Treppe im Lager hinunter und hinauf
-PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_zone1.lua --params '{"route":"ost"}'   # Zone 1, weitere Strecken stehen in der Datei
+PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params '{"route":"ost"}'   # Zone 1 und 2, weitere Strecken stehen in der Datei
 tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
@@ -128,8 +128,8 @@ geschlossenen Türen hindurchsehen kann.
 
 == Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 67 der
-83 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
+Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 79 der
+95 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
 im Material Studio. Das ist eine bewusste Ausnahme von den Regeln in `AGENTS.md`.
 Die Texturen stehen in der Materialdatei, Rauheit und Metall in
 `Imports/room_orm.png` (grün und blau).

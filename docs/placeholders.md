@@ -66,3 +66,20 @@ Labortrakt (südlich der `Infostelle`): Die SCPs selbst und alle Gegenstände fe
 
 Das Schild von SCP-1123 fehlt im Original als Datei, `tools/censor_label.sh`
 erzeugt ein eigenes. Die Überwachungskameras schwenken, zeichnen aber nichts auf.
+
+Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen SCPs und Gegenstände.
+
+| Raum | Im Original | Hier |
+|---|---|---|
+| `Tunnel_…`, `Kreuzung_…` | teils ganz ohne Licht | Hängelampen, damit man den Weg findet |
+| `Tesla_HCZ` | Tesla-Tor | aus, wie in Zone 1 |
+| `SCP008` | Deckel mit der Kurbel schließen | Deckel steht offen, die Schleuse geht |
+| `SCP035` | Codeschloss, Gas, SCP spricht | der erste Hebel öffnet die Schleuse, der zweite ist fest |
+| `SCP049` | Strom und Generator an, dann fährt der Aufzug | Aufzüge fahren immer, Hebel sind fest |
+| `SCP106` | Magnet und Köder | Halle, Treppen und Leitstand sind begehbar, Hebel sind fest |
+| `SCP895` | Kamerabild treibt in den Wahnsinn | Monitor zeigt "OFFLINE" |
+| `SCP513`, `SCP966`, `Pruefraum` | Ereignisse | leer |
+| `Server`, `Sprengkopf` | Hebel schalten Strom und Sprengkopf | Hebel sind fest |
+| `Wartungsschleuse` | Aufzüge führen in ein zufälliges Tunnelnetz | Aufzüge fahren nicht, Tor geht ohne Code |
+| `Lagerschacht` | Leiche mit Ausrüstung | leer |
+| `Kontrollpunkt_2` | führt in Zone 3 | Südtür verschlossen, dahinter ist noch nichts |

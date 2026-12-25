@@ -20,6 +20,8 @@ Content/Materials/room_controlpanel.material
 Content/Materials/room_crtbev.material
 Content/Materials/room_crtrec.material
 Content/Materials/room_crtroc.material
+Content/Materials/room_ctwalls2.material
+Content/Materials/room_ctwalls.material
 Content/Materials/room_dirtymetal.material
 Content/Materials/room_door01.material
 Content/Materials/room_door.material
@@ -29,12 +31,19 @@ Content/Materials/room_gears.material
 Content/Materials/room_grass2.material
 Content/Materials/room_keyboard.material
 Content/Materials/room_keypad.material
+Content/Materials/room_label008.material
 Content/Materials/room_label012.material
+Content/Materials/room_label035.material
+Content/Materials/room_label049.material
+Content/Materials/room_label106.material
 Content/Materials/room_label1123.material
 Content/Materials/room_label173.material
 Content/Materials/room_label205.material
 Content/Materials/room_label372.material
+Content/Materials/room_label513.material
+Content/Materials/room_label895.material
 Content/Materials/room_label914.material
+Content/Materials/room_label966.material
 Content/Materials/room_mechanical_lever.material
 Content/Materials/room_metal3.material
 Content/Materials/room_metal_darker.material
@@ -51,6 +60,7 @@ Content/Materials/room_navtexture.material
 Content/Materials/room_officeseat_a.material
 Content/Materials/room_officewall.material
 Content/Materials/room_papertexture.material
+Content/Materials/room_pdwall.material
 Content/Materials/room_pipes.material
 Content/Materials/room_pipes_norust2.material
 Content/Materials/room_red.material
@@ -60,6 +70,8 @@ Content/Materials/room_scp1162wall.material
 Content/Materials/room_scplogo.material
 Content/Materials/room_slh_miscsigns.material
 Content/Materials/room_soft_grey.material
+Content/Materials/room_tank1.material
+Content/Materials/room_tank2.material
 Content/Materials/room_tilefloor.material
 Content/Materials/room_vent.material
 Content/Materials/room_white.material
