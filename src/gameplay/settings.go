@@ -3,7 +3,6 @@ package gameplay
 import (
 	"log/slog"
 	"math"
-	"path/filepath"
 	"slices"
 
 	"game/locale"
@@ -11,7 +10,6 @@ import (
 	"kaijuengine.com/engine"
 	"kaijuengine.com/localization"
 	"kaijuengine.com/matrix"
-	"kaijuengine.com/platform/filesystem"
 	"kaijuengine.com/rendering"
 	"kaijuengine.com/rendering/gpu_types"
 	"kaijuengine.com/rendering/lighting"
@@ -23,20 +21,13 @@ var Settings = options.Defaults
 // startLevel is the ray tracing level in use, it changes only with a restart.
 var startLevel int
 
-func settingsPath() (string, error) {
-	dir, err := filesystem.GameDirectory()
-	return filepath.Join(dir, "options.json"), err
-}
-
 // Language gives the code of the language in use.
 func Language() string { return locale.Pick(Settings.Language, localization.String()) }
 
 // LoadSettings must run before the renderer starts, because ray tracing is
 // chosen together with the graphics device.
 func LoadSettings() {
-	if path, err := settingsPath(); err == nil {
-		Settings = options.Load(path)
-	}
+	Settings = loadOptions()
 	locale.Use(Language())
 	startLevel = Settings.RayTracing
 	rendering.SetRayTracingDefaults(raySettings(startLevel))
@@ -172,11 +163,7 @@ func ApplySettings(host *engine.Host) {
 }
 
 func saveSettings() {
-	path, err := settingsPath()
-	if err == nil {
-		err = Settings.Save(path)
-	}
-	if err != nil {
+	if err := storeOptions(Settings); err != nil {
 		slog.Error("cannot save options", "error", err)
 	}
 }
@@ -193,6 +180,9 @@ var supportedModes []gpu_types.PresentMode
 // applyVSync limits the present modes Kaiju may choose from, because the
 // engine has no switch of its own, and rebuilds the swap chain with them.
 func applyVSync(host *engine.Host) {
+	if browser {
+		return
+	}
 	vsync := Settings.VSync
 	host.RunOnRenderThread(func(device *rendering.GPUDevice) {
 		if supportedModes == nil {

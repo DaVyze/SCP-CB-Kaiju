@@ -3,6 +3,8 @@
   <action name="back"/>
   <action name="language"/>
   <prop name="languageName" type="string" default="Deutsch"/>
+  <prop name="browser" type="bool" default="false"/>
+  <prop name="desktop" type="bool" default="true"/>
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <style>
     .row { position: relative; width: 600px; height: 38px; margin: 0 0 8px 0; }
@@ -18,12 +20,13 @@
   <body key="root">
     <div key="panel" class="panel">
       <h1 key="title">Optionen</h1>
-      <p key="subtitle">Änderungen gelten sofort, Raytracing nach einem Neustart.</p>
-      <div key="fullscreenRow" class="row"><label key="fullscreenName">Vollbild</label><input key="fullscreen" type="checkbox" bind="fullscreen" onchange="changed"/></div>
+      <p key="subtitle" hidden="{browser}">Änderungen gelten sofort, Raytracing nach einem Neustart.</p>
+      <p key="subtitleBrowser" hidden="{desktop}">Änderungen gelten sofort.</p>
+      <div key="fullscreenRow" class="row" hidden="{browser}"><label key="fullscreenName">Vollbild</label><input key="fullscreen" type="checkbox" bind="fullscreen" onchange="changed"/></div>
       <div key="brightnessRow" class="row"><label key="brightnessName">Helligkeit</label><input key="brightness" type="range" min="0" max="1" bind="brightness" onchange="changed"/><label key="brightnessText" class="value" bind="brightnessText">100 %</label></div>
-      <div key="vsyncRow" class="row"><label key="vsyncName">VSync</label><input key="vsync" type="checkbox" bind="vsync" onchange="changed"/></div>
-      <div key="rayRow" class="row"><label key="rayName">Raytracing</label><input key="ray" type="range" min="0" max="1" bind="ray" onchange="changed"/><label key="rayText" class="value" bind="rayText">Aus</label></div>
-      <div key="upscalerRow" class="row"><label key="upscalerName">Upscaler</label><input key="upscaler" type="checkbox" bind="upscaler" onchange="changed"/><label key="upscalerHint" class="hint">schneller, aber etwas weicher (mit Raytracing)</label></div>
+      <div key="vsyncRow" class="row" hidden="{browser}"><label key="vsyncName">VSync</label><input key="vsync" type="checkbox" bind="vsync" onchange="changed"/></div>
+      <div key="rayRow" class="row" hidden="{browser}"><label key="rayName">Raytracing</label><input key="ray" type="range" min="0" max="1" bind="ray" onchange="changed"/><label key="rayText" class="value" bind="rayText">Aus</label></div>
+      <div key="upscalerRow" class="row" hidden="{browser}"><label key="upscalerName">Upscaler</label><input key="upscaler" type="checkbox" bind="upscaler" onchange="changed"/><label key="upscalerHint" class="hint">schneller, aber etwas weicher (mit Raytracing)</label></div>
       <div key="mouseRow" class="row"><label key="mouseName">Mausempfindlichkeit</label><input key="mouse" type="range" min="0" max="1" bind="mouse" onchange="changed"/><label key="mouseText" class="value" bind="mouseText">100 %</label></div>
       <div key="volumeRow" class="row"><label key="volumeName">Geräusche</label><input key="volume" type="range" min="0" max="1" bind="volume" onchange="changed"/><label key="volumeText" class="value" bind="volumeText">50 %</label></div>
       <div key="musicRow" class="row"><label key="musicName">Musik</label><input key="music" type="range" min="0" max="1" bind="music" onchange="changed"/><label key="musicText" class="value" bind="musicText">50 %</label></div>

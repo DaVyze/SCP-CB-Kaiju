@@ -2,6 +2,9 @@
   "default": {
     "atmosphere": {
       "enabled": true,
+      "stageSun": false,
+      "worldSky": false,
+      "fogSquared": false,
       "clock": false,
       "hour": 12,
       "daySeconds": 0,
@@ -103,6 +106,66 @@
           ],
           "radius": 0,
           "intensity": 1,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
+          "rotation": 0
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "intensity": 0,
           "rotation": 0
         }
       ]
@@ -226,6 +289,9 @@
     "134d829f-9e2f-46f6-a612-f2e0b93007b9@": {
       "atmosphere": {
         "enabled": false,
+        "stageSun": false,
+        "worldSky": false,
+        "fogSquared": false,
         "clock": false,
         "hour": 12,
         "daySeconds": 0,
@@ -327,6 +393,66 @@
             ],
             "radius": 0,
             "intensity": 1,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
             "rotation": 0
           }
         ]
@@ -454,6 +580,292 @@
       "distance": 60,
       "memoryMiB": 64,
       "stable": true,
+      "minRadius": 18,
+      "cache": true,
+      "blend": 0.1,
+      "contact": 0,
+      "detail": 0.65,
+      "pages": 0,
+      "overrideSun": false,
+      "azimuth": 45,
+      "elevation": 40,
+      "debug": "off"
+    },
+    "dffda29e-c0ac-494f-bea7-f2d40c8b86c6@": {
+      "atmosphere": {
+        "enabled": false,
+        "stageSun": false,
+        "worldSky": false,
+        "fogSquared": false,
+        "clock": false,
+        "hour": 12,
+        "daySeconds": 0,
+        "air": 1,
+        "haze": 1,
+        "strength": 1,
+        "fogDensity": 0.0006,
+        "fogHeight": 0,
+        "fogFalloff": 0.03,
+        "fogStart": 5,
+        "fogColor": [
+          0.34,
+          0.43,
+          0.54
+        ],
+        "shafts": 0,
+        "samples": 8,
+        "volumes": [
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "color": [
+              0.34,
+              0.43,
+              0.54
+            ],
+            "density": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "color": [
+              0.34,
+              0.43,
+              0.54
+            ],
+            "density": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "color": [
+              0.34,
+              0.43,
+              0.54
+            ],
+            "density": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "color": [
+              0.34,
+              0.43,
+              0.54
+            ],
+            "density": 0
+          }
+        ]
+      },
+      "reflections": {
+        "enabled": true,
+        "intensity": 1,
+        "rotation": 0,
+        "normalFilter": 0.5,
+        "foliage": 0.45,
+        "probes": [
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 1,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 1,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "intensity": 0,
+            "rotation": 0
+          }
+        ]
+      },
+      "post": {
+        "enabled": true,
+        "autoExposure": false,
+        "toneMap": "aces",
+        "exposure": 1,
+        "bloom": 0,
+        "threshold": 1,
+        "saturation": 1,
+        "contrast": 1,
+        "vignette": 0,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "lutStrength": 1,
+        "volumes": [
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "exposure": 1,
+            "saturation": 1,
+            "tint": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 0,
+            "exposure": 1,
+            "saturation": 1,
+            "tint": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "skylight": {
+        "mode": "static",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "intensity": 0,
+        "strength": 0.85,
+        "distance": 24,
+        "resolution": 32,
+        "indoor": 0.18,
+        "outdoor": 1,
+        "transmission": 0.72,
+        "interval": 1,
+        "screenRadius": 1.2,
+        "screenStrength": 0.9,
+        "debug": "off"
+      },
+      "rayTracing": {
+        "quality": "",
+        "enabled": false,
+        "directionalShadows": false,
+        "localShadows": false,
+        "denoise": false,
+        "animated": false,
+        "foliage": false,
+        "contactShadows": false,
+        "ambientOcclusion": false,
+        "shadowDistance": 0,
+        "sunRadius": 0,
+        "localRadius": 0,
+        "historyWeight": 0,
+        "contactDistance": 0,
+        "aoRadius": 0,
+        "aoStrength": 0,
+        "maxDistance": 0,
+        "samples": 0,
+        "maxLights": 0,
+        "reflections": false,
+        "globalIllumination": false,
+        "backend": "auto",
+        "debug": "off",
+        "reflectionDistance": 0,
+        "reflectionStrength": 0,
+        "maxRoughness": 0,
+        "giDistance": 0,
+        "giStrength": 0,
+        "indirectSamples": 0
+      },
+      "enabled": true,
+      "near": 44,
+      "distance": 320,
+      "memoryMiB": 96,
+      "stable": false,
       "minRadius": 18,
       "cache": true,
       "blend": 0.1,

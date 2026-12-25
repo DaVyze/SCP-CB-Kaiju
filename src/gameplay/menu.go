@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"log/slog"
 	"math"
-	"os/exec"
-	"runtime"
 	"slices"
 
 	"game/locale"
@@ -15,7 +13,6 @@ import (
 	"kaijuengine.com/engine/ui/kui"
 	"kaijuengine.com/engine/ui/markup/document"
 	"kaijuengine.com/engine_entity_data/content_id"
-	"kaijuengine.com/klib"
 	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/hid"
 )
@@ -44,12 +41,13 @@ type Menu struct {
 // menuState outlives the component, which Kaiju clears before OnDestroy runs.
 type menuState struct {
 	Menu
-	host   *engine.Host
-	man    *ui.Manager
-	page   *document.Document
-	leave  func()       // closes the options or credits page, nil on the main page
-	roll   *creditsRoll // set while the credits are open
-	closed bool         // the stage is gone, late callbacks must do nothing
+	host         *engine.Host
+	man          *ui.Manager
+	page         *document.Document
+	leave        func()       // closes the options or credits page, nil on the main page
+	roll         *creditsRoll // set while the credits are open
+	withoutMouse float32      // seconds the browser has kept the mouse from the running game
+	closed       bool         // the stage is gone, late callbacks must do nothing
 }
 
 type optionControls struct {
@@ -101,8 +99,19 @@ func (c *Menu) Start(ctx engine.Context) {
 	}
 }
 
-func (c *Menu) Update(ctx engine.Context, _ matrix.Float) {
-	if m := c.state; m != nil && m.Pause && m.page == nil && ctx.Host.Input.Pressed("pause") {
+func (c *Menu) Update(ctx engine.Context, dt matrix.Float) {
+	m := c.state
+	if m == nil || !m.Pause || m.page != nil {
+		return
+	}
+	if mouseTaken() {
+		m.withoutMouse = 0
+	} else {
+		m.withoutMouse += float32(dt)
+	}
+	// Without the mouse the menu asks for the click that gives it to the game.
+	if ctx.Host.Input.Pressed("pause") || m.withoutMouse > 0.5 {
+		m.withoutMouse = 0
 		m.later(m.open)
 	}
 }
@@ -126,7 +135,7 @@ func (m *menuState) open() {
 	if m.Pause {
 		m.host.SetSimulationPaused(true)
 	}
-	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == ""}, map[string]func(){
+	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == "", "browser": browser}, map[string]func(){
 		"newGame":  func() { SwitchStage(m.host, string(m.Stage)) },
 		"toStart":  func() { SwitchStage(m.host, string(m.Stage)) },
 		"resume":   m.resume,
@@ -157,7 +166,7 @@ func (m *menuState) openCredits() {
 
 func (m *menuState) openOptions() {
 	var c optionControls
-	m.show(string(m.Options), map[string]any{"languageName": locale.Name(Language())}, map[string]func(){
+	m.show(string(m.Options), map[string]any{"languageName": locale.Name(Language()), "browser": browser, "desktop": !browser}, map[string]func(){
 		"changed": func() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
@@ -276,18 +285,4 @@ func (m *menuState) closePage() {
 		m.page.Destroy()
 		m.page = nil
 	}
-}
-
-func openWebsite(url string) {
-	if runtime.GOOS != "linux" {
-		go klib.OpenWebsite(url)
-		return
-	}
-	// klib calls "open", which many distributions do not have.
-	cmd := exec.Command("xdg-open", url)
-	if err := cmd.Start(); err != nil {
-		slog.Error("cannot open browser", "error", err)
-		return
-	}
-	go cmd.Wait()
 }

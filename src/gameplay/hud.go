@@ -73,6 +73,7 @@ func (h *BlinkHUD) meter(icon *rendering.Texture) meter {
 		m.icon.Init(icon)
 		p := m.icon.Base().ToPanel()
 		p.AllowClickThrough()
+		p.EnableCSSPaint()
 		p.Base().Layout().SetPositioning(ui.PositioningAbsolute)
 		p.Base().Layout().SetZ(2)
 	}
@@ -84,6 +85,7 @@ func (h *BlinkHUD) panel(z float32, color matrix.Color) *ui.Panel {
 	p.Init(nil, ui.ElementTypePanel)
 	p.DontFitContent()
 	p.AllowClickThrough()
+	p.EnableCSSPaint() // blends in the web version too
 	layout := p.Base().Layout()
 	layout.SetPositioning(ui.PositioningAbsolute)
 	layout.SetZ(z)

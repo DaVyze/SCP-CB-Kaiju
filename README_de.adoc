@@ -46,7 +46,7 @@ Ton unter Linux.
 
 |WASD |Laufen
 |Shift |Sprinten
-|Strg |Ducken und Schleichen
+|Strg, C |Ducken und Schleichen
 |Leertaste |Blinzeln
 |E oder Mausklick |Türknopf drücken
 |Escape |Pausenmenü
@@ -186,11 +186,23 @@ Sprache `en.json` kopieren, etwa nach `fr.json`, und die Werte übersetzen.
 
 [source,shell]
 ----
-tools/package.sh           # Windows- und Linux-Paket nach dist/
+tools/package.sh           # Windows-, Linux- und Browser-Paket nach dist/
 ----
 
+Das Browser-Paket braucht einen Webserver mit HTTPS oder einen auf dem eigenen
+Rechner, dazu einen Browser mit WebGPU:
+
+[source,shell]
+----
+kaiju build --project . --target web --release
+python3 -m http.server -d build/web   # dann http://localhost:8000 öffnen
+----
+
+Raytracing gibt es dort nicht, also auch keine Schatten der Lampen. Optionen merkt
+sich der Browser. Was sich unterscheidet, steht in `src/gameplay/web_js.go`.
+
 `.github/workflows/build.yml` prüft jeden Stand auf `dev` und `main` und jeden
-Pull Request und baut beide Pakete:
+Pull Request und baut alle Pakete:
 
 Push auf `dev`:: ersetzt das Pre-Release `dev-latest`, ohne neue Version.
 Tag wie `v0.1.0`:: legt ein eigenes Release an.

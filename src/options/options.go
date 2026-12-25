@@ -31,12 +31,20 @@ const MaxRayTracing = 3
 
 var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1}
 
-// Load never fails: unreadable files and missing values give the defaults.
+// Load never fails: an unreadable file gives the defaults.
 func Load(path string) Options {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return Defaults
+	}
+	return Parse(data)
+}
+
+// Parse never fails: broken data and missing values give the defaults.
+func Parse(data []byte) Options {
 	o := Defaults
 	o.Music = -1
-	data, err := os.ReadFile(path)
-	if err != nil || json.Unmarshal(data, &o) != nil {
+	if json.Unmarshal(data, &o) != nil {
 		return Defaults
 	}
 	o.Volume = min(max(o.Volume, 0), 1)
@@ -50,8 +58,10 @@ func Load(path string) Options {
 	return o
 }
 
+func (o Options) Encode() ([]byte, error) { return json.MarshalIndent(o, "", "  ") }
+
 func (o Options) Save(path string) error {
-	data, err := json.MarshalIndent(o, "", "  ")
+	data, err := o.Encode()
 	if err != nil {
 		return err
 	}

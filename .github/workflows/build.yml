@@ -1,4 +1,4 @@
-# Prüft jeden Stand und baut Pakete für Windows und Linux.
+# Prüft jeden Stand und baut Pakete für Windows, Linux und Browser.
 # Push auf dev: ersetzt das Pre-Release "dev-latest".
 # Tag wie v0.1.0: legt ein eigenes Release an.
 name: Build

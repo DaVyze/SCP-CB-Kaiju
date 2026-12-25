@@ -4,7 +4,7 @@
   {"name": "left", "bindings": [{"key": "A"}]},
   {"name": "right", "bindings": [{"key": "D"}]},
   {"name": "sprint", "bindings": [{"key": "LeftShift"}]},
-  {"name": "crouch", "bindings": [{"key": "LeftCtrl"}]},
+  {"name": "crouch", "bindings": [{"key": "LeftCtrl"}, {"key": "C"}]},
   {"name": "blink", "bindings": [{"key": "Space"}]},
   {"name": "use", "bindings": [{"key": "E"}]},
   {"name": "pause", "bindings": [{"key": "Escape"}]},

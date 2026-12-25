@@ -5,6 +5,7 @@
   <action name="openRepo"/>
   <action name="quit"/>
   <prop name="noRepo" type="bool" default="true"/>
+  <prop name="browser" type="bool" default="false"/>
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <style>body { background-color: #050505; }</style>
   <body key="root">
@@ -16,7 +17,7 @@
       <button key="options" onclick="options">Optionen</button>
       <button key="credits" onclick="credits">Credits</button>
       <button key="repo" onclick="openRepo" disabled="{noRepo}">Zum GitHub-Repo</button>
-      <button key="quit" onclick="quit">Spiel beenden</button>
+      <button key="quit" onclick="quit" hidden="{browser}">Spiel beenden</button>
     </div>
   </body>
 </kui>

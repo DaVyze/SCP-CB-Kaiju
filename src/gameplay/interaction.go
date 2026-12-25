@@ -75,6 +75,7 @@ func (i *Interaction) Start(ctx engine.Context) {
 		img.Init(tex)
 		i.hand = img.Base().ToPanel()
 		i.hand.AllowClickThrough()
+		i.hand.EnableCSSPaint() // blends in the web version too
 		layout := i.hand.Base().Layout()
 		layout.SetPositioning(ui.PositioningAbsolute)
 		layout.SetZ(3)

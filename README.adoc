@@ -45,7 +45,7 @@ is no sound on Linux.
 
 |WASD |Walk
 |Shift |Sprint
-|Ctrl |Crouch and sneak
+|Ctrl, C |Crouch and sneak
 |Space |Blink
 |E or mouse click |Press a door button
 |Escape |Pause menu
@@ -186,11 +186,23 @@ copy `en.json`, for example to `fr.json`, and translate the values.
 
 [source,shell]
 ----
-tools/package.sh           # Windows and Linux packages in dist/
+tools/package.sh           # Windows, Linux and browser packages in dist/
 ----
 
+The browser package needs a web server with HTTPS, or a local one, and a browser
+with WebGPU:
+
+[source,shell]
+----
+kaiju build --project . --target web --release
+python3 -m http.server -d build/web   # then open http://localhost:8000
+----
+
+It has no ray tracing and therefore no shadows from lamps. Options are kept in the
+browser. The parts that differ are in `src/gameplay/web_js.go`.
+
 `.github/workflows/build.yml` checks every push to `dev` and `main` and every pull
-request, and builds both packages:
+request, and builds all packages:
 
 Push to `dev`:: replaces the pre-release `dev-latest`, without a new version.
 Tag such as `v0.1.0`:: creates a release of its own.

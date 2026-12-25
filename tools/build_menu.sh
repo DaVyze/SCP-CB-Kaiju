@@ -26,4 +26,5 @@ menu() { # Stage Pause Bildschirm Ziel Musik
     --params "{\"pause\":$2,\"screen\":\"$3\",\"stage\":\"Content/$4.stage\",\"music\":\"$5\"}"
 }
 menu Start false StartMenu Main Menu
+kaiju run tools/light_menu.lua --project . --stage Start --allow-save
 menu Main true PauseMenu Start Intro
