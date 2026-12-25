@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "876ccbf2-66b2-470c-921b-b6f2207822df",
+      "Id": "b6d5bed3-1983-477d-b997-2b7a364725ba",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -26,10 +26,48 @@
         {
           "RegistraionKey": "game.Menu",
           "Fields": {
+            "Credits": "01a2aa80-a5c0-73d2-88e7-d4cf74b53abc",
+            "CreditsMusic": "01a2aa80-aae0-7531-806a-2aae24d5b3fc",
+            "CreditsSpeed": 40,
             "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
             "Pause": false,
             "Screen": "01a2a80c-be70-770e-a3b7-f746c3a8857b",
             "Stage": "134d829f-9e2f-46f6-a612-f2e0b93007b9"
+          }
+        }
+      ],
+      "ShaderData": {}
+    },
+    {
+      "Id": "8acafa29-b893-4a21-88f7-2f6931a525d5",
+      "TemplateId": "",
+      "Name": "Music",
+      "omitempty": false,
+      "Mesh": 0,
+      "Mat": 0,
+      "P": [
+        0,
+        0,
+        0
+      ],
+      "R": [
+        0,
+        0,
+        0
+      ],
+      "S": [
+        1,
+        1,
+        1
+      ],
+      "Data": [
+        {
+          "RegistraionKey": "game.Music",
+          "Fields": {
+            "FadeIn": 0.5,
+            "FadeOut": 2,
+            "Track": "01a2aa80-aa28-7d26-92e8-eb0c8e93d7c3",
+            "Volume": 1
           }
         }
       ],

@@ -29,4 +29,8 @@ Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 | `Door_Sued` | führt in den nächsten Raum | verschlossen, bis es ihn gibt |
 | Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
 
+Musik: `Menu`, `Intro` und `Credits` kommen aus dem Original. Dort beginnt das
+Intro erst mit dem Ereignis der Wachen, hier sofort. Bereichs- und
+Verfolgungsmusik folgt mit den Bereichen und Gegnern.
+
 Zugangskarten, Codeschlösser und Türen, die von selbst zufallen, fehlen noch.

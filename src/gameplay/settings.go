@@ -97,7 +97,7 @@ func saveSettings() {
 func applyVolume(host *engine.Host) {
 	if a := host.Audio(); a != nil {
 		a.SetSoundVolume(Settings.Volume)
-		a.SetMusicVolume(Settings.Volume)
+		a.SetMusicVolume(Settings.Music)
 	}
 }
 

@@ -9,23 +9,29 @@ import (
 
 type Options struct {
 	VSync      bool    `json:"vsync"`
-	Volume     float32 `json:"volume"`          // 0 to 1
+	Volume     float32 `json:"volume"`          // of sounds, 0 to 1
+	Music      float32 `json:"musicVolume"`     // 0 to 1
 	RayTracing int     `json:"rayTracingLevel"` // 0 is off, up to MaxRayTracing
 }
 
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5, RayTracing: 2}
+var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2}
 
 // Load never fails: unreadable files and missing values give the defaults.
 func Load(path string) Options {
 	o := Defaults
+	o.Music = -1
 	data, err := os.ReadFile(path)
 	if err != nil || json.Unmarshal(data, &o) != nil {
 		return Defaults
 	}
 	o.Volume = min(max(o.Volume, 0), 1)
+	if o.Music < 0 { // older builds had one volume for everything
+		o.Music = o.Volume
+	}
+	o.Music = min(o.Music, 1)
 	o.RayTracing = min(max(o.RayTracing, 0), MaxRayTracing)
 	return o
 }

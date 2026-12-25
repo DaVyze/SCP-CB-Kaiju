@@ -32,6 +32,10 @@ type Menu struct {
 	Screen  content_id.Kui   `tip:"Main page of this menu."`
 	Options content_id.Kui   `tip:"Options page."`
 
+	Credits      content_id.Kui   `tip:"Credits page, only for the start menu."`
+	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
+	CreditsSpeed float32          `default:"40" tip:"How fast the credits roll, in pixels per second. The mouse wheel works too."`
+
 	state *menuState
 }
 
@@ -41,8 +45,9 @@ type menuState struct {
 	host   *engine.Host
 	man    *ui.Manager
 	page   *document.Document
-	sub    bool // the options page is open
-	closed bool // the stage is gone, late callbacks must do nothing
+	leave  func()    // closes the options or credits page, nil on the main page
+	roll   *ui.Panel // the rolling text while the credits are open
+	closed bool      // the stage is gone, late callbacks must do nothing
 }
 
 type optionControls struct {
@@ -51,6 +56,8 @@ type optionControls struct {
 	Ray        *ui.Slider
 	RayText    *ui.Label
 	VolumeText *ui.Label
+	Music      *ui.Slider
+	MusicText  *ui.Label
 }
 
 func (c *Menu) Start(ctx engine.Context) {
@@ -61,7 +68,10 @@ func (c *Menu) Start(ctx engine.Context) {
 	c.state = m
 	m.man.Init(m.host)
 	// The game clock stands still while paused, the UI clock does not.
-	id := m.host.UIUpdater.AddUpdate(func(float64) {
+	id := m.host.UIUpdater.AddUpdate(func(dt float64) {
+		if m.roll != nil {
+			m.roll.SetScrollY(m.roll.ScrollY() + m.CreditsSpeed*float32(dt))
+		}
 		if m.page != nil && escapePressed(&m.host.Window.Keyboard) {
 			m.later(m.escape)
 		}
@@ -107,10 +117,30 @@ func (m *menuState) open() {
 		"toStart":  func() { SwitchStage(m.host, string(m.Stage)) },
 		"resume":   m.resume,
 		"options":  m.openOptions,
+		"credits":  m.openCredits,
 		"openRepo": func() { openWebsite(repoURL) },
 		"quit":     func() { m.host.Close() },
 	})
-	m.sub = false
+}
+
+func (m *menuState) openCredits() {
+	stop := playMusic(m.host, track{string(m.CreditsMusic), 1, 0.5, 1})
+	leave := func() {
+		stop()
+		m.open()
+	}
+	m.show(string(m.Credits), nil, map[string]func(){"back": leave})
+	if m.page == nil {
+		leave()
+		return
+	}
+	m.leave = leave
+	c, err := kui.Bind[struct{ Roll *ui.Panel }](m.page)
+	if err != nil {
+		slog.Error("credits page is incomplete", "error", err)
+		return
+	}
+	m.roll = c.Roll
 }
 
 func (m *menuState) openOptions() {
@@ -120,6 +150,8 @@ func (m *menuState) openOptions() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
 			c.VolumeText.SetText(volumeText(Settings.Volume))
+			Settings.Music = c.Music.Value()
+			c.MusicText.SetText(volumeText(Settings.Music))
 			Settings.RayTracing = int(math.Round(float64(c.Ray.Value() * options.MaxRayTracing)))
 			c.showRay()
 			applyVolume(m.host)
@@ -137,11 +169,13 @@ func (m *menuState) openOptions() {
 		slog.Error("options page is incomplete", "error", err)
 		return
 	}
-	m.sub = true
+	m.leave = m.back
 	c.Vsync.SetCheckedWithoutEvent(Settings.VSync)
 	c.showRay()
 	c.Volume.SetValueWithoutEvent(Settings.Volume)
 	c.VolumeText.SetText(volumeText(Settings.Volume))
+	c.Music.SetValueWithoutEvent(Settings.Music)
+	c.MusicText.SetText(volumeText(Settings.Music))
 }
 
 // showRay moves the knob to the exact step and names it.
@@ -159,8 +193,8 @@ func (m *menuState) back() {
 
 func (m *menuState) escape() {
 	switch {
-	case m.sub:
-		m.back()
+	case m.leave != nil:
+		m.leave()
 	case m.Pause && m.page != nil:
 		m.resume()
 	}
@@ -194,6 +228,7 @@ func (m *menuState) show(id string, data map[string]any, actions map[string]func
 }
 
 func (m *menuState) closePage() {
+	m.leave, m.roll = nil, nil
 	if m.page != nil {
 		m.page.Destroy()
 		m.page = nil

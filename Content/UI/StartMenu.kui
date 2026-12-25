@@ -1,6 +1,7 @@
 <kui version="1">
   <action name="newGame"/>
   <action name="options"/>
+  <action name="credits"/>
   <action name="openRepo"/>
   <action name="quit"/>
   <prop name="noRepo" type="bool" default="true"/>
@@ -13,6 +14,7 @@
       <button key="new" onclick="newGame">Neues Spiel</button>
       <button key="load" disabled="true">Spiel laden</button>
       <button key="options" onclick="options">Optionen</button>
+      <button key="credits" onclick="credits">Credits</button>
       <button key="repo" onclick="openRepo" disabled="{noRepo}">Zum GitHub-Repo</button>
       <button key="quit" onclick="quit">Spiel beenden</button>
     </div>

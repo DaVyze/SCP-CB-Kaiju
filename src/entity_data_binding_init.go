@@ -107,6 +107,10 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Music](kaijuEngine.ComponentHooks[binding0.Music]{
+		ID:    "game.Music",
+		Start: (*binding0.Music).Start,
+	})
 	kaijuEngine.RegisterComponent[binding0.Player](kaijuEngine.ComponentHooks[binding0.Player]{
 		ID:    "game.Player",
 		Start: (*binding0.Player).Start,

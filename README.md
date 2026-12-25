@@ -79,6 +79,7 @@ Die Seiten liegen in `Content/UI` und lassen sich im UI Studio bearbeiten, die
 Logik steht in `src/gameplay/menu.go`. Die Adresse für „Zum GitHub-Repo“ ist
 dort `repoURL`. Ist sie leer, wird der Eintrag ausgegraut.
 `tools/build_menu.sh` legt die Stage `Start` und das Pausenmenü neu an.
+`tools/build_credits.py` erzeugt die Credits-Seite aus `CREDITS.txt`.
 
 ## Pakete und GitHub
 

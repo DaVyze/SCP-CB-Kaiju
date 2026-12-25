@@ -7,12 +7,12 @@ local function check(name, ok, detail)
   log[#log + 1] = name
 end
 local function control(path)
-  for _, c in ipairs(g.ui{limit=100}.controls or {}) do
+  for _, c in ipairs(g.ui{limit=200}.controls or {}) do
     if c.path == 'root/panel/' .. path and c.active then return c end
   end
 end
-local function wait(name, test)
-  for _ = 1, 300 do
+local function wait(name, test, tries)
+  for _ = 1, tries or 300 do
     local r = test()
     if r then log[#log + 1] = name return r end
   end
@@ -24,20 +24,37 @@ local function click(path)
   g.input({actions={{type='mouse_click', x=c.x, y=c.y, button='left'}}})
 end
 local function playing() local s = g.state().gameplay return s.x and s end
+local function track(name, id, before) -- wartet auf id oder auf ein anderes Stück als before
+  wait('Musik: ' .. name, function()
+    local s = g.state().gameplay
+    return s.trackGain > 0.9 and (not id or s.track == id) and s.track ~= before
+  end, 8000) -- Musik blendet nach echter Zeit, nicht nach Bildern
+  local s = g.state().gameplay
+  check('eine Stimme bei ' .. name, g.audio{}.mixer.musicVoices == 1, g.audio{}.mixer.musicVoices)
+  return s.track
+end
 local function key(k) g.input({actions={{type='key_press', key=k}}}) end
 
 g.resume()
 wait('Startmenü', function() return control('new') end)
 check('Laden ausgegraut', control('load').disabled)
 for _ = 1, 40 do g.state() end -- Klicks zählen erst nach dem ersten Aufbau
+local menuTrack = track('Startmenü')
 click('options')
 click('back')
 wait('Optionen im Startmenü', function() return control('new') end)
+click('credits')
+wait('Credits offen', function() return not control('new') and control('back') end)
+local creditsTrack = track('Credits', nil, menuTrack)
+click('back')
+wait('Credits geschlossen', function() return control('new') end)
+track('wieder Startmenü', menuTrack)
 
 for round = 1, 3 do
   click('new')
   wait('Spiel läuft ' .. round, playing)
   check('Menü ist weg', not control('new'))
+  if round == 1 then check('drei Stücke', track('Intro', nil, menuTrack) ~= creditsTrack) end
   -- Raytracing wechselt erst nach einem Neustart, der Maßstab also auch
   check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.67) < 0.001, playing().renderScale)
   key('Escape')
@@ -67,10 +84,17 @@ for round = 1, 3 do
   local vol = g.state().gameplay.volume
   check('Lautstärke geändert', (round % 2 == 1) == (vol > 0.5), vol)
   check('Lautstärke wirkt', math.abs(g.audio{}.mixer.sound - vol) < 0.01, g.audio{}.mixer.sound)
+  local mv = control('musicRow/music')
+  g.input({actions={{type='mouse_move', x=round % 2 == 1 and mv.x - 60 or mv.x + 60, y=mv.y}, {type='mouse_down', button='left'}}})
+  g.input({actions={{type='mouse_up', button='left'}}})
+  local music = g.state().gameplay.musicVolume
+  check('Musik geändert', (round % 2 == 1) == (music < 0.5), music)
+  check('nur Musik wirkt', math.abs(g.audio{}.mixer.music - music) < 0.01 and math.abs(g.audio{}.mixer.sound - vol) < 0.01, g.audio{}.mixer.music)
   key('Escape')
   wait('zurück zur Pause', function() return control('resume') end)
   click('start')
   wait('Startbildschirm', function() return control('new') end)
+  if round == 1 then track('zurück im Startmenü', menuTrack) end
   check('Raum ist entladen', #(g.list({query='Player'}).entities or g.list({query='Player'})) == 0)
 end
 click('new')

@@ -17,12 +17,15 @@ import() { # Quelle Ziel
   kaiju run tools/import_asset.lua --project . --allow-save \
     --params "{\"source\":\"$1\",\"path\":\"$2\"}" >/dev/null
 }
-mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds
+mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music
 import "Imports/$room.glb" "Content/Models/$room.glb"
 import "Imports/${room}_col.glb" "Content/Models/${room}_col.glb"
 import "Imports/${room}_col_metal.glb" "Content/Models/${room}_col_metal.glb"
 for sound in Imports/sounds/*.wav; do
   import "$sound" "Content/Sounds/$(basename "$sound")"
+done
+for music in Imports/music/*.ogg; do
+  import "$music" "Content/Music/$(basename "$music")"
 done
 # Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
 import Imports/room_orm.png Content/Textures/room_orm.png

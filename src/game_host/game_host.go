@@ -3,6 +3,7 @@ package game_host
 import (
 	_ "embed"
 	"log/slog"
+	"maps"
 
 	"game/gameplay"
 	"kaijuengine.com/engine"
@@ -52,10 +53,19 @@ func (g *GameHost) MainLoaded(host *engine.Host, mainStage stages.LoadResult) {
 
 // PlaytestState reports the player to tools/playtest.lua.
 func (g *GameHost) PlaytestState() map[string]any {
-	p := gameplay.Active(g.host)
-	if p == nil {
-		return map[string]any{"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing}
+	state := map[string]any{}
+	if p := gameplay.Active(g.host); p != nil {
+		state = g.playerState(p)
 	}
+	track, gain := gameplay.NowPlaying(g.host)
+	maps.Copy(state, map[string]any{
+		"vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
+		"rayTracing": gameplay.Settings.RayTracing, "track": track, "trackGain": gain,
+	})
+	return state
+}
+
+func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 	backend := ""
 	if a := g.host.Audio(); a != nil {
 		backend = a.BackendName()
@@ -78,7 +88,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 	}
 	return map[string]any{
 		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "ambient": ok && view.Options().Sky.Exposure > 0,
-		"audio": backend, "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "rayTracing": gameplay.Settings.RayTracing,
+		"audio": backend,
 		"doors": doors, "target": target, "message": message,
 		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "stamina": p.Stamina.Value, "sprinting": p.Sprinting,

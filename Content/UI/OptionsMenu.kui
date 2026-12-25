@@ -16,7 +16,8 @@
       <p key="subtitle">Änderungen gelten sofort, Raytracing nach einem Neustart.</p>
       <div key="vsyncRow" class="row"><label key="vsyncName">VSync</label><input key="vsync" type="checkbox" bind="vsync" onchange="changed"/></div>
       <div key="rayRow" class="row"><label key="rayName">Raytracing</label><input key="ray" type="range" min="0" max="1" bind="ray" onchange="changed"/><label key="rayText" class="value" bind="rayText">Aus</label></div>
-      <div key="volumeRow" class="row"><label key="volumeName">Lautstärke</label><input key="volume" type="range" min="0" max="1" bind="volume" onchange="changed"/><label key="volumeText" class="value" bind="volumeText">50 %</label></div>
+      <div key="volumeRow" class="row"><label key="volumeName">Geräusche</label><input key="volume" type="range" min="0" max="1" bind="volume" onchange="changed"/><label key="volumeText" class="value" bind="volumeText">50 %</label></div>
+      <div key="musicRow" class="row"><label key="musicName">Musik</label><input key="music" type="range" min="0" max="1" bind="music" onchange="changed"/><label key="musicText" class="value" bind="musicText">50 %</label></div>
       <button key="back" onclick="back">Zurück</button>
     </div>
   </body>
