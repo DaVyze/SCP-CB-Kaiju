@@ -36,6 +36,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.AimedLight](kaijuEngine.ComponentHooks[binding0.AimedLight]{
+		ID:    "game.AimedLight",
+		Start: (*binding0.AimedLight).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.AimedLight], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.BlinkHUD](kaijuEngine.ComponentHooks[binding0.BlinkHUD]{
 		ID:    "game.BlinkHUD",
 		Start: (*binding0.BlinkHUD).Start,

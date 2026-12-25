@@ -33,7 +33,7 @@ func run(src, out, replace string) error {
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
-	for name, m := range map[string]roomconv.Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button,
+	for name, m := range map[string]roomconv.Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button, "card_reader": d.CardReader,
 		"gate_left": d.GateLeft, "gate_right": d.GateRight, "elevator_leaf": d.ElevatorLeaf} {
 		for _, w := range m.Warnings {
 			fmt.Fprintf(os.Stderr, "%s: %s\n", name, w)

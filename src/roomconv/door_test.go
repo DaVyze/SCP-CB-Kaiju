@@ -37,12 +37,12 @@ func TestDoorSizes(t *testing.T) {
 	if w, h := hi[0]-lo[0], hi[1]-lo[1]; w < .3 || w > 1 || h < 1.1 || h > 1.4 || lo[1] < -.05 {
 		t.Errorf("elevator leaf from %v to %v", lo, hi)
 	}
-	for name, m := range map[string]Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button} {
+	for name, m := range map[string]Model{"leaf": d.Leaf, "frame": d.Frame, "button": d.Button, "card_reader": d.CardReader} {
 		if len(m.Warnings) > 0 {
 			t.Errorf("%s: %v", name, m.Warnings)
 		}
 		doc, _ := parse(t, m.GLB)
-		if want := map[string]int{"leaf": 1, "frame": 2, "button": 1}[name]; len(doc.Nodes) != want || len(doc.Images) != want {
+		if want := map[string]int{"leaf": 1, "frame": 2, "button": 1, "card_reader": 1}[name]; len(doc.Nodes) != want || len(doc.Images) != want {
 			t.Errorf("%s: %d nodes, %d images", name, len(doc.Nodes), len(doc.Images))
 		}
 	}

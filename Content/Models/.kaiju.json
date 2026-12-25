@@ -2721,6 +2721,35 @@
         ]
       }
     },
+    "door_card_reader.glb": {
+      "id": "01a2adf6-1ba1-742d-82cd-c4f5f83e57a5",
+      "group": "01a2adf6-1ba1-742d-82cd-c4f5f83e57a5",
+      "mesh": {
+        "Submeshes": [
+          {
+            "Key": "surf_000_keypad",
+            "Name": "surf_000_keypad",
+            "Material": "01a2aa49-dd7d-7f18-bf67-e41657c3b6a9",
+            "NodeName": "surf_000_keypad",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
     "door_elevator_leaf.glb": {
       "id": "01a2ab33-6842-775e-b302-b73d4d3ca909",
       "group": "01a2ab33-6842-775e-b302-b73d4d3ca909",

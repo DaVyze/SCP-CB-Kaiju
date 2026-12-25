@@ -147,7 +147,8 @@ for _, r in ipairs(p.rooms) do
     local fields = light(f.color or {1, 0.93, 0.8}, f.power or 5, 2)
     fields.Linear, fields.Quadratic = f.linear or 0.1, f.quadratic or 0.05
     fields.Cutoff, fields.OuterCutoff = math.cos(math.rad((f.angle or 60) * 0.6)), math.cos(math.rad(f.angle or 60))
-    s:create('light', {name='Licht', parent=tilted, position=vec3(0, -0.08 * size, 0), fields=fields})
+    local lamp = s:create('light', {name='Licht', parent=tilted, position=vec3(0, -0.08 * size, 0), fields=fields})
+    lamp.components = {['game.AimedLight']={}} -- Kaiju richtet Strahler sonst senkrecht nach unten
   end
 
   -- Mondlicht für Orte unter freiem Himmel, geht mit seinem Lichtbereich aus.
@@ -231,13 +232,24 @@ for _, d in ipairs(p.doors) do
       local size = vec3(10.24, 10.24, 10.24)
       model('part_leverbase', 'Mesh', s:create('entity', {name='Base', parent=button, scale=size}))
       model('part_leverhandle', 'Mesh', s:create('entity', {name='Handle', parent=button, scale=size, rotation=vec3(0, 180, 0)}))
+    elseif d.keycard then
+      -- Kartenleser: ein rotes Lämpchen zeigt, dass gesperrt ist, und macht ihn im Dunkeln sichtbar.
+      model('door_card_reader', 'Mesh', button)
+      local reader = b.pos and at(r.pos, r.yaw, b.pos)
+      local turn = r.yaw + (b.yaw or 0)
+      local function near(q) return at({reader.x, reader.y, reader.z}, turn, q) end
+      s:create('cube', {name='Lampe', parent=button, worldPosition=near({0, 0.12, 0.03}), scale=vec3(0.05, 0.02, 0.02),
+        material='Content/Materials/room_lampbulb_red.material'})
+      local fields = light({1, 0.08, 0.05}, 0.6, 1)
+      fields.CastsShadows = false
+      s:create('light', {name='Schein', parent=button, worldPosition=near({0, 0.12, 0.15}), fields=fields})
     else
       model('door_button', 'Mesh', button)
     end
   end
 end
 for _, d in ipairs(p.doors) do
-  local fields = {Open=d.open or false, Locked=d.locked or false,
+  local fields = {Open=d.open or false, Locked=d.locked or false, Keycard=d.keycard or false,
     StaysOpen=d.staysOpen or 0, Linked=d.linked and doors[d.linked].id or nil}
   for key, value in pairs(KINDS[d.kind or 'normal'].fields or {}) do fields[key] = value end
   doors[d.name].components = {['game.Door']=fields}
@@ -252,15 +264,6 @@ for _, e in ipairs(p.elevators or {}) do
   for _, name in ipairs{'Move', 'Beep'} do
     s:create('sound', {name=name, parent=lift, fields={SoundId='Content/Sounds/Elevator' .. name .. '.wav', Trigger=name, Volume=1}})
   end
-end
-
--- Große Tore, die im Original nur mit Zugangskarte aufgehen. Hier stehen sie fest.
-for _, g in ipairs(p.gates) do
-  local r = rooms[g.room]
-  local gate = s:create('entity', {name='Gate_' .. g.name, position=at(r.pos, r.yaw, g.pos), rotation=vec3(0, r.yaw + g.yaw, 0),
-    components={rigidbody={Shape=0, BodyType=0, Extent={2, 1.5, 0.15}, BoxOffset={0, 1.5, 0}}}})
-  model('door_gate_left', 'Left', gate)
-  model('door_gate_right', 'Right', gate)
 end
 
 -- Lichtbereiche: Türen trennen sie, hinter geschlossenen Türen gehen die Lampen aus.

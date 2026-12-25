@@ -17,7 +17,10 @@ import (
 	"kaijuengine.com/rendering/textures"
 )
 
-const lockedText = "Die Tür scheint abgeschlossen zu sein."
+const (
+	lockedText  = "Die Tür scheint abgeschlossen zu sein."
+	keycardText = "Das Tor ist verschlossen. Das Lesegerät verlangt eine Zugangskarte."
+)
 
 // Interaction lets the player press the button in view with the "use" action or
 // the left mouse button, and marks it with a hand. Its children are sound
@@ -162,7 +165,11 @@ func (i *Interaction) press(host *engine.Host, d *DoorState) {
 	}
 	if d.Locked {
 		i.play(host, "Locked", d)
-		i.state.Message, i.state.showTime = locale.T(lockedText), i.MessageSeconds
+		text := lockedText
+		if d.Keycard {
+			text = keycardText
+		}
+		i.state.Message, i.state.showTime = locale.T(text), i.MessageSeconds
 		return
 	}
 	d.Toggle(host)

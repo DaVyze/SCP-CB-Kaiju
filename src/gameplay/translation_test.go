@@ -19,7 +19,7 @@ func TestEverythingIsTranslated(t *testing.T) {
 		}
 		return string(data)
 	}
-	german := []string{lockedText, elevatorHereText, elevatorBusyText, "Lizenz: Creative Commons BY-SA 3.0"}
+	german := []string{lockedText, keycardText, elevatorHereText, elevatorBusyText, "Lizenz: Creative Commons BY-SA 3.0"}
 	for _, level := range rayLevels {
 		german = append(german, level.name)
 	}

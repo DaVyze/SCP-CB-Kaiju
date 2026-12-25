@@ -29,7 +29,7 @@ func (m Model) Bounds() (lo, hi [3]float32) { return m.lo, m.hi }
 // Door holds the parts of the standard door. A door has one frame, two leaves
 // back to back and a button on each side.
 // The gate is the big door of the containment chambers.
-type Door struct{ Leaf, Frame, Button, GateLeft, GateRight, ElevatorLeaf Model }
+type Door struct{ Leaf, Frame, Button, CardReader, GateLeft, GateRight, ElevatorLeaf Model }
 
 // ConvertDoor reads the door from GFX/map and scales it like CreateDoor.
 // Textures in the folder replace win over the originals, it may be empty.
@@ -50,6 +50,7 @@ func ConvertDoor(dir, replace string) (d Door, err error) {
 		}},
 		{&d.Frame, "DoorFrame.x", room},
 		{&d.Button, "Button.x", func([3]float32) [3]float32 { return [3]float32{.03, .03, .03} }},
+		{&d.CardReader, "ButtonKeycard.x", func([3]float32) [3]float32 { return [3]float32{.03, .03, .03} }},
 		{&d.GateLeft, "ContDoorLeft.x", gate},
 		{&d.GateRight, "ContDoorRight.x", gate},
 		{&d.ElevatorLeaf, "elevatordoor.b3d", room},
