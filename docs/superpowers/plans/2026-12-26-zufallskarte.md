@@ -1,0 +1,115 @@
+# Zufallskarte: Umsetzungsplan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans.
+
+**Ziel:** Jeder Seed ergibt eine eigene, vollständig begehbare Karte.
+
+**Aufbau:** Ein reines Go-Paket `level` macht aus Seed und Raumvorlagen einen Plan.
+`gameplay` baut damit die eingelesene Stage um, bevor sie geladen wird. Die
+Vorlagen stehen als Komponenten an den Räumen in `Main.stage`.
+
+**Entwurf:** `docs/superpowers/specs/2026-12-26-zufallskarte-design.md`
+
+## Für alle Aufgaben
+
+- Tests zuerst, sie müssen einmal fehlschlagen. Commits englisch, ohne Session-Link.
+- `tools/validate.sh` vor und nach jeder Stage-Änderung, keine neuen Ausnahmen.
+- Eigener Zufallsgenerator (`math/rand/v2`, PCG, gespeist aus SHA-256 des Seeds). Keine
+  Schleifen über Go-Maps, denn deren Reihenfolge wechselt.
+
+## Besonders prüfen
+
+- Seed mit Umlauten, Leerzeichen, nur Ziffern oder 15 Zeichen: gleiche Karte bei jedem Lauf
+- „Neues Spiel" zweimal nacheinander: keine Reste der alten Karte
+- Aufzüge, Endlosflur SCP-970 und SCP-860 in allen vier Drehungen
+- Kopierte Flure: eigene Türen und Lichtbereiche statt die des Originals
+- Release-Build und Browser: Umbau klappt auch mit `RawDataBinding`
+
+## Aufgabe 1: Generator
+
+Dateien: `src/level/level.go`, `src/level/level_test.go`
+
+    type Shape int // End, Straight, Corner, Tee, Cross
+    type Box struct{ Min, Max [3]float32 } // im Raum, in Metern
+    type Template struct {
+        Name string; Shape Shape; Zone int // 1 bis 3, 0 = jede
+        Unique, Fixed bool; Exits [4]bool; Boxes []Box
+    }
+    type Placement struct{ Template, Copy, X, Z, Yaw int }
+    type Border struct{ X, Z float32; Yaw int }
+    type Plan struct{ Rooms []Placement; Doors []Border }
+    func Generate(seed string, templates []Template) (Plan, error)
+    func RandomSeed() string
+
+Ablauf: Gänge je Zone nach dem Muster des Originals, Formen zählen, besondere Räume
+zuerst setzen, Rest mit gewöhnlichen füllen, bei Überschneidung nächster Versuch.
+
+- [ ] Tests: 1000 Seeds liefern je alle `Unique`-Räume genau einmal, jeder Ausgang hat
+      einen Nachbarn, alles hängt zusammen, keine zwei `Boxes` schneiden sich, Zonen stimmen
+- [ ] Test: gleicher Seed, gleicher Plan. Ein fest eingetragener Plan-Hash fällt auf,
+      wenn sich Karten zu alten Seeds ändern
+- [ ] Umsetzen, Zeit je Karte unter 0,5 s, Commit
+
+## Aufgabe 2: Räume beschreiben sich selbst
+
+Dateien: `src/gameplay/room_template.go`, `tools/build_stage.lua`, `tools/rooms.json`,
+`src/gameplay/room_template_test.go`
+
+- Komponente `game.RoomTemplate{Shape, Zone, Unique, Fixed, Exits}` an jedem Raum
+- `game.Door` erhält `Room engine.EntityId` und `Border bool` (gewöhnliche Tür auf der Feldgrenze)
+- Belegter Platz = Lichtbereiche des Raums, weitere Kästen über `space` in `rooms.json`
+
+- [ ] Test: Belegter Platz deckt die Geometrie jedes Raums ab
+- [ ] Test: Ausgänge der Vorlage stimmen mit den begehbaren Ausgängen überein
+- [ ] Stage neu bauen, Wert im Editor-Format ändern, speichern, neu laden, zurücksetzen, Commit
+
+## Aufgabe 3: Umräumen vor dem Laden
+
+Dateien: `src/gameplay/arrange.go`, `src/gameplay/arrange_test.go`, `src/gameplay/stage.go`,
+`src/gameplay/lights.go`
+
+    func Templates(s *stages.Stage) []level.Template
+    func Arrange(s *stages.Stage, plan level.Plan) error
+    func SwitchStage(host *engine.Host, id, seed string) // seed "" = Stage unverändert
+
+- Türen, Aufzüge und Lichtbereiche wandern mit ihrem Raum, `Border`-Türen kommen neu nach `plan.Doors`
+- Kopien über `stages.RegenerateEntityIdsAndRewriteReferences`
+- `LightZone` rechnet ihre Drehung ein, Bereiche gleichen Namens in zwei Kopien bleiben getrennt
+
+- [ ] Test: Der Plan der festen Karte ergibt wieder dieselben Positionen
+- [ ] Test: beide Datenformen (`DataBinding`, `RawDataBinding`) ergeben dasselbe
+- [ ] Test: für 20 Seeds hat jede Tür auf beiden Seiten einen Lichtbereich
+- [ ] Umsetzen, Commit
+
+## Aufgabe 4: Im Spiel prüfen
+
+Dateien: `tools/playtest_seed.lua`, `tools/playtest.sh` (`SEED=…`)
+
+- [ ] Drei Seeds: durch die ersten Räume laufen, Aufzug fahren, SCP-970 und SCP-860 betreten
+- [ ] Bilder von Türen, Schatten und Raumübergängen in allen vier Drehungen
+- [ ] Gefundene Fehler mit Test beheben, Commit
+
+## Aufgabe 5: Seed im Menü
+
+Dateien: `Content/UI/StartMenu.kui`, `PauseMenu.kui`, `src/gameplay/menu.go`, Übersetzungen in `src/locale`
+
+- [ ] Test: Eingabe wird getrimmt und auf 15 Zeichen begrenzt, leer ergibt einen gewürfelten Seed
+- [ ] Startmenü mit Feld, Pausenmenü mit „Seed: …", beides Deutsch und Englisch
+- [ ] Playtest: Seed eintippen, starten, im Pausenmenü wiederfinden, Commit
+
+## Aufgabe 6: „Do not hurt me"
+
+Dateien: `src/options/options.go`, `Content/UI/OptionsMenu.kui`, `src/gameplay/menu.go`,
+`src/gameplay/settings.go`
+
+    func Harmless() bool // SCP-173 fragt das später ab
+
+- [ ] Test: Schalter wird gespeichert, alte Optionsdateien ergeben „aus"
+- [ ] Umsetzen, Bild der Optionen in beiden Sprachen, Commit
+
+## Aufgabe 7: Abschluss
+
+- [ ] Alle Go-Tests, alle Playtests auf der festen Karte, `tools/validate.sh`
+- [ ] Release-Build außerhalb des Projektordners starten, Browser-Version starten
+- [ ] Ladezeit und Bildrate mit fester und gewürfelter Karte vergleichen
+- [ ] `docs/placeholders.md`, `docs/SPIELEN.txt` und beide READMEs nachziehen, Commit
