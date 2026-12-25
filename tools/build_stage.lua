@@ -26,6 +26,29 @@ local function box(low, high)
   return {Shape=0, BodyType=0, Extent=half, BoxOffset=middle}
 end
 
+-- Art 1 strahlt in alle Richtungen, 2 ist ein Kegel nach unten. Die Winkel der
+-- Lampe reichen von 50 Grad (volle Stärke) bis 80 Grad (Rand des Schirms).
+local function light(c, intensity, kind)
+  return {Type=kind, Diffuse=c, Specular=c, Ambient={c[1] * 0.06, c[2] * 0.06, c[3] * 0.06}, Intensity=intensity,
+    Constant=1, Linear=0.35, Quadratic=0.44, CastsShadows=true,
+    Cutoff=math.cos(math.rad(50)), OuterCutoff=math.cos(math.rad(80))}
+end
+local function nearest(lights, pos)
+  local best, least
+  for _, l in ipairs(lights) do
+    local d = (l.pos[1] - pos[1]) ^ 2 + (l.pos[2] - pos[2]) ^ 2 + (l.pos[3] - pos[3]) ^ 2
+    if not least or d < least then best, least = l, d end
+  end
+  return best
+end
+local function below(e, top)
+  while e.parent ~= '' do
+    if e.parent == top.id then return true end
+    e = s:get(e.parent)
+  end
+  return false
+end
+
 local rooms = {}
 for _, r in ipairs(p.rooms) do
   rooms[r.name] = r
@@ -38,12 +61,26 @@ for _, r in ipairs(p.rooms) do
   end
 
   -- Lichter: Ort und Farbe aus dem Original, Stärke und Abfall neu abgestimmt.
+  -- "keep" nennt die Lichter ohne Hängelampe, alle anderen ersetzen die Lampen.
   -- Manche liegen im Original über der Decke, "drop" holt sie in den Raum.
-  for i, l in ipairs(r.data.lights) do
-    s:create('light', {name=string.format('%s_Light_%02d', r.name, i - 1), parent=root,
-      worldPosition=at(r.pos, r.yaw, {l.pos[1], l.pos[2] - r.drop, l.pos[3]}), fields={
-      Type=1, Diffuse=l.color, Specular=l.color, Ambient={l.color[1] * 0.06, l.color[2] * 0.06, l.color[3] * 0.06},
-      Intensity=l.intensity * r.light, Constant=1, Linear=0.35, Quadratic=0.44, CastsShadows=true}})
+  for _, i in ipairs(r.keep or {}) do
+    local l = r.data.lights[i + 1]
+    s:create('light', {name=string.format('%s_Light_%02d', r.name, i), parent=root,
+      worldPosition=at(r.pos, r.yaw, {l.pos[1], l.pos[2] - (r.drop or 0), l.pos[3]}),
+      fields=light(l.color, l.intensity * r.light, 1)})
+  end
+
+  -- Streulicht vom Boden, das Kaiju nicht selbst rechnet: schwach, ohne Schatten.
+  -- Nur im hohen Vorraum: Kaiju zeichnet höchstens 20 Lichter, mehr davon ließen
+  -- an der Kreuzung die Lampen der Nachbarräume ausfallen.
+  for i, pos in ipairs(r.bounce or {}) do
+    local lamps = {}
+    for _, m in ipairs(r.data.models) do
+      if m.file == 'lamp2.x' then lamps[#lamps + 1] = m end
+    end
+    local fields = light(nearest(r.data.lights, nearest(lamps, pos).pos).color, r.lamp * p.bounce, 1)
+    fields.CastsShadows = false
+    s:create('light', {name=string.format('%s_Streulicht_%d', r.name, i), parent=root, worldPosition=at(r.pos, r.yaw, pos), fields=fields})
   end
 
   -- Schwarze Platten hinter Deckenfenstern und Lücken, sonst sieht man Kaijus Himmel.
@@ -58,6 +95,17 @@ for _, r in ipairs(p.rooms) do
       worldPosition=at(r.pos, r.yaw, m.pos), rotation=v(m.rot), scale=v(m.scale),
       components=SOLID[file] and {rigidbody=box(m.low, m.high)} or nil})
     model('prop_' .. file, 'Mesh', prop)
+    if file == 'lamp2' then
+      -- Die Lampe leuchtet selbst: ein Strahler nach unten, knapp unter der Birne.
+      local color = nearest(r.data.lights, m.pos).color
+      s:create('light', {name='Licht', parent=prop, worldPosition=at(r.pos, r.yaw, {m.pos[1], m.pos[2] + 0.025, m.pos[3]}),
+        fields=light(color, r.lamp, 2)})
+      if color[2] < 0.5 then
+        for _, e in ipairs(s:find('*lampbulb*')) do
+          if below(e, prop) then e.material = 'Content/Materials/room_lampbulb_red.material' end
+        end
+      end
+    end
   end
 
   local sounds = {[4]='ventilation', [6]='Alarm'} -- Nummern aus Data/rooms.ini

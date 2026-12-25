@@ -15,6 +15,10 @@ Git-Commits. Vor einer Veröffentlichung muss es auch dort heraus.
 Einrichtung: Alle Möbel, Kisten und Lampen kommen aus dem Original. Gegen
 Schränke, Kisten und Stühle läuft man, der Rest hat keine Kollision.
 
+Licht: Die Hängelampen sind im Original dunkel, das Licht kommt dort aus flachen
+Leuchten in der Decke. Hier leuchten die Lampen selbst. Die zwei roten Lichter in
+der Kammer von SCP-173 haben wie im Original keine sichtbare Quelle.
+
 Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 
 | Tür | Im Original | Hier |

@@ -2,9 +2,11 @@ package roomconv
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"game/xmesh"
@@ -85,17 +87,36 @@ func convertModel(dir, file string, scale func(size [3]float32) [3]float32, texD
 			normal[j] = unit([3]float64{float64(v.Normal[0] / by[0]), float64(v.Normal[1] / by[1]), float64(-v.Normal[2] / by[2])})
 			uv[j] = v.UV
 		}
+		texture := strings.ToLower(strings.TrimSuffix(p.Texture, path.Ext(p.Texture)))
+		groups := map[string][][3]int32{texture: convertTris(p.Tris)}
+		if strings.EqualFold(file, lampFile) {
+			groups = map[string][][3]int32{}
+			for _, part := range split(pos, convertTris(p.Tris)) {
+				name := lampPart(pos, part)
+				if name == "" {
+					name = texture
+				}
+				groups[name] = append(groups[name], part...)
+			}
+		}
 		all = append(all, pos...)
-		name := strings.ToLower(strings.TrimSuffix(p.Texture, path.Ext(p.Texture)))
-		out.node(fmt.Sprintf("surf_%03d_%s", i, name), obj{
-			"attributes": obj{
-				"POSITION":   out.positions(pos),
-				"NORMAL":     out.accessor(normal, n, typeFloat, "VEC3", arrayBuffer, nil),
-				"TEXCOORD_0": out.accessor(uv, n, typeFloat, "VEC2", arrayBuffer, nil),
-			},
-			"indices":  out.indices(convertTris(p.Tris)),
-			"material": mats.get(p.Texture, false),
-		})
+		for _, name := range slices.Sorted(maps.Keys(groups)) {
+			material := func() int {
+				if name == texture {
+					return mats.get(p.Texture, false)
+				}
+				return mats.plain(name)
+			}
+			out.node(fmt.Sprintf("surf_%03d_%s", i, name), obj{
+				"attributes": obj{
+					"POSITION":   out.positions(pos),
+					"NORMAL":     out.accessor(normal, n, typeFloat, "VEC3", arrayBuffer, nil),
+					"TEXCOORD_0": out.accessor(uv, n, typeFloat, "VEC2", arrayBuffer, nil),
+				},
+				"indices":  out.indices(groups[name]),
+				"material": material(),
+			})
+		}
 	}
 	m := Model{Warnings: mats.warnings}
 	m.lo, m.hi = bounds(all)

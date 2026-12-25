@@ -44,10 +44,18 @@ done | sort -u | while read -r name texture blend tint; do
     import "Imports/textures/$texture" "$ref" </dev/null
   fi
   [ -e "$out" ] && continue
+  glow=null
+  case $name in
+    lampbulb) glow=6 ;;
+    lampcable) tint=[0.45,0.45,0.45] glow=0.05 ;; # hebt sich immer von der dunklen Decke ab
+  esac
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
-    --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint}"
+    --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint,\"glow\":$glow}"
   echo "$out"
 done
+[ -e Content/Materials/room_lampbulb_red.material ] || # rote Birne der Sackgasse
+  kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
+    --params '{"name":"room_lampbulb_red","path":"Content/Materials/room_lampbulb_red.material","texture":"","blend":"opaque","tint":[1,0.1,0.06],"glow":6,"glowMap":"Content/Textures/red.jpg"}'
 [ -e Content/Materials/void.material ] || # Schwarz hinter Lücken in den Räumen
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
     --params '{"name":"void","path":"Content/Materials/void.material","texture":"","blend":"opaque","tint":[0,0,0]}'

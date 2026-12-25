@@ -62,10 +62,24 @@ Original und Port stehen unter
 sind nach GLB konvertiert, Lightmaps durch Echtzeitlicht ersetzt. Fehlende
 Teile stehen in [docs/placeholders.md](docs/placeholders.md).
 
+## Lampen
+
+Anders als im Original leuchten die Hängelampen selbst, die flachen Leuchten in
+der Decke daneben gibt es nicht mehr. Jede Lampe ist ein Objekt `…_lamp2`: Das
+Kind `Licht` ist ein Strahler nach unten, `Mesh` enthält Schirm, Birne und Kabel.
+Verschiebt man die Lampe, wandert ihr Licht mit. Birne (`room_lampbulb`,
+`room_lampbulb_red`) und Kabel (`room_lampcable`) lassen sich im Material Studio
+bearbeiten. In `tools/rooms.json` stehen je Raum die Stärke der Lampen (`lamp`),
+die Nummern der übrigen Lichter aus dem Original (`keep`) mit ihrer Stärke
+(`light`) und schwaches Streulicht (`bounce`).
+
+Kaiju zeichnet nur die 20 Lichter, die der Kamera am nächsten sind. Mehr Lichter
+pro Raum lassen die Lampen der Nachbarräume ausfallen.
+
 ## Raytracing und Materialien
 
 Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 32 der
-33 Raummaterialien (alle außer Glas) keinen Graphen im Material Studio. Das ist
+36 Raummaterialien (alle außer Glas, Glühbirnen und Lampenkabel) keinen Graphen im Material Studio. Das ist
 eine bewusste Ausnahme von den Regeln in `AGENTS.md`. Die Texturen stehen in der
 Materialdatei, Rauheit und Metall in `Imports/room_orm.png` (grün und blau).
 Farbe, Metall und Rauheit an diesen Flächen nicht in der Stage ändern: Kaiju kann

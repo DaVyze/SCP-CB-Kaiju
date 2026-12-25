@@ -476,6 +476,7 @@
       "id": "01a2a676-9a8b-78b5-b1d7-b7dfc517c596",
       "group": "01a2a676-9a8b-78b5-b1d7-b7dfc517c596",
       "mesh": {
+        "ReimportSource": "Imports/173_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",
@@ -699,8 +700,8 @@
       }
     },
     "endroom_opt.glb": {
-      "id": "01a2aae8-1435-7488-b7c8-1cfada39fd12",
-      "group": "01a2aae8-1435-7488-b7c8-1cfada39fd12",
+      "id": "01a2ab09-7785-78c4-aa24-1252ee40bd0b",
+      "group": "01a2ab09-7785-78c4-aa24-1252ee40bd0b",
       "mesh": {
         "Submeshes": [
           {
@@ -828,27 +829,6 @@
               1,
               1
             ]
-          },
-          {
-            "Key": "surf_006_misc",
-            "Name": "surf_006_misc",
-            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
-            "NodeName": "surf_006_misc",
-            "Position": [
-              0,
-              0,
-              0
-            ],
-            "Rotation": [
-              0,
-              0,
-              0
-            ],
-            "Scale": [
-              1,
-              1,
-              1
-            ]
           }
         ]
       }
@@ -857,6 +837,7 @@
       "id": "01a2aae8-137a-7018-a395-e16b158da738",
       "group": "01a2aae8-137a-7018-a395-e16b158da738",
       "mesh": {
+        "ReimportSource": "Imports/endroom_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",
@@ -1365,8 +1346,8 @@
       }
     },
     "prop_lamp2.glb": {
-      "id": "01a2aae8-2012-738c-b09d-030321e8052c",
-      "group": "01a2aae8-2012-738c-b09d-030321e8052c",
+      "id": "01a2ab09-7aa8-7552-8c65-2367e4ba73f5",
+      "group": "01a2ab09-7aa8-7552-8c65-2367e4ba73f5",
       "mesh": {
         "Submeshes": [
           {
@@ -1374,6 +1355,48 @@
             "Name": "surf_000_2_office_lamps_dif",
             "Material": "01a2aae8-4588-7715-a00c-1d835b3f7336",
             "NodeName": "surf_000_2_office_lamps_dif",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_000_lampbulb",
+            "Name": "surf_000_lampbulb",
+            "Material": "01a2ab09-9588-7600-8ec5-ad0385abd264",
+            "NodeName": "surf_000_lampbulb",
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "Key": "surf_000_lampcable",
+            "Name": "surf_000_lampcable",
+            "Material": "01a2ab0c-1edb-7f76-adf7-03f9046ac4b2",
+            "NodeName": "surf_000_lampcable",
             "Position": [
               0,
               0,
@@ -1452,31 +1475,10 @@
       }
     },
     "room2C_opt.glb": {
-      "id": "01a2aae8-28e9-70bf-8b3f-97406223ba2a",
-      "group": "01a2aae8-28e9-70bf-8b3f-97406223ba2a",
+      "id": "01a2ab09-8132-7777-a16f-d477e4a990f0",
+      "group": "01a2ab09-8132-7777-a16f-d477e4a990f0",
       "mesh": {
         "Submeshes": [
-          {
-            "Key": "surf_000_2_office_lamps_dif",
-            "Name": "surf_000_2_office_lamps_dif",
-            "Material": "01a2aae8-4588-7715-a00c-1d835b3f7336",
-            "NodeName": "surf_000_2_office_lamps_dif",
-            "Position": [
-              0,
-              0,
-              0
-            ],
-            "Rotation": [
-              0,
-              0,
-              0
-            ],
-            "Scale": [
-              1,
-              1,
-              1
-            ]
-          },
           {
             "Key": "surf_001_dirtymetal",
             "Name": "surf_001_dirtymetal",
@@ -1610,6 +1612,7 @@
       "id": "01a2aae8-27b6-76cd-af6c-525dc7b9ca7a",
       "group": "01a2aae8-27b6-76cd-af6c-525dc7b9ca7a",
       "mesh": {
+        "ReimportSource": "Imports/room2C_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",
@@ -1665,31 +1668,10 @@
       }
     },
     "room2_opt.glb": {
-      "id": "01a2aae8-2d1c-7b33-aa48-b27fecad676a",
-      "group": "01a2aae8-2d1c-7b33-aa48-b27fecad676a",
+      "id": "01a2ab09-8489-7880-a18c-9d57e08e084e",
+      "group": "01a2ab09-8489-7880-a18c-9d57e08e084e",
       "mesh": {
         "Submeshes": [
-          {
-            "Key": "surf_000_2_office_lamps_dif",
-            "Name": "surf_000_2_office_lamps_dif",
-            "Material": "01a2aae8-4588-7715-a00c-1d835b3f7336",
-            "NodeName": "surf_000_2_office_lamps_dif",
-            "Position": [
-              0,
-              0,
-              0
-            ],
-            "Rotation": [
-              0,
-              0,
-              0
-            ],
-            "Scale": [
-              1,
-              1,
-              1
-            ]
-          },
           {
             "Key": "surf_001_white",
             "Name": "surf_001_white",
@@ -1794,27 +1776,6 @@
               1,
               1
             ]
-          },
-          {
-            "Key": "surf_006_misc",
-            "Name": "surf_006_misc",
-            "Material": "01a2a674-61af-7930-b004-e7bdd1d3e0ac",
-            "NodeName": "surf_006_misc",
-            "Position": [
-              0,
-              0,
-              0
-            ],
-            "Rotation": [
-              0,
-              0,
-              0
-            ],
-            "Scale": [
-              1,
-              1,
-              1
-            ]
           }
         ]
       }
@@ -1823,6 +1784,7 @@
       "id": "01a2aae8-2bcf-7a4e-8d64-8b0cd957fedf",
       "group": "01a2aae8-2bcf-7a4e-8d64-8b0cd957fedf",
       "mesh": {
+        "ReimportSource": "Imports/room2_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",
@@ -1881,6 +1843,7 @@
       "id": "01a2aae8-22e4-7219-be2a-b969b005d990",
       "group": "01a2aae8-22e4-7219-be2a-b969b005d990",
       "mesh": {
+        "ReimportSource": "Imports/room2closets_opt.glb",
         "Submeshes": [
           {
             "Key": "surf_000_containment_doors",
@@ -2246,6 +2209,7 @@
       "id": "01a2aae8-21d2-7a76-b060-e21004d08cd3",
       "group": "01a2aae8-21d2-7a76-b060-e21004d08cd3",
       "mesh": {
+        "ReimportSource": "Imports/room2closets_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",
@@ -2301,31 +2265,10 @@
       }
     },
     "room3_opt.glb": {
-      "id": "01a2aae8-30c9-7e5b-bf2c-7073f0a055ff",
-      "group": "01a2aae8-30c9-7e5b-bf2c-7073f0a055ff",
+      "id": "01a2ab09-8718-7630-bded-91f3d640c866",
+      "group": "01a2ab09-8718-7630-bded-91f3d640c866",
       "mesh": {
         "Submeshes": [
-          {
-            "Key": "surf_000_2_office_lamps_dif",
-            "Name": "surf_000_2_office_lamps_dif",
-            "Material": "01a2aae8-4588-7715-a00c-1d835b3f7336",
-            "NodeName": "surf_000_2_office_lamps_dif",
-            "Position": [
-              0,
-              0,
-              0
-            ],
-            "Rotation": [
-              0,
-              0,
-              0
-            ],
-            "Scale": [
-              1,
-              1,
-              1
-            ]
-          },
           {
             "Key": "surf_001_elecbox",
             "Name": "surf_001_elecbox",
@@ -2543,6 +2486,7 @@
       "id": "01a2aae8-2f5c-7aee-b370-e92170ef8db1",
       "group": "01a2aae8-2f5c-7aee-b370-e92170ef8db1",
       "mesh": {
+        "ReimportSource": "Imports/room3_opt_col.glb",
         "Submeshes": [
           {
             "Key": "collision",

@@ -55,6 +55,15 @@
     "room_label173.material": {
       "id": "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
     },
+    "room_lampbulb.material": {
+      "id": "01a2ab09-9588-7600-8ec5-ad0385abd264"
+    },
+    "room_lampbulb_red.material": {
+      "id": "01a2ab0c-21b6-7405-a5f3-fa9a346d92b9"
+    },
+    "room_lampcable.material": {
+      "id": "01a2ab0c-1edb-7f76-adf7-03f9046ac4b2"
+    },
     "room_metal.material": {
       "id": "01a2a674-511c-7cb1-8534-70413ba0ab3a"
     },

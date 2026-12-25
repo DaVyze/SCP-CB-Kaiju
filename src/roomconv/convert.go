@@ -84,8 +84,14 @@ func Convert(room *rmesh.Room, texDirs ...string) (*Result, error) {
 	var vis glb
 	var solid, metal solidMesh
 	mats := materials{glb: &vis, dirs: texDirs, byKey: map[string]int{}}
+	data := placement(room)
+	for _, m := range room.Meshes {
+		if isLampTexture(m.Tex[1].Name) {
+			data.Models = append(data.Models, lampsIn(convertPoints(positions(m)), convertTris(m.Tris))...)
+		}
+	}
 	for i, m := range room.Meshes {
-		if len(m.Tris) == 0 {
+		if len(m.Tris) == 0 || isLampTexture(m.Tex[1].Name) {
 			continue
 		}
 		n := len(m.Verts)
@@ -96,6 +102,11 @@ func Convert(room *rmesh.Room, texDirs ...string) (*Result, error) {
 		}
 		tris := convertTris(m.Tris)
 		tex := m.Tex[1].Name // Tex[0] is the lightmap
+		if strings.EqualFold(tex, "misc.jpg") {
+			if tris = withoutCeilingLights(pos, tris, data.Models); len(tris) == 0 {
+				continue
+			}
+		}
 		alpha := m.Tex[0].Kind == kindAlpha || m.Tex[1].Kind == kindAlpha
 		switch {
 		case alpha:
@@ -125,7 +136,7 @@ func Convert(room *rmesh.Room, texDirs ...string) (*Result, error) {
 	if len(solid.tris) == 0 {
 		return nil, errors.New("room has no solid geometry")
 	}
-	r := &Result{Data: placement(room), Warnings: mats.warnings}
+	r := &Result{Data: data, Warnings: mats.warnings}
 	var err error
 	if r.Visual, err = vis.encode(); err != nil {
 		return nil, err
@@ -222,6 +233,12 @@ func (m *materials) get(tex string, alpha bool) int {
 	return m.byKey[key]
 }
 
+// plain is a material without a texture, the project defines its look.
+func (m *materials) plain(name string) int {
+	m.glb.materials = append(m.glb.materials, obj{"name": name, "pbrMetallicRoughness": obj{"metallicFactor": 0, "roughnessFactor": .85}})
+	return len(m.glb.materials) - 1
+}
+
 func (m *materials) texture(name string) (int, error) {
 	if name == "" {
 		return -1, nil
@@ -235,6 +252,14 @@ func (m *materials) texture(name string) (int, error) {
 		return -1, err
 	}
 	return m.glb.image(name, mime, data), nil
+}
+
+func positions(m rmesh.Mesh) [][3]float32 {
+	out := make([][3]float32, len(m.Verts))
+	for i, v := range m.Verts {
+		out[i] = v.Pos
+	}
+	return out
 }
 
 func convertPoints(in [][3]float32) [][3]float32 {
