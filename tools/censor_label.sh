@@ -2,7 +2,8 @@
 # Ersetzt das Foto auf dem Warnschild von SCP-173 durch ein geschwärztes Feld und
 # ergänzt das Schild von SCP-1123.
 # Die Rechte an der abgebildeten Skulptur sind ungeklärt. Der Raumkonverter
-# nimmt das Ergebnis aus Imports/replacements anstelle des Originals.
+# nimmt das Ergebnis aus Imports/replacements anstelle des Originals. Alle
+# Metadaten außer dem Farbprofil fallen weg, darin steckt eine Vorschau mit Foto.
 # Aufruf: tools/censor_label.sh ../scpcb (braucht ImageMagick und Fira Sans)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,7 +17,7 @@ magick -size 236x243 xc:'#0b0b0b' -fill '#d8d8d8' -font "$font" -gravity center 
   -annotate +0+40 'BY ORDER OF O5 COMMAND' "$tmp/panel.png"
 magick "$tmp/panel.png" \( "$tmp/wear.png" -evaluate multiply 0.55 \) -compose screen -composite "$tmp/panel.png"
 mkdir -p Imports/replacements
-magick "$maps/label173.jpg" "$tmp/panel.png" -geometry +262+256 -composite -quality 92 Imports/replacements/label173.jpg
+magick "$maps/label173.jpg" "$tmp/panel.png" -geometry +262+256 -composite +profile '!icc,*' -quality 92 Imports/replacements/label173.jpg
 # Das Schild von SCP-1123 fehlt im Original ganz. Es entsteht aus dem Kopf eines
 # anderen Schilds der Klasse Safe, Text und einem Warnfeld ohne Foto.
 magick "$maps/scplogo.jpg" -crop 512x130+0+0 +repage -resize '512x382!' -colorspace gray -level 0%,85% -evaluate multiply 0.12 "$tmp/paper.png"

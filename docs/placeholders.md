@@ -9,8 +9,8 @@ Alles hier ist vorläufig und wird später ersetzt.
 Das Warnschild vor der Kammer (`label173.jpg`) zeigt statt des Fotos ein
 geschwärztes Feld, weil die Rechte an der Skulptur ungeklärt sind.
 `tools/censor_label.sh` erzeugt es, der Raumkonverter nimmt alles aus
-`Imports/replacements` anstelle der Originale. Das Foto steckt noch in älteren
-Git-Commits. Vor einer Veröffentlichung muss es auch dort heraus.
+`Imports/replacements` anstelle der Originale. Auch aus den älteren Git-Commits ist
+das Foto entfernt.
 
 Einrichtung: Alle Möbel, Kisten und Lampen kommen aus dem Original. Gegen
 Schränke, Kisten und Stühle läuft man, der Rest hat keine Kollision.
