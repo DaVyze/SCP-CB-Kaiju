@@ -1,6 +1,7 @@
 -- Läuft durch alle Räume hinter der Südtür und prüft Türen und Schleuse.
 -- Aufruf: tools/playtest.sh tools/playtest_rooms.lua (nach Osten)
 -- oder mit --params '{"route":"west"}' (Schleuse und Sackgasse)
+-- oder mit --params '{"route":"keller"}' (Treppe im Lager)
 local g = kaiju.game
 local function st() return g.state().gameplay end
 local function door(name) return st().doors['Door_' .. name] end
@@ -85,11 +86,17 @@ else
   through('Ecke', 'x', 3.5, 16, -0.5, 8)
   through('Lager', 'z', 19.5, 8, -0.5, 24)
   check('Boden im Lager', math.abs(st().y - 0.295) < 0.05, st().y)
-  go('vor der letzten Tür', 'z', 27.5)
-  go('an der letzten Tür', 'x', 7.4, function() return st().target == 'Door_Weiter' end)
-  press('Weiter')
-  g.step(5)
-  check('Tür ins Unbekannte ist verschlossen', not door('Weiter').open and st().message ~= '', st().message)
+  if (kaiju.params() or {}).route == 'keller' then
+    through('Lagerkeller', 'x', 7.6, 24, -0.5, 3.8)
+    check('unten im Keller', st().y < -1, st().y)
+    go('die Treppe wieder hinauf', 'x', 7.6)
+  else
+    go('vor der letzten Tür', 'z', 27.5)
+    go('an der letzten Tür', 'x', 7.4, function() return st().target == 'Door_Weiter' end)
+    press('Weiter')
+    g.step(5)
+    check('Tür ins Unbekannte ist verschlossen', not door('Weiter').open and st().message ~= '', st().message)
+  end
 end
 check('im Haus geblieben', st().y > 0.2 and st().y < 0.5, st().y)
 return {ok=log, player=st()}

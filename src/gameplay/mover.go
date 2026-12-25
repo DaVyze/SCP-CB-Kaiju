@@ -13,6 +13,8 @@ const (
 	maxStep     = 0.1  // below the radius, so no step can skip a wall
 	floorNormal = 0.7  // steeper surfaces do not count as ground
 	groundProbe = 0.02
+	maxClimb    = 0.15 // highest stair
+	stairDepth  = 0.08 // free space a stair needs, so skirting boards do not count
 )
 
 var body = box3d.Capsule{
@@ -26,8 +28,16 @@ var body = box3d.Capsule{
 func Move(world box3d.WorldId, pos, delta box3d.Vec3) (newPos box3d.Vec3, onGround bool) {
 	steps := max(int(math.Ceil(float64(box3d.Length(delta)/maxStep))), 1)
 	part := box3d.MulSV(1/float32(steps), delta)
+	climbed := false
 	for range steps {
-		pos = slide(world, pos, part)
+		next := slide(world, pos, part)
+		if up, ok := climb(world, pos, next, part); ok {
+			next, climbed = up, true
+		}
+		pos = next
+	}
+	if climbed {
+		return pos, true
 	}
 	for _, p := range touching(world, box3d.Sub(pos, box3d.Vec3{Y: groundProbe})) {
 		if p.Plane.Normal.Y > floorNormal {
@@ -61,4 +71,44 @@ func touching(world box3d.WorldId, pos box3d.Vec3) []box3d.CollisionPlane {
 			return true
 		}, nil)
 	return planes
+}
+
+// climb steps onto a stair that stopped the way from pos to next. The round
+// bottom of the capsule cannot slide up there, unlike the longer ellipsoid of
+// the original.
+func climb(world box3d.WorldId, pos, next, delta box3d.Vec3) (box3d.Vec3, bool) {
+	way := box3d.Vec3{X: delta.X, Z: delta.Z}
+	length := box3d.Length(way)
+	if length < 1e-4 {
+		return next, false
+	}
+	dir := box3d.MulSV(1/length, way)
+	progress := box3d.Dot(box3d.Sub(next, pos), dir)
+	if progress > .9*length {
+		return next, false
+	}
+	// Look for the top of the stair just ahead.
+	filter := box3d.DefaultQueryFilter()
+	feet := pos.Y - bodyHalf - bodyRadius
+	from := box3d.Add(pos, box3d.MulSV(bodyRadius+.03, dir))
+	from.Y = feet + maxClimb
+	top := box3d.WorldCastRayClosest(world, from, box3d.Vec3{Y: -maxClimb}, filter)
+	rise := top.Point.Y - feet
+	if !top.Hit || top.Normal.Y < floorNormal || rise < .005 {
+		return next, false
+	}
+	free := func(at, by box3d.Vec3) float32 {
+		return box3d.WorldCastMover(world, at, &body, by, filter, nil, nil)
+	}
+	up := box3d.Vec3{Y: rise + .005}
+	if free(pos, up) < 1 {
+		return next, false
+	}
+	raised := box3d.Add(pos, up)
+	if free(raised, box3d.MulSV(stairDepth, dir)) < 1 {
+		return next, false
+	}
+	raised = box3d.Add(raised, way)
+	down := box3d.MulSV(-1, up)
+	return box3d.Add(raised, box3d.MulSV(free(raised, down), down)), true
 }

@@ -27,6 +27,7 @@ F3 blendet die Bildrate ein und aus.
     tools/playtest.sh tools/playtest_doors.lua         # Türen: Knopf, Bewegung, Kollision
     OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_rooms.lua   # Rundgang nach Osten
     # ... mit --params '{"route":"west"}' durch Schleuse und Sackgasse
+    # ... mit --params '{"route":"keller"}' die Treppe im Lager hinunter und hinauf
     tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
     OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
     STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs

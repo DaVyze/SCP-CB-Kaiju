@@ -236,6 +236,16 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 			}
 		}
 	}
+	if r.Name == "Lager" {
+		for _, forward := range []float32{.009, .018, .045} {
+			for _, z := range []float32{-.8, 0, .8} {
+				p, _ := walk(world, vec(-4.3, -1.3, z), vec(forward, -.006, 0), int(3.1/forward))
+				if p.Y < .29 {
+					t.Errorf("speed %v, z %v: stuck on the cellar stairs at %v", forward, z, p)
+				}
+			}
+		}
+	}
 	if r.Name != "Vorraum" {
 		return
 	}
@@ -254,4 +264,47 @@ func testRoomHolds(t *testing.T, plan floorPlan, index int, dir string) {
 	if top < p.Y+1 {
 		t.Errorf("cannot climb the stairs, highest point %v from %v", top, p.Y)
 	}
+}
+
+// stairs climb along x from 0, each step as high and deep as given. The last
+// step goes on for ten metres.
+func stairs(t *testing.T, rise, tread float32, count int) box3d.WorldId {
+	verts := []box3d.Vec3{vec(-3, 0, 1), vec(0, 0, 1), vec(0, 0, -1), vec(-3, 0, -1)}
+	tris := []int32{0, 1, 2, 0, 2, 3}
+	quad := func(a, b, c, d box3d.Vec3) {
+		n := int32(len(verts))
+		verts = append(verts, a, b, c, d)
+		tris = append(tris, n, n+1, n+2, n, n+2, n+3)
+	}
+	for i := range count {
+		x, y := float32(i)*tread, float32(i)*rise
+		end := x + tread
+		if i == count-1 {
+			end += 10
+		}
+		quad(vec(x, y, 1), vec(x, y+rise, 1), vec(x, y+rise, -1), vec(x, y, -1))
+		quad(vec(x, y+rise, 1), vec(end, y+rise, 1), vec(end, y+rise, -1), vec(x, y+rise, -1))
+	}
+	return meshWorld(t, verts, tris)
+}
+
+func TestClimbsStairs(t *testing.T) {
+	// The storage cellar has steps of 0.125 by 0.196 metres.
+	for name, forward := range map[string]float32{"sneaking": .009, "walking": .018, "running": .045} {
+		p, ground := walk(stairs(t, .125, .196, 12), vec(-.5, .3, 0), vec(forward, -.006, 0), int(4/forward))
+		if p.Y < 1.75 || p.X < 2.5 || !ground {
+			t.Errorf("%s: stuck at %v, ground %v", name, p, ground)
+		}
+	}
+}
+
+func TestDoesNotClimbHighSteps(t *testing.T) {
+	p, _ := walk(stairs(t, .3, .5, 2), vec(-.5, .3, 0), vec(.018, -.006, 0), 300)
+	nearF(t, "x", p.X, -.15, .02)
+	nearF(t, "y", p.Y, .3, .02)
+}
+
+func TestWalksDownStairs(t *testing.T) {
+	p, _ := walk(stairs(t, .125, .196, 12), vec(3, 1.8, 0), vec(-.018, -.05, 0), 240)
+	nearF(t, "y", p.Y, .3, .02)
 }
