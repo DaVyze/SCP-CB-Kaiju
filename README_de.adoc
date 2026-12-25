@@ -205,6 +205,8 @@ sich der Browser. Was sich unterscheidet, steht in `src/gameplay/web_js.go`.
 Pull Request und baut alle Pakete:
 
 Push auf `dev`:: ersetzt das Pre-Release `dev-latest`, ohne neue Version.
+Push auf `main`:: stellt die Browser-Version auf GitHub Pages, nur bei öffentlichem
+Repo. Einmalig nötig: Settings, Pages, Source „GitHub Actions“.
 Tag wie `v0.1.0`:: legt ein eigenes Release an.
 Sonst:: Die Pakete hängen drei Tage unter "Actions" am jeweiligen Lauf.
 
