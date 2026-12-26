@@ -11,6 +11,7 @@ end
 s:create('entity', {name='Menu', components={['game.Menu']={
   Pause=p.pause, Stage=p.stage,
   Screen='Content/UI/' .. p.screen .. '.kui', Options='Content/UI/OptionsMenu.kui',
+  NewGame=not p.pause and 'Content/UI/NewGameMenu.kui' or nil,
   Credits=not p.pause and 'Content/UI/Credits.kui' or nil,
   CreditsMusic=not p.pause and 'Content/Music/Credits.ogg' or nil}}})
 s:create('entity', {name='Music', components={['game.Music']={Track='Content/Music/' .. p.music .. '.ogg'}}})

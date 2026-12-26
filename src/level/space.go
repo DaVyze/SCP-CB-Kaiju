@@ -1,5 +1,12 @@
 package level
 
+import (
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+)
+
 // space remembers which heights are taken above each square metre.
 type space map[[2]int][][2]int
 
@@ -64,4 +71,30 @@ func overhang(boxes []Box) (n int) {
 		}
 	}
 	return n
+}
+
+// Attach adds the space of a part that stands far off, like a surface that only
+// a lift leads to. It stands at x, y, z and is turned by yaw, as
+// seen from the unturned room.
+func (t *Template) Attach(boxes []Box, x, y, z, yaw int) {
+	for _, b := range turnedBoxes(boxes, Placement{Yaw: yaw}) {
+		t.Boxes = append(slices.Clip(t.Boxes), Box{b[0] + x, b[1] + y, b[2] + z, b[3] + x, b[4] + y, b[5] + z})
+	}
+}
+
+// ParseBoxes reads six numbers for each box, separated by spaces.
+func ParseBoxes(text string) (out []Box, err error) {
+	words := strings.Fields(text)
+	if len(words)%6 != 0 {
+		return nil, fmt.Errorf("%d numbers are no whole boxes", len(words))
+	}
+	for i, w := range words {
+		if i%6 == 0 {
+			out = append(out, Box{})
+		}
+		if out[i/6][i%6], err = strconv.Atoi(w); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
 }

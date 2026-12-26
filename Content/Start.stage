@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "3526520f-2d5a-49aa-b4a5-8df41677cd5c",
+      "Id": "7542d47a-b6c4-426d-96ad-007bd1ec2593",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -30,6 +30,7 @@
             "CreditsDelay": 10,
             "CreditsMusic": "01a2aa80-aae0-7531-806a-2aae24d5b3fc",
             "CreditsSpeed": 40,
+            "NewGame": "be91bcf1-2595-404a-8a7d-8bfff013253f",
             "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
             "Pause": false,
             "Screen": "01a2a80c-be70-770e-a3b7-f746c3a8857b",
@@ -40,7 +41,7 @@
       "ShaderData": {}
     },
     {
-      "Id": "9b50638b-4b94-49bd-a303-8b5d04b99d25",
+      "Id": "6b5ad0d9-9233-46c7-b695-dfb0ab68e3ef",
       "TemplateId": "",
       "Name": "Music",
       "omitempty": false,

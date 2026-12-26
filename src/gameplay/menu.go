@@ -6,6 +6,7 @@ import (
 	"math"
 	"slices"
 
+	"game/level"
 	"game/locale"
 	"game/options"
 	"kaijuengine.com/engine"
@@ -29,6 +30,7 @@ type Menu struct {
 	Stage   content_id.Stage `tip:"Stage for a new game, or the start screen when Pause is set."`
 	Screen  content_id.Kui   `tip:"Main page of this menu."`
 	Options content_id.Kui   `tip:"Options page."`
+	NewGame content_id.Kui   `tip:"Page with the choices for a new game, only for the start menu."`
 
 	Credits      content_id.Kui   `tip:"Credits page, only for the start menu."`
 	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
@@ -135,15 +137,87 @@ func (m *menuState) open() {
 	if m.Pause {
 		m.host.SetSimulationPaused(true)
 	}
-	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == "", "browser": browser}, map[string]func(){
-		"newGame":  func() { SwitchStage(m.host, string(m.Stage)) },
-		"toStart":  func() { SwitchStage(m.host, string(m.Stage)) },
+	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == "", "browser": browser, "game": running.label()}, map[string]func(){
+		"newGame":  func() { m.openNewGame(newSeed()) },
+		"toStart":  func() { SwitchStage(m.host, string(m.Stage), nil) },
 		"resume":   m.resume,
 		"options":  m.openOptions,
 		"credits":  m.openCredits,
 		"openRepo": func() { openWebsite(repoURL) },
 		"quit":     func() { m.host.Close() },
 	})
+}
+
+type newGameControls struct {
+	Seed     *ui.Input
+	Explorer *ui.Checkbox
+	Problem  *ui.Label
+}
+
+const (
+	seedLetterText = "Bitte nur Ziffern und Buchstaben, ohne U."
+	seedLongText   = "Höchstens 12 Zeichen."
+	seedEmptyText  = "Bitte einen Seed eingeben oder würfeln."
+)
+
+// seedProblem says what is wrong with a seed the player typed.
+func seedProblem(err error) string {
+	switch err {
+	case nil:
+		return ""
+	case level.ErrSeedEmpty:
+		return seedEmptyText
+	case level.ErrSeedLong:
+		return seedLongText
+	}
+	return seedLetterText
+}
+
+// openNewGame shows the choices for a new game, with a seed ready to start.
+func (m *menuState) openNewGame(seed level.Seed) {
+	var c newGameControls
+	read := func() (level.Seed, error) {
+		seed, err := level.ParseSeed(c.Seed.Text())
+		problem := seedProblem(err)
+		if problem != "" {
+			problem = locale.T(problem)
+		}
+		c.Problem.SetText(problem)
+		return seed, err
+	}
+	leave := func() {
+		saveSettings()
+		m.open()
+	}
+	m.show(string(m.NewGame), nil, map[string]func(){
+		"changed": func() {
+			Settings.Explorer = c.Explorer.IsChecked()
+			read()
+		},
+		"reroll": func() {
+			c.Seed.SetTextWithoutEvent(level.RandomSeed().String())
+			read()
+		},
+		"start": func() {
+			if seed, err := read(); err == nil {
+				saveSettings()
+				SwitchStage(m.host, string(m.Stage), &Game{Seed: seed, Explorer: Settings.Explorer})
+			}
+		},
+		"back": leave,
+	})
+	if m.page == nil {
+		return
+	}
+	var err error
+	if c, err = kui.Bind[newGameControls](m.page); err != nil {
+		slog.Error("new game page is incomplete", "error", err)
+		m.open()
+		return
+	}
+	m.leave = leave
+	c.Seed.SetTextWithoutEvent(seed.String())
+	c.Explorer.SetCheckedWithoutEvent(Settings.Explorer)
 }
 
 func (m *menuState) openCredits() {

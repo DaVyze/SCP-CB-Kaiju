@@ -4,13 +4,14 @@
   <action name="openRepo"/>
   <action name="toStart"/>
   <action name="quit"/>
+  <prop name="game" type="string" default=""/>
   <prop name="noRepo" type="bool" default="true"/>
   <prop name="browser" type="bool" default="false"/>
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <body key="root">
     <div key="panel" class="panel">
       <h1 key="title">Pause</h1>
-      <p key="subtitle">SCP – Containment Breach</p>
+      <p key="subtitle">SCP – Containment Breach{game}</p>
       <button key="resume" onclick="resume">Fortsetzen</button>
       <button key="save" disabled="true">Spiel speichern</button>
       <button key="load" disabled="true">Spiel laden</button>

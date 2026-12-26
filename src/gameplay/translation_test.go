@@ -19,12 +19,12 @@ func TestEverythingIsTranslated(t *testing.T) {
 		}
 		return string(data)
 	}
-	german := []string{lockedText, keycardText, elevatorHereText, elevatorBusyText, "Lizenz: Creative Commons BY-SA 3.0"}
+	german := []string{lockedText, keycardText, elevatorHereText, elevatorBusyText, seedLetterText, seedLongText, seedEmptyText, "Lizenz: Creative Commons BY-SA 3.0"}
 	for _, level := range rayLevels {
 		german = append(german, level.name)
 	}
 	text := regexp.MustCompile(`>([^<>{]*\pL[^<>{]*)</(h1|h2|p|label|button)>`)
-	for _, page := range []string{"StartMenu", "PauseMenu", "OptionsMenu"} {
+	for _, page := range []string{"StartMenu", "NewGameMenu", "PauseMenu", "OptionsMenu"} {
 		for _, m := range text.FindAllStringSubmatch(read("Content/UI/"+page+".kui"), -1) {
 			german = append(german, html.UnescapeString(m[1]))
 		}

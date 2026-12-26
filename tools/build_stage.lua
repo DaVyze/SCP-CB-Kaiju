@@ -61,6 +61,12 @@ for _, r in ipairs(p.rooms) do
   rooms[r.name] = r
   local root = s:create('entity', {name=r.name, position=v(r.pos), rotation=vec3(0, r.yaw, 0)})
   r.id = root.id
+  -- Für die Zufallskarten: game.RoomTemplate sagt, wo der Raum stehen darf und was er belegt.
+  local sections = {}
+  for _, n in ipairs(r.sections or {}) do sections[n] = true end
+  root.components = {['game.RoomTemplate']={Shape=r.shape or 'straight', Labs=sections[1] or false, Tunnels=sections[2] or false,
+    Offices=sections[3] or false, Once=r.once or false, Weight=r.weight or 0, Gate=r.gate or 0, Fixed=r.fixed or false,
+    Attached=r.attached and assert(rooms[r.attached], 'erst ' .. r.attached).id or nil, Space=r.space}}
   model(r.model, r.name .. '_Raum', root)
   -- Der Name "...Metal" sagt der Komponente Footsteps, wie der Boden klingt.
   for name, file in pairs{Collision='_col', CollisionMetal=r.metal and '_col_metal' or nil} do
@@ -256,14 +262,18 @@ for _, d in ipairs(p.doors) do
   local fields = {Open=d.open or false, Locked=d.locked or false, Keycard=d.keycard or false,
     StaysOpen=d.staysOpen or 0, Linked=d.linked and doors[d.linked].id or nil}
   for key, value in pairs(KINDS[d.kind or 'normal'].fields or {}) do fields[key] = value end
-  doors[d.name].components = {['game.Door']=fields}
+  local x, z = math.abs(d.pos[1]), math.abs(d.pos[3])
+  local edge = d.pos[2] == 0 and (x < 0.05 and math.abs(z - 4) < 0.05 or z < 0.05 and math.abs(x - 4) < 0.05)
+  local border = edge and not (d.locked or d.linked or d.buttons or rooms[d.room].attached)
+  doors[d.name].components = {['game.Door']=fields,
+    ['game.RoomPart']={Room=rooms[d.room].id, Border=border, Tunnels=border and d.kind == 'heavy'}}
 end
 
 -- Aufzüge verbinden zwei Türen. Cabin1 und Cabin2 liegen in der Mitte der Kabinenböden.
 for _, e in ipairs(p.elevators or {}) do
   local r = rooms[e.room]
   local lift = s:create('entity', {name='Elevator_' .. e.name, position=at(r.pos, r.yaw, e.cabins[1]),
-    components={['game.Elevator']={Door1=doors[e.doors[1]].id, Door2=doors[e.doors[2]].id}}})
+    components={['game.Elevator']={Door1=doors[e.doors[1]].id, Door2=doors[e.doors[2]].id}, ['game.RoomPart']={Room=r.id}}})
   for n, pos in ipairs(e.cabins) do s:create('entity', {name='Cabin' .. n, parent=lift, worldPosition=at(r.pos, r.yaw, pos)}) end
   for _, name in ipairs{'Move', 'Beep'} do
     s:create('sound', {name=name, parent=lift, fields={SoundId='Content/Sounds/Elevator' .. name .. '.wav', Trigger=name, Volume=1}})

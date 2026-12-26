@@ -23,8 +23,10 @@ P
 python3 -I - "$save" <<'P' > "$script"
 import json, os, sys
 plan = json.load(open("tools/rooms.json"))
+spaces = json.load(open("tools/spaces.json")) # tools/room_space.py
 for room in plan["rooms"]:
     room["data"] = json.load(open(f"Imports/{room['model']}.json"))
+    room["space"] = " ".join(str(n) for box in spaces[room["model"]] for n in box)
     room["metal"] = os.path.exists(f"Imports/{room['model']}_col_metal.glb")
 def lua(v):
     if isinstance(v, dict):

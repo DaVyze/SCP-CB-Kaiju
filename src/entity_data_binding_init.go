@@ -194,6 +194,12 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.RoomPart](kaijuEngine.ComponentHooks[binding0.RoomPart]{
+		ID: "game.RoomPart",
+	})
+	kaijuEngine.RegisterComponent[binding0.RoomTemplate](kaijuEngine.ComponentHooks[binding0.RoomTemplate]{
+		ID: "game.RoomTemplate",
+	})
 	kaijuEngine.RegisterComponent[binding0.SecurityCamera](kaijuEngine.ComponentHooks[binding0.SecurityCamera]{
 		ID:    "game.SecurityCamera",
 		Start: (*binding0.SecurityCamera).Start,

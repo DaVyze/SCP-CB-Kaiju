@@ -148,6 +148,9 @@ type placedZone struct {
 
 func (z *LightZone) Start(ctx engine.Context) {
 	host, at, half := ctx.Host, ctx.Entity.Transform.WorldPosition(), z.Size.Scale(.5)
+	if worldDirection(&ctx.Entity.Transform, matrix.NewVec3(1, 0, 0)).Dot(matrix.NewVec3(0, 0, 1))*2 > 1 || worldDirection(&ctx.Entity.Transform, matrix.NewVec3(-1, 0, 0)).Dot(matrix.NewVec3(0, 0, 1))*2 > 1 {
+		half = matrix.NewVec3(half.Z(), half.Y(), half.X()) // the room was turned to the side
+	}
 	zoneBoxes[host] = append(zoneBoxes[host], placedZone{z.Zone, z.Room, zoneBox{lo: at.Subtract(half), hi: at.Add(half)}})
 	ctx.Entity.OnDestroy.Add(func() { delete(zoneBoxes, host) })
 }
@@ -162,11 +165,12 @@ func (z *ZoneLights) setup(host *engine.Host) {
 	z.ready = true
 	index, rooms := map[string]int{}, map[engine.EntityId]int{}
 	for _, p := range zoneBoxes[host] {
-		if _, ok := index[p.name]; !ok {
-			index[p.name] = len(z.names)
+		key := p.name + string(p.room) // copies of a room have zones of the same name
+		if _, ok := index[key]; !ok {
+			index[key] = len(z.names)
 			z.names = append(z.names, p.name)
 		}
-		p.zone = index[p.name]
+		p.zone = index[key]
 		z.zones = append(z.zones, p.zoneBox)
 		if room := host.EntityById(p.room); room != nil {
 			if _, ok := rooms[p.room]; !ok {
@@ -248,8 +252,9 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, delta matrix.Float) {
 		}
 	}
 	reach := sim.Reach(len(z.names), here, links)
+	clear(litZones[host])
 	for i, name := range z.names {
-		litZones[host][name] = reach[i]
+		litZones[host][name] = max(litZones[host][name], reach[i])
 	}
 	look := host.PrimaryCamera().Forward()
 	var lit []*zoneLamp

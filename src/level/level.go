@@ -64,7 +64,11 @@ type Placement struct{ Template, Copy, X, Z, Yaw int }
 const Cell = 8
 
 // Border is a door between two rooms, in half cells.
-type Border struct{ X2, Z2, Yaw int }
+type Border struct {
+	X2, Z2, Yaw int
+	Open        bool // at the start
+	Tunnels     bool // leads to a room of the second section
+}
 
 type Plan struct {
 	Rooms []Placement
@@ -399,7 +403,8 @@ func (g *generator) doors() (out []Border) {
 	for _, c := range g.cells {
 		for _, side := range []int{0, 1} {
 			if s := steps[side]; g.taken[cell{c[0] + s[0], c[1] + s[1]}] {
-				out = append(out, Border{2*c[0] + s[0], 2*c[1] + s[1], side * 90})
+				out = append(out, Border{2*c[0] + s[0], 2*c[1] + s[1], side * 90, c[1] > 1 && g.IntN(5) == 0,
+					c[1] >= g.gates[0] && c[1] < g.gates[1]})
 			}
 		}
 	}
