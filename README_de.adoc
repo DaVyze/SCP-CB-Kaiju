@@ -7,8 +7,8 @@ link:README.adoc[English] | *Deutsch*
 
 Portierung von https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) auf die https://github.com/KaijuEngine/kaiju[Kaiju Engine].
-Stand: der Vorraum von SCP-173 und die normalen Gänge der drei Zonen samt Sonderräumen wie SCP-914 und SCP-106 und der Oberfläche an beiden Ausgängen, 107 Räume
-in fester Anordnung.
+Stand: der Vorraum von SCP-173 und die normalen Gänge der drei Zonen samt Sonderräumen wie SCP-914 und SCP-106 und der Oberfläche an beiden Ausgängen, 107 Räume.
+„Neues Spiel“ setzt sie nach einem Seed zufällig zusammen, SCP-173 ist unterwegs.
 
 NOTE: Dieser Port ist ein inoffizielles Fanprojekt. Er stammt nicht von den
 Entwicklern oder Herausgebern des Originals und wird nicht von ihnen unterstützt.
@@ -73,6 +73,7 @@ PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params
 tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
+PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" OPTIONS='{"vsync":false,"rayTracingLevel":0}' STAGE=Start tools/playtest.sh tools/playtest_scp173.lua   # SCP-173 von Stromausfall bis Todesseite
 tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 ----
 
@@ -87,6 +88,7 @@ Modell umwandeln und die Stage neu bauen. Jeder Raum ist 8 × 8 Meter groß.
 tools/convert_rooms.sh /pfad/zu/scpcb  # alle Räume aus rooms.json, Zusatzteile, Umgebungstöne (braucht ffmpeg)
 tools/convert_player.sh /pfad/zu/scpcb # Symbole der Anzeigen und Keuchen (braucht ffmpeg und ImageMagick)
 tools/convert_door.sh /pfad/zu/scpcb   # Türmodell, Türtöne, Handsymbol (braucht ffmpeg)
+tools/convert_scp173.sh /pfad/zu/scpcb # Töne von SCP-173 und Stromausfall (braucht ffmpeg)
 tools/build_materials.sh   # übernimmt Neues und Geändertes, Materialien bleiben
 tools/build_stage.sh       # überschreibt die Stage Main
 ----
@@ -99,6 +101,10 @@ die Aufzüge stehen unter `elevators`. Diese Komponenten lassen sich im Editor e
 * `game.Elevator`: Aufzug zwischen zwei Türen (Fahrzeit, Kabinengröße)
 * `game.SecurityCamera`: schwenkende Kamera (Winkel, Tempo)
 * `game.LoopCorridor`: endloser Flur von SCP-970 (Länge einer Runde)
+* `game.SCP173`: SCP-173 (Tempo, Reichweite, Sichtweite, Wartezeit an Türen, Nachrücken)
+* `game.Waypoint`: Wegpunkt von SCP-173, frei verschiebbar
+* `game.Breach`: friedlicher Bereich am Anfang und Dauer des Stromausfalls
+* `game.RoomTemplate`: Rolle eines Raums auf der Zufallskarte (Form, Zone, Häufigkeit)
 
 `go.work` gehört zum jeweiligen Rechner und liegt nicht im Repo. Fehlt die
 Datei, das Projekt einmal mit `kaiju -openproject .` öffnen.

@@ -278,7 +278,7 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, delta matrix.Float) {
 		l := lit[i]
 		l.fade(s.light, z.Fade*float32(delta))
 		l.light.Data.CastsShadows = s.shadow
-		l.shine(float32(reach[l.zone]) * l.now)
+		l.shine(float32(reach[l.zone]) * l.now * LampPower(host))
 	}
 	if !z.HideRooms || startLevel > 0 || drawAllRooms {
 		reach = nil

@@ -26,8 +26,10 @@ check('Türen stehen wie im Original', not door('West').open and not door('Nord'
   and not door('Steg').open and not door('Treppe').open and door('Kontrollraum').open)
 check('kein Knopf in Reichweite', st().target == '')
 
+go('vor SCP-173', 'W', function(s) return s.z < -3.2 end, true)
+go('an SCP-173 vorbei', 'D', function(s) return s.x > 0.7 end)
 go('neben der Treppe', 'W', function(s) return s.z < -3.75 end, true)
-go('vor der Treppe', 'D', function(s) return s.x > 4.6 end, true)
+go('vor der Treppe', 'D', function(s) return s.x > 4.75 end, true)
 go('Treppe hoch durch die offene Tür', 'S', function(s) return s.z > -0.1 end, true)
 check('oben', st().y > 1.75, st().y)
 check('Knopf der Stegtür', st().target == 'Door_Steg', st().target)

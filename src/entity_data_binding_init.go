@@ -58,6 +58,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Breach](kaijuEngine.ComponentHooks[binding0.Breach]{
+		ID:    "game.Breach",
+		Start: (*binding0.Breach).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Breach], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Breathing](kaijuEngine.ComponentHooks[binding0.Breathing]{
 		ID:    "game.Breathing",
 		Start: (*binding0.Breathing).Start,
@@ -200,6 +211,17 @@ func init() {
 	kaijuEngine.RegisterComponent[binding0.RoomTemplate](kaijuEngine.ComponentHooks[binding0.RoomTemplate]{
 		ID: "game.RoomTemplate",
 	})
+	kaijuEngine.RegisterComponent[binding0.SCP173](kaijuEngine.ComponentHooks[binding0.SCP173]{
+		ID:    "game.SCP173",
+		Start: (*binding0.SCP173).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.SCP173], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.SecurityCamera](kaijuEngine.ComponentHooks[binding0.SecurityCamera]{
 		ID:    "game.SecurityCamera",
 		Start: (*binding0.SecurityCamera).Start,
@@ -220,6 +242,10 @@ func init() {
 				}
 			}
 		},
+	})
+	kaijuEngine.RegisterComponent[binding0.Waypoint](kaijuEngine.ComponentHooks[binding0.Waypoint]{
+		ID:    "game.Waypoint",
+		Start: (*binding0.Waypoint).Start,
 	})
 	kaijuEngine.RegisterComponent[binding0.ZoneLights](kaijuEngine.ComponentHooks[binding0.ZoneLights]{
 		ID:    "game.ZoneLights",

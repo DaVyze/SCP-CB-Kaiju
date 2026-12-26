@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "7542d47a-b6c4-426d-96ad-007bd1ec2593",
+      "Id": "e2a9e4ae-3861-4834-97f9-39c4ff4f51d4",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -26,10 +26,13 @@
         {
           "RegistraionKey": "game.Menu",
           "Fields": {
+            "Again": "",
             "Credits": "01a2aa80-a5c0-73d2-88e7-d4cf74b53abc",
             "CreditsDelay": 10,
             "CreditsMusic": "01a2aa80-aae0-7531-806a-2aae24d5b3fc",
             "CreditsSpeed": 40,
+            "Death": "",
+            "DeathSeconds": 2.5,
             "NewGame": "be91bcf1-2595-404a-8a7d-8bfff013253f",
             "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
             "Pause": false,
@@ -41,7 +44,7 @@
       "ShaderData": {}
     },
     {
-      "Id": "6b5ad0d9-9233-46c7-b695-dfb0ab68e3ef",
+      "Id": "be97358e-9b0c-4498-957c-3d75bfe3d1ef",
       "TemplateId": "",
       "Name": "Music",
       "omitempty": false,

@@ -7,7 +7,7 @@
 A port of https://github.com/Regalis11/scpcb[SCP – Containment Breach]
 (Blitz3D) to the https://github.com/KaijuEngine/kaiju[Kaiju Engine].
 Status: the anteroom of SCP-173 and all three zones including special rooms like SCP-914 and SCP-106 and the surface at both exits, 107
-rooms in a fixed layout.
+rooms. "New game" arranges them at random from a seed, SCP-173 is on the loose.
 
 NOTE: This port is an unofficial fan project. It is not made or endorsed by the
 developers or publishers of the original.
@@ -72,6 +72,7 @@ PLAYTEST_START="8 0.3 32 0" tools/playtest.sh tools/playtest_routes.lua --params
 tools/playtest.sh tools/playtest_locked_door.lua   # locked door
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # footsteps on the grate
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # clicks through the menus
+PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" OPTIONS='{"vsync":false,"rayTracingLevel":0}' STAGE=Start tools/playtest.sh tools/playtest_scp173.lua   # SCP-173 from the blackout to the death page
 tools/playtest_mouse.sh    # mouse look under XWayland, needs KWin
 ----
 
@@ -87,6 +88,7 @@ German.
 tools/convert_rooms.sh /path/to/scpcb  # all rooms of rooms.json, extra parts, ambience (needs ffmpeg)
 tools/convert_player.sh /path/to/scpcb # HUD icons and panting (needs ffmpeg and ImageMagick)
 tools/convert_door.sh /path/to/scpcb   # door model, door sounds, hand icon (needs ffmpeg)
+tools/convert_scp173.sh /path/to/scpcb # sounds of SCP-173 and the blackout (needs ffmpeg)
 tools/build_materials.sh   # imports what is new or changed, keeps materials
 tools/build_stage.sh       # overwrites the stage Main
 ----
@@ -99,6 +101,10 @@ components can be adjusted in the editor:
 * `game.Elevator`: elevator between two doors (duration, cabin size)
 * `game.SecurityCamera`: turning camera (angle, speed)
 * `game.LoopCorridor`: the endless corridor of SCP-970 (length of one round)
+* `game.SCP173`: SCP-173 (speed, reach, sight, waiting time at doors, moving up)
+* `game.Waypoint`: waypoint of SCP-173, can be moved freely
+* `game.Breach`: peaceful area at the start and length of the blackout
+* `game.RoomTemplate`: role of a room on the random map (shape, zone, frequency)
 
 `go.work` belongs to the individual machine and is not part of the repository. If
 it is missing, open the project once with `kaiju -openproject .`.

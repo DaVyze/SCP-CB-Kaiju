@@ -60,9 +60,12 @@ func (g *GameHost) PlaytestState() map[string]any {
 	}
 	track, gain := gameplay.NowPlaying(g.host)
 	maps.Copy(state, map[string]any{
-		"zones": gameplay.LitZones(g.host), "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
+		"zones": gameplay.LitZones(g.host), "power": gameplay.LampPower(g.host), "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
 		"rayTracing": gameplay.Settings.RayTracing, "language": gameplay.Language(), "fullscreen": g.host.Window != nil && g.host.Window.IsFullScreen(), "brightness": gameplay.Settings.Brightness, "mouse": gameplay.Settings.Mouse, "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
 	})
+	if s := gameplay.ActiveStatue(g.host); s != nil {
+		state["scp173"] = s.Report()
+	}
 	if game := gameplay.Running(); game != nil {
 		state["seed"], state["explorer"] = game.Seed.String(), game.Explorer
 	}
@@ -113,7 +116,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "sneakEdge": edge, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
-		"x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
+		"dead": p.Dead, "x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "breaths": p.Breaths, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
 	}

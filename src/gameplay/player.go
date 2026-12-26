@@ -37,6 +37,10 @@ type PlayerState struct {
 
 	Breaths int // breath sounds so far
 
+	Dead    bool
+	deadFor float64 // seconds
+	fall    float64 // side to fall to, -1 or 1
+
 	crouched, onGround, sprintHeld bool
 
 	safe    [2]box3d.Vec3 // the last places on solid ground, the newer one first
@@ -61,6 +65,11 @@ func newPlayerState(pos box3d.Vec3, yaw float64, rand func() float64) *PlayerSta
 
 func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
 	ticks := sim.Ticks(dt)
+	if s.Dead {
+		s.deadFor += dt
+		s.Pos, s.onGround = Move(world, s.Pos, box3d.Vec3{Y: float32(-.02 * ticks)})
+		return
+	}
 	s.Yaw = math.Mod(s.Yaw-c.lookRight, 360)
 	s.Pitch = min(max(s.Pitch+c.lookUp, -c.pitchLimit), c.pitchLimit)
 	if c.crouch {
@@ -96,7 +105,52 @@ func (s *PlayerState) rescue(world box3d.WorldId, ticks float64) {
 }
 
 func (s *PlayerState) eye() box3d.Vec3 {
-	return box3d.Add(s.Pos, box3d.Vec3{Y: float32(s.Motion.EyeOffset())})
+	height := s.Motion.EyeOffset()
+	height += (deadHeight - height) * s.fallen()
+	return box3d.Add(s.Pos, box3d.Vec3{Y: float32(height)})
+}
+
+const (
+	deadHeight = -.18 // of the eyes on the ground, from the centre of the body
+	deadRoll   = 75   // degrees
+	fallTime   = .7   // seconds
+)
+
+// Die ends the game. The view falls to the ground, then the menu opens.
+func (s *PlayerState) Die() {
+	if !s.Dead {
+		s.Dead, s.fall = true, 1
+		if s.Yaw < 0 {
+			s.fall = -1
+		}
+	}
+}
+
+// fallen goes from 0 to 1 while the dead player falls, faster and faster.
+func (s *PlayerState) fallen() float64 {
+	if !s.Dead {
+		return 0
+	}
+	part := min(s.deadFor/fallTime, 1)
+	return part * part
+}
+
+// view is what the player sees through the camera.
+func (s *PlayerState) view(host *engine.Host) view {
+	v := view{eye: s.eye(), yaw: s.Yaw, pitch: s.Pitch, closed: s.Blink.Darkness() == 1, world: host.Physics().World()}
+	p := host.PrimaryCamera().Projection()
+	v.tanX, v.tanY = math.Abs(1/float64(p[0])), math.Abs(1/float64(p[5]))
+	return v
+}
+
+// keepOut pushes the player away from something round at a place.
+func (s *PlayerState) keepOut(world box3d.WorldId, at box3d.Vec3, radius float32) {
+	way := box3d.Vec3{X: s.Pos.X - at.X, Z: s.Pos.Z - at.Z}
+	gap, length := radius+bodyRadius, box3d.Length(way)
+	if length >= gap || length < .001 || math.Abs(float64(s.Pos.Y-at.Y)) > 1 {
+		return
+	}
+	s.Pos, _ = Move(world, s.Pos, box3d.MulSV((gap-length)/length, way))
 }
 
 func (s *PlayerState) forward() box3d.Vec3 {
@@ -167,9 +221,13 @@ func (p *Player) read(host *engine.Host) controls {
 func (p *Player) aim(host *engine.Host) {
 	eye, f := p.state.eye(), p.state.forward()
 	at := box3d.Add(eye, f)
-	host.PrimaryCamera().SetPositionAndLookAt(
-		matrix.NewVec3(matrix.Float(eye.X), matrix.Float(eye.Y), matrix.Float(eye.Z)),
-		matrix.NewVec3(matrix.Float(at.X), matrix.Float(at.Y), matrix.Float(at.Z)))
+	look := matrix.NewVec3(matrix.Float(at.X), matrix.Float(at.Y), matrix.Float(at.Z))
+	host.PrimaryCamera().SetPositionAndLookAt(matrix.NewVec3(matrix.Float(eye.X), matrix.Float(eye.Y), matrix.Float(eye.Z)), look)
+	if p.state.Dead {
+		sin, cos := math.Sincos(deadRoll * p.state.fallen() * p.state.fall * math.Pi / 180)
+		sinY, cosY := math.Sincos(p.state.Yaw * math.Pi / 180)
+		host.PrimaryCamera().SetLookAtWithUp(look, matrix.NewVec3(matrix.Float(sin*cosY), matrix.Float(cos), matrix.Float(-sin*sinY)))
+	}
 }
 
 // carry moves the player with a lift or an endless corridor.

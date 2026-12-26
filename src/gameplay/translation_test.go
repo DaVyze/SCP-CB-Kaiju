@@ -24,7 +24,7 @@ func TestEverythingIsTranslated(t *testing.T) {
 		german = append(german, level.name)
 	}
 	text := regexp.MustCompile(`>([^<>{]*\pL[^<>{]*)</(h1|h2|p|label|button)>`)
-	for _, page := range []string{"StartMenu", "NewGameMenu", "PauseMenu", "OptionsMenu"} {
+	for _, page := range []string{"StartMenu", "NewGameMenu", "DeathMenu", "PauseMenu", "OptionsMenu"} {
 		for _, m := range text.FindAllStringSubmatch(read("Content/UI/"+page+".kui"), -1) {
 			german = append(german, html.UnescapeString(m[1]))
 		}

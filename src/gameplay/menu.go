@@ -32,6 +32,10 @@ type Menu struct {
 	Options content_id.Kui   `tip:"Options page."`
 	NewGame content_id.Kui   `tip:"Page with the choices for a new game, only for the start menu."`
 
+	Death        content_id.Kui   `tip:"Page after the death of the player, only for the pause menu."`
+	Again        content_id.Stage `tip:"Stage for another try after death, only for the pause menu."`
+	DeathSeconds float32          `default:"2.5" tip:"Seconds from the death of the player to the page."`
+
 	Credits      content_id.Kui   `tip:"Credits page, only for the start menu."`
 	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
 	CreditsDelay float32          `default:"10" tip:"Seconds before the credits start to roll."`
@@ -106,6 +110,12 @@ func (c *Menu) Update(ctx engine.Context, dt matrix.Float) {
 	if m == nil || !m.Pause || m.page != nil {
 		return
 	}
+	if player := Active(ctx.Host); player != nil && player.Dead {
+		if player.deadFor > float64(m.DeathSeconds) {
+			m.later(m.openDeath)
+		}
+		return
+	}
 	if mouseTaken() {
 		m.withoutMouse = 0
 	} else {
@@ -146,6 +156,19 @@ func (m *menuState) open() {
 		"openRepo": func() { openWebsite(repoURL) },
 		"quit":     func() { m.host.Close() },
 	})
+}
+
+func (m *menuState) openDeath() {
+	if m.page != nil {
+		return
+	}
+	releaseMouse(m.host.Window)
+	m.host.SetSimulationPaused(true)
+	m.show(string(m.Death), map[string]any{"game": running.label()}, map[string]func(){
+		"again":   func() { SwitchStage(m.host, string(m.Again), running) },
+		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
+	})
+	m.leave = func() {} // no way back into the game
 }
 
 type newGameControls struct {

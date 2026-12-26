@@ -4,7 +4,7 @@ Alles hier ist vorläufig und wird später ersetzt.
 
 | Objekt in der Stage | Steht für | Geplant |
 |---|---|---|
-| `SCP173_Placeholder` | SCP-173, schlichte Kapsel ohne KI | eigenes Design, siehe Lizenzfrage im Entwurf |
+| `SCP173` / `Figur` | SCP-173, verhält sich schon richtig, sieht aber noch aus wie eine Kapsel | eigenes Design, siehe Lizenzfrage im Entwurf |
 
 Das Warnschild vor der Kammer (`label173.jpg`) zeigt statt des Fotos ein
 geschwärztes Feld, weil die Rechte an der Skulptur ungeklärt sind.
@@ -46,8 +46,15 @@ Gas und eine Tür ist nie zufällig kaputt. Die Monitore zeigen feste
 Bilder statt einer Kamera. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
 dafür ohne Schimmer durch die Wand.
 
-Räume hinter der Südtür: Im Original würfelt ein Kartengenerator sie zusammen,
-hier ist die Anordnung fest. In der Schleuse fehlen die zwei Kameras mit
+Karte: „Neues Spiel“ würfelt die Räume hinter der Südtür nach einem Seed zusammen.
+Die Stage `Main` zeigt im Editor eine feste Anordnung mit allen Räumen. Der Generator
+ist ein eigener, Seeds aus dem Original ergeben andere Karten.
+
+SCP-173: Im Original brechen Ereignisse mit Wachen den Frieden. Hier fällt kurz das
+Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt
+es als nicht gesehen. Im Explorer-Modus läuft es herum, tötet aber nicht.
+
+Räume hinter der Südtür: In der Schleuse fehlen die zwei Kameras mit
 Monitoren und der Dampf, im Lager die Kamera und die Gegenstände (Gasmaske,
 Batterien, Zugangskarte, Dokumente).
 

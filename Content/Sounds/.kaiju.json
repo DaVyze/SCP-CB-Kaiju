@@ -19,6 +19,9 @@
     "BigDoorOpen2.wav": {
       "id": "01a2ab46-cad8-705a-a779-d8c39733a9cc"
     },
+    "Blackout.wav": {
+      "id": "01a2afaf-3d5d-749a-b360-c62791db37ee"
+    },
     "Breath0.wav": {
       "id": "01a2aacd-ddce-7915-8cf2-73c3857860f9"
     },
@@ -48,6 +51,9 @@
     },
     "DoorOpen1.wav": {
       "id": "01a2aa49-d6db-7bd9-82ac-3f04cd9f07de"
+    },
+    "DoorOpen173.wav": {
+      "id": "01a2afaf-3dfc-7294-8edc-a5b057db17e6"
     },
     "DoorOpen2.wav": {
       "id": "01a2aa49-d71a-7bf9-87f6-01b1441be6ef"
@@ -88,8 +94,32 @@
     "FanOn.wav": {
       "id": "01a2ab33-c256-77f9-9430-617d1601a44d"
     },
+    "Horror1.wav": {
+      "id": "01a2afaf-3eb3-7acd-9c84-886f5278c180"
+    },
+    "Horror2.wav": {
+      "id": "01a2afaf-3f2f-7d90-bd2a-f4e7abbd3cdd"
+    },
     "Lever.wav": {
       "id": "01a2ab46-e5cc-71ab-b823-cbab06415847"
+    },
+    "NeckSnap1.wav": {
+      "id": "01a2afaf-3fb9-785f-a17d-de307d85601f"
+    },
+    "NeckSnap2.wav": {
+      "id": "01a2afaf-4039-7c12-b443-1942dfac14b1"
+    },
+    "NeckSnap3.wav": {
+      "id": "01a2afaf-40b6-75eb-845a-dd88d2f4a5d2"
+    },
+    "Rattle1.wav": {
+      "id": "01a2afaf-4144-7d48-b265-f188088e2cfc"
+    },
+    "Rattle2.wav": {
+      "id": "01a2afaf-41bf-7878-956b-a9df00bee6b5"
+    },
+    "Rattle3.wav": {
+      "id": "01a2afaf-423d-755d-8fef-b4afb331756e"
     },
     "Run1.wav": {
       "id": "01a2a676-f60d-7d31-9881-d4ec2dfc8b5e"
@@ -189,6 +219,9 @@
     },
     "StepMetal8.wav": {
       "id": "01a2a676-fcd7-7fea-9136-ac78def5c16f"
+    },
+    "StoneDrag.wav": {
+      "id": "01a2afaf-433b-7a61-b161-03240b2d0b4c"
     },
     "drip.wav": {
       "id": "01a2ab33-bdfd-7cc3-95f3-81e240673755"

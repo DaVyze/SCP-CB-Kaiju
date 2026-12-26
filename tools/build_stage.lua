@@ -74,6 +74,14 @@ for _, r in ipairs(p.rooms) do
       Shape=5, BodyType=0, AssetKey='Content/Models/' .. r.model .. file .. '.glb'}}})
   end
 
+  -- Wege von SCP-173. Fünf Räume haben im Original keine Wegpunkte, dort reicht die Mitte.
+  local ways = r.data.waypoints and #r.data.waypoints > 0 and r.data.waypoints or {{0, 0.25, 0}}
+  for _, pos in ipairs(r.ways or {}) do ways[#ways + 1] = pos end -- wo die des Originals nicht um die Ecke reichen
+  for i, pos in ipairs(ways) do
+    s:create('entity', {name=string.format('%s_Weg_%02d', r.name, i), parent=root, worldPosition=at(r.pos, r.yaw, pos),
+      components={['game.Waypoint']={}}})
+  end
+
   -- Lichter: Ort und Farbe aus dem Original, Stärke und Abfall neu abgestimmt.
   -- "keep" nennt die Lichter ohne Hängelampe, alle anderen ersetzen die Lampen.
   -- Manche liegen im Original über der Decke, "drop" holt sie in den Raum.
@@ -294,8 +302,16 @@ end
 local start = rooms[p.start.room]
 local w = start.data.waypoints
 local function floor(n, y) return at(start.pos, start.yaw, {w[n][1], y, w[n][3]}) end
--- SCP-173: schlichte Kapsel, bewusst ohne Ähnlichkeit zum Original.
-s:create('capsule', {name='SCP173_Placeholder', position=floor(p.start.scp173, 0.5), scale=vec3(0.4, 0.5, 0.4)})
+-- SCP-173: schlichte Kapsel, bewusst ohne Ähnlichkeit zum Original. Wer sie ersetzt, tauscht nur "Figur".
+local statue = s:create('entity', {name='SCP173', position=floor(p.start.scp173, 0.5), components={['game.SCP173']={}}})
+s:create('capsule', {name='Figur', parent=statue, scale=vec3(0.4, 0.5, 0.4)})
+for name, sound in pairs{Drag='StoneDrag', Door='DoorOpen173', NeckSnap1='NeckSnap1', NeckSnap2='NeckSnap2', NeckSnap3='NeckSnap3',
+  Rattle1='Rattle1', Rattle2='Rattle2', Rattle3='Rattle3', Horror1='Horror1', Horror2='Horror2'} do
+  s:create('sound', {name=name, parent=statue, fields={SoundId='Content/Sounds/' .. sound .. '.wav', Trigger=name, Volume=1}})
+end
+-- Bis der Spieler diesen Bereich verlässt, ist alles friedlich.
+local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components={['game.Breach']={Size=v(p.breach.size)}}})
+s:create('sound', {name='Blackout', parent=breach, fields={SoundId='Content/Sounds/Blackout.wav', Trigger='Blackout', Volume=1}})
 
 s:create('entity', {name='Player', position=floor(p.start.player, 0.3), components={['game.Player']={}}})
 
