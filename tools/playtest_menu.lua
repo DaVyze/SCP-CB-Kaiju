@@ -98,6 +98,10 @@ for round = 1, 3 do
   click('options')
   click('vsyncRow/vsync')
   wait('VSync umgeschaltet', function() return g.state().gameplay.vsync == (round % 2 == 0) end)
+  for step = 1, 3 do -- einmal durch alle Plätze der Anzeigen
+    click('metersRow/meters')
+    wait('Anzeigen Platz ' .. step % 3, function() return g.state().gameplay.meters == step % 3 and control('metersRow/meters') end)
+  end
   local before = g.state().gameplay.language
   click('languageRow/language')
   wait('Sprache wechselt', function() return g.state().gameplay.language ~= before and control('languageRow/language') end)

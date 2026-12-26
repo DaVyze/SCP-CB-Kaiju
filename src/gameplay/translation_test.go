@@ -23,6 +23,7 @@ func TestEverythingIsTranslated(t *testing.T) {
 	for _, level := range rayLevels {
 		german = append(german, level.name)
 	}
+	german = append(german, meterPlaces[:]...)
 	for _, danger := range dangers {
 		german = append(german, danger.name, danger.hint)
 	}

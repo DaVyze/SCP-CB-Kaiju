@@ -1,6 +1,10 @@
 package gameplay
 
-import "testing"
+import (
+	"testing"
+
+	"game/options"
+)
 
 // The meters sit below the crosshair, centred on every screen size.
 func TestMeterRows(t *testing.T) {
@@ -19,6 +23,25 @@ func TestMeterRows(t *testing.T) {
 	}
 	if small, big := h.row(0, 1920, 1080), h.row(0, 3840, 2160); big.bar.w != 2*small.bar.w {
 		t.Errorf("twice the resolution should give twice the size: %v, %v", small.bar.w, big.bar.w)
+	}
+}
+
+func TestMetersInTheCorners(t *testing.T) {
+	for _, screen := range [][2]float32{{1280, 720}, {1920, 1080}, {3440, 1440}} {
+		margin := 40 * screen[1] / 1080
+		near := func(got, want float32) bool { return got-want < .01 && want-got < .01 }
+		left := BlinkHUD{Width: 200, Height: 14, Position: .7, place: options.MetersLeft}
+		blink, stamina := left.row(0, screen[0], screen[1]), left.row(1, screen[0], screen[1])
+		if !near(blink.icon.x, margin) || !near(blink.icon.y+blink.icon.h, screen[1]-margin) {
+			t.Errorf("%v: left corner %v", screen, blink)
+		}
+		if stamina.icon.y+stamina.icon.h > blink.icon.y || stamina.icon.x != blink.icon.x {
+			t.Errorf("%v: %v should be above %v", screen, stamina, blink)
+		}
+		right := BlinkHUD{Width: 200, Height: 14, Position: .7, place: options.MetersRight}
+		if blink := right.row(0, screen[0], screen[1]); !near(blink.bar.x+blink.bar.w, screen[0]-margin) {
+			t.Errorf("%v: right corner %v", screen, blink)
+		}
 	}
 }
 

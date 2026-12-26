@@ -34,6 +34,9 @@ Der Regler "Modus" stellt ein, wie gefährlich es wird:
 
 OPTIONEN
 Vollbild, Helligkeit und Mausempfindlichkeit stehen ebenfalls in den Optionen.
+Die Anzeigen für Blinzeln und Ausdauer stehen in der Mitte, unten links oder
+unten rechts, das legst du bei "Anzeigen" fest.
+
 Geräusche und Musik haben je einen eigenen Regler. Die Sprache (Deutsch oder
 Englisch) richtet sich nach dem System und lässt sich dort umstellen.
 Raytracing gibt echte Schatten und macht das Spiel dunkler. Medium ist

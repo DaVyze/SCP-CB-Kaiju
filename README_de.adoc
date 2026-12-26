@@ -175,7 +175,8 @@ am Objekt `Interaction`. Die Orte stehen in `tools/rooms.json`.
 == Schleichen
 
 Beim Schleichen wird der Bildrand dunkel und unscharf. Aussehen: `sneak_edge` im
-Material Studio, Stärke: Objekt `SneakEdge`.
+Material Studio, Stärke: Objekt `SneakEdge`. Im Browser zeichnet Kaiju keine
+Kameraeffekte, dort dunkelt ein Bild (`Imports/sneakedge.png`) den Rand ab, ohne Unschärfe.
 
 == Menüs und Sprachen
 
