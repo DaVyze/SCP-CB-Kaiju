@@ -32,6 +32,7 @@ type Save struct {
 	Version    int                 `json:"version"`
 	Seed       string              `json:"seed"`
 	Danger     int                 `json:"danger"`
+	Intro      bool                `json:"intro,omitempty"`
 	Played     float64             `json:"played"`
 	Pos        [3]float32          `json:"pos"`
 	Yaw        float64             `json:"yaw"`
@@ -68,7 +69,7 @@ func placeKey(name string, at matrix.Vec3) string {
 // moves that would be lost half way.
 func canSave(host *engine.Host) bool {
 	player := Active(host)
-	if running == nil || player == nil || player.Dead || player.escape != nil {
+	if running == nil || player == nil || player.Dead || player.escape != nil || intros[host] != nil {
 		return false
 	}
 	for _, e := range elevators[host] {
@@ -82,7 +83,7 @@ func canSave(host *engine.Host) bool {
 
 func newSave(host *engine.Host) *Save {
 	p := Active(host)
-	s := &Save{Version: saveVersion, Seed: running.Seed.String(), Danger: running.Danger, Played: p.Played, Pos: triple(p.Pos),
+	s := &Save{Version: saveVersion, Seed: running.Seed.String(), Danger: running.Danger, Intro: running.Intro, Played: p.Played, Pos: triple(p.Pos),
 		Yaw: p.Yaw, Pitch: p.Pitch, Crouched: p.crouched, Stamina: p.Stamina.Value,
 		Items: map[string]saveItem{}, Doors: map[string]bool{}, Lifts: map[string]int{}}
 	for _, i := range p.Bag {
@@ -127,7 +128,7 @@ func parseSave(data []byte) (*Save, *Game, error) {
 	if s.Danger < options.Scaredy || s.Danger > options.Normal {
 		return nil, nil, errors.New("unknown danger in the saved game")
 	}
-	return s, &Game{Seed: seed, Danger: s.Danger, load: s}, nil
+	return s, &Game{Seed: seed, Danger: s.Danger, Intro: s.Intro, load: s}, nil
 }
 
 // saveGame writes the running game over the last one.

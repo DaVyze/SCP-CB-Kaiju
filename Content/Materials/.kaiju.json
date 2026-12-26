@@ -142,8 +142,23 @@
     "room_door01.material": {
       "id": "01a2a674-5efd-77d5-ac23-6d933bf94ab4"
     },
+    "room_door02.material": {
+      "id": "01a2b46c-b09b-76a5-a334-b4426a595625"
+    },
     "room_elecbox.material": {
       "id": "01a2aae8-5c27-7e6b-92ea-4fb92c7d29c3"
+    },
+    "room_figure_classd2.material": {
+      "id": "01a2b46c-bba4-710e-bdc8-328502e478ea"
+    },
+    "room_figure_guard.material": {
+      "id": "01a2b46c-b431-744c-bf3b-0fc8e9d6c93b"
+    },
+    "room_figure_scientist.material": {
+      "id": "01a2b46c-bf0f-720a-8714-82b62ed64e6f"
+    },
+    "room_figure_staff.material": {
+      "id": "01a2b46c-b7d2-7bba-9971-919bf12f28e6"
     },
     "room_fire_extinguisher.material": {
       "id": "01a2ab79-b569-71ed-8d62-9b3292a8dc8c"

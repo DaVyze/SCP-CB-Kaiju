@@ -62,8 +62,14 @@ Spielstand: Gespeichert werden Seed, Spieler, Taschen, Gegenstände, Türen, Auf
 SCP-173 (`game.Menu`, `save.go`). Ändert sich der Kartengenerator, passt ein alter Stand nicht
 mehr, dann beginnt derselbe Seed mit einem Hinweis von vorn.
 
-SCP-173: Im Original brechen Ereignisse mit Wachen den Frieden. Hier fällt kurz das
-Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt
+Einleitung (Stage `Intro`, `game.Intro`, Plan in `tools/intro.json`): Zelle, Weg mit den Wachen,
+Kammer und Ausbruch wie im Original, mit dessen Figuren, Bewegungen und Stimmen. Danach geht es
+an derselben Stelle in der Zufallskarte weiter, die zwei Toten liegen dort noch (`game.Aftermath`).
+Einfacher als im Original: Die Wachen folgen einer festen Strecke (`game.Figure`), im Zellentrakt
+sind außer ihnen kaum Leute unterwegs, und der tote Wächter auf dem Balkon fehlt danach. Eine Tür
+der Zellen (`door02`) und die Gesichter der Figuren stammen aus den Texturen des Originals.
+
+SCP-173 ohne Einleitung: Hier fällt kurz das Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt
 es als nicht gesehen. Im Explorer-Modus läuft es herum, tötet aber nicht.
 Im Angsthasen-Modus fehlen es und der Stromausfall ganz.
 
@@ -120,5 +126,5 @@ Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen die SCPs.
 | `Lagerschacht` | Leiche mit Ausrüstung | leer |
 
 Noch nicht gebaut sind Orte, zu denen erst Ereignisse oder Gegenstände führen:
-Einleitung (`173bright`), Taschendimension von SCP-106, Welt von SCP-1499, Wald
+Taschendimension von SCP-106, Welt von SCP-1499, Wald
 von SCP-860 und die Wartungstunnel.

@@ -134,8 +134,7 @@ func (e *Elevator) arrive(from int) {
 }
 
 func (e *Elevator) play(host *engine.Host, name string, floor int) {
-	if out, clip := host.Audio(), e.clips[name]; out != nil && clip != nil && clip.Clip != nil {
-		host.FollowAudioCamera()
-		out.Play3D(clip.Clip, e.cabins[floor].Add(matrix.NewVec3(0, 1, 0)), min(1, e.SoundRange/10), e.SoundRange, 1, false)
+	if clip := e.clips[name]; clip != nil {
+		play3D(host, clip.Clip, e.cabins[floor].Add(matrix.NewVec3(0, 1, 0)), min(1, e.SoundRange/10), e.SoundRange, 1, false)
 	}
 }

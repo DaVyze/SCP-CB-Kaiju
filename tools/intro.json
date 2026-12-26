@@ -1,0 +1,51 @@
+{
+  "bounce": 0.2,
+  "rooms": [
+    {"name": "Einleitung", "fixed": true, "model": "173bright_opt", "pos": [0, 0, 0], "yaw": 0, "lamp": 3.2, "light": 2.6, "drop": 0.4, "keep": [0, 1, 2, 3, 4, 5, 13, 20],
+     "extras": [{"name": "Halle_Ende", "model": "part_173_2", "pos": [0, 0, 0], "solid": true}, {"name": "Schilder", "model": "part_intro_labels", "pos": [0, 0, 0]}],
+     "cameras": [{"pos": [-15.8, -0.125, 4.81], "yaw": 270}],
+     "items": [{"kind": "Paper", "pos": [-15.38, 0.8, -0.16], "name": "Class D Orientation Leaflet", "page": "docori"}],
+     "zones": [{"name": "Zelle", "min": [-17.3, -0.3, -2.06], "max": [-14.7, 2, 0.6]},
+               {"name": "Zellentrakt", "min": [-34.2, -0.3, -5.2], "max": [-10.4, 2, -2.06]}, {"name": "Zellentrakt", "min": [-34.2, -0.3, -2.06], "max": [-30.8, 2, -1.25]}, {"name": "Zellentrakt", "min": [-24.2, -0.3, -2.06], "max": [-20.8, 2, -1.25]},
+               {"name": "Kreuzung", "min": [-34.2, -0.3, -1.25], "max": [-26.8, 4, 9.2]},
+               {"name": "Halle", "min": [-29.5, -3.2, 9.2], "max": [-17, 4, 17.2]}, {"name": "Halle", "min": [-26.8, -3.2, 3.2], "max": [-17, 4, 9.2]},
+               {"name": "Werkstatt", "min": [-17, -3.2, 0.3], "max": [-9.06, 2, 9.2]},
+               {"name": "Wartebereich", "min": [-9.06, -0.3, 1.5], "max": [-3.94, 4, 7]},
+               {"name": "Vorraum", "min": [-6.2, -0.3, -6.1], "max": [-3.94, 4, 1.5]}, {"name": "Vorraum", "min": [-3.94, -0.3, -6.1], "max": [1.125, 4, 4.2]},
+               {"name": "Kammer", "min": [1.125, -0.3, -6.1], "max": [7.2, 4, 4.2]}]}
+  ],
+  "frameScale": [1.006, 1.003, 1.03],
+  "doors": [
+    {"name": "Zelle", "room": "Einleitung", "pos": [-16, 0, -2.0625], "yaw": 0, "kind": "cell", "buttons": []},
+    {"name": "Kammer", "room": "Einleitung", "pos": [1.125, 0, -1.5], "yaw": 90, "kind": "gate", "buttons": []},
+    {"name": "Vorraum", "room": "Einleitung", "pos": [-3.9375, 0, 2.6875], "yaw": 90, "buttons": []},
+    {"name": "Wartebereich", "room": "Einleitung", "pos": [-9.0625, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
+    {"name": "Werkstatt", "room": "Einleitung", "pos": [-17, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
+    {"name": "Tunnel", "room": "Einleitung", "pos": [-26.8125, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
+    {"name": "Unten_Nord", "room": "Einleitung", "pos": [-14.5, -1.5, 0.5], "yaw": 0, "locked": true},
+    {"name": "Unten_Sued", "room": "Einleitung", "pos": [-14.5, -1.5, 9.125], "yaw": 0, "locked": true},
+    {"name": "Halle_Seite", "room": "Einleitung", "pos": [-22.875, 0, 5.875], "yaw": 0, "locked": true},
+    {"name": "Treppe", "room": "Einleitung", "pos": [-9.5, 0, 3.90625], "yaw": 0, "locked": true, "buttons": []},
+    {"name": "Trakt_Ost_Sued", "room": "Einleitung", "pos": [-22.5, 0, -1.25], "yaw": 0, "locked": true},
+    {"name": "Trakt_Ost_Nord", "room": "Einleitung", "pos": [-22.5, 0, -4.75], "yaw": 0, "locked": true},
+    {"name": "Trakt_West_Sued", "room": "Einleitung", "pos": [-32.375, 0, -1.25], "yaw": 0, "open": true, "buttons": []},
+    {"name": "Trakt_West_Nord", "room": "Einleitung", "pos": [-32.375, 0, -4.75], "yaw": 0, "locked": true}
+  ],
+  "cells": {"nord": [-3.9375, 180], "sued": [-2.0625, 0], "x": [-29, -27, -25, -20, -18, -16, -14, -12]},
+  "start": {"room": "Einleitung", "player": [-16, 0.3, -0.75], "yaw": 0},
+  "intro": {
+    "paper": {"kind": "Paper", "pos": [-6, 0.5, 3.9], "name": "Document SCP-173", "page": "doc173"},
+    "route": [[-15, 0, -3], [-16.4, 0, -3.1], [-21, 0, -3], [-26.6, 0, -3], [-31.6, 0, -3], [-32.4, 0, -2], [-32.38, 0, 1.02], [-32.2, 0, 4], [-31.2, 0, 4.8], [-22.25, 0, 4.85], [-13, 0, 4.87], [-8.2, 0, 4.7], [-5.6, 0, 3.9]],
+    "marks": {"Erster_Start": [-0.31, 0, -2.05], "Zweiter_Start": [-0.5, 0, -1.25], "Erster_Ziel": [2.58, 0, -2.05], "Zweiter_Ziel": [2.73, 0, -1.25],
+      "Erster_Vor": [3.5, 0, -2.4], "SCP173_Ort": [5.75, 0.5, -3.56], "SCP173_Balkon": [-2.4, 1.9, -5.1], "Wache_Balkon": [-0.62, 1.5, -5.0]},
+    "figures": [
+      {"name": "Eskorte", "look": "guard", "pos": [-16.6, 0, -3.45], "yaw": 180},
+      {"name": "Nachhut", "look": "guard", "pos": [-15, 0, -3], "yaw": 135},
+      {"name": "Balkonwache", "look": "guard", "pos": [0.156, 1.5, -4.75], "yaw": 180},
+      {"name": "Musikwache", "look": "guard", "pos": [-32.375, 0, -4.28], "yaw": 180},
+      {"name": "Franklin", "look": "scientist", "pos": [-4.65, 1.5, -1.78], "yaw": 270},
+      {"name": "Erster", "look": "staff", "pos": [-0.31, 0, -2.05], "yaw": 270},
+      {"name": "Zweiter", "look": "classd2", "pos": [-0.5, 0, -1.25], "yaw": 270}
+    ]
+  }
+}

@@ -20,7 +20,7 @@ import() { # Quelle Ziel
   kaiju run tools/import_asset.lua --project . --allow-save \
     --params "{\"source\":\"$1\",\"path\":\"$2\"}" >/dev/null
 }
-mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music
+mkdir -p Content/Models Content/Materials Content/Textures Content/Sounds Content/Music Content/Voices
 for model in "${models[@]}"; do
   cmp -s "$stripped/$model.glb" "Content/Models/$model.glb" ||
     import "$stripped/$model.glb" "Content/Models/$model.glb"
@@ -30,6 +30,9 @@ for sound in Imports/sounds/*.wav; do
 done
 for music in Imports/music/*.ogg; do
   import "$music" "Content/Music/$(basename "$music")"
+done
+for voice in Imports/voices/*.ogg; do
+  import "$voice" "Content/Voices/$(basename "$voice")"
 done
 # Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
 import Imports/room_orm.png Content/Textures/room_orm.png
@@ -66,6 +69,12 @@ done | sort -u | while read -r name texture blend tint; do
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
     --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint,\"glow\":$glow,\"glowMap\":$glowMap}"
   echo "$out"
+done
+for look in classd2 scientist; do # weitere Leute mit dem Modell der Klasse D
+  import "Imports/textures/figure_$look.png" "Content/Textures/figure_$look.png"
+  [ -e "Content/Materials/room_figure_$look.material" ] ||
+    kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
+      --params "{\"name\":\"room_figure_$look\",\"path\":\"Content/Materials/room_figure_$look.material\",\"texture\":\"Content/Textures/figure_$look.png\",\"blend\":\"opaque\",\"tint\":[1,1,1]}"
 done
 for out in Content/Materials/room_screen_*.material; do # Monitore beleben
   grep -q '"id": *"phase"' "$out" && continue

@@ -24,6 +24,12 @@ ungeeignet. Es reicht nur wenige Dezimeter weit, Radius 3 und 6 ergeben dasselbe
 
 - [ ] Die Glühbirnen der Hängelampen bleiben hell, obwohl ihr Licht aus ist.
 
+## Engine
+
+- [ ] Der Mischer (`soloud`, `calcActiveVoices_internal`) stürzt ab, wenn einmalige Raumklänge alle
+      16 Stimmen belegen und noch ein Klang dazukommt. `play3D` in `sounds.go` begrenzt sie deshalb
+      auf 12. Den Fehler bei Kaiju melden.
+
 ## Beobachten
 
 - [ ] Ein Testbild des Zellentrakts war einmal fleckig und spiegelnd, drei Wiederholungen waren

@@ -16,6 +16,8 @@
     input[type="text"] { top: 0px; width: 240px; height: 36px; font-size: 20px; color: #e6e6e6; background-color: #161616; border: 1px solid #4a4a4a; padding: 0 8px 0 8px; }
     input[type="range"] { top: 6px; width: 260px; height: 24px; border: 0px; background-color: #2c2c2c; }
     .value { left: 495px; }
+    input[type="checkbox"] { width: 24px; height: 24px; }
+    .tick { left: 255px; top: 5px; }
   </style>
   <body key="root">
     <div key="panel" class="panel">
@@ -25,6 +27,7 @@
       <div key="problemRow" class="row"><label key="problem" class="problem" bind="problem"> </label></div>
       <div key="dangerRow" class="row"><label key="dangerName">Modus</label><input key="danger" type="range" min="0" max="1" bind="danger" onchange="changed"/><label key="dangerText" class="value" bind="dangerText">Normal</label></div>
       <div key="hintRow" class="row"><label key="dangerHint" class="hint" bind="dangerHint"> </label></div>
+      <div key="introRow" class="row"><label key="introName">Einleitung</label><input key="intro" type="checkbox" bind="intro" onchange="changed"/><label key="introHint" class="hint tick">ohne beginnt das Spiel in der Kammer von SCP-173</label></div>
       <button key="start" class="first" onclick="start">Starten</button>
       <button key="back" onclick="back">Zurück</button>
     </div>

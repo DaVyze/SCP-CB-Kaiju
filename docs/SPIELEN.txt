@@ -26,6 +26,12 @@ Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 SPIELEN
 "Neues Spiel" baut aus einem Seed eine zufällige Anlage. Derselbe Seed ergibt
 immer dieselbe Karte, er steht auch im Pausenmenü.
+Das Spiel beginnt mit einer Einleitung: Wachen holen dich aus deiner Zelle und
+bringen dich zur Kammer von SCP-173. Folge ihnen und tu, was sie sagen, sonst
+schießen sie. Mit dem Häkchen "Einleitung" auf der Seite "Neues Spiel" lässt sie
+sich abschalten, dann beginnst du gleich in der Kammer. Im Modus "Angsthase" gibt
+es sie nicht. Die Stimmen sind englisch, wie im Original.
+
 Dein Ziel: raus hier. Tor A und Tor B führen aus dem Bürotrakt mit einem Aufzug
 an die Oberfläche.
 
@@ -35,14 +41,14 @@ liegen in manchen Räumen herum. Bessere bekommst du auch von SCP-914: Karte in
 die linke Kabine legen, den Regler auf "Fine" stellen und den Schlüssel drehen.
 Jede Anlage lässt sich lösen. Akten sind auf Englisch, wie im Original.
 
-Anfangs ist alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
+Ohne Einleitung ist anfangs alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
 sich nur, wenn du es nicht siehst, auch beim Blinzeln. Lass es nicht nah heran.
 Der Regler "Modus" stellt ein, wie gefährlich es wird:
   Angsthase  kein SCP-173, kein Stromausfall
   Explorer   SCP-173 ist unterwegs und erschreckt dich, tut dir aber nichts
   Normal     SCP-173 bricht dir das Genick
 
-Speichern geht im Pausenmenü, außer der Aufzug fährt oder SCP-914 arbeitet. Es
+Speichern geht im Pausenmenü, außer in der Einleitung, wenn der Aufzug fährt oder SCP-914 arbeitet. Es
 gibt einen Spielstand, der neue ersetzt den alten. Laden geht im Startmenü, in
 der Pause und nach dem Tod. Im Browser liegt er im Speicher dieser Webseite.
 

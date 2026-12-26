@@ -81,9 +81,9 @@ func (f *Fan) turn() {
 }
 
 func (f *Fan) play(ctx engine.Context, name string, gain float32, loop bool) audio.VoiceHandle {
-	out, clip := ctx.Host.Audio(), f.clips[name]
-	if out == nil || clip == nil || clip.Clip == nil {
+	clip := f.clips[name]
+	if clip == nil {
 		return 0
 	}
-	return out.Play3D(clip.Clip, ctx.Entity.Transform.WorldPosition(), min(1, f.SoundRange/8), f.SoundRange, gain, loop)
+	return play3D(ctx.Host, clip.Clip, ctx.Entity.Transform.WorldPosition(), min(1, f.SoundRange/8), f.SoundRange, gain, loop)
 }

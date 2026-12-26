@@ -202,6 +202,11 @@ func (i *Interaction) press(host *engine.Host, d *DoorState) {
 	i.playMove(host, d)
 }
 
+// tell shows a text of the game in the language of the player.
+func (s *InteractionState) tell(text string, seconds float32) {
+	s.Message, s.showTime = locale.T(text), seconds
+}
+
 func (i *Interaction) say(text string) {
 	i.state.Message, i.state.showTime = text, i.MessageSeconds
 }
@@ -226,10 +231,7 @@ func (i *Interaction) play(host *engine.Host, name string, at matrix.Vec3) {
 		slog.Warn("missing door sound", "name", name)
 		return
 	}
-	if audio := host.Audio(); audio != nil && clip.Clip != nil {
-		host.FollowAudioCamera()
-		audio.Play3D(clip.Clip, at.Add(matrix.NewVec3(0, doorHeight/2, 0)), min(1, i.SoundRange/10), i.SoundRange, 1, false)
-	}
+	play3D(host, clip.Clip, at.Add(matrix.NewVec3(0, doorHeight/2, 0)), min(1, i.SoundRange/10), i.SoundRange, 1, false)
 }
 
 const handSize = 64

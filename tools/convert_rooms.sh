@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wandelt alle Räume und Zusatzteile aus tools/rooms.json samt Umgebungstönen um.
+# Wandelt alle Räume und Zusatzteile aus tools/rooms.json und tools/intro.json samt Umgebungstönen um.
 # Aufruf: tools/convert_rooms.sh /pfad/zu/scpcb (braucht ffmpeg und ImageMagick)
 set -euo pipefail
 src=$(realpath "${1:?Pfad zum Original fehlt}")
@@ -11,12 +11,12 @@ conv=$(mktemp); trap 'rm -f "$conv"' EXIT
 ffmpeg -nostdin -v error -y -i "$src/GFX/map/scp-012_0.jpg" -map_metadata -1 -bitexact Imports/replacements/scp-012_diffuse.png
 python3 -I - $(cd "$src/GFX/map" && ls -- *.b3d *.x forest/*.b3d) <<'P' | while read -r kind name rest; do
 import json, sys
-plan = json.load(open("tools/rooms.json"))
-for model in sorted({r["model"] for r in plan["rooms"]}):
+rooms = [r for plan in ("rooms", "intro") for r in json.load(open(f"tools/{plan}.json"))["rooms"]]
+for model in sorted({r["model"] for r in rooms}):
     print("room", model)
 files = {f.lower().replace("/", "_"): f for f in sys.argv[1:]}
 parts = {"cambase.x", "camhead.b3d", "leverbase.x", "leverhandle.x", "heavydoor1.x", "heavydoor2.x", "monitor.b3d"} # für Kameras, Hebel, Türen
-extras = [x for r in plan["rooms"] for x in r.get("extras", []) if x["model"].startswith("part_")]
+extras = [x for r in rooms for x in r.get("extras", []) if x["model"].startswith("part_")]
 file = lambda x: files.get(x["model"][5:] + ".b3d", x["model"][5:] + ".x")
 parts |= {file(x) for x in extras}
 solid = {file(x) for x in extras if x.get("solid")}

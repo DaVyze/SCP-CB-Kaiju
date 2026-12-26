@@ -22,6 +22,7 @@ type glb struct {
 	bin                             bytes.Buffer
 	views, accessors, meshes, nodes []obj
 	materials, images, textures     []obj
+	skins, animations               []obj
 	files                           map[string][]byte // the images
 }
 
@@ -100,6 +101,12 @@ func (g *glb) encode() ([]byte, error) {
 	}
 	if len(g.materials) > 0 {
 		root["materials"] = g.materials
+	}
+	if len(g.skins) > 0 {
+		root["skins"] = g.skins
+	}
+	if len(g.animations) > 0 {
+		root["animations"] = g.animations
 	}
 	if len(g.images) > 0 {
 		root["images"], root["textures"] = g.images, g.textures

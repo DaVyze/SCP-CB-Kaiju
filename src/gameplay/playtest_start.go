@@ -20,6 +20,8 @@ import (
 // PLAYTEST_CARD=5 opens doors as if the player had a key card of that level.
 // PLAYTEST_BAG="Card1 Eyedrops" puts items into the bag.
 // PLAYTEST_914="Very Fine" starts SCP-914 at once with that setting.
+// PLAYTEST_INTRO=lobby starts the opening later: leave, way, door, lobby,
+// chamber or loose.
 // PLAYTEST_NO_EFFECTS=1 draws without camera effects, like the browser.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
@@ -31,6 +33,7 @@ func init() {
 	fmt.Sscan(os.Getenv("PLAYTEST_CARD"), &playtestCard)
 	playtestSetting = os.Getenv("PLAYTEST_914")
 	playtestBag = strings.Fields(os.Getenv("PLAYTEST_BAG"))
+	playtestIntro = os.Getenv("PLAYTEST_INTRO")
 	drawAllRooms = os.Getenv("PLAYTEST_ALL_ROOMS") != ""
 	if text := os.Getenv("PLAYTEST_SEED"); text != "" {
 		seed, err := level.ParseSeed(text)

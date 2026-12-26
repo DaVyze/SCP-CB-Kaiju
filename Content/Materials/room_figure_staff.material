@@ -1,0 +1,31 @@
+{
+  "Name": "room_figure_staff",
+  "Shader": "pbr_skinned.shader",
+  "RenderPass": "opaque.renderpass",
+  "ShaderPipeline": "basic.shaderpipeline",
+  "Textures": [
+    {
+      "Label": "Diffuse",
+      "Texture": "01a2b46c-b73d-77c9-a9fd-d3ab02919591",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Normal",
+      "Texture": "pbr_default_normal.png",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Metallic Roughness",
+      "Texture": "01a2a91d-eefc-780a-a268-b91375da10a3",
+      "Filter": "Linear"
+    },
+    {
+      "Label": "Emissive",
+      "Texture": "blank_square.png",
+      "Filter": "Linear"
+    }
+  ],
+  "IsLit": true,
+  "CastsShadows": true,
+  "ReceivesShadows": true
+}

@@ -405,5 +405,9 @@
   "refiner": {"room": "SCP914", "key": "Schluessel", "knob": "Regler", "doorIn": "SCP914_Eingang", "doorOut": "SCP914_Ausgang", "input": [-2.78, 0, -2.5], "output": [2.84, 0, -2.5],
     "spares": {"Card2": 2, "Card3": 2, "Card4": 2, "Card5": 2, "PlayingCard": 4, "FineEyedrops": 2}},
   "breach": {"pos": [1.4, 1.9, 3.8], "size": [9, 5, 17], "second": [12.1, 0.6, -7.8], "secondSize": [16.2, 6, 16]},
-  "start": {"room": "Vorraum", "player": [14, 1.8, -4], "yaw": 0, "scp173": 7}
+  "start": {"room": "Vorraum", "player": [14, 1.8, -4], "yaw": 0, "scp173": 7},
+  "aftermath": {
+    "bodies": [{"name": "Toter_1", "look": "staff", "pos": [18, 1.5, -7.5], "yaw": 270, "clip": "Fall", "aftermath": true},
+      {"name": "Toter_2", "look": "classd2", "pos": [16.8, 1.5, -6.4], "yaw": 270, "clip": "Collapse", "aftermath": true}],
+    "papers": [{"kind": "Paper", "pos": [14, 1.6, -4], "name": "Class D Orientation Leaflet", "page": "docori"}, {"kind": "Paper", "pos": [14, 1.6, -4], "name": "Document SCP-173", "page": "doc173"}]}
 }

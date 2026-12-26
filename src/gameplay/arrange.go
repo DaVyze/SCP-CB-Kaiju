@@ -28,6 +28,16 @@ func ArrangeStage(s *stages.Stage, seed level.Seed) error {
 	return a.apply(s, plan)
 }
 
+// hasRooms tells whether a stage has rooms for a map. The opening has none.
+func hasRooms(s *stages.Stage) bool {
+	for _, e := range s.Entities {
+		if _, ok := componentOf[RoomTemplate](&e); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // roomGroup is a room with all that moves along.
 type roomGroup struct {
 	id     engine.EntityId

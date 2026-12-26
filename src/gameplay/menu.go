@@ -29,6 +29,8 @@ const repoURL = "https://github.com/DaVyze/SCP-CB-Kaiju"
 type Menu struct {
 	Pause   bool             `tip:"Wait for the pause key and stop the game while open."`
 	Stage   content_id.Stage `tip:"Stage for a new game, or the start screen when Pause is set."`
+	Intro   content_id.Stage `tip:"Stage of the opening, only for the start menu."`
+	Games   content_id.Stage `tip:"Stage for a saved game, only for the pause menu. Blank is the same as Again."`
 	Screen  content_id.Kui   `tip:"Main page of this menu."`
 	Options content_id.Kui   `tip:"Options page."`
 	NewGame content_id.Kui   `tip:"Page with the choices for a new game, only for the start menu."`
@@ -189,15 +191,16 @@ func (m *menuState) openWith(save string) {
 	})
 }
 
-// load continues a saved game. The stage for games is Again in the pause menu
-// and Stage in the start menu.
+// load continues a saved game. The stage for games is Stage in the start menu.
 func (m *menuState) load(game *Game) {
 	if game == nil {
 		return
 	}
 	stage := m.Stage
 	if m.Pause {
-		stage = m.Again
+		if stage = m.Games; stage == "" {
+			stage = m.Again
+		}
 	}
 	SwitchStage(m.host, string(stage), game)
 }
@@ -284,6 +287,7 @@ type newGameControls struct {
 	Seed       *ui.Input
 	Danger     *ui.Slider
 	DangerText *ui.Label
+	Intro      *ui.Checkbox
 	DangerHint *ui.Label
 	Problem    *ui.Label
 }
@@ -331,6 +335,7 @@ func (m *menuState) openNewGame(seed level.Seed) {
 	m.show(string(m.NewGame), nil, map[string]func(){
 		"changed": func() {
 			Settings.Danger = int(math.Round(float64(c.Danger.Value() * options.Normal)))
+			Settings.Intro = c.Intro.IsChecked()
 			showDanger()
 			read()
 		},
@@ -341,7 +346,11 @@ func (m *menuState) openNewGame(seed level.Seed) {
 		"start": func() {
 			if seed, err := read(); err == nil {
 				saveSettings()
-				SwitchStage(m.host, string(m.Stage), &Game{Seed: seed, Danger: Settings.Danger})
+				stage, game := m.Stage, &Game{Seed: seed, Danger: Settings.Danger}
+				if Settings.Intro && !game.calm() && m.Intro != "" {
+					stage, game.Intro = m.Intro, true
+				}
+				SwitchStage(m.host, string(stage), game)
 			}
 		},
 		"back": leave,
@@ -357,6 +366,7 @@ func (m *menuState) openNewGame(seed level.Seed) {
 	}
 	m.leave = leave
 	c.Seed.SetTextWithoutEvent(seed.String())
+	c.Intro.SetCheckedWithoutEvent(Settings.Intro)
 	c.Danger.SetValueWithoutEvent(float32(Settings.Danger) / options.Normal)
 	showDanger()
 }

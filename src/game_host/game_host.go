@@ -66,11 +66,14 @@ func (g *GameHost) PlaytestState() map[string]any {
 	if r := gameplay.ActiveRefiner(g.host); r != nil {
 		state["refiner"] = map[string]any{"setting": r.SettingName(), "working": r.Working()}
 	}
+	if phase := gameplay.IntroPhase(g.host); phase != "" {
+		state["intro"] = phase
+	}
 	if s := gameplay.ActiveStatue(g.host); s != nil {
 		state["scp173"] = s.Report()
 	}
 	if game := gameplay.Running(); game != nil {
-		state["seed"], state["danger"] = game.Seed.String(), game.Danger
+		state["seed"], state["danger"], state["opened"] = game.Seed.String(), game.Danger, game.Intro
 	}
 	return state
 }

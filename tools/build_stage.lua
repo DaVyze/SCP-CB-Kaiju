@@ -1,4 +1,4 @@
--- Baut die Stage "Main" aus dem Bauplan tools/rooms.json und den Daten des Konverters. Aufruf: tools/build_stage.sh
+-- Baut die Stage "Main" aus dem Bauplan tools/rooms.json oder "Intro" aus tools/intro.json und den Daten des Konverters. Aufruf: tools/build_stage.sh
 local p = PLAN -- setzt tools/build_stage.sh davor
 local s = kaiju.stage.current()
 
@@ -64,9 +64,9 @@ for _, r in ipairs(p.rooms) do
   -- Für die Zufallskarten: game.RoomTemplate sagt, wo der Raum stehen darf und was er belegt.
   local sections = {}
   for _, n in ipairs(r.sections or {}) do sections[n] = true end
-  root.components = {['game.RoomTemplate']={Shape=r.shape or 'straight', Labs=sections[1] or false, Tunnels=sections[2] or false,
+  root.components = not p.intro and {['game.RoomTemplate']={Shape=r.shape or 'straight', Labs=sections[1] or false, Tunnels=sections[2] or false,
     Offices=sections[3] or false, Once=r.once or false, Weight=r.weight or 0, Gate=r.gate or 0, Fixed=r.fixed or false,
-    Attached=r.attached and assert(rooms[r.attached], 'erst ' .. r.attached).id or nil, Space=r.space}}
+    Attached=r.attached and assert(rooms[r.attached], 'erst ' .. r.attached).id or nil, Space=r.space}} or {}
   model(r.model, r.name .. '_Raum', root)
   if r.exit then -- wer hier ankommt, hat gewonnen
     local a, b = r.exit.min, r.exit.max
@@ -220,9 +220,17 @@ local KINDS = {
     fields={Travel=0.354, Sounds='Elevator'}},
   gate={leaves={'door_gate_left', 'door_gate_right'}, unturned=true, gap=0, half={0.478, 0.63, 0.1}, middle={0.478, 0.63, 0},
     fields={Travel=0.796, Seconds=3.2, Width=1.6, Depth=0.2, Sounds='Big'}},
+  cell={leaves={'door_cell'}, gap=0, half={102 / 256, HALF, 4 / 256}, middle={0, HALF, 0}, fields={Depth=0.0625}}, -- nur ein Flügel
   heavy={leaves={'part_heavydoor1', 'part_heavydoor2'}, frame=true, gap=0, half={0.375, HALF, 0.05}, middle={0, HALF, 0},
     fields={Travel=0.67}},
 }
+for side, x in pairs(p.cells and {nord=p.cells.x, sued=p.cells.x} or {}) do -- die übrigen Zellen bleiben zu
+  for n, px in ipairs(x) do
+    if not (side == 'sued' and px == -16) then
+      p.doors[#p.doors + 1] = {name='Zelle_' .. side .. '_' .. n, room=p.start.room, pos={px, 0, p.cells[side][1]}, yaw=p.cells[side][2], kind='cell', locked=true, buttons={}}
+    end
+  end
+end
 local doors = {}
 for _, d in ipairs(p.doors) do
   local r = assert(rooms[d.room], d.room)
@@ -235,7 +243,7 @@ for _, d in ipairs(p.doors) do
     -- Etwas größer als im Original, sonst flackert er mit Flächen des Raums (tools/check_frames.py).
     model('door_frame', 'Mesh', s:create('entity', {name='Frame', parent=door, worldPosition=pos, scale=vec3(p.frameScale[1], p.frameScale[2], p.frameScale[3])}))
   end
-  for n = 1, d.leaves or 2 do
+  for n = 1, d.leaves or #kind.leaves do
     local side = n == 1 and 1 or -1
     local leaf = s:create('entity', {name='Leaf' .. n, parent=door, worldPosition=at(here, yaw, {0, 0, -side * kind.gap}),
       rotation=vec3(0, n == 1 and 0 or 180, 0),
@@ -316,6 +324,22 @@ local function item(name, room, i, spare)
         Icon=assert(pictures[kind.look], kind.look), Spare=spare or false},
       ['game.RoomPart']={Room=room.id}}})
 end
+local function figure(f, room, fields)
+  local pos = at(room.pos, room.yaw, f.pos)
+  local file = 'Content/Models/figure_' .. (f.look == 'guard' and 'guard' or 'staff') .. '.glb'
+  local e = s:create('entity', {name=f.name, position=pos, rotation=vec3(0, room.yaw + f.yaw, 0)})
+  -- Die Modelle des Originals schauen nach hinten.
+  model(file:match('(figure_%w+)%.glb'), 'Mesh', s:create('entity', {name='Koerper', parent=e, rotation=vec3(0, 180, 0)}))
+  for _, part in ipairs(s:find('*material_figure*')) do
+    if below(part, e) then
+      part.material = 'Content/Materials/room_figure_' .. f.look .. '.material'
+      fields.Mesh = part.mesh:match('^[^#]+') -- das Modell hat nur dieses eine
+    end
+  end
+  assert(fields.Mesh, f.name .. ' hat kein Modell')
+  e.components = {['game.Figure']=fields, ['game.Aftermath']=f.aftermath and {} or nil}
+  return e
+end
 for _, r in ipairs(p.rooms) do
   for n, i in ipairs(r.items or {}) do
     i.yaw = i.yaw or (n * 67 + #r.name * 31) % 90 - 45 -- liegen nicht alle gerade
@@ -324,7 +348,7 @@ for _, r in ipairs(p.rooms) do
 end
 
 -- SCP-914: Schlüssel und Regler gehören zum Raum, die Maschine verbindet sie mit den Kabinen.
-do
+if p.refiner then
   local m = p.refiner
   local r = rooms[m.room]
   local machine = s:create('entity', {name='SCP914_Maschine', position=at(r.pos, r.yaw, {0, 0.8, -1.4}), components={
@@ -353,6 +377,7 @@ for _, r in ipairs(p.rooms) do
 end
 
 local start = rooms[p.start.room]
+if p.breach then
 local w = start.data.waypoints
 local function floor(n, y) return at(start.pos, start.yaw, {w[n][1], y, w[n][3]}) end
 -- SCP-173: schlichte Kapsel, bewusst ohne Ähnlichkeit zum Original. Wer sie ersetzt, tauscht nur "Figur".
@@ -365,6 +390,40 @@ end
 -- Bis der Spieler diesen Bereich verlässt, ist alles friedlich.
 local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components={['game.Breach']={Size=v(p.breach.size), Second=v(p.breach.second), SecondSize=v(p.breach.secondSize)}}})
 s:create('sound', {name='Blackout', parent=breach, fields={SoundId='Content/Sounds/Blackout.wav', Trigger='Blackout', Volume=1}})
+end
+
+-- Was die Einleitung in der Kammer hinterlässt: Tote und die Akten, die der Spieler mitbringt.
+if p.aftermath then
+  for _, f in ipairs(p.aftermath.bodies) do figure(f, start, {Clip=f.clip, Hold=true}) end
+  for n, i in ipairs(p.aftermath.papers) do item('Mitgebracht_' .. n, start, i, true) end
+end
+
+-- Die Einleitung: Figuren, Weg der Wachen, Orte und Stimmen. Den Ablauf steuert game.Intro.
+if p.intro then
+  local people, m = {}, p.intro
+  for _, f in ipairs(m.figures) do people[f.name] = figure(f, start, {Clip='Idle'}).id end
+  local music = m.figures[4].pos
+  s:create('entity', {name='Wachenmusik', position=at(start.pos, start.yaw, {music[1], 0.9, music[3]}),
+    components={['game.Voice']={Clip='Content/Voices/GuardMusic.ogg', Loop=true, Volume=0.7, Radius=4}}})
+  local statue = s:create('entity', {name='SCP173', position=at(start.pos, start.yaw, m.marks.SCP173_Ort)})
+  s:create('capsule', {name='Figur', parent=statue, scale=vec3(0.4, 0.5, 0.4)})
+  item('Akte_SCP173', start, m.paper, true)
+  local intro = s:create('entity', {name='Einleitung_Ablauf', components={['game.Intro']={Games='Content/Main.stage',
+    Escort=people.Eskorte, Rear=people.Nachhut, Balcony=people.Balkonwache, Scientist=people.Franklin, First=people.Erster, Second=people.Zweiter,
+    Statue=statue.id, Paper=s:find('Akte_SCP173')[1].id,
+    CellDoor=doors.Zelle.id, LobbyDoor=doors.Vorraum.id, ChamberDoor=doors.Kammer.id}}})
+  for n, pos in ipairs(m.route) do s:create('entity', {name=string.format('Weg_%02d', n), parent=intro, worldPosition=at(start.pos, start.yaw, pos)}) end
+  for name, pos in pairs(m.marks) do s:create('entity', {name=name, parent=intro, worldPosition=at(start.pos, start.yaw, pos)}) end
+  for _, a in ipairs(kaiju.assets.list('*')) do
+    local name = a.path:match('^Content/Voices/(%w+)%.ogg$')
+    if name and name ~= 'GuardMusic' then
+      s:create('entity', {name=name, parent=intro, components={['game.Voice']={Clip=a.path}}})
+    end
+  end
+  for n = 1, 3 do
+    s:create('sound', {name='NeckSnap' .. n, parent=intro, fields={SoundId='Content/Sounds/NeckSnap' .. n .. '.wav', Trigger='NeckSnap' .. n, Volume=1}})
+  end
+end
 
 s:create('entity', {name='Player', position=at(start.pos, start.yaw, p.start.player), rotation=vec3(0, p.start.yaw, 0), components={['game.Player']={}}})
 

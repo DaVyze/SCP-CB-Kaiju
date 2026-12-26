@@ -1,0 +1,191 @@
+{
+  "id": "01a2b46c-407f-7265-8a64-95109c2a9840",
+  "files": {
+    "173Chamber.ogg": {
+      "id": "01a2b46c-407f-71c2-a876-9f0234e20841"
+    },
+    "173Vent.ogg": {
+      "id": "01a2b46c-4113-78ad-993e-0f5572caaea6"
+    },
+    "Alert1.ogg": {
+      "id": "01a2b46c-41a6-76c9-9a4b-08638d9f957b"
+    },
+    "Alert2.ogg": {
+      "id": "01a2b46c-4231-7a3e-b551-7e00f21e5017"
+    },
+    "Announcement1.ogg": {
+      "id": "01a2b46c-42c7-7833-b102-4ea25397d6a5"
+    },
+    "Announcement2.ogg": {
+      "id": "01a2b46c-435d-7f43-9cfa-6d5d203751e9"
+    },
+    "Announcement3.ogg": {
+      "id": "01a2b46c-43ed-7719-9733-3bc8dad024cb"
+    },
+    "Announcement4.ogg": {
+      "id": "01a2b46c-4481-7b81-88cc-a95c712658e9"
+    },
+    "Announcement5.ogg": {
+      "id": "01a2b46c-4515-7b9d-a6e7-90c9c5237e3e"
+    },
+    "AnnouncementOff.ogg": {
+      "id": "01a2b46c-45a9-7c38-b395-f8e6939231e2"
+    },
+    "AnnouncementOn.ogg": {
+      "id": "01a2b46c-4642-7397-bdf9-314df65172dc"
+    },
+    "Approach173.ogg": {
+      "id": "01a2b46c-46d6-71df-b2fd-0dbb3bd33204"
+    },
+    "Bang1.ogg": {
+      "id": "01a2b46c-4772-7b57-a244-040ff68f0b7e"
+    },
+    "Bang2.ogg": {
+      "id": "01a2b46c-4804-7505-a5b2-24df116cde32"
+    },
+    "Bang3.ogg": {
+      "id": "01a2b46c-4896-7b67-a172-0a7828676c6c"
+    },
+    "BeforeDoorOpen.ogg": {
+      "id": "01a2b46c-492a-7131-af81-88dcd70e7658"
+    },
+    "CellGas1.ogg": {
+      "id": "01a2b46c-49bb-7c4c-b27e-9a00032e3606"
+    },
+    "CellGas2.ogg": {
+      "id": "01a2b46c-4a4a-7bce-bf91-0398c7920b8e"
+    },
+    "Conversation1a.ogg": {
+      "id": "01a2b46c-4add-7647-a559-2f08b9e2c0f3"
+    },
+    "Conversation1b.ogg": {
+      "id": "01a2b46c-4b6d-7ba3-81fe-e6a6afbb2a30"
+    },
+    "Conversation2a.ogg": {
+      "id": "01a2b46c-4bfb-7ac3-bd55-27a9c72106fb"
+    },
+    "Conversation2b.ogg": {
+      "id": "01a2b46c-4c8e-7a39-8a27-30633204f93f"
+    },
+    "Conversation3a.ogg": {
+      "id": "01a2b46c-4d1f-76cd-a2c5-45e66a3c8ca1"
+    },
+    "Conversation3b.ogg": {
+      "id": "01a2b46c-4db4-7c02-846d-adbdec4e13fe"
+    },
+    "Conversation4a.ogg": {
+      "id": "01a2b46c-4e41-7d4c-9a72-d0646d439f5b"
+    },
+    "Conversation4b.ogg": {
+      "id": "01a2b46c-4ed2-7740-9b84-328c63608e59"
+    },
+    "Conversation5a.ogg": {
+      "id": "01a2b46c-4f61-7b44-bc2d-2cb2e4ce4f47"
+    },
+    "Conversation5b.ogg": {
+      "id": "01a2b46c-4ff7-7367-84ad-2a5f93a109b2"
+    },
+    "DontLikeThis.ogg": {
+      "id": "01a2b46c-5089-7b6a-b716-912d1b1fcb36"
+    },
+    "EnterChamber.ogg": {
+      "id": "01a2b46c-511f-7fe4-9e92-52821def48eb"
+    },
+    "Escort1.ogg": {
+      "id": "01a2b46c-51b1-7ff9-87cd-f61e89eec790"
+    },
+    "Escort2.ogg": {
+      "id": "01a2b46c-5241-7ede-bee9-79db264bae41"
+    },
+    "EscortDone1.ogg": {
+      "id": "01a2b46c-52d2-7eb1-a6a8-9ed7b5a4ec2b"
+    },
+    "EscortDone2.ogg": {
+      "id": "01a2b46c-5361-781c-a9a4-8d54c979c2aa"
+    },
+    "EscortDone3.ogg": {
+      "id": "01a2b46c-53ef-7dd5-818f-582abbcd33d1"
+    },
+    "EscortDone4.ogg": {
+      "id": "01a2b46c-5484-7234-b235-fbd5e281b916"
+    },
+    "EscortDone5.ogg": {
+      "id": "01a2b46c-5515-75c4-b248-14fd1b475cc0"
+    },
+    "EscortKill1.ogg": {
+      "id": "01a2b46c-55a2-709c-9a90-64433326c01b"
+    },
+    "EscortKill2.ogg": {
+      "id": "01a2b46c-5638-7da7-82a9-927d38b6a251"
+    },
+    "EscortPissedOff1.ogg": {
+      "id": "01a2b46c-56cb-7c29-99a6-6a895dba9e9f"
+    },
+    "EscortPissedOff2.ogg": {
+      "id": "01a2b46c-575a-776c-ae45-7bea61ee0f76"
+    },
+    "EscortRefuse1.ogg": {
+      "id": "01a2b46c-57ee-7356-a69d-b7f1ace77935"
+    },
+    "EscortRefuse2.ogg": {
+      "id": "01a2b46c-5878-7746-a621-0e2348807de9"
+    },
+    "ExitCell.ogg": {
+      "id": "01a2b46c-5907-731c-bdb9-790ac803ac5a"
+    },
+    "ExitCellRefuse1.ogg": {
+      "id": "01a2b46c-5997-7b82-8eb2-26129fa1d611"
+    },
+    "ExitCellRefuse2.ogg": {
+      "id": "01a2b46c-5a2a-7004-b67d-e33d7df497f7"
+    },
+    "Gasp.ogg": {
+      "id": "01a2b46c-5aba-765c-8aa8-f75d3af3ad24"
+    },
+    "GuardMusic.ogg": {
+      "id": "01a2b46c-5b49-7bd6-a867-2aad3dadceb7"
+    },
+    "Gunshot.ogg": {
+      "id": "01a2b46c-5bd9-7357-b0d8-f398c15e5812"
+    },
+    "Horror.ogg": {
+      "id": "01a2b46c-5c67-78eb-972e-dfc4902d72e2"
+    },
+    "Light1.ogg": {
+      "id": "01a2b46c-5cf7-774f-ad62-c4921873f66c"
+    },
+    "Light2.ogg": {
+      "id": "01a2b46c-5d82-7eb8-8557-d00a7bd12fdd"
+    },
+    "Light3.ogg": {
+      "id": "01a2b46c-5e13-7134-86b6-9bf6e6df9aa4"
+    },
+    "OhAndByTheWay.ogg": {
+      "id": "01a2b46c-5ea3-78a8-afc1-75101ef7df2d"
+    },
+    "OhSh.ogg": {
+      "id": "01a2b46c-5f2f-7b3b-8a81-326999dbb881"
+    },
+    "Problem.ogg": {
+      "id": "01a2b46c-5fc7-74d0-850f-a209b3f2fe71"
+    },
+    "Refuse1.ogg": {
+      "id": "01a2b46c-6056-72e5-9013-f466d6603f34"
+    },
+    "Refuse2.ogg": {
+      "id": "01a2b46c-60e6-7dd6-95e9-49fc9bd4d5e6"
+    },
+    "Refuse3.ogg": {
+      "id": "01a2b46c-6181-7497-8a8a-bcda519be5a1"
+    },
+    "See173.ogg": {
+      "id": "01a2b46c-620f-7643-bbfe-5a3b33cafa88"
+    },
+    "WTF1.ogg": {
+      "id": "01a2b46c-629f-76a1-953e-fe14a31b0869"
+    },
+    "WTF2.ogg": {
+      "id": "01a2b46c-632d-7f78-815b-57a9e73312ff"
+    }
+  }
+}

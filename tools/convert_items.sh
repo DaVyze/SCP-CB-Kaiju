@@ -9,11 +9,12 @@ font=$(fc-match -f '%{file}' 'Fira Sans Condensed:weight=210')
 mkdir -p Imports/items
 declare -A photo=( # Breite x Höhe + Abstand von links und oben
   [doc035]=182x234+384+126 [doc049]=186x268+379+120 [doc1048]=216x166+340+126 [doc106]=200x272+360+126
-  [doc1123]=217x228+342+128 [doc1499]=238x184+326+126 [doc427]=192x320+360+120 [doc513]=171x176+375+128
+  [doc1123]=217x228+342+128 [doc1499]=238x184+326+126 [doc173]=216x220+345+130 [doc427]=192x320+360+120 [doc513]=171x176+375+128
   [doc682]=230x174+331+128 [doc860]=256x150+304+128 [doc895]=202x250+351+128)
 for page in $(python3 -I -c '
 import json
-print(*sorted({i["page"] for r in json.load(open("tools/rooms.json"))["rooms"] for i in r.get("items", []) if "page" in i}))'); do
+rooms = [r for plan in ("rooms", "intro") for r in json.load(open(f"tools/{plan}.json"))["rooms"]]
+print(*sorted({"doc173"} | {i["page"] for r in rooms for i in r.get("items", []) if "page" in i}))'); do
   file=$(find "$src/GFX/items" -iname "$page.jpg" -o -iname "$page.png" | head -1)
   args=()
   if box=${photo[$page]:-} && [ -n "$box" ]; then

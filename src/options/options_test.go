@@ -66,7 +66,7 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 }
 
 func TestDefaults(t *testing.T) {
-	want := Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal}
+	want := Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal, Intro: true}
 	if Defaults != want {
 		t.Errorf("got %+v, want %+v", Defaults, want)
 	}

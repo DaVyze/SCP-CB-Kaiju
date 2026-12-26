@@ -17,6 +17,7 @@ type Options struct {
 	Mouse      float32 `json:"mouse"`      // factor for the speed of looking around
 	Brightness float32 `json:"brightness"` // factor for the exposure of a stage
 	Danger     int     `json:"danger"`     // last choice for a new game, Scaredy to Normal
+	Intro      bool    `json:"intro"`      // last choice for a new game, whether the opening plays
 	Meters     int     `json:"meters"`     // where the meters are, MetersCentre to MetersRight
 	Upscaler   bool    `json:"upscaler"`   // smaller ray traced picture, rebuilt from several frames
 }
@@ -45,7 +46,7 @@ const (
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal}
+var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal, Intro: true}
 
 // Load never fails: an unreadable file gives the defaults.
 func Load(path string) Options {

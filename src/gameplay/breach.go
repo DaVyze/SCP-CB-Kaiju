@@ -76,6 +76,10 @@ func (b *Breach) Start(ctx engine.Context) {
 	host := ctx.Host
 	b.clips = soundChildren(ctx.Entity)
 	breaches[host] = &breachState{power: 1}
+	if running.opened() && !peaceful {
+		// SCP-173 is out already. Only the light has to come back.
+		breaches[host] = &breachState{left: true, time: b.Delay + b.Flicker + max(0, b.Dark-2)}
+	}
 	ctx.Entity.OnDestroy.Add(func() { delete(breaches, host) })
 }
 

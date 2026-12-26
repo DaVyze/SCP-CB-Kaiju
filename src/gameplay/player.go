@@ -41,6 +41,8 @@ type PlayerState struct {
 	Bag []*ItemState // what the player carries
 
 	Played  float64 // seconds
+	wake    float64 // seconds until the eyes are open, at the start
+	dim     float64 // darkness the opening asks for, 0 to 1
 	escape  *escape // set once the player is out
 	Dead    bool
 	Cause   string  // of the death, in German
@@ -72,6 +74,7 @@ func newPlayerState(pos box3d.Vec3, yaw float64, rand func() float64) *PlayerSta
 func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
 	ticks := sim.Ticks(dt)
 	s.Played += dt
+	s.wake = max(0, s.wake-dt)
 	if s.escape != nil {
 		s.escape.left -= dt
 	}
@@ -207,6 +210,10 @@ func (p *Player) Update(ctx engine.Context, dt matrix.Float) {
 	if running != nil && running.load != nil {
 		running.load.restore(host)
 		running.load = nil
+	}
+	if running != nil && running.arrive != nil {
+		running.arrive.enter(host)
+		running.arrive = nil
 	}
 	if playtestBag != nil {
 		p.state.fillBag(Items(host))

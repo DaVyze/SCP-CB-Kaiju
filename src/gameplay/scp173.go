@@ -329,6 +329,9 @@ func (c *SCP173) Start(ctx engine.Context) {
 	c.lift = matrix.Float(c.Height/2 - bodyHeight)
 	at := engine.PhysicsVector(t.WorldPosition())
 	at.Y -= float32(c.lift)
+	if running.opened() { // nobody sees where it went after the opening
+		at.Y -= 1000
+	}
 	c.state = &Statue{SCP173: *c, Pos: at, Yaw: float64(t.WorldRotation().Y()), rand: rand.Float64}
 	statues[host] = c.state
 	ctx.Entity.OnDestroy.Add(func() {
@@ -414,12 +417,11 @@ func (c *SCP173) sounds(ctx engine.Context, moved, dt float64) {
 }
 
 func (c *SCP173) play(ctx engine.Context, name string, gain float32, loop bool) audio.VoiceHandle {
-	out, clip := ctx.Host.Audio(), c.clips[name]
-	if out == nil || clip == nil || clip.Clip == nil {
+	clip := c.clips[name]
+	if clip == nil {
 		return 0
 	}
-	ctx.Host.FollowAudioCamera()
-	return out.Play3D(clip.Clip, ctx.Entity.Transform.WorldPosition(), 1, c.SoundRange, gain, loop)
+	return play3D(ctx.Host, clip.Clip, ctx.Entity.Transform.WorldPosition(), 1, c.SoundRange, gain, loop)
 }
 
 // Report tells tests what SCP-173 does.

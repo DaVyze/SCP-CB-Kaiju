@@ -15,7 +15,10 @@ type Game struct {
 	Seed   level.Seed
 	Danger int // options.Scaredy, Explorer or Normal
 
-	load *Save // state to continue from, nil for a new game
+	Intro bool // the opening is part of this game
+
+	arrive *arrival // from the opening, nil otherwise
+	load   *Save    // state to continue from, nil for a new game
 }
 
 // running is the game in progress, nil in the start menu and in a stage that
@@ -25,6 +28,9 @@ var running *Game
 // Running gives the game in progress, or nil.
 func Running() *Game { return running }
 
+// opened tells whether the game began with the opening. SCP-173 is loose then.
+func (g *Game) opened() bool { return g != nil && g.Intro }
+
 // calm tells whether nothing may scare the player.
 func (g *Game) calm() bool { return g != nil && g.Danger == options.Scaredy }
 
@@ -33,7 +39,7 @@ func (g *Game) harmless() bool { return g != nil && g.Danger < options.Normal }
 
 // dangers are the steps of the control for a new game.
 var dangers = [options.Normal + 1]struct{ name, hint string }{
-	{"Angsthase", "Kein SCP-173, kein Stromausfall."},
+	{"Angsthase", "Keine Einleitung, kein SCP-173, kein Stromausfall."},
 	{"Explorer", "SCP-173 ist unterwegs, tut dir aber nichts."},
 	{"Normal", "SCP-173 ist unterwegs und bricht dir das Genick."},
 }
@@ -75,7 +81,7 @@ func SwitchStage(host *engine.Host, id string, game *Game) {
 		slog.Error("cannot load stage", "stage", id, "error", err)
 		return
 	}
-	if game != nil {
+	if game != nil && hasRooms(&next) {
 		if err := ArrangeStage(&next, game.Seed); err != nil {
 			slog.Error("cannot build the map, the fixed one is used", "seed", game.Seed, "error", err)
 		}

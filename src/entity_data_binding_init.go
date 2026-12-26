@@ -36,6 +36,10 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Aftermath](kaijuEngine.ComponentHooks[binding0.Aftermath]{
+		ID:    "game.Aftermath",
+		Start: (*binding0.Aftermath).Start,
+	})
 	kaijuEngine.RegisterComponent[binding0.AimedLight](kaijuEngine.ComponentHooks[binding0.AimedLight]{
 		ID:    "game.AimedLight",
 		Start: (*binding0.AimedLight).Start,
@@ -134,6 +138,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Figure](kaijuEngine.ComponentHooks[binding0.Figure]{
+		ID:    "game.Figure",
+		Start: (*binding0.Figure).Start,
+		LateUpdate: func(batches []*kaijuEngine.ComponentBatch[binding0.Figure], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Footsteps](kaijuEngine.ComponentHooks[binding0.Footsteps]{
 		ID:    "game.Footsteps",
 		Start: (*binding0.Footsteps).Start,
@@ -159,6 +174,17 @@ func init() {
 			for _, b := range batches {
 				for _, i := range b.Active {
 					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.Intro](kaijuEngine.ComponentHooks[binding0.Intro]{
+		ID:    "game.Intro",
+		Start: (*binding0.Intro).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Intro], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
 				}
 			}
 		},
@@ -282,6 +308,17 @@ func init() {
 			for _, b := range batches {
 				for _, i := range b.Active {
 					b.Values[i].LateUpdate(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.Voice](kaijuEngine.ComponentHooks[binding0.Voice]{
+		ID:    "game.Voice",
+		Start: (*binding0.Voice).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Voice], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
 				}
 			}
 		},

@@ -10,6 +10,7 @@ from pathlib import Path
 WANT = {"tint": [1, 1, 1], "opacity": [1], "metallic": [0], "roughness": [0.8], "emissive": [1], "occlusion": [1]}
 orm = json.loads(Path("Content/Textures/.kaiju.json").read_text())["files"]["room_orm.png"]["id"]
 stock = json.loads(Path("database/stock/pbr_opaque.material").read_text())
+skinned = json.loads(Path("database/stock/pbr_skinned.material").read_text()) # für Figuren mit Knochen, das Material Studio kennt keine
 for path in sorted(Path("Content/Materials").glob("room_*.material")):
     if path.stem.startswith(("room_lamp", "room_screen_")):  # brauchen keine Schatten
         continue
@@ -24,7 +25,7 @@ for path in sorted(Path("Content/Materials").glob("room_*.material")):
     if textures["ormMap"] != "pbr_default_metallic_roughness.png":
         raise SystemExit(f"{path}: eigene ormMap wird noch nicht übernommen")
     textures["ormMap"] = orm
-    new = json.loads(json.dumps(stock)) | {"Name": path.stem}
+    new = json.loads(json.dumps(skinned if path.stem.startswith("room_figure_") else stock)) | {"Name": path.stem}
     for slot, label in zip(new["Textures"], ("baseMap", "normalMap", "ormMap", "emissiveMap")):
         slot["Texture"] = textures[label]
     path.write_text(json.dumps(new, indent=2) + "\n")

@@ -247,8 +247,7 @@ func refined(kind string, setting int, roll float64) string {
 }
 
 func (s *RefinerState) play(host *engine.Host, name string, at matrix.Vec3) {
-	if out, clip := host.Audio(), s.clips[name]; out != nil && clip != nil && clip.Clip != nil {
-		host.FollowAudioCamera()
-		out.Play3D(clip.Clip, at, 1, 12, 1, false)
+	if clip := s.clips[name]; clip != nil {
+		play3D(host, clip.Clip, at, 1, 12, 1, false)
 	}
 }

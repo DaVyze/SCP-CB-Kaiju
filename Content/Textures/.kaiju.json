@@ -118,8 +118,23 @@
     "door01.jpg": {
       "id": "01a2a674-5e51-7ee8-b254-f1c5764738d4"
     },
+    "door02.jpg": {
+      "id": "01a2b46c-af56-74a7-95a0-203ded4db01c"
+    },
     "elecbox.jpg": {
       "id": "01a2aae8-5af6-72af-ae78-37e05c8256d4"
+    },
+    "figure_classd2.png": {
+      "id": "01a2b46c-bb0b-723e-9579-503b11973474"
+    },
+    "figure_guard.png": {
+      "id": "01a2b46c-b39b-78d9-bebf-05b07e6a649b"
+    },
+    "figure_scientist.png": {
+      "id": "01a2b46c-be7c-7c25-9f56-ea1db94dd4aa"
+    },
+    "figure_staff.png": {
+      "id": "01a2b46c-b73d-77c9-a9fd-d3ab02919591"
     },
     "fire_extinguisher.jpg": {
       "id": "01a2ab79-ad93-73c2-86a8-136a38c21aec"
@@ -334,6 +349,9 @@
     "page_doc1499.jpg": {
       "id": "01a2b457-944c-79e3-aef8-2877ba14ce90"
     },
+    "page_doc173.jpg": {
+      "id": "01a2b46c-63ea-7a69-9acc-52524a9a7006"
+    },
     "page_doc372.jpg": {
       "id": "01a2b457-953e-788f-a26d-cc36480211e7"
     },
@@ -405,6 +423,9 @@
     },
     "page_docobjc.jpg": {
       "id": "01a2b457-a960-7b71-99f4-2e945b908dbf"
+    },
+    "page_docori.jpg": {
+      "id": "01a2b46c-64eb-77cd-ad07-e486eea57a5f"
     },
     "page_docrand1.jpg": {
       "id": "01a2b457-aa47-72eb-abea-f2faf59fd5b6"

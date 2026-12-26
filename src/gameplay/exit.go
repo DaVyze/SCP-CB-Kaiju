@@ -56,9 +56,10 @@ func (s *PlayerState) Escaped() string {
 // won tells whether the game is over because the player escaped.
 func (s *PlayerState) won() bool { return s.escape != nil && s.escape.left <= 0 }
 
-// Darkness of the picture, from 0 to 1, because of the eyes or the end.
+// Darkness of the picture, from 0 to 1, because of the eyes,
+// the opening or the end.
 func (s *PlayerState) Darkness() float64 {
-	return max(s.Blink.Darkness(), s.ending())
+	return max(s.Blink.Darkness(), s.ending(), s.dim, min(1, s.wake/wakeFade))
 }
 
 // ending goes from 0 to 1 while the picture of a won game fades.
