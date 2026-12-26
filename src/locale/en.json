@@ -88,6 +88,9 @@
     "Zugangskarte Stufe 3": "Level 3 key card",
     "Zugangskarte Stufe 4": "Level 4 key card",
     "Zugangskarte Stufe 5": "Level 5 key card",
-    "Todesursache: zerlegt in der Kabine von SCP-914. Unklar ist, wer den Schlüssel gedreht hat.": "Cause of death: taken apart in the booth of SCP-914. It is unclear who turned the key."
+    "Todesursache: zerlegt in der Kabine von SCP-914. Unklar ist, wer den Schlüssel gedreht hat.": "Cause of death: taken apart in the booth of SCP-914. It is unclear who turned the key.",
+    "Gespeichert": "Saved",
+    "Jetzt nicht möglich": "Not possible now",
+    "Der Spielstand passt nicht zu dieser Version. Die Anlage beginnt von vorn.": "The saved game does not fit this version. The facility starts over."
   }
 }

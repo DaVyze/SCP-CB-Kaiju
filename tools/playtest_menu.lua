@@ -89,7 +89,7 @@ for round = p.first or 1, p.last or 3 do
   check('Bildmaßstab bleibt', math.abs(playing().renderScale - 0.77) < 0.001, playing().renderScale)
   key('Escape')
   wait('Pausenmenü', function() return control('resume') end)
-  check('Speichern und Laden ausgegraut', control('save').disabled and control('load').disabled)
+  check('Speichern geht, Laden noch nicht', not control('save').disabled and control('load').disabled)
   check('Spiel steht', g.state().simulation.paused)
   local before = playing()
   key('W')

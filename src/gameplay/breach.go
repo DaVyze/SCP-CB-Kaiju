@@ -20,8 +20,6 @@ type Breach struct {
 	Flicker    float32     `default:"0.8" tip:"How long the light flickers before and after, in seconds."`
 
 	clips map[string]*stageaudio.Player
-	left  bool
-	time  float32 // seconds since the player left
 }
 
 // peaceful keeps SCP-173 where it is. Tests that walk through the rooms use it.
@@ -30,6 +28,8 @@ var peaceful = false
 type breachState struct {
 	power float32 // of the lamps, 0 to 1
 	loose bool
+	left  bool    // the player has left the peaceful area
+	time  float32 // seconds since then
 }
 
 var breaches = map[*engine.Host]*breachState{}
@@ -92,17 +92,17 @@ func (b *Breach) Update(ctx engine.Context, dt matrix.Float) {
 	if player == nil || state == nil || state.loose || peaceful || running.calm() {
 		return
 	}
-	if !b.left {
+	if !state.left {
 		at := matrix.NewVec3(matrix.Float(player.Pos.X), matrix.Float(player.Pos.Y), matrix.Float(player.Pos.Z))
-		b.left = !b.inside(ctx.Entity.Transform.WorldPosition(), at)
+		state.left = !b.inside(ctx.Entity.Transform.WorldPosition(), at)
 		return
 	}
-	before := b.time
-	b.time += float32(dt)
-	if before <= b.Delay && b.time > b.Delay {
+	before := state.time
+	state.time += float32(dt)
+	if before <= b.Delay && state.time > b.Delay {
 		if out, clip := ctx.Host.Audio(), b.clips["Blackout"]; out != nil && clip != nil && clip.Clip != nil {
 			out.PlayWithGain(clip.Clip, 1)
 		}
 	}
-	state.power, state.loose = b.power(b.time)
+	state.power, state.loose = b.power(state.time)
 }

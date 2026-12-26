@@ -4,6 +4,7 @@ package gameplay
 
 import (
 	"log/slog"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
@@ -34,6 +35,34 @@ func storeOptions(o options.Options) error {
 		return err
 	}
 	return o.Save(path)
+}
+
+func savePath() (string, error) {
+	dir, err := filesystem.GameDirectory()
+	return filepath.Join(dir, "save.json"), err
+}
+
+func loadSave() ([]byte, error) {
+	path, err := savePath()
+	if err != nil {
+		return nil, err
+	}
+	return os.ReadFile(path)
+}
+
+// storeSave replaces the old game only once the new one is written completely.
+func storeSave(data []byte) error {
+	path, err := savePath()
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(path+".new", data, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(path+".new", path)
 }
 
 func mouseTaken() bool { return true }

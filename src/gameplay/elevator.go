@@ -37,8 +37,15 @@ type Elevator struct {
 	humming bool // the ride has begun
 }
 
+var elevators = map[*engine.Host][]*Elevator{}
+
+// key names the elevator by its place on the map.
+func (e *Elevator) key() string { return placeKey("lift", e.cabins[0]) }
+
 func (e *Elevator) Start(ctx engine.Context) {
 	host := ctx.Host
+	elevators[host] = append(elevators[host], e)
+	ctx.Entity.OnDestroy.Add(func() { delete(elevators, host) })
 	e.clips = soundChildren(ctx.Entity)
 	e.player = func() *PlayerState { return Active(host) }
 	for _, child := range ctx.Entity.Children {

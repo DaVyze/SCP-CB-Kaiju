@@ -68,7 +68,7 @@ func Items(host *engine.Host) []*ItemState { return items[host] }
 func (i *Item) Start(ctx engine.Context) {
 	host, t := ctx.Host, &ctx.Entity.Transform
 	s := &ItemState{Item: *i, Pos: engine.PhysicsVector(t.WorldPosition()), Gone: i.Spare, entity: ctx.Entity, place: t, half: float32(t.Scale().Y()) / 2}
-	s.Key = fmt.Sprintf("%s@%.1f,%.1f,%.1f", ctx.Entity.Name(), s.Pos.X, s.Pos.Y, s.Pos.Z)
+	s.Key = placeKey(ctx.Entity.Name(), t.WorldPosition())
 	i.state = s
 	if itemNames[i.Kind] == "" {
 		slog.Error("unknown kind of item", "item", ctx.Entity.Name(), "kind", i.Kind)

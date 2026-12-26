@@ -58,6 +58,10 @@ Karte: „Neues Spiel“ würfelt die Räume hinter der Südtür nach einem Seed
 Die Stage `Main` zeigt im Editor eine feste Anordnung mit allen Räumen. Der Generator
 ist ein eigener, Seeds aus dem Original ergeben andere Karten.
 
+Spielstand: Gespeichert werden Seed, Spieler, Taschen, Gegenstände, Türen, Aufzüge, SCP-914 und
+SCP-173 (`game.Menu`, `save.go`). Ändert sich der Kartengenerator, passt ein alter Stand nicht
+mehr, dann beginnt derselbe Seed mit einem Hinweis von vorn.
+
 SCP-173: Im Original brechen Ereignisse mit Wachen den Frieden. Hier fällt kurz das
 Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt
 es als nicht gesehen. Im Explorer-Modus läuft es herum, tötet aber nicht.

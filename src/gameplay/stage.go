@@ -14,6 +14,8 @@ import (
 type Game struct {
 	Seed   level.Seed
 	Danger int // options.Scaredy, Explorer or Normal
+
+	load *Save // state to continue from, nil for a new game
 }
 
 // running is the game in progress, nil in the start menu and in a stage that

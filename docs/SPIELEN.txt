@@ -42,6 +42,10 @@ Der Regler "Modus" stellt ein, wie gefährlich es wird:
   Explorer   SCP-173 ist unterwegs und erschreckt dich, tut dir aber nichts
   Normal     SCP-173 bricht dir das Genick
 
+Speichern geht im Pausenmenü, außer der Aufzug fährt oder SCP-914 arbeitet. Es
+gibt einen Spielstand, der neue ersetzt den alten. Laden geht im Startmenü, in
+der Pause und nach dem Tod. Im Browser liegt er im Speicher dieser Webseite.
+
 OPTIONEN
 Vollbild, Helligkeit und Mausempfindlichkeit stehen ebenfalls in den Optionen.
 Die Anzeigen für Blinzeln und Ausdauer stehen in der Mitte, unten links oder
@@ -62,7 +66,6 @@ Im Browser gibt es kein Raytracing, also auch keine Schatten der Lampen.
 NOCH NICHT FERTIG
 Alle übrigen SCPs und Gegenstände ohne Wirkung (Gasmaske, Verbandskasten)
 fehlen noch.
-Speichern und Laden sind ausgegraut.
 Die Kapsel (SCP-173) ist ein Platzhalter.
 Kameraneigung und Mausglättung fehlen noch.
 

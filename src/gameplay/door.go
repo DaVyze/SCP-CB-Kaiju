@@ -156,6 +156,9 @@ func (s *DoorState) Toggle(host *engine.Host) {
 	}
 }
 
+// key names the door by its place on the map.
+func (s *DoorState) key() string { return placeKey(s.Name, s.Pos) }
+
 // open and shut move only this door. Interaction plays the sound.
 func (s *DoorState) open() { s.Open, s.rose = true, true }
 func (s *DoorState) shut() { s.Open, s.fell = false, true }

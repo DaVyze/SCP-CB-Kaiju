@@ -1,7 +1,9 @@
 <kui version="1">
+  <action name="load"/>
   <action name="again"/>
   <action name="toStart"/>
   <prop name="game" type="string" default=""/>
+  <prop name="noLoad" type="bool" default="true"/>
   <prop name="cause" type="string" default="Todesursache: Genickbruch. Vermutlich ein Angriff von SCP-173."/>
   <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
   <style>
@@ -13,6 +15,7 @@
       <h1 key="title">Subjekt D-9341</h1>
       <p key="cause" class="cause">{cause}</p>
       <p key="seed" class="seed">Akte geschlossen{game}</p>
+      <button key="load" onclick="load" disabled="{noLoad}">Spiel laden</button>
       <button key="again" onclick="again">Nochmal</button>
       <button key="start" onclick="toStart">Hauptmenü</button>
     </div>

@@ -157,20 +157,49 @@ func (m *menuState) later(call func()) {
 	})
 }
 
-func (m *menuState) open() {
+func (m *menuState) open() { m.openWith(saveText) }
+
+// openWith opens the main page with a text for the button that saves.
+func (m *menuState) openWith(save string) {
 	releaseMouse(m.host.Window)
 	if m.Pause {
 		m.host.SetSimulationPaused(true)
+		if save == saveText && !canSave(m.host) {
+			save = notNowText
+		}
 	}
-	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == "", "browser": browser, "game": running.label()}, map[string]func(){
-		"newGame":  func() { m.openNewGame(newSeed()) },
-		"toStart":  func() { SwitchStage(m.host, string(m.Stage), nil) },
-		"resume":   m.resume,
+	saved := savedGame()
+	m.show(string(m.Screen), map[string]any{"noRepo": repoURL == "", "browser": browser, "game": running.label(), "noLoad": saved == nil, "noSave": save != saveText, "saveText": locale.T(save)}, map[string]func(){
+		"newGame": func() { m.openNewGame(newSeed()) },
+		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
+		"resume":  m.resume,
+		"load":    func() { m.load(saved) },
+		"save": func() {
+			if err := saveGame(m.host); err != nil {
+				slog.Error("cannot save the game", "error", err)
+				m.openWith(notNowText)
+				return
+			}
+			m.openWith(savedText)
+		},
 		"options":  m.openOptions,
 		"credits":  func() { m.openCredits(m.open) },
 		"openRepo": func() { openWebsite(repoURL) },
 		"quit":     func() { m.host.Close() },
 	})
+}
+
+// load continues a saved game. The stage for games is Again in the pause menu
+// and Stage in the start menu.
+func (m *menuState) load(game *Game) {
+	if game == nil {
+		return
+	}
+	stage := m.Stage
+	if m.Pause {
+		stage = m.Again
+	}
+	SwitchStage(m.host, string(stage), game)
 }
 
 func (m *menuState) openDeath() {
@@ -180,7 +209,9 @@ func (m *menuState) openDeath() {
 	}
 	releaseMouse(m.host.Window)
 	m.host.SetSimulationPaused(true)
-	m.show(string(m.Death), map[string]any{"game": running.label(), "cause": locale.T(player.Cause)}, map[string]func(){
+	saved := savedGame()
+	m.show(string(m.Death), map[string]any{"game": running.label(), "cause": locale.T(player.Cause), "noLoad": saved == nil}, map[string]func(){
+		"load":    func() { m.load(saved) },
 		"again":   func() { SwitchStage(m.host, string(m.Again), running) },
 		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
 	})

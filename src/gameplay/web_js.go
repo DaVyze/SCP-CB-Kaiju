@@ -11,7 +11,10 @@ import (
 // pictures, has no ray tracing and closes the game with its tab.
 const browser = true
 
-const optionsKey = "scpcb.options"
+const (
+	optionsKey = "scpcb.options"
+	saveKey    = "scpcb.save"
+)
 
 // Ctrl crouches and W walks, but together they close the tab. So the browser
 // asks before it does that while the game has the mouse.
@@ -28,7 +31,7 @@ func init() {
 func storage(use func(js.Value)) (err error) {
 	defer func() {
 		if recover() != nil {
-			err = errors.New("the browser does not allow to store options")
+			err = errors.New("the browser does not allow to store anything")
 		}
 	}()
 	use(js.Global().Get("localStorage"))
@@ -51,6 +54,19 @@ func storeOptions(o options.Options) error {
 		return err
 	}
 	return storage(func(s js.Value) { s.Call("setItem", optionsKey, string(data)) })
+}
+
+func loadSave() (data []byte, err error) {
+	err = storage(func(s js.Value) {
+		if text := s.Call("getItem", saveKey); text.Type() == js.TypeString {
+			data = []byte(text.String())
+		}
+	})
+	return data, err
+}
+
+func storeSave(data []byte) error {
+	return storage(func(s js.Value) { s.Call("setItem", saveKey, string(data)) })
 }
 
 // mouseTaken reports whether the browser really gives the mouse to the game.

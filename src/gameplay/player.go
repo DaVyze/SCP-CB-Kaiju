@@ -204,6 +204,10 @@ func (p *Player) Start(ctx engine.Context) {
 
 func (p *Player) Update(ctx engine.Context, dt matrix.Float) {
 	host := ctx.Host
+	if running != nil && running.load != nil {
+		running.load.restore(host)
+		running.load = nil
+	}
 	if playtestBag != nil {
 		p.state.fillBag(Items(host))
 		playtestBag = nil
