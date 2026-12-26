@@ -16,6 +16,7 @@ type Options struct {
 	Fullscreen bool    `json:"fullscreen"`
 	Mouse      float32 `json:"mouse"`      // factor for the speed of looking around
 	Brightness float32 `json:"brightness"` // factor for the exposure of a stage
+	Explorer   bool    `json:"explorer"`   // last choice for a new game: nothing can hurt the player
 	Upscaler   bool    `json:"upscaler"`   // smaller ray traced picture, rebuilt from several frames
 }
 

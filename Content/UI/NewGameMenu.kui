@@ -1,0 +1,30 @@
+<kui version="1">
+  <action name="changed"/>
+  <action name="reroll"/>
+  <action name="start"/>
+  <action name="back"/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <style>
+    body { background-color: #050505; }
+    .row { position: relative; width: 640px; height: 46px; margin: 0 0 8px 0; }
+    label { position: absolute; left: 0px; top: 3px; }
+    .hint { left: 255px; top: 8px; font-size: 16px; color: #8c8c8c; }
+    .problem { font-size: 16px; color: #c86450; left: 215px; top: 2px; }
+    .again { position: absolute; left: 485px; top: 0px; width: 150px; height: 36px; line-height: 34px; margin: 0; }
+    .first { margin: 16px 0 10px 0; }
+    input { position: absolute; left: 215px; top: 6px; }
+    input[type="text"] { top: 0px; width: 240px; height: 36px; font-size: 20px; color: #e6e6e6; background-color: #161616; border: 1px solid #4a4a4a; padding: 0 8px 0 8px; }
+    input[type="checkbox"] { top: 8px; width: 24px; height: 24px; }
+  </style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">Neues Spiel</h1>
+      <p key="subtitle">Jeder Seed ergibt eine eigene Anlage, derselbe immer die gleiche.</p>
+      <div key="seedRow" class="row"><label key="seedName">Seed</label><input key="seed" type="text" bind="seed" onchange="changed" onsubmit="start"/><button key="reroll" class="again" onclick="reroll">Neu würfeln</button></div>
+      <div key="problemRow" class="row"><label key="problem" class="problem" bind="problem"> </label></div>
+      <div key="explorerRow" class="row"><label key="explorerName">Explorer-Modus</label><input key="explorer" type="checkbox" bind="explorer" onchange="changed"/><label key="explorerHint" class="hint">Nichts und niemand kann dir etwas tun.</label></div>
+      <button key="start" class="first" onclick="start">Starten</button>
+      <button key="back" onclick="back">Zurück</button>
+    </div>
+  </body>
+</kui>

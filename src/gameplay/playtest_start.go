@@ -7,14 +7,23 @@ import (
 	"log/slog"
 	"os"
 
+	"game/level"
 	"kaijuengine.com/matrix"
 )
 
 // Only builds for tools/playtest.sh have this: PLAYTEST_START="x y z yaw" lets
 // a test begin in any room, PLAYTEST_PITCH looks up by some degrees.
+// PLAYTEST_SEED is the seed the page for a new game proposes.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
 	drawAllRooms = os.Getenv("PLAYTEST_ALL_ROOMS") != ""
+	if text := os.Getenv("PLAYTEST_SEED"); text != "" {
+		seed, err := level.ParseSeed(text)
+		if err != nil {
+			slog.Error("PLAYTEST_SEED is no seed", "value", text, "error", err)
+		}
+		newSeed = func() level.Seed { return seed }
+	}
 	playtestStart = func(t *matrix.Transform) float64 {
 		text := os.Getenv("PLAYTEST_START")
 		if text == "" {

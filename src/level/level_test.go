@@ -44,6 +44,8 @@ func realRooms(t testing.TB) (out []Template) {
 			out = append(out, Template{Name: r.Name, Shape: shape, Sections: r.Sections, Gate: r.Gate, Weight: r.Weight, Fixed: r.Fixed, Once: r.Once, Boxes: spaces[r.Model]})
 		}
 	}
+	// The surface of gate A: the way there from its room, seen unturned.
+	out[index["Tor_A"]].Attach(spaces["gatea_opt"], 0, 40, -40, 0)
 	return out
 }
 
@@ -180,7 +182,7 @@ func TestSameSeedSameMap(t *testing.T) {
 	if hash(1) != hash(1) || hash(1) == hash(2) {
 		t.Error("the seed does not decide the map")
 	}
-	const known = 1324328965
+	const known = 3585424798
 	if got := hash(173); got != known {
 		t.Errorf("seed 173 gives map %d, it was %d", got, known)
 	}

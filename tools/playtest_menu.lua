@@ -50,9 +50,29 @@ click('back')
 wait('Credits geschlossen', function() return control('new') end)
 track('wieder Startmenü', menuTrack)
 
+local lastSeed
 for round = 1, 3 do
   click('new')
+  wait('Seite für ein neues Spiel', function() return control('seedRow/seed') end)
+  if round == 1 then
+    click('back')
+    click('new')
+    -- Ein U gibt es in Seeds nicht: Der Start wartet, bis der Seed stimmt.
+    click('seedRow/seed')
+    wait('Seed hat den Fokus', function() local c = control('seedRow/seed') return c and c.focused end)
+    g.input({actions={{type='type_text', text='U'}}})
+    click('start')
+    for _ = 1, 60 do g.state() end
+    check('falscher Seed startet nicht', control('start') and not playing())
+    click('seedRow/reroll')
+    click('explorerRow/explorer')
+  end
+  click('start')
   wait('Spiel läuft ' .. round, playing)
+  local seed = playing().seed
+  check('Seed ' .. tostring(seed), seed and #seed == 14 and seed ~= lastSeed, seed)
+  check('Explorer bleibt gewählt', playing().explorer, playing().explorer)
+  lastSeed = seed
   check('Menü ist weg', not control('new'))
   if round == 1 then check('drei Stücke', track('Intro', nil, menuTrack) ~= creditsTrack) end
   local lit = playing()
@@ -132,6 +152,7 @@ for round = 1, 3 do
   check('Raum ist entladen', #(g.list({query='Player'}).entities or g.list({query='Player'})) == 0)
 end
 click('new')
+click('start')
 wait('Spiel läuft', playing)
 key('Escape')
 wait('Pausenmenü', function() return control('resume') end)
