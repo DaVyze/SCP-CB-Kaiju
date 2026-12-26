@@ -172,9 +172,11 @@ func (m *menuState) openDeath() {
 }
 
 type newGameControls struct {
-	Seed     *ui.Input
-	Explorer *ui.Checkbox
-	Problem  *ui.Label
+	Seed       *ui.Input
+	Danger     *ui.Slider
+	DangerText *ui.Label
+	DangerHint *ui.Label
+	Problem    *ui.Label
 }
 
 const (
@@ -208,13 +210,19 @@ func (m *menuState) openNewGame(seed level.Seed) {
 		c.Problem.SetText(problem)
 		return seed, err
 	}
+	showDanger := func() {
+		step := dangers[Settings.Danger]
+		c.DangerText.SetText(locale.T(step.name))
+		c.DangerHint.SetText(locale.T(step.hint))
+	}
 	leave := func() {
 		saveSettings()
 		m.open()
 	}
 	m.show(string(m.NewGame), nil, map[string]func(){
 		"changed": func() {
-			Settings.Explorer = c.Explorer.IsChecked()
+			Settings.Danger = int(math.Round(float64(c.Danger.Value() * options.Normal)))
+			showDanger()
 			read()
 		},
 		"reroll": func() {
@@ -224,7 +232,7 @@ func (m *menuState) openNewGame(seed level.Seed) {
 		"start": func() {
 			if seed, err := read(); err == nil {
 				saveSettings()
-				SwitchStage(m.host, string(m.Stage), &Game{Seed: seed, Explorer: Settings.Explorer})
+				SwitchStage(m.host, string(m.Stage), &Game{Seed: seed, Danger: Settings.Danger})
 			}
 		},
 		"back": leave,
@@ -240,7 +248,8 @@ func (m *menuState) openNewGame(seed level.Seed) {
 	}
 	m.leave = leave
 	c.Seed.SetTextWithoutEvent(seed.String())
-	c.Explorer.SetCheckedWithoutEvent(Settings.Explorer)
+	c.Danger.SetValueWithoutEvent(float32(Settings.Danger) / options.Normal)
+	showDanger()
 }
 
 func (m *menuState) openCredits() {

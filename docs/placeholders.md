@@ -53,6 +53,7 @@ ist ein eigener, Seeds aus dem Original ergeben andere Karten.
 SCP-173: Im Original brechen Ereignisse mit Wachen den Frieden. Hier fällt kurz das
 Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt
 es als nicht gesehen. Im Explorer-Modus läuft es herum, tötet aber nicht.
+Im Angsthasen-Modus fehlen es und der Stromausfall ganz.
 
 Räume hinter der Südtür: In der Schleuse fehlen die zwei Kameras mit
 Monitoren und der Dampf, im Lager die Kamera und die Gegenstände (Gasmaske,

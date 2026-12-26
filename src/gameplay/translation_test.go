@@ -23,6 +23,9 @@ func TestEverythingIsTranslated(t *testing.T) {
 	for _, level := range rayLevels {
 		german = append(german, level.name)
 	}
+	for _, danger := range dangers {
+		german = append(german, danger.name, danger.hint)
+	}
 	text := regexp.MustCompile(`>([^<>{]*\pL[^<>{]*)</(h1|h2|p|label|button)>`)
 	for _, page := range []string{"StartMenu", "NewGameMenu", "DeathMenu", "PauseMenu", "OptionsMenu"} {
 		for _, m := range text.FindAllStringSubmatch(read("Content/UI/"+page+".kui"), -1) {

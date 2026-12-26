@@ -37,6 +37,9 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 		`{"rayTracing":true}`:    Defaults,                                    // switch of older builds
 		`{"rayTracingLevel":0}`:  with(func(o *Options) { o.RayTracing = 0 }), // switched off by the player
 		`{"upscaler":false}`:     with(func(o *Options) { o.Upscaler = false }),
+		`{"danger":0}`:           with(func(o *Options) { o.Danger = Scaredy }),
+		`{"danger":-1}`:          with(func(o *Options) { o.Danger = Scaredy }),
+		`{"danger":7}`:           Defaults,
 		`{"language":"en"}`:      with(func(o *Options) { o.Language = "en" }),
 		`{"volume":7}`:           with(func(o *Options) { o.Volume, o.Music = 1, 1 }),
 		`{"volume":0.2}`:         with(func(o *Options) { o.Volume, o.Music = 0.2, 0.2 }), // file of older builds
@@ -60,7 +63,7 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 }
 
 func TestDefaults(t *testing.T) {
-	want := Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1}
+	want := Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal}
 	if Defaults != want {
 		t.Errorf("got %+v, want %+v", Defaults, want)
 	}

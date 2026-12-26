@@ -4,14 +4,16 @@ import (
 	"log/slog"
 
 	"game/level"
+	"game/locale"
+	"game/options"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/stages"
 )
 
 // Game is what the player chose for a new game.
 type Game struct {
-	Seed     level.Seed
-	Explorer bool // nothing can hurt the player
+	Seed   level.Seed
+	Danger int // options.Scaredy, Explorer or Normal
 }
 
 // running is the game in progress, nil in the start menu and in a stage that
@@ -21,14 +23,27 @@ var running *Game
 // Running gives the game in progress, or nil.
 func Running() *Game { return running }
 
+// calm tells whether nothing may scare the player.
+func (g *Game) calm() bool { return g != nil && g.Danger == options.Scaredy }
+
+// harmless tells whether nothing can hurt the player.
+func (g *Game) harmless() bool { return g != nil && g.Danger < options.Normal }
+
+// dangers are the steps of the control for a new game.
+var dangers = [options.Normal + 1]struct{ name, hint string }{
+	{"Angsthase", "Kein SCP-173, kein Stromausfall."},
+	{"Explorer", "SCP-173 ist unterwegs, tut dir aber nichts."},
+	{"Normal", "SCP-173 ist unterwegs und bricht dir das Genick."},
+}
+
 // label describes the game in the pause menu.
 func (g *Game) label() string {
 	if g == nil {
 		return ""
 	}
 	text := " · Seed " + g.Seed.String()
-	if g.Explorer {
-		text += " · Explorer"
+	if g.harmless() {
+		text += " · " + locale.T(dangers[g.Danger].name)
 	}
 	return text
 }

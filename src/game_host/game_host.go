@@ -67,7 +67,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 		state["scp173"] = s.Report()
 	}
 	if game := gameplay.Running(); game != nil {
-		state["seed"], state["explorer"] = game.Seed.String(), game.Explorer
+		state["seed"], state["danger"] = game.Seed.String(), game.Danger
 	}
 	return state
 }

@@ -84,7 +84,7 @@ func (b *Breach) inside(at, player matrix.Vec3) bool {
 
 func (b *Breach) Update(ctx engine.Context, dt matrix.Float) {
 	state, player := breaches[ctx.Host], Active(ctx.Host)
-	if player == nil || state == nil || state.loose || peaceful {
+	if player == nil || state == nil || state.loose || peaceful || running.calm() {
 		return
 	}
 	if !b.left {

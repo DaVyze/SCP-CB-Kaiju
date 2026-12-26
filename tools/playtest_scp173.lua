@@ -1,6 +1,7 @@
 -- Prüft SCP-173 auf einer Zufallskarte, von "Neues Spiel" bis "Nochmal". Aufruf:
 -- PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" STAGE=Start tools/playtest.sh tools/playtest_scp173.lua
--- Mit --params '{"explorer":true}' darf es nicht töten.
+-- Mit --params '{"danger":1}' (Explorer) darf es nicht töten,
+-- mit '{"danger":0}' (Angsthase) gibt es weder SCP-173 noch Stromausfall.
 local g = kaiju.game
 local p = kaiju.params() or {}
 local log = {}
@@ -29,12 +30,25 @@ for _ = 1, 40 do g.state() end
 click('new')
 wait('Seite für ein neues Spiel', function() return control('start') end)
 for _ = 1, 20 do g.state() end
-if p.explorer then click('explorerRow/explorer') end
+if p.danger then
+  local d = control('dangerRow/danger')
+  g.input({actions={{type='mouse_move', x=d.x - 120 + 120 * p.danger, y=d.y}, {type='mouse_down', button='left'}}})
+  g.input({actions={{type='mouse_up', button='left'}}})
+end
+if p.menu then for _ = 1, 30 do g.state() end return 'Menü' end
 click('start')
 wait('Spiel läuft', function() return st().x end)
 g.pause()
 g.step(10)
-check('Explorer', st().explorer == (p.explorer or false), st().explorer)
+check('Modus', st().danger == (p.danger or 2), st().danger)
+if p.danger == 0 then
+  for _ = 1, 45 do
+    g.step(10)
+    check('Licht bleibt an', st().power == 1, st().power)
+    check('kein SCP-173', st().scp173 == nil)
+  end
+  return {ok=#log}
+end
 check('erst friedlich', not st().scp173.loose and st().power == 1, st().power)
 g.step(150)
 check('Stromausfall', st().power == 0, st().power)
@@ -65,7 +79,7 @@ for _ = 1, p.steps or 70 do
 end
 g.input({actions={{type='key_up', key='Space'}}})
 local info = {closed=closed, seen=seen, moved=moved, most=most, dead=s.dead, ticks=ticks, scp173=s.scp173, player={s.x, s.z}, ok=#log}
-if p.explorer then check('Explorer lebt', not s.dead) return info end
+if p.danger == 1 then check('Explorer lebt', not s.dead) return info end
 if p.watch then return info end
 check('tot', s.dead, 'gap ' .. s.scp173.gap .. ', bewegt ' .. moved .. ', gesehen ' .. seen)
 g.step(60)

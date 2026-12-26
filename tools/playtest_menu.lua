@@ -65,13 +65,18 @@ for round = 1, 3 do
     for _ = 1, 60 do g.state() end
     check('falscher Seed startet nicht', control('start') and not playing())
     click('seedRow/reroll')
-    click('explorerRow/explorer')
+    local d = control('dangerRow/danger')
+    for step = 1, 2 do -- erst Angsthase, dann Explorer, voreingestellt ist Normal
+      g.input({actions={{type='mouse_move', x=d.x - 240 + 120 * step, y=d.y}, {type='mouse_down', button='left'}}})
+      g.input({actions={{type='mouse_up', button='left'}}})
+      for _ = 1, 5 do g.state() end
+    end
   end
   click('start')
   wait('Spiel läuft ' .. round, playing)
   local seed = playing().seed
   check('Seed ' .. tostring(seed), seed and #seed == 14 and seed ~= lastSeed, seed)
-  check('Explorer bleibt gewählt', playing().explorer, playing().explorer)
+  check('Explorer bleibt gewählt', playing().danger == 1, playing().danger)
   lastSeed = seed
   check('Menü ist weg', not control('new'))
   if round == 1 then check('drei Stücke', track('Intro', nil, menuTrack) ~= creditsTrack) end

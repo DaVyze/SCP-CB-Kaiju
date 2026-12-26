@@ -27,7 +27,10 @@ SPIELEN
 immer dieselbe Karte, er steht auch im Pausenmenü.
 Anfangs ist alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
 sich nur, wenn du es nicht siehst, auch beim Blinzeln. Lass es nicht nah heran.
-Im Explorer-Modus kann dir nichts passieren.
+Der Regler "Modus" stellt ein, wie gefährlich es wird:
+  Angsthase  kein SCP-173, kein Stromausfall
+  Explorer   SCP-173 ist unterwegs und erschreckt dich, tut dir aber nichts
+  Normal     SCP-173 bricht dir das Genick
 
 OPTIONEN
 Vollbild, Helligkeit und Mausempfindlichkeit stehen ebenfalls in den Optionen.
