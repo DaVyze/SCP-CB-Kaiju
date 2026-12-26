@@ -3,6 +3,7 @@ package gameplay
 import (
 	"log/slog"
 
+	"game/options"
 	"kaijuengine.com/engine"
 	"kaijuengine.com/engine/ui"
 	"kaijuengine.com/engine_entity_data/content_id"
@@ -11,14 +12,14 @@ import (
 	"kaijuengine.com/rendering/textures"
 )
 
-// BlinkHUD darkens the screen while the player blinks. Below the crosshair it
-// shows how long the eyes stay open and, unless it is full, the stamina.
+// BlinkHUD darkens the screen while the player blinks. Below the crosshair, or
+// in a corner if the player prefers that, it shows how long the eyes stay open and, unless it is full, the stamina.
 //
 //kaiju:component game.BlinkHUD
 type BlinkHUD struct {
 	Width      float32            `default:"200" tip:"Width of a full meter in pixels on a 1080p screen. It grows with the screen."`
 	Height     float32            `default:"14" tip:"Height of a meter in pixels on a 1080p screen."`
-	Position   float32            `default:"0.7" clamp:"0.7,0,1" tip:"Height of the meters on the screen, 0 is the top, 0.5 the crosshair and 1 the bottom."`
+	Position   float32            `default:"0.7" clamp:"0.7,0,1" tip:"Height of the meters on the screen while they are in the middle, 0 is the top, 0.5 the crosshair and 1 the bottom."`
 	BlinkIcon  content_id.Texture `tip:"Picture beside the blink meter."`
 	SprintIcon content_id.Texture `tip:"Picture beside the stamina meter."`
 	SneakIcon  content_id.Texture `tip:"Picture beside the stamina meter while crouched."`
@@ -28,6 +29,7 @@ type BlinkHUD struct {
 	blink, stamina meter
 	sprint, sneak  *rendering.Texture
 	sneaking       bool
+	place          int     // of options.Meters
 	shown          float32 // how visible the stamina is, 0 to 1
 }
 
@@ -95,12 +97,22 @@ func (h *BlinkHUD) panel(z float32, color matrix.Color) *ui.Panel {
 
 type meterRow struct{ icon, bar rect }
 
-// row places the nth meter with its icon in the middle of a screen.
+// meterPlaces names the places of the meters in the options.
+var meterPlaces = [options.MetersRight + 1]string{"Mitte", "Unten links", "Unten rechts"}
+
+// row places the nth meter with its icon where the player wants the meters.
 func (h *BlinkHUD) row(n int, screenW, screenH float32) meterRow {
-	const icon, gap, spacing = 24, 10, 34
+	const icon, gap, spacing, margin = 24, 10, 34, 40
 	scale := screenH / 1080
 	x := (screenW - (icon+gap+h.Width)*scale) / 2
 	y := screenH*h.Position + float32(n)*spacing*scale
+	if h.place != options.MetersCentre { // the blink meter stays put, stamina comes on top
+		x = margin * scale
+		if h.place == options.MetersRight {
+			x = screenW - (margin+icon+gap+h.Width)*scale
+		}
+		y = screenH - (margin+icon+float32(n)*spacing)*scale
+	}
 	return meterRow{
 		icon: rect{x, y, icon * scale, icon * scale},
 		bar:  rect{x + (icon+gap)*scale, y + (icon-h.Height)/2*scale, h.Width * scale, h.Height * scale},
@@ -147,6 +159,7 @@ func (h *BlinkHUD) LateUpdate(ctx engine.Context, dt matrix.Float) {
 	rect{0, 0, w, height}.apply(h.lids)
 	h.lids.SetColor(matrix.NewColor(0, 0, 0, float32(player.Blink.Darkness())))
 
+	h.place = Settings.Meters
 	row := h.row(0, w, height)
 	h.blink.draw(row, float32(player.Blink.Fraction()), 1)
 	h.blink.drawIcon(row, 1)

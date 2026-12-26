@@ -37,6 +37,9 @@ func TestLoadKeepsDefaultsForBadFiles(t *testing.T) {
 		`{"rayTracing":true}`:    Defaults,                                    // switch of older builds
 		`{"rayTracingLevel":0}`:  with(func(o *Options) { o.RayTracing = 0 }), // switched off by the player
 		`{"upscaler":false}`:     with(func(o *Options) { o.Upscaler = false }),
+		`{"meters":1}`:           with(func(o *Options) { o.Meters = MetersLeft }),
+		`{"meters":-1}`:          Defaults,
+		`{"meters":9}`:           with(func(o *Options) { o.Meters = MetersRight }),
 		`{"danger":0}`:           with(func(o *Options) { o.Danger = Scaredy }),
 		`{"danger":-1}`:          with(func(o *Options) { o.Danger = Scaredy }),
 		`{"danger":7}`:           Defaults,

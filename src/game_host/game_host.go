@@ -116,7 +116,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "sneakEdge": edge, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
 		"doors": doors, "target": target, "message": message,
-		"dead": p.Dead, "x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
+		"dead": p.Dead, "meters": gameplay.Settings.Meters, "x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "breaths": p.Breaths, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Blink.Darkness(), "eyesOpen": p.Blink.Fraction(),
 	}

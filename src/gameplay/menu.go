@@ -272,7 +272,7 @@ func (m *menuState) openCredits() {
 
 func (m *menuState) openOptions() {
 	var c optionControls
-	m.show(string(m.Options), map[string]any{"languageName": locale.Name(Language()), "browser": browser, "desktop": !browser}, map[string]func(){
+	m.show(string(m.Options), map[string]any{"languageName": locale.Name(Language()), "metersPlace": locale.T(meterPlaces[Settings.Meters]), "browser": browser, "desktop": !browser}, map[string]func(){
 		"changed": func() {
 			vsync := Settings.VSync
 			Settings.VSync, Settings.Volume = c.Vsync.IsChecked(), c.Volume.Value()
@@ -298,6 +298,10 @@ func (m *menuState) openOptions() {
 			if Settings.VSync != vsync {
 				applyVSync(m.host)
 			}
+		},
+		"meters": func() {
+			Settings.Meters = (Settings.Meters + 1) % len(meterPlaces)
+			m.openOptions() // again, with the new place
 		},
 		"language": func() {
 			Settings.Language = locale.Next(Language())

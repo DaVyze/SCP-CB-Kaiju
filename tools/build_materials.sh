@@ -33,7 +33,7 @@ for music in Imports/music/*.ogg; do
 done
 # Verdeckung 1, Rauheit 0.8, Metall 0 in den Farbkanälen Rot, Grün, Blau.
 import Imports/room_orm.png Content/Textures/room_orm.png
-for icon in handsymbol blinkicon sprinticon sneakicon; do
+for icon in handsymbol blinkicon sprinticon sneakicon sneakedge; do
   import "Imports/$icon.png" "Content/Textures/$icon.png"
 done
 for model in "${models[@]}"; do

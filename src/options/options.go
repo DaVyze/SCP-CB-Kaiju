@@ -17,6 +17,7 @@ type Options struct {
 	Mouse      float32 `json:"mouse"`      // factor for the speed of looking around
 	Brightness float32 `json:"brightness"` // factor for the exposure of a stage
 	Danger     int     `json:"danger"`     // last choice for a new game, Scaredy to Normal
+	Meters     int     `json:"meters"`     // where the meters are, MetersCentre to MetersRight
 	Upscaler   bool    `json:"upscaler"`   // smaller ray traced picture, rebuilt from several frames
 }
 
@@ -25,6 +26,13 @@ type Options struct {
 const (
 	MaxMouse      = 4.0
 	MaxBrightness = 1.5
+)
+
+// Places of the meters for blinking and stamina.
+const (
+	MetersCentre = iota // below the crosshair
+	MetersLeft          // in the lower corner
+	MetersRight
 )
 
 // How dangerous a game is.
@@ -61,6 +69,7 @@ func Parse(data []byte) Options {
 	}
 	o.Music = min(o.Music, 1)
 	o.RayTracing = min(max(o.RayTracing, 0), MaxRayTracing)
+	o.Meters = min(max(o.Meters, MetersCentre), MetersRight)
 	o.Danger = min(max(o.Danger, Scaredy), Normal)
 	o.Mouse = min(max(o.Mouse, 1/MaxMouse), MaxMouse)
 	o.Brightness = min(max(o.Brightness, 1/MaxBrightness), MaxBrightness)

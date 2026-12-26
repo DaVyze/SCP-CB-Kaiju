@@ -175,7 +175,8 @@ the object `Interaction`. The positions are in `tools/rooms.json`.
 == Sneaking
 
 While sneaking, the edge of the picture turns dark and blurry. Look: `sneak_edge`
-in Material Studio, strength: object `SneakEdge`.
+in Material Studio, strength: object `SneakEdge`. Kaiju draws no camera effects in the
+browser, so a picture (`Imports/sneakedge.png`) darkens the edge there, without the blur.
 
 == Menus and languages
 
