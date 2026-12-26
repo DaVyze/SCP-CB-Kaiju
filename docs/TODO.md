@@ -2,10 +2,9 @@
 
 ## Überwachungsmonitore beleben
 
-Die Bilder auf den Monitoren sind feste Texturen (`room_screen_…`, `room_screen_offline`).
-
-- [ ] Alle Monitore: Rauschen, wandernde Zeilen, blinkendes „REC“ und seltene Bildstörungen.
-      Beim Stromausfall gehen sie mit aus.
+- [x] Alle Monitore: Rauschen, wandernder Balken, blinkendes „REC“ oder „OFFLINE“, seltene
+      Bildstörungen (`room_screen_…` im Material Studio). Beim Stromausfall gehen sie mit aus
+      (`game.Monitor`).
 - [ ] Danach vielleicht einzelne Monitore mit echtem Kamerabild, zum Beispiel im `Leitstand`.
       Jedes Bild zeichnet einen Raum zusätzlich, also klein, mit wenigen Bildern je Sekunde
       und nur, solange man hinsieht.
@@ -20,6 +19,10 @@ ungeeignet. Es reicht nur wenige Dezimeter weit, Radius 3 und 6 ergeben dasselbe
 - [ ] Licht je Raum vorberechnen. Das passt zur Zufallskarte, weil jeder Raum seine Lampen mitbringt.
       Es muss mit den Lampen dimmen (`ZoneLights`, Stromausfall) und das heutige Streulicht
       (`bounce`) ersetzen, damit es dunkel bleibt.
+
+## Stromausfall
+
+- [ ] Die Glühbirnen der Hängelampen bleiben hell, obwohl ihr Licht aus ist.
 
 ## Beobachten
 

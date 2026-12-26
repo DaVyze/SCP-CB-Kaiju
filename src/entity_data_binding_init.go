@@ -179,6 +179,16 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Monitor](kaijuEngine.ComponentHooks[binding0.Monitor]{
+		ID: "game.Monitor",
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Monitor], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.Moonlight](kaijuEngine.ComponentHooks[binding0.Moonlight]{
 		ID:    "game.Moonlight",
 		Start: (*binding0.Moonlight).Start,

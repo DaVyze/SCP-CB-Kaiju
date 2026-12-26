@@ -103,6 +103,7 @@ die Aufzüge stehen unter `elevators`. Diese Komponenten lassen sich im Editor e
 * `game.LoopCorridor`: endloser Flur von SCP-970 (Länge einer Runde)
 * `game.SCP173`: SCP-173 (Tempo, Reichweite, Sichtweite, Wartezeit an Türen, Nachrücken)
 * `game.Waypoint`: Wegpunkt von SCP-173, frei verschiebbar
+* `game.Monitor`: belebtes Monitorbild (Versatz, am Stromnetz oder nicht)
 * `game.Breach`: friedlicher Bereich am Anfang und Dauer des Stromausfalls
 * `game.RoomTemplate`: Rolle eines Raums auf der Zufallskarte (Form, Zone, Häufigkeit)
 

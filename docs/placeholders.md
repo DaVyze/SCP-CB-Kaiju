@@ -42,8 +42,8 @@ Verfolgungsmusik folgt mit den Bereichen und Gegnern.
 Zugangskarten und Codeschlösser fehlen noch.
 
 Räume südlich des Lagers: Das Tesla-Tor ist aus, in der Gasschleuse kommt kein
-Gas und eine Tür ist nie zufällig kaputt. Die Monitore zeigen feste
-Bilder statt einer Kamera. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
+Gas und eine Tür ist nie zufällig kaputt. Die Monitore rauschen und
+flackern, zeigen aber feste Bilder statt einer Kamera. Im Türraum leuchtet nur eine der drei roten Lampen des Originals,
 dafür ohne Schimmer durch die Wand.
 
 Karte: „Neues Spiel“ würfelt die Räume hinter der Südtür nach einem Seed zusammen.
