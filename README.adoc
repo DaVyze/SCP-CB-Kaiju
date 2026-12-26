@@ -103,6 +103,7 @@ components can be adjusted in the editor:
 * `game.LoopCorridor`: the endless corridor of SCP-970 (length of one round)
 * `game.SCP173`: SCP-173 (speed, reach, sight, waiting time at doors, moving up)
 * `game.Waypoint`: waypoint of SCP-173, can be moved freely
+* `game.Monitor`: animated picture of a monitor (phase, on the mains or not)
 * `game.Breach`: peaceful area at the start and length of the blackout
 * `game.RoomTemplate`: role of a room on the random map (shape, zone, frequency)
 

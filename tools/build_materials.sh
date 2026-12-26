@@ -57,6 +57,15 @@ done | sort -u | while read -r name texture blend tint; do
     --params "{\"name\":\"room_$name\",\"path\":\"$out\",\"texture\":\"$ref\",\"blend\":\"$blend\",\"tint\":$tint,\"glow\":$glow,\"glowMap\":$glowMap}"
   echo "$out"
 done
+for out in Content/Materials/room_screen_*.material; do # Monitore beleben
+  grep -q '"id": *"phase"' "$out" && continue
+  case "$out" in
+    *_offline*) blink='"box":[0.26,0.24,0.74,0.36],"blink":2.6,"below":0.34' ;; # OFFLINE
+    *) blink='"box":[0.775,0.09,0.815,0.145],"blink":1.2,"below":0.08' ;; # Punkt vor REC
+  esac
+  kaiju run tools/screen_material.lua --project . --allow-save </dev/null >/dev/null --params "{\"path\":\"$out\",$blink}"
+  echo "belebt: $out"
+done
 [ -e Content/Materials/room_lampbulb_red.material ] || # rote Birne der Sackgasse
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
     --params '{"name":"room_lampbulb_red","path":"Content/Materials/room_lampbulb_red.material","texture":"","blend":"opaque","tint":[1,0.1,0.06],"glow":6,"glowMap":"'"$(ls Content/Textures/red.*)"'"}'

@@ -184,7 +184,7 @@ for _, r in ipairs(p.rooms) do
       rotation=vec3(0, m.yaw, 0), scale=vec3(1.8, 1.8, 1.8)})
     model('part_monitor', 'Mesh', e)
     local front = at(m.pos, m.yaw, {0, 0, 0.008})
-    model('screen_' .. m.screen, 'Mesh', s:create('entity', {name='Bild', parent=e, worldPosition=at(r.pos, r.yaw, {front.x, front.y, front.z}),
+    model('screen_' .. m.screen, 'Mesh', s:create('entity', {name='Bild', parent=e, components={['game.Monitor']={}}, worldPosition=at(r.pos, r.yaw, {front.x, front.y, front.z}),
       scale=vec3(0.305, 0.206, 1)}))
   end
   for i, c in ipairs(r.cameras or {}) do
