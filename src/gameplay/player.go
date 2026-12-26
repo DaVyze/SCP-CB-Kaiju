@@ -8,6 +8,7 @@ import (
 	"game/sim"
 	"kaijuengine.com/box3d"
 	"kaijuengine.com/engine"
+	"kaijuengine.com/engine/cameras"
 	"kaijuengine.com/matrix"
 	"kaijuengine.com/platform/hid"
 )
@@ -183,13 +184,13 @@ func (p *Player) Start(ctx engine.Context) {
 	if host.Window != nil {
 		captureMouse(host.Window)
 	}
-	p.aim(host)
+	p.state.aim(host.PrimaryCamera())
 }
 
 func (p *Player) Update(ctx engine.Context, dt matrix.Float) {
 	host := ctx.Host
 	p.state.tick(host.Physics().World(), float64(dt), p.read(host))
-	p.aim(host)
+	p.state.aim(host.PrimaryCamera())
 }
 
 func (p *Player) read(host *engine.Host) controls {
@@ -218,16 +219,17 @@ func (p *Player) read(host *engine.Host) controls {
 	return c
 }
 
-func (p *Player) aim(host *engine.Host) {
-	eye, f := p.state.eye(), p.state.forward()
-	at := box3d.Add(eye, f)
+// aim points the camera of the host, which outlives the player and the stage.
+func (s *PlayerState) aim(camera cameras.Camera) {
+	eye := s.eye()
+	at := box3d.Add(eye, s.forward())
 	look := matrix.NewVec3(matrix.Float(at.X), matrix.Float(at.Y), matrix.Float(at.Z))
-	host.PrimaryCamera().SetPositionAndLookAt(matrix.NewVec3(matrix.Float(eye.X), matrix.Float(eye.Y), matrix.Float(eye.Z)), look)
-	if p.state.Dead {
-		sin, cos := math.Sincos(deadRoll * p.state.fallen() * p.state.fall * math.Pi / 180)
-		sinY, cosY := math.Sincos(p.state.Yaw * math.Pi / 180)
-		host.PrimaryCamera().SetLookAtWithUp(look, matrix.NewVec3(matrix.Float(sin*cosY), matrix.Float(cos), matrix.Float(-sin*sinY)))
-	}
+	// Always set the up direction: the camera may still be tilted by an earlier death.
+	sin, cos := math.Sincos(deadRoll * s.fallen() * s.fall * math.Pi / 180)
+	sinY, cosY := math.Sincos(s.Yaw * math.Pi / 180)
+	up := matrix.NewVec3(matrix.Float(sin*cosY), matrix.Float(cos), matrix.Float(-sin*sinY))
+	camera.SetPositionAndLookAt(matrix.NewVec3(matrix.Float(eye.X), matrix.Float(eye.Y), matrix.Float(eye.Z)), look)
+	camera.SetLookAtWithUp(look, up)
 }
 
 // carry moves the player with a lift or an endless corridor.

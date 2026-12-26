@@ -1,6 +1,7 @@
 -- Prüft SCP-173 auf einer Zufallskarte, von "Neues Spiel" bis "Nochmal". Aufruf:
 -- PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" STAGE=Start tools/playtest.sh tools/playtest_scp173.lua
 -- Mit --params '{"danger":1}' (Explorer) darf es nicht töten,
+-- mit '{"fresh":true}' geht es nach dem Tod über das Hauptmenü weiter,
 -- mit '{"danger":0}' (Angsthase) gibt es weder SCP-173 noch Stromausfall.
 local g = kaiju.game
 local p = kaiju.params() or {}
@@ -83,6 +84,7 @@ if p.danger == 1 then check('Explorer lebt', not s.dead) return info end
 if p.watch then return info end
 check('tot', s.dead, 'gap ' .. s.scp173.gap .. ', bewegt ' .. moved .. ', gesehen ' .. seen)
 g.step(60)
+check('Kamera liegt schief', st().upright < 0.5, st().upright)
 if p.death then return info end
 g.resume()
 wait('Todesseite', function() return control('again') end)
@@ -90,8 +92,19 @@ check('Spiel steht hinter der Todesseite', g.state().simulation.paused)
 if p.page then for _ = 1, 40 do g.state() end return info end
 local seed = st().seed
 for _ = 1, 40 do g.state() end
-click('again')
+if p.fresh then -- über das Hauptmenü in ein neues Spiel
+  click('start')
+  wait('Startmenü nach dem Tod', function() return control('new') end)
+  for _ = 1, 40 do g.state() end
+  click('new')
+  wait('Seite für das zweite Spiel', function() return control('start') end)
+  for _ = 1, 20 do g.state() end
+  click('start')
+else
+  click('again')
+end
 wait('neuer Versuch', function() local n = st() return n.x and not n.dead and not n.scp173.loose end)
-check('gleicher Seed', st().seed == seed, st().seed)
+if not p.fresh then check('gleicher Seed', st().seed == seed, st().seed) end
+check('Kamera steht gerade', st().upright > 0.95, st().upright)
 info.ok = #log
 return info

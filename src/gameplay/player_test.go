@@ -1,10 +1,12 @@
 package gameplay
 
 import (
+	"math/rand/v2"
 	"testing"
 
 	"game/sim"
 	"kaijuengine.com/box3d"
+	"kaijuengine.com/engine/cameras"
 	"kaijuengine.com/matrix"
 )
 
@@ -110,5 +112,22 @@ func TestCarriedPlayerIsNotRescued(t *testing.T) {
 	}
 	if s.Pos.Y > 1 || !s.onGround {
 		t.Errorf("at %v, on the ground: %v", s.Pos, s.onGround)
+	}
+}
+
+// The camera of the host stays when a new game starts, so the fall of a dead
+// player must not tilt the view of the next one.
+func TestNewGameLooksUpright(t *testing.T) {
+	camera := cameras.NewStandardCamera(16, 9, 16, 9, matrix.Vec3Zero())
+	dead := newPlayerState(box3d.Vec3{}, 90, rand.Float64)
+	dead.Die()
+	dead.deadFor = fallTime
+	dead.aim(camera)
+	if up := camera.Up().Y(); up > .5 {
+		t.Fatalf("the dead player still looks upright: %v", up)
+	}
+	newPlayerState(box3d.Vec3{}, 90, rand.Float64).aim(camera)
+	if up := camera.Up().Y(); up < .999 {
+		t.Errorf("the next player looks tilted: %v", up)
 	}
 }
