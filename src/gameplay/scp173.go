@@ -308,6 +308,10 @@ func (s *Statue) moveUp(v view, player box3d.Vec3) bool {
 }
 
 func (c *SCP173) Start(ctx engine.Context) {
+	if running.calm() {
+		ctx.Entity.Deactivate()
+		return
+	}
 	host, t := ctx.Host, &ctx.Entity.Transform
 	host.StartPhysics()
 	c.clips = soundChildren(ctx.Entity)
@@ -331,7 +335,7 @@ const waysPerTick = time.Millisecond
 func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 	host, s := ctx.Host, c.state
 	player := Active(host)
-	if player == nil {
+	if player == nil || s == nil {
 		return
 	}
 	if s.net == nil {
@@ -339,7 +343,7 @@ func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 		return // lifts take over their doors during this tick
 	}
 	s.net.prepare(waysPerTick)
-	s.Harmless = running != nil && running.Explorer
+	s.Harmless = running.harmless()
 	v := player.view(host)
 	if loose := breachLoose(host); loose != s.Loose {
 		s.Loose, s.closer = loose, 0

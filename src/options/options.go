@@ -16,7 +16,7 @@ type Options struct {
 	Fullscreen bool    `json:"fullscreen"`
 	Mouse      float32 `json:"mouse"`      // factor for the speed of looking around
 	Brightness float32 `json:"brightness"` // factor for the exposure of a stage
-	Explorer   bool    `json:"explorer"`   // last choice for a new game: nothing can hurt the player
+	Danger     int     `json:"danger"`     // last choice for a new game, Scaredy to Normal
 	Upscaler   bool    `json:"upscaler"`   // smaller ray traced picture, rebuilt from several frames
 }
 
@@ -27,10 +27,17 @@ const (
 	MaxBrightness = 1.5
 )
 
+// How dangerous a game is.
+const (
+	Scaredy  = iota // no SCP-173 and no blackout
+	Explorer        // SCP-173 roams, but nothing can hurt the player
+	Normal
+)
+
 // MaxRayTracing is the highest ray tracing level.
 const MaxRayTracing = 3
 
-var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1}
+var Defaults = Options{VSync: true, Volume: 0.5, Music: 0.5, RayTracing: 2, Upscaler: true, Mouse: 1, Brightness: 1, Danger: Normal}
 
 // Load never fails: an unreadable file gives the defaults.
 func Load(path string) Options {
@@ -54,6 +61,7 @@ func Parse(data []byte) Options {
 	}
 	o.Music = min(o.Music, 1)
 	o.RayTracing = min(max(o.RayTracing, 0), MaxRayTracing)
+	o.Danger = min(max(o.Danger, Scaredy), Normal)
 	o.Mouse = min(max(o.Mouse, 1/MaxMouse), MaxMouse)
 	o.Brightness = min(max(o.Brightness, 1/MaxBrightness), MaxBrightness)
 	return o
