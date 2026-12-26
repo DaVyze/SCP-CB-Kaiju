@@ -224,7 +224,7 @@ func (s *Statue) search(host *engine.Host, player box3d.Vec3, dt float64) {
 		if d.Moving() {
 			return
 		}
-		if d.Locked || d.call != nil {
+		if d.Locked || d.Card > 0 || d.call != nil {
 			s.way = nil
 			return
 		}
@@ -364,7 +364,7 @@ func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 		return
 	}
 	if s.tick(host, v, player.Pos, float64(dt)) {
-		player.Die()
+		player.Die(neckText)
 		c.play(ctx, "NeckSnap"+strconv.Itoa(1+rand.IntN(3)), 1, false)
 	}
 	player.keepOut(host.Physics().World(), s.Pos, s.Width/2)

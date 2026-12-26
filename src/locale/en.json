@@ -67,6 +67,27 @@
     "Kaiju Engine (MIT-Lizenz)": "Kaiju Engine (MIT license)",
     "SCP – Containment Breach, das Original": "SCP – Containment Breach, the original game",
     "Lizenz: Creative Commons BY-SA 3.0": "License: Creative Commons BY-SA 3.0",
-    "Schlusswort zum Original": "Closing words of the original"
+    "Schlusswort zum Original": "Closing words of the original",
+    "Aufgenommen: %s": "Picked up: %s",
+    "Deine Taschen sind voll.": "Your pockets are full.",
+    "Hier ist kein Platz dafür.": "There is no room for it here.",
+    "Deine Augen fühlen sich besser an.": "Your eyes feel better.",
+    "Für diese Tür brauchst du eine Zugangskarte ab Stufe %d.": "This door needs a key card of level %d or higher.",
+    "Lesen": "Read",
+    "Benutzen": "Use",
+    "Ablegen": "Drop",
+    "Taschen": "Pockets",
+    "Du trägst nichts bei dir.": "You are not carrying anything.",
+    "Weiter": "Continue",
+    "Spielkarte": "Playing card",
+    "Augentropfen": "Eyedrops",
+    "Feine Augentropfen": "Fine eyedrops",
+    "Dokument": "Document",
+    "Zugangskarte Stufe 1": "Level 1 key card",
+    "Zugangskarte Stufe 2": "Level 2 key card",
+    "Zugangskarte Stufe 3": "Level 3 key card",
+    "Zugangskarte Stufe 4": "Level 4 key card",
+    "Zugangskarte Stufe 5": "Level 5 key card",
+    "Todesursache: zerlegt in der Kabine von SCP-914. Unklar ist, wer den Schlüssel gedreht hat.": "Cause of death: taken apart in the booth of SCP-914. It is unclear who turned the key."
   }
 }

@@ -163,6 +163,17 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Item](kaijuEngine.ComponentHooks[binding0.Item]{
+		ID:    "game.Item",
+		Start: (*binding0.Item).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Item], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.LightZone](kaijuEngine.ComponentHooks[binding0.LightZone]{
 		ID:    "game.LightZone",
 		Start: (*binding0.LightZone).Start,
@@ -218,6 +229,17 @@ func init() {
 		ID:    "game.Player",
 		Start: (*binding0.Player).Start,
 		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Player], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
+	kaijuEngine.RegisterComponent[binding0.Refiner](kaijuEngine.ComponentHooks[binding0.Refiner]{
+		ID:    "game.Refiner",
+		Start: (*binding0.Refiner).Start,
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Refiner], dt kaijuMatrix.Float) {
 			for _, b := range batches {
 				for _, i := range b.Active {
 					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)

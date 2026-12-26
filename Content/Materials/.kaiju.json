@@ -1,6 +1,30 @@
 {
   "id": "01a2a674-502a-78f0-849c-a656a5bf33fc",
   "files": {
+    "item_card_1.material": {
+      "id": "01a2b457-70b3-7336-882b-6bf131e594db"
+    },
+    "item_card_2.material": {
+      "id": "01a2b457-7440-735a-9a3d-48bb6df0c782"
+    },
+    "item_card_3.material": {
+      "id": "01a2b457-7793-7dd5-93ae-eb35f1e4bbcb"
+    },
+    "item_card_4.material": {
+      "id": "01a2b457-7ad7-7680-91b6-9be7603dd466"
+    },
+    "item_card_5.material": {
+      "id": "01a2b457-7e3d-70f6-b005-35da58449cb0"
+    },
+    "item_card_play.material": {
+      "id": "01a2b457-822c-77f6-b71e-38c29c7c370b"
+    },
+    "item_eyedrops.material": {
+      "id": "01a2b457-85d2-76a8-9573-537943594953"
+    },
+    "item_paper.material": {
+      "id": "01a2b457-b001-7d7c-b76f-75ad44a6283b"
+    },
     "room_079_computer_1.material": {
       "id": "01a2ab73-f179-7263-b9cc-a094e96e1a1f"
     },

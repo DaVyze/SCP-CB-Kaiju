@@ -63,6 +63,9 @@ func (g *GameHost) PlaytestState() map[string]any {
 		"zones": gameplay.LitZones(g.host), "power": gameplay.LampPower(g.host), "vsync": gameplay.Settings.VSync, "volume": gameplay.Settings.Volume, "musicVolume": gameplay.Settings.Music,
 		"rayTracing": gameplay.Settings.RayTracing, "language": gameplay.Language(), "fullscreen": g.host.Window != nil && g.host.Window.IsFullScreen(), "brightness": gameplay.Settings.Brightness, "mouse": gameplay.Settings.Mouse, "upscaler": gameplay.Settings.Upscaler, "track": track, "trackGain": gain,
 	})
+	if r := gameplay.ActiveRefiner(g.host); r != nil {
+		state["refiner"] = map[string]any{"setting": r.SettingName(), "working": r.Working()}
+	}
 	if s := gameplay.ActiveStatue(g.host); s != nil {
 		state["scp173"] = s.Report()
 	}
@@ -86,7 +89,13 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		message = i.Message
 		if i.Target != nil {
 			target = i.Target.Name
+		} else {
+			target = i.Thing
 		}
+	}
+	bag := ""
+	for _, i := range p.Bag {
+		bag += i.Kind + " "
 	}
 	view, ok := g.host.RenderViews.Default()
 	scale, exposure, edge, sharpened := matrix.Float(0), matrix.Float(0), matrix.Float(0), false
@@ -115,7 +124,7 @@ func (g *GameHost) playerState(p *gameplay.PlayerState) map[string]any {
 		"lamps": lamps, "lampPlaces": len(places), "moons": moons,
 		"clustered": ok && view.Options().ClusteredLighting, "renderScale": scale, "sneakEdge": edge, "exposure": exposure, "sharpened": sharpened, "ambient": ok && view.Options().Sky.Exposure > 0,
 		"audio": backend,
-		"doors": doors, "target": target, "message": message,
+		"bag":   bag, "card": p.Card(), "doors": doors, "target": target, "message": message,
 		"dead": p.Dead, "escaped": p.Escaped(), "played": p.Played, "upright": g.host.PrimaryCamera().Up().Y(), "meters": gameplay.Settings.Meters, "x": p.Pos.X, "y": p.Pos.Y, "z": p.Pos.Z, "yaw": p.Yaw, "pitch": p.Pitch,
 		"steps": p.Steps, "onMetal": gameplay.OnMetal(g.host, p), "stamina": p.Stamina.Value, "breaths": p.Breaths, "sprinting": p.Sprinting,
 		"crouch": p.Motion.Crouch, "darkness": p.Darkness(), "eyesOpen": p.Blink.Fraction(),

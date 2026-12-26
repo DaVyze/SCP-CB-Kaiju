@@ -26,6 +26,7 @@ type Door struct {
 	Open    bool    `tip:"Start with the door open."`
 	Locked  bool    `tip:"Pressing a button only shows a message."`
 	Keycard bool    `tip:"The buttons of the locked door are card readers, so the message asks for a card."`
+	Card    int32   `clamp:"0,0,5" tip:"Level of the key card the buttons ask for. 0 needs none."`
 	Travel  float32 `default:"0.716" tip:"How far each leaf slides, in metres."`
 	Seconds float32 `default:"1.286" tip:"Duration of the movement."`
 
@@ -44,6 +45,7 @@ type DoorState struct {
 	Name    string
 	Locked  bool
 	Keycard bool // the message of the locked door asks for a card
+	Card    int  // level of the key card it needs, 0 for none
 	Pos     matrix.Vec3
 	Buttons []*matrix.Transform
 
@@ -95,7 +97,7 @@ var doors = map[*engine.Host][]*DoorState{}
 func (d *Door) Start(ctx engine.Context) {
 	host := ctx.Host
 	host.StartPhysics()
-	s := &DoorState{Door: sim.NewDoor(d.Open), Name: ctx.Entity.Name(), Locked: d.Locked, Keycard: d.Keycard, id: ctx.Entity.Id(), linked: d.Linked,
+	s := &DoorState{Door: sim.NewDoor(d.Open), Name: ctx.Entity.Name(), Locked: d.Locked, Keycard: d.Keycard, Card: int(d.Card), id: ctx.Entity.Id(), linked: d.Linked,
 		sounds: d.Sounds, halfWidth: float64(d.Width) / 2, halfDepth: float64(d.Depth) / 2}
 	s.Hold = float64(d.StaysOpen) * sim.TicksPerSecond
 	door := &ctx.Entity.Transform

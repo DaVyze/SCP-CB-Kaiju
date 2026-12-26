@@ -56,9 +56,10 @@ func reach(world box3d.WorldId, lifts [][2]box3d.Vec3, starts ...box3d.Vec3) (pl
 	return places, holes
 }
 
-// roomWorld builds a room with its extra parts and the doors nobody can open.
+// roomWorld builds a room with its extra parts and the doors nobody can open
+// with a key card of this level.
 // It also gives the places before its exits and the cabins of its lifts.
-func roomWorld(t *testing.T, dir string, plan floorPlan, r planRoom) (world box3d.WorldId, exits []box3d.Vec3, lifts [][2]box3d.Vec3) {
+func roomWorld(t *testing.T, dir string, plan floorPlan, r planRoom, card int) (world box3d.WorldId, exits []box3d.Vec3, lifts [][2]box3d.Vec3) {
 	t.Helper()
 	place, yaw := plan.places()
 	_, verts, tris := solidRoom(t, dir, r.Model)
@@ -77,7 +78,7 @@ func roomWorld(t *testing.T, dir string, plan floorPlan, r planRoom) (world box3
 		if near(y, 0) && (near(x, 0) && near(float32(math.Abs(float64(z))), 4) || near(z, 0) && near(float32(math.Abs(float64(x))), 4)) {
 			addBox(world, p, yaw[d.Room]+d.Yaw-r.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
 			exits = append(exits, vec(x*.87, .3, z*.87))
-		} else if d.Room == r.Name && d.Locked && !d.Open {
+		} else if d.Room == r.Name && (d.Locked || d.Card > card) && !d.Open {
 			addBox(world, p, d.Yaw, [3]float32{leafHalf(d.Kind), doorHeight / 2, doorHalfDepth})
 		}
 	}
@@ -100,7 +101,7 @@ func TestExitsConnected(t *testing.T) {
 	plan := readPlan(t)
 	for _, r := range plan.Rooms {
 		t.Run(r.Name, func(t *testing.T) {
-			world, exits, lifts := roomWorld(t, dir, plan, r)
+			world, exits, lifts := roomWorld(t, dir, plan, r, 5)
 			t.Parallel()
 			if len(exits) == 0 {
 				return
@@ -139,7 +140,7 @@ func TestSurfacesReachable(t *testing.T) {
 			continue
 		}
 		t.Run(r.Name, func(t *testing.T) {
-			world, _, _ := roomWorld(t, dir, plan, r)
+			world, _, _ := roomWorld(t, dir, plan, r, 5)
 			t.Parallel()
 			places, holes := reach(world, nil, way[0])
 			best := float32(math.MaxFloat32)

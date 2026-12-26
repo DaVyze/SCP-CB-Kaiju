@@ -48,7 +48,7 @@ func TestEscape(t *testing.T) {
 	if !p.won() || p.Darkness() != 1 {
 		t.Error("the game is won")
 	}
-	p.Die()
+	p.Die(neckText)
 	if p.Dead {
 		t.Error("nothing kills a player who is out")
 	}

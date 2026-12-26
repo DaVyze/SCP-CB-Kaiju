@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "e19b6845-e8e8-4ad6-ac68-f3263b70814a",
+      "Id": "bcad7e1c-ec6c-4d90-aa8c-6825bdd1121d",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -34,8 +34,10 @@
             "Death": "",
             "DeathSeconds": 2.5,
             "Escape": "",
+            "Inventory": "",
             "NewGame": "be91bcf1-2595-404a-8a7d-8bfff013253f",
             "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
+            "Paper": "",
             "Pause": false,
             "Screen": "01a2a80c-be70-770e-a3b7-f746c3a8857b",
             "Stage": "134d829f-9e2f-46f6-a612-f2e0b93007b9"
@@ -45,7 +47,7 @@
       "ShaderData": {}
     },
     {
-      "Id": "53d9819b-3039-4448-a854-7e4bc143054f",
+      "Id": "798672be-8406-4d2f-a288-cbbb59b80da1",
       "TemplateId": "",
       "Name": "Music",
       "omitempty": false,

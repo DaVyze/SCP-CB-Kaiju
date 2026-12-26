@@ -34,6 +34,7 @@ type ZoneLights struct {
 	zones []zoneBox
 	names []string
 	parts []roomPart
+	rooms []roomPart // the first of them
 	ready bool
 }
 
@@ -187,6 +188,10 @@ func (z *ZoneLights) setup(host *engine.Host) {
 			z.parts = append(z.parts, roomPart{root: host.EntityById(d.id), zones: wholeRooms(onlyRooms, near)})
 		}
 	}
+	z.rooms = onlyRooms
+	for _, i := range Items(host) {
+		z.parts = append(z.parts, roomPart{root: i.entity, item: i})
+	}
 	var visit func(e *engine.Entity)
 	visit = func(e *engine.Entity) {
 		for _, data := range e.NamedData("LightModule") {
@@ -234,6 +239,11 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, delta matrix.Float) {
 	}
 	if !z.ready {
 		z.setup(host)
+	}
+	for i := range z.parts {
+		if z.parts[i].item != nil {
+			z.parts[i].follow(z.rooms, z.zones)
+		}
 	}
 	at := matrix.NewVec3(matrix.Float(player.Pos.X), matrix.Float(player.Pos.Y), matrix.Float(player.Pos.Z))
 	here := zoneAt(z.zones, at)

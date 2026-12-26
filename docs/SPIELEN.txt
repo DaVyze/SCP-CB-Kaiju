@@ -18,7 +18,8 @@ WASD         laufen
 Shift        sprinten
 Strg, C      ducken (ein/aus), im Browser besser C
 Leertaste    blinzeln
-E, Mausklick Knopf drücken (nahe an der Tür, eine Hand zeigt ihn an)
+E, Mausklick Knopf drücken, Gegenstand nehmen (eine Hand zeigt, was geht)
+Tab          Taschen: lesen, benutzen, ablegen (hält das Spiel an)
 F3           Bildrate ein/aus
 Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
@@ -27,6 +28,12 @@ SPIELEN
 immer dieselbe Karte, er steht auch im Pausenmenü.
 Dein Ziel: raus hier. Tor A und Tor B führen aus dem Bürotrakt mit einem Aufzug
 an die Oberfläche.
+
+Viele Türen haben ein Lesegerät mit rotem Licht. Dafür brauchst du eine
+Zugangskarte der passenden Stufe, sie muss nur in deinen Taschen sein. Karten
+liegen in manchen Räumen herum. Bessere bekommst du auch von SCP-914: Karte in
+die linke Kabine legen, den Regler auf "Fine" stellen und den Schlüssel drehen.
+Jede Anlage lässt sich lösen. Akten sind auf Englisch, wie im Original.
 
 Anfangs ist alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
 sich nur, wenn du es nicht siehst, auch beim Blinzeln. Lass es nicht nah heran.
@@ -53,7 +60,8 @@ kostet bei Niedrig und Medium aber deutlich Bildrate.
 Im Browser gibt es kein Raytracing, also auch keine Schatten der Lampen.
 
 NOCH NICHT FERTIG
-Gegenstände, Zugangskarten und alle übrigen SCPs fehlen noch.
+Alle übrigen SCPs und Gegenstände ohne Wirkung (Gasmaske, Verbandskasten)
+fehlen noch.
 Speichern und Laden sind ausgegraut.
 Die Kapsel (SCP-173) ist ein Platzhalter.
 Kameraneigung und Mausglättung fehlen noch.

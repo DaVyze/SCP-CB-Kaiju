@@ -36,6 +36,16 @@ import Imports/room_orm.png Content/Textures/room_orm.png
 for icon in handsymbol blinkicon sprinticon sneakicon sneakedge; do
   import "Imports/$icon.png" "Content/Textures/$icon.png"
 done
+for picture in Imports/items/*.*; do # Gegenstände und lesbare Akten
+  name=$(basename "$picture")
+  case "$name" in page_*) import "$picture" "Content/Textures/$name"; continue ;; esac
+  import "$picture" "Content/Textures/item_$name"
+  out="Content/Materials/item_${name%.*}.material"
+  [ -e "$out" ] && continue
+  kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
+    --params "{\"name\":\"item_${name%.*}\",\"path\":\"$out\",\"texture\":\"Content/Textures/item_$name\",\"blend\":\"opaque\",\"tint\":[0.9,0.9,0.9]}"
+  echo "$out"
+done
 for model in "${models[@]}"; do
   case "$model" in *_col | *_col_metal) continue ;; esac
   python3 -I tools/list_surfaces.py "Imports/$model.glb"

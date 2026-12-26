@@ -1,6 +1,7 @@
 package gameplay
 
 import (
+	"kaijuengine.com/box3d"
 	"slices"
 
 	"kaijuengine.com/engine"
@@ -16,6 +17,8 @@ type roomPart struct {
 	root   *engine.Entity
 	zones  []int
 	hidden bool
+	item   *ItemState // for an item, whose zones follow it
+	at     box3d.Vec3 // where the item was when the zones were set
 }
 
 // drawAllRooms switches the hiding off to compare pictures, see playtest_start.go.
@@ -73,6 +76,22 @@ func wholeRooms(rooms []roomPart, zones []int) []int {
 		}
 	}
 	return all
+}
+
+// follow finds the zones of an item that was moved. One that is in the bag or
+// gone has none, so it is not drawn.
+func (p *roomPart) follow(rooms []roomPart, zones []zoneBox) {
+	at := p.item.Pos
+	if p.item.Held || p.item.Gone {
+		at = box3d.Vec3{Y: float32(farAway.Y())}
+	}
+	if at == p.at {
+		return
+	}
+	p.at, p.zones = at, nil
+	if z := zoneAt(zones, engineVector(at)); z >= 0 {
+		p.zones = wholeRooms(rooms, []int{z})
+	}
 }
 
 // doorGap tells how much light passes a door, from 0 to 1. A door that is about

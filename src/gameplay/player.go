@@ -38,9 +38,12 @@ type PlayerState struct {
 
 	Breaths int // breath sounds so far
 
+	Bag []*ItemState // what the player carries
+
 	Played  float64 // seconds
 	escape  *escape // set once the player is out
 	Dead    bool
+	Cause   string  // of the death, in German
 	deadFor float64 // seconds
 	fall    float64 // side to fall to, -1 or 1
 
@@ -123,10 +126,16 @@ const (
 	fallTime   = .7   // seconds
 )
 
+// Causes of death, as the page after it shows them.
+const (
+	neckText    = "Todesursache: Genickbruch. Vermutlich ein Angriff von SCP-173."
+	refinedText = "Todesursache: zerlegt in der Kabine von SCP-914. Unklar ist, wer den Schlüssel gedreht hat."
+)
+
 // Die ends the game. The view falls to the ground, then the menu opens.
-func (s *PlayerState) Die() {
+func (s *PlayerState) Die(cause string) {
 	if !s.Dead && s.escape == nil {
-		s.Dead, s.fall = true, 1
+		s.Dead, s.Cause, s.fall = true, cause, 1
 		if s.Yaw < 0 {
 			s.fall = -1
 		}
@@ -195,6 +204,10 @@ func (p *Player) Start(ctx engine.Context) {
 
 func (p *Player) Update(ctx engine.Context, dt matrix.Float) {
 	host := ctx.Host
+	if playtestBag != nil {
+		p.state.fillBag(Items(host))
+		playtestBag = nil
+	}
 	p.state.tick(host.Physics().World(), float64(dt), p.read(host))
 	p.state.aim(host.PrimaryCamera())
 }

@@ -162,7 +162,7 @@ func TestLookPicksButton(t *testing.T) {
 	} {
 		var s InteractionState
 		look := PlayerState{Yaw: c.yaw, Pitch: c.pitch}
-		if s.find(w, c.doors, eye, look.forward(), .7); s.Target != c.want {
+		if s.find(w, c.doors, nil, eye, look.forward(), .7); s.Target != c.want {
 			t.Errorf("%s: wrong button, any: %v", name, s.Target != nil)
 		}
 	}

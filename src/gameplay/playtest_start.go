@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"strings"
 
 	"game/level"
 	"kaijuengine.com/matrix"
@@ -16,6 +17,9 @@ import (
 // PLAYTEST_SEED is the seed the page for a new game proposes.
 // Without PLAYTEST_BREACH=1 all stays peaceful.
 // PLAYTEST_DOORS=1 lets SCP-173 open every door it wants to.
+// PLAYTEST_CARD=5 opens doors as if the player had a key card of that level.
+// PLAYTEST_BAG="Card1 Eyedrops" puts items into the bag.
+// PLAYTEST_914="Very Fine" starts SCP-914 at once with that setting.
 // PLAYTEST_NO_EFFECTS=1 draws without camera effects, like the browser.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
@@ -24,6 +28,9 @@ func init() {
 	if os.Getenv("PLAYTEST_NO_EFFECTS") != "" {
 		cameraEffects = false
 	}
+	fmt.Sscan(os.Getenv("PLAYTEST_CARD"), &playtestCard)
+	playtestSetting = os.Getenv("PLAYTEST_914")
+	playtestBag = strings.Fields(os.Getenv("PLAYTEST_BAG"))
 	drawAllRooms = os.Getenv("PLAYTEST_ALL_ROOMS") != ""
 	if text := os.Getenv("PLAYTEST_SEED"); text != "" {
 		seed, err := level.ParseSeed(text)

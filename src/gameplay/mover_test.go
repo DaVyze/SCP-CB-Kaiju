@@ -126,6 +126,10 @@ type planRoom struct {
 		Pos   [3]float32
 		Solid bool
 	}
+	Items []struct {
+		Kind string
+		Pos  [3]float32
+	}
 }
 
 // open reports whether a place lies in a light zone. Places outside, like the
@@ -148,6 +152,7 @@ type floorPlan struct {
 	Doors, Gates []struct {
 		Kind         string
 		Room         string
+		Card         int
 		Pos          [3]float32
 		Yaw          float32
 		Locked, Open bool

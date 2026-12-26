@@ -120,7 +120,7 @@ func TestCarriedPlayerIsNotRescued(t *testing.T) {
 func TestNewGameLooksUpright(t *testing.T) {
 	camera := cameras.NewStandardCamera(16, 9, 16, 9, matrix.Vec3Zero())
 	dead := newPlayerState(box3d.Vec3{}, 90, rand.Float64)
-	dead.Die()
+	dead.Die(neckText)
 	dead.deadFor = fallTime
 	dead.aim(camera)
 	if up := camera.Up().Y(); up > .5 {

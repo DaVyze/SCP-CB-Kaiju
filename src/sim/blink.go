@@ -14,6 +14,8 @@ const (
 type Blink struct {
 	Timer, Freq float64
 	Rand        func() float64 // 0 to 1
+
+	soothed, drain float64 // ticks left and how fast the eyes tire meanwhile
 }
 
 func NewBlink(rand func() float64) *Blink {
@@ -32,8 +34,13 @@ func (b *Blink) Update(ticks float64, pressed, held bool) {
 	if pressed && b.Timer > 0 {
 		b.Timer = 0
 	}
+	if b.soothed > 0 {
+		b.soothed -= ticks
+	} else {
+		b.drain = 1
+	}
 	if b.Timer > 0 {
-		b.Timer -= ticks * blinkDrain
+		b.Timer -= ticks * blinkDrain * b.drain
 	} else {
 		b.Timer -= ticks
 	}
@@ -43,6 +50,12 @@ func (b *Blink) Update(ticks float64, pressed, held bool) {
 	if b.Timer <= blinkEnd {
 		b.reset()
 	}
+}
+
+// Soothe rests the eyes. For some ticks they tire slower, drain is the part of
+// the usual speed.
+func (b *Blink) Soothe(drain, ticks float64) {
+	b.Timer, b.drain, b.soothed = b.Freq, drain, ticks
 }
 
 // Darkness is 0 with open eyes and 1 with closed eyes.

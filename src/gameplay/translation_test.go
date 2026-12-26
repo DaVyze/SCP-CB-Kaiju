@@ -19,7 +19,7 @@ func TestEverythingIsTranslated(t *testing.T) {
 		}
 		return string(data)
 	}
-	german := []string{lockedText, keycardText, elevatorHereText, elevatorBusyText, seedLetterText, seedLongText, seedEmptyText, "Tor A", "Tor B", "Lizenz: Creative Commons BY-SA 3.0"}
+	german := []string{lockedText, keycardText, elevatorHereText, elevatorBusyText, seedLetterText, seedLongText, seedEmptyText, "Tor A", "Tor B", pickedText, fullText, dropText, soothedText, cardText, "Lesen", neckText, refinedText, "Benutzen", "Ablegen", "Lizenz: Creative Commons BY-SA 3.0"}
 	for _, level := range rayLevels {
 		german = append(german, level.name)
 	}
@@ -27,8 +27,11 @@ func TestEverythingIsTranslated(t *testing.T) {
 	for _, danger := range dangers {
 		german = append(german, danger.name, danger.hint)
 	}
+	for _, name := range itemNames {
+		german = append(german, name)
+	}
 	text := regexp.MustCompile(`>([^<>{]*\pL[^<>{]*)</(h1|h2|p|label|button)>`)
-	for _, page := range []string{"StartMenu", "NewGameMenu", "DeathMenu", "EscapeMenu", "PauseMenu", "OptionsMenu"} {
+	for _, page := range []string{"StartMenu", "NewGameMenu", "DeathMenu", "EscapeMenu", "PauseMenu", "Inventory", "Paper", "OptionsMenu"} {
 		for _, m := range text.FindAllStringSubmatch(read("Content/UI/"+page+".kui"), -1) {
 			german = append(german, html.UnescapeString(m[1]))
 		}

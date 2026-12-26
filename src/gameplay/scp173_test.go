@@ -189,7 +189,7 @@ func TestBreachLight(t *testing.T) {
 func TestDeadPlayerFalls(t *testing.T) {
 	world := testRoom(t)
 	p := newPlayerState(vec(0, .3, 0), 0, func() float64 { return 0 })
-	p.Die()
+	p.Die(neckText)
 	for range 90 {
 		p.tick(world, 1./60, controls{forward: 1, lookRight: 5})
 	}

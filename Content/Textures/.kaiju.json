@@ -142,6 +142,30 @@
     "handsymbol.png": {
       "id": "01a2aa49-d7df-782d-953b-d9906165edec"
     },
+    "item_card_1.png": {
+      "id": "01a2b457-7024-7534-8844-9c418c07c570"
+    },
+    "item_card_2.png": {
+      "id": "01a2b457-73bb-76d1-b2c8-d5d8722aaa4c"
+    },
+    "item_card_3.png": {
+      "id": "01a2b457-7714-781a-a094-6e120e89df99"
+    },
+    "item_card_4.png": {
+      "id": "01a2b457-7a5a-7e91-8984-1f9ac30333d3"
+    },
+    "item_card_5.png": {
+      "id": "01a2b457-7dbb-7078-97f4-252c5ba2c91f"
+    },
+    "item_card_play.png": {
+      "id": "01a2b457-8148-77c9-8539-4b9146f9407e"
+    },
+    "item_eyedrops.png": {
+      "id": "01a2b457-853e-7475-a416-8db7573e09a6"
+    },
+    "item_paper.jpg": {
+      "id": "01a2b457-af67-73ae-ad07-f2169241697a"
+    },
     "keyboard.jpg": {
       "id": "01a2aae8-6291-77b2-84f4-7fa6a68c3104"
     },
@@ -270,6 +294,135 @@
     },
     "oxygen_cylinder.jpg": {
       "id": "01a2ab7a-0660-763e-a06f-9ed4d63beb87"
+    },
+    "page_doc008.jpg": {
+      "id": "01a2b457-894e-7b0d-83fe-1d1edc6cda92"
+    },
+    "page_doc012.jpg": {
+      "id": "01a2b457-8a3e-72f7-ac91-af523af3e4c8"
+    },
+    "page_doc035.jpg": {
+      "id": "01a2b457-8c1c-71b4-8bde-85976991e04d"
+    },
+    "page_doc035ad.jpg": {
+      "id": "01a2b457-8b29-7c99-968a-426833251ae8"
+    },
+    "page_doc049.jpg": {
+      "id": "01a2b457-8d0b-7bc0-9239-e566a3ca173c"
+    },
+    "page_doc093rm.jpg": {
+      "id": "01a2b457-8dfa-72d6-b093-dd6f3debc38e"
+    },
+    "page_doc1048.jpg": {
+      "id": "01a2b457-8fc7-7531-93f9-b3fd2404a861"
+    },
+    "page_doc1048a.jpg": {
+      "id": "01a2b457-8ed8-74c1-ae69-83c66d6badba"
+    },
+    "page_doc106.jpg": {
+      "id": "01a2b457-9189-784d-81f4-6409902cc9b6"
+    },
+    "page_doc106_2.jpg": {
+      "id": "01a2b457-90bb-7a84-a501-7a89a91c57c7"
+    },
+    "page_doc1123.jpg": {
+      "id": "01a2b457-926e-7415-b5c0-c1af068d04dd"
+    },
+    "page_doc1162.jpg": {
+      "id": "01a2b457-9352-757a-914b-d2192652d722"
+    },
+    "page_doc1499.jpg": {
+      "id": "01a2b457-944c-79e3-aef8-2877ba14ce90"
+    },
+    "page_doc372.jpg": {
+      "id": "01a2b457-953e-788f-a26d-cc36480211e7"
+    },
+    "page_doc427.jpg": {
+      "id": "01a2b457-9627-7fa6-9f9a-f4d48077acbf"
+    },
+    "page_doc500.jpg": {
+      "id": "01a2b457-971d-783b-b7ba-5dddf9d6b078"
+    },
+    "page_doc513.jpg": {
+      "id": "01a2b457-981a-74d2-a257-11a49d87f86d"
+    },
+    "page_doc682.jpg": {
+      "id": "01a2b457-990f-772a-be4e-5bbb3fce6bcf"
+    },
+    "page_doc714.jpg": {
+      "id": "01a2b457-99fe-7f9f-bb91-db4fac3bcc6c"
+    },
+    "page_doc860.jpg": {
+      "id": "01a2b457-9be3-7525-ae7f-31dc9d68acc5"
+    },
+    "page_doc8601.jpg": {
+      "id": "01a2b457-9ae6-79c2-bed8-5eec34e49a1c"
+    },
+    "page_doc895.jpg": {
+      "id": "01a2b457-9cd7-7f81-828a-870e26c9d9b6"
+    },
+    "page_doc939.jpg": {
+      "id": "01a2b457-9dd3-74bb-b23f-cb6ffeac3e6e"
+    },
+    "page_doc970.jpg": {
+      "id": "01a2b457-9ebc-7c9f-80c6-0838a8f70720"
+    },
+    "page_docdan.jpg": {
+      "id": "01a2b457-9fab-7354-8e1b-f02a5b031e5a"
+    },
+    "page_docgonzales.jpg": {
+      "id": "01a2b457-a05e-7f4f-a861-1bb789d93330"
+    },
+    "page_docir106.jpg": {
+      "id": "01a2b457-a169-7750-9f49-70dd212d8e0c"
+    },
+    "page_docl1.jpg": {
+      "id": "01a2b457-a219-7855-b3ea-dd7be27cf129"
+    },
+    "page_docl2.jpg": {
+      "id": "01a2b457-a2cb-7fb7-83f1-be3c50c5edda"
+    },
+    "page_docl3.jpg": {
+      "id": "01a2b457-a382-7c85-9f40-57382ef2c554"
+    },
+    "page_docl4.jpg": {
+      "id": "01a2b457-a464-7b5f-9d50-99d22f948817"
+    },
+    "page_docl5.jpg": {
+      "id": "01a2b457-a551-730c-9ea0-5b06da1fe2a1"
+    },
+    "page_docl6.jpg": {
+      "id": "01a2b457-a633-78a4-9435-68bbef982a24"
+    },
+    "page_docmsp.jpg": {
+      "id": "01a2b457-a71a-72c7-9082-da82d75a46cd"
+    },
+    "page_docmtf.jpg": {
+      "id": "01a2b457-a7cd-7839-bbd1-3c0fcf9174bf"
+    },
+    "page_docndp.jpg": {
+      "id": "01a2b457-a8b1-75e4-9bb0-110339c8d783"
+    },
+    "page_docobjc.jpg": {
+      "id": "01a2b457-a960-7b71-99f4-2e945b908dbf"
+    },
+    "page_docrand1.jpg": {
+      "id": "01a2b457-aa47-72eb-abea-f2faf59fd5b6"
+    },
+    "page_docrand2.jpg": {
+      "id": "01a2b457-aaef-7944-b4fd-31ade758a5ae"
+    },
+    "page_docrand3.jpg": {
+      "id": "01a2b457-abe0-7082-ab15-2f963c0b5b27"
+    },
+    "page_docrp.jpg": {
+      "id": "01a2b457-acc2-7fb2-bc0d-ece1c6c7fb13"
+    },
+    "page_docsc.jpg": {
+      "id": "01a2b457-adb0-7e58-b63e-4db6705a7ce5"
+    },
+    "page_note682.jpg": {
+      "id": "01a2b457-aead-744b-99f4-a57bbb6d24f0"
     },
     "papertexture.jpg": {
       "id": "01a2a674-7f81-7c1e-97f1-0311b8ab6938"

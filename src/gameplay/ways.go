@@ -60,9 +60,9 @@ type wayLink struct {
 	door *DoorState // nil if there is none on the way
 }
 
-// passable tells whether SCP-173 can get through a door, opening it if needed.
+// passable tells whether SCP-173 can get through a door, opening it if needed. It has no key card.
 func (l wayLink) passable() bool {
-	return l.door == nil || l.door.Open || !l.door.Locked && l.door.call == nil
+	return l.door == nil || l.door.Open || !l.door.Locked && l.door.Card == 0 && l.door.call == nil
 }
 
 func newWayNet(world box3d.WorldId, points []placedWaypoint, doors []*DoorState) *wayNet {

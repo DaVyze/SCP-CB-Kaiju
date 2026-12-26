@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"math"
 	"slices"
+	"strconv"
 
 	"game/level"
 	"game/locale"
@@ -37,6 +38,8 @@ type Menu struct {
 	DeathSeconds float32          `default:"2.5" tip:"Seconds from the death of the player to the page."`
 
 	Escape       content_id.Kui   `tip:"Page after the player escaped, only for the pause menu."`
+	Inventory    content_id.Kui   `tip:"Page with the items the player carries, only for the pause menu."`
+	Paper        content_id.Kui   `tip:"Page that shows a document, only for the pause menu."`
 	Credits      content_id.Kui   `tip:"Credits page."`
 	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
 	CreditsDelay float32          `default:"10" tip:"Seconds before the credits start to roll."`
@@ -54,6 +57,8 @@ type menuState struct {
 	leave        func()       // closes the options or credits page, nil on the main page
 	roll         *creditsRoll // set while the credits are open
 	withoutMouse float32      // seconds the browser has kept the mouse from the running game
+	clicked      string       // name of the button of the last click
+	inventory    bool         // the inventory is open, so its key closes it
 	closed       bool         // the stage is gone, late callbacks must do nothing
 }
 
@@ -91,8 +96,10 @@ func (c *Menu) Start(ctx engine.Context) {
 				}
 			})
 		}
-		if m.page != nil && escapePressed(&m.host.Window.Keyboard) {
+		if m.page != nil && tapped(&m.host.Window.Keyboard, hid.KeyboardKeyEscape) {
 			m.later(m.escape)
+		} else if m.page != nil && m.inventory && tapped(&m.host.Window.Keyboard, hid.KeyboardKeyTab) {
+			m.later(m.resume)
 		}
 	})
 	ctx.Entity.OnDestroy.Add(func() {
@@ -120,6 +127,10 @@ func (c *Menu) Update(ctx engine.Context, dt matrix.Float) {
 		}
 		return
 	}
+	if player := Active(ctx.Host); player != nil && player.escape == nil && ctx.Host.Input.Pressed("inventory") {
+		m.later(m.openInventory)
+		return
+	}
 	if mouseTaken() {
 		m.withoutMouse = 0
 	} else {
@@ -132,9 +143,9 @@ func (c *Menu) Update(ctx engine.Context, dt matrix.Float) {
 	}
 }
 
-// escapePressed also sees taps that start and end within one frame.
-func escapePressed(keys *hid.Keyboard) bool {
-	return slices.ContainsFunc(keys.KeyPresses(), func(p hid.KeyPress) bool { return p.Key == hid.KeyboardKeyEscape })
+// tapped also sees taps that start and end within one frame.
+func tapped(keys *hid.Keyboard, key hid.KeyboardKey) bool {
+	return slices.ContainsFunc(keys.KeyPresses(), func(p hid.KeyPress) bool { return p.Key == key })
 }
 
 // later runs call on the main thread in the next frame.
@@ -163,16 +174,65 @@ func (m *menuState) open() {
 }
 
 func (m *menuState) openDeath() {
-	if m.page != nil {
+	player := Active(m.host)
+	if m.page != nil || player == nil {
 		return
 	}
 	releaseMouse(m.host.Window)
 	m.host.SetSimulationPaused(true)
-	m.show(string(m.Death), map[string]any{"game": running.label()}, map[string]func(){
+	m.show(string(m.Death), map[string]any{"game": running.label(), "cause": locale.T(player.Cause)}, map[string]func(){
 		"again":   func() { SwitchStage(m.host, string(m.Again), running) },
 		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
 	})
 	m.leave = func() {} // no way back into the game
+}
+
+// openInventory shows what the player carries. The game stands still meanwhile.
+func (m *menuState) openInventory() {
+	player := Active(m.host)
+	if player == nil || player.Dead {
+		return
+	}
+	releaseMouse(m.host.Window)
+	m.host.SetSimulationPaused(true)
+	rows := []map[string]any{}
+	for n, i := range player.Bag {
+		_, usable := itemUses[i.Kind]
+		rows = append(rows, map[string]any{"id": strconv.Itoa(n), "name": i.Name(), "icon": string(i.Icon),
+			"read": i.Page != "", "use": usable, "readText": locale.T("Lesen"), "useText": locale.T("Benutzen"), "dropText": locale.T("Ablegen")})
+	}
+	with := func(act func(i *ItemState)) func() {
+		return func() {
+			if n, err := strconv.Atoi(m.clicked); err == nil && n < len(player.Bag) {
+				act(player.Bag[n])
+			}
+		}
+	}
+	say := func(text string) {
+		if i := ActiveInteraction(m.host); i != nil && text != "" {
+			i.Message, i.showTime = locale.T(text), 5
+		}
+	}
+	m.show(string(m.Inventory), map[string]any{"items": rows, "empty": len(rows) == 0, "count": fmt.Sprintf("%d / %d", len(rows), bagSize)}, map[string]func(){
+		"read": with(m.openPaper),
+		"use": with(func(i *ItemState) {
+			say(player.useItem(i))
+			m.resume()
+		}),
+		"drop": with(func(i *ItemState) {
+			if !player.drop(m.host.Physics().World(), i) {
+				say(dropText)
+			}
+			m.resume()
+		}),
+		"resume": m.resume,
+	})
+	m.inventory, m.leave = true, m.resume
+}
+
+func (m *menuState) openPaper(i *ItemState) {
+	m.show(string(m.Paper), map[string]any{"page": string(i.Page)}, map[string]func(){"back": m.openInventory})
+	m.leave = m.openInventory
 }
 
 func (m *menuState) openEscape() {
@@ -383,7 +443,8 @@ func (m *menuState) show(id string, data map[string]any, actions map[string]func
 	m.closePage()
 	handlers := map[string]func(*document.Element){}
 	for name, act := range actions {
-		handlers[name] = func(*document.Element) {
+		handlers[name] = func(e *document.Element) {
+			m.clicked = e.Attribute("name")
 			if name == "changed" {
 				act()
 			} else {
@@ -408,7 +469,7 @@ func (m *menuState) show(id string, data map[string]any, actions map[string]func
 }
 
 func (m *menuState) closePage() {
-	m.leave, m.roll = nil, nil
+	m.leave, m.roll, m.inventory = nil, nil, false
 	if m.page != nil {
 		m.page.Destroy()
 		m.page = nil

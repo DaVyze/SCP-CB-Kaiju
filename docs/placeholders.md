@@ -26,20 +26,28 @@ Türen: Modell, Maße, Bewegung und Töne kommen aus dem Original. Abweichungen:
 | `Door_Steg` | offen und verschlossen | geschlossen, mit Knopf bedienbar |
 | `Door_Treppe` | ohne Knöpfe, geht per Ereignis auf | geschlossen, mit Knopf bedienbar |
 | `Door_Schleuse_Sued` | innen kein Knopf, wer zu langsam ist, sitzt fest | ein Knopf innen an der Wand |
-| `Gate_Sackgasse` | geht mit Zugangskarte 6 auf | steht fest |
+| `Sackgasse_Tor` | geht mit Zugangskarte 6 auf, die es kaum gibt | steht fest |
 | `Door_Schleuse_West_…` | verschlossen, dahinter liegt nichts | ebenso |
 | `Door_Aufzug_Kabine` | steht offen, ein Ereignis schließt sie | steht offen, der Aufzug fährt nicht |
 | `Door_Gasschleuse_Innen_…` | offen, schließen sich beim Betreten | stehen offen |
 | Schwere Tür zur Kammer (15.6, 1.5, -6.6) | steht offen | fehlt noch |
 
-Im Labortrakt gehen alle Türen ohne Zugangskarte auf, auch die, die im Original
-eine brauchen. Hebel bedient man wie Knöpfe mit einem Druck.
+Zugangskarten: Türen und Stufen wie im Original (`card` in `tools/rooms.json`). Die Karte
+muss nur in den Taschen sein, im Original nimmt man sie in die Hand. SCP-173 öffnet solche
+Türen nicht. `TestCardsSolveMaps` prüft an 300 Seeds, dass man immer gewinnen kann. Hebel bedient man wie Knöpfe mit einem Druck.
 
 Musik: `Menu`, `Intro` und `Credits` kommen aus dem Original. Dort beginnt das
 Intro erst mit dem Ereignis der Wachen, hier sofort. Bereichs- und
 Verfolgungsmusik folgt mit den Bereichen und Gegnern.
 
-Zugangskarten und Codeschlösser fehlen noch.
+Codeschlösser fehlen noch.
+
+Gegenstände: `tools/extract_items.py` holt Orte und Namen aus dem Original,
+`tools/convert_items.sh` die Bilder. Karten, Papier und Augentropfen sind flache Kästen mit
+Bild statt der Originalmodelle. Fotos in elf Akten sind geschwärzt, weil ihre Rechte ungeklärt
+sind. Ganz fehlt das Blatt „Leaflet“, es zeigt ein echtes verletztes Kind. Zwei Notizen
+in `Bueros_Leitung` liegen vor statt hinter der verschlossenen Tür. Was noch keine Wirkung hätte,
+fehlt: Gasmaske, Verbandskasten, Weste, Batterien, Nachtsicht, Funkgerät.
 
 Räume südlich des Lagers: Das Tesla-Tor ist aus, in der Gasschleuse kommt kein
 Gas und eine Tür ist nie zufällig kaputt. Die Monitore rauschen und
@@ -56,14 +64,13 @@ es als nicht gesehen. Im Explorer-Modus läuft es herum, tötet aber nicht.
 Im Angsthasen-Modus fehlen es und der Stromausfall ganz.
 
 Räume hinter der Südtür: In der Schleuse fehlen die zwei Kameras mit
-Monitoren und der Dampf, im Lager die Kamera und die Gegenstände (Gasmaske,
-Batterien, Zugangskarte, Dokumente).
+Monitoren und der Dampf, im Lager die Kamera, die Gasmaske und die Batterien.
 
-Labortrakt (südlich der `Infostelle`): Die SCPs selbst und alle Gegenstände fehlen.
+Labortrakt (südlich der `Infostelle`): Die SCPs selbst fehlen.
 
 | Raum | Im Original | Hier |
 |---|---|---|
-| `SCP914` | veredelt Gegenstände | steht still, Tor und Raum sind begehbar |
+| `SCP914` | veredelt alle Gegenstände, macht aus Akten andere und selten eine Universalkarte | veredelt Karten und Augentropfen. Fine macht aus Karte 1 und 2 sicher die nächste, damit jede Karte lösbar ist |
 | `SCP970` | endloser Flur, der mit jeder Runde schlimmer wird | endloser Flur, bleibt immer gleich |
 | `SCP012` | ein Hebel lässt den Kasten herunter, die Partitur zwingt den Spieler | Kasten ist unten, keine Wirkung |
 | `SCP205` | Schatten auf der Leinwand | nur Scheinwerfer |
@@ -75,11 +82,11 @@ Labortrakt (südlich der `Infostelle`): Die SCPs selbst und alle Gegenstände fe
 Das Schild von SCP-1123 fehlt im Original als Datei, `tools/censor_label.sh`
 erzeugt ein eigenes. Die Überwachungskameras schwenken, zeichnen aber nichts auf.
 
-Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs und Gegenstände.
+Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs.
 
 | Raum | Im Original | Hier |
 |---|---|---|
-| `SCP079` | Computer spricht, Tore mit Karte | Computer ist aus, Tore gehen ohne Karte |
+| `SCP079` | Computer spricht | Computer ist aus |
 | `SCP860` | Waldtür führt mit SCP-860 in den Wald, Gang daneben ist zu | Waldtür ist zu, der Gang daneben geht auf |
 | `Tor_A_Oberflaeche`, `Ausgang` oben | Tag, Wachen, Hubschrauber, mehrere Enden | Nacht mit Mond, Flutern und zwei Suchscheinwerfern, niemand da. Wer hinauskommt, hat gewonnen (`game.Exit`) |
 | `Aufzuege` | außer Betrieb | wie im Original |
@@ -92,7 +99,7 @@ Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs und Gegenstände
 Zwei Wandbilder zeigen im Original Fotos echter Menschen mit unklaren Rechten.
 `tools/make_portraits.sh` zeichnet dafür Umrisse.
 
-Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen SCPs und Gegenstände.
+Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen die SCPs.
 
 | Raum | Im Original | Hier |
 |---|---|---|
@@ -107,7 +114,6 @@ Zone 2 (südlich von `Kontrollpunkt_1`): Auch hier fehlen SCPs und Gegenstände.
 | `Server`, `Sprengkopf` | Hebel schalten Strom und Sprengkopf | Hebel sind fest |
 | `Wartungsschleuse` | Aufzüge führen in ein zufälliges Tunnelnetz | Aufzüge fahren nicht, Tor geht ohne Code |
 | `Lagerschacht` | Leiche mit Ausrüstung | leer |
-| `Kontrollpunkt_2` | führt in Zone 3 mit besserer Karte | geht ohne Karte |
 
 Noch nicht gebaut sind Orte, zu denen erst Ereignisse oder Gegenstände führen:
 Einleitung (`173bright`), Taschendimension von SCP-106, Welt von SCP-1499, Wald

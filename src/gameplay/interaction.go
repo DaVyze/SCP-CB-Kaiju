@@ -1,6 +1,7 @@
 package gameplay
 
 import (
+	"fmt"
 	"log/slog"
 	"math"
 	"math/rand/v2"
@@ -26,6 +27,8 @@ const (
 // the left mouse button, and marks it with a hand. Its children are sound
 // objects: Button, Lever, Locked, Siren, Open1 to Open3 and Close1 to Close3,
 // and the last two again with the Sounds name of other doors, like BigOpen1.
+// CardYes and CardNo belong to doors with a key card, PickSmall and PickPaper to
+// items.
 //
 //kaiju:component game.Interaction
 type Interaction struct {
@@ -48,8 +51,10 @@ type Interaction struct {
 // InteractionState is what the player can reach and read right now.
 type InteractionState struct {
 	Target  *DoorState // nil if no button is within reach
+	Thing   string     // name of something else within reach, like an item
 	Message string
 
+	thing    *thing
 	button   box3d.Vec3
 	showTime float32
 }
@@ -108,7 +113,7 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 	}
 	for _, d := range Doors(host) {
 		if d.warned {
-			i.play(host, "Siren", d)
+			i.play(host, "Siren", d.Pos)
 		}
 		if d.fell || d.rose || d.moved {
 			i.playMove(host, d)
@@ -123,19 +128,21 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 	}
 	player := Active(host)
 	if player == nil {
-		s.Target = nil
+		s.Target, s.thing, s.Thing = nil, nil, ""
 		return
 	}
-	s.find(host.Physics().World(), Doors(host), player.eye(), player.forward(), i.Reach)
+	s.find(host.Physics().World(), Doors(host), things[host], player.eye(), player.forward(), i.Reach)
 	if pressed && s.Target != nil {
 		i.press(host, s.Target)
+	} else if pressed && s.thing != nil {
+		s.thing.use(i, host)
 	}
 }
 
 // find picks the button within reach that is closest to where the eyes point.
 // Doors can be so close together that the nearest one is not the one in view.
-func (s *InteractionState) find(world box3d.WorldId, doors []*DoorState, eye, look box3d.Vec3, reach float32) {
-	s.Target = nil
+func (s *InteractionState) find(world box3d.WorldId, doors []*DoorState, others []*thing, eye, look box3d.Vec3, reach float32) {
+	s.Target, s.thing, s.Thing = nil, nil, ""
 	best := float32(-2) // cosine of the angle to the view, never below -1
 	for _, d := range doors {
 		if d.Moving() {
@@ -149,32 +156,54 @@ func (s *InteractionState) find(world box3d.WorldId, doors []*DoorState, eye, lo
 			}
 		}
 	}
+	for _, o := range others {
+		if !o.on() {
+			continue
+		}
+		at := o.at()
+		way := box3d.Sub(at, eye)
+		if facing := box3d.Dot(way, look) / max(box3d.Length(way), .001); facing > max(best, .35) && canReach(world, eye, at, o.reach) {
+			s.Target, s.thing, s.Thing, s.button, best = nil, o, o.name, at, facing
+		}
+	}
 }
 
 func (i *Interaction) press(host *engine.Host, d *DoorState) {
 	if len(d.handles) > 0 && !d.Locked {
-		i.play(host, "Lever", d)
+		i.play(host, "Lever", d.Pos)
 	} else {
-		i.play(host, "Button", d)
+		i.play(host, "Button", d.Pos)
 	}
 	if d.call != nil {
 		if text := d.call(); text != "" {
-			i.state.Message, i.state.showTime = locale.T(text), i.MessageSeconds
+			i.say(locale.T(text))
 		}
 		return
 	}
 	if d.Locked {
-		i.play(host, "Locked", d)
+		i.play(host, "Locked", d.Pos)
 		text := lockedText
 		if d.Keycard {
 			text = keycardText
 		}
-		i.state.Message, i.state.showTime = locale.T(text), i.MessageSeconds
+		i.say(locale.T(text))
 		return
+	}
+	if d.Card > 0 {
+		if player := Active(host); player == nil || player.Card() < d.Card {
+			i.play(host, "CardNo", d.Pos)
+			i.say(fmt.Sprintf(locale.T(cardText), d.Card))
+			return
+		}
+		i.play(host, "CardYes", d.Pos)
 	}
 	d.Toggle(host)
 	i.state.Target = nil
 	i.playMove(host, d)
+}
+
+func (i *Interaction) say(text string) {
+	i.state.Message, i.state.showTime = text, i.MessageSeconds
 }
 
 func (i *Interaction) playMove(host *engine.Host, d *DoorState) {
@@ -187,11 +216,11 @@ func (i *Interaction) playMove(host *engine.Host, d *DoorState) {
 		count++
 	}
 	if count > 0 {
-		i.play(host, d.sounds+kind+strconv.Itoa(rand.IntN(count)+1), d)
+		i.play(host, d.sounds+kind+strconv.Itoa(rand.IntN(count)+1), d.Pos)
 	}
 }
 
-func (i *Interaction) play(host *engine.Host, name string, d *DoorState) {
+func (i *Interaction) play(host *engine.Host, name string, at matrix.Vec3) {
 	clip, ok := i.clips[name]
 	if !ok {
 		slog.Warn("missing door sound", "name", name)
@@ -199,7 +228,7 @@ func (i *Interaction) play(host *engine.Host, name string, d *DoorState) {
 	}
 	if audio := host.Audio(); audio != nil && clip.Clip != nil {
 		host.FollowAudioCamera()
-		audio.Play3D(clip.Clip, d.Pos.Add(matrix.NewVec3(0, doorHeight/2, 0)), min(1, i.SoundRange/10), i.SoundRange, 1, false)
+		audio.Play3D(clip.Clip, at.Add(matrix.NewVec3(0, doorHeight/2, 0)), min(1, i.SoundRange/10), i.SoundRange, 1, false)
 	}
 }
 
@@ -213,7 +242,7 @@ func (i *Interaction) LateUpdate(ctx engine.Context, _ matrix.Float) {
 	w, h := float32(ctx.Host.Window.Width()), float32(ctx.Host.Window.Height())
 	scale := max(h/1080, 1) // readable on big screens
 	if i.hand != nil {
-		if i.state.Target == nil {
+		if i.state.Target == nil && i.state.thing == nil {
 			i.hand.Base().Hide()
 		} else {
 			x, y := handOffset(player.eye(), player.Yaw, player.Pitch, i.state.button)

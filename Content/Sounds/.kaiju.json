@@ -4,6 +4,21 @@
     "895.wav": {
       "id": "01a2ab5b-8860-7a85-970a-c1e6f5dc3b90"
     },
+    "914DoorClose.wav": {
+      "id": "01a2b457-6924-71a5-880e-074423e1ee07"
+    },
+    "914DoorOpen.wav": {
+      "id": "01a2b457-6a1a-7205-83eb-79d962da9c9d"
+    },
+    "914PlayerDeath.wav": {
+      "id": "01a2b457-6aaa-7575-857c-48b352da8a5d"
+    },
+    "914PlayerUse.wav": {
+      "id": "01a2b457-6b2b-739c-86f5-33a5e1ac9d48"
+    },
+    "914Refining.wav": {
+      "id": "01a2b457-6bb5-787f-93f0-ff175ba1099d"
+    },
     "Alarm.wav": {
       "id": "01a2aae8-3475-7cc4-9050-c6a94add9dad"
     },
@@ -39,6 +54,12 @@
     },
     "ButtonLocked.wav": {
       "id": "01a2aa49-d5a2-77cc-a4ab-c4076888af54"
+    },
+    "CardNo.wav": {
+      "id": "01a2b457-6c6f-7534-b5e4-262bfa4a2411"
+    },
+    "CardYes.wav": {
+      "id": "01a2b457-6cf5-7fe9-b1a2-e5243b7c5ed4"
     },
     "DoorClose1.wav": {
       "id": "01a2aa49-d61f-77e6-af90-3c8ea89b8f02"
@@ -111,6 +132,15 @@
     },
     "NeckSnap3.wav": {
       "id": "01a2afaf-40b6-75eb-845a-dd88d2f4a5d2"
+    },
+    "PickItem0.wav": {
+      "id": "01a2b457-6de6-79d5-9b11-5e942443526b"
+    },
+    "PickItem1.wav": {
+      "id": "01a2b457-6e74-72d7-b1e1-6642acb98b06"
+    },
+    "PickItem2.wav": {
+      "id": "01a2b457-6ef7-7db8-a5be-5b58faf8d55e"
     },
     "Rattle1.wav": {
       "id": "01a2afaf-4144-7d48-b265-f188088e2cfc"

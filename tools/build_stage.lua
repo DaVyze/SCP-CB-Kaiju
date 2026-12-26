@@ -256,24 +256,26 @@ for _, d in ipairs(p.doors) do
       local size = vec3(10.24, 10.24, 10.24)
       model('part_leverbase', 'Mesh', s:create('entity', {name='Base', parent=button, scale=size}))
       model('part_leverhandle', 'Mesh', s:create('entity', {name='Handle', parent=button, scale=size, rotation=vec3(0, 180, 0)}))
-    elseif d.keycard then
+    elseif d.keycard or d.card then
       -- Kartenleser: ein rotes Lämpchen zeigt, dass gesperrt ist, und macht ihn im Dunkeln sichtbar.
       model('door_card_reader', 'Mesh', button)
-      local reader = b.pos and at(r.pos, r.yaw, b.pos)
-      local turn = r.yaw + (b.yaw or 0)
+      local reader = b.pos and at(r.pos, r.yaw, b.pos) or at(here, yaw, {side * 0.6, 0.7, side * depth})
+      local turn = b.yaw and r.yaw + b.yaw or yaw + (n == 1 and 0 or 180)
       local function near(q) return at({reader.x, reader.y, reader.z}, turn, q) end
-      s:create('cube', {name='Lampe', parent=button, worldPosition=near({0, 0.12, 0.03}), scale=vec3(0.05, 0.02, 0.02),
+      s:create('cube', {name='Lampe', parent=button, worldPosition=near({0, 0.115, 0.03}), scale=vec3(0.03, 0.012, 0.012),
         material='Content/Materials/room_lampbulb_red.material'})
-      local fields = light({1, 0.08, 0.05}, 0.6, 1)
-      fields.CastsShadows = false
-      s:create('light', {name='Schein', parent=button, worldPosition=near({0, 0.12, 0.15}), fields=fields})
+      if d.keycard then -- die vielen anderen bleiben ohne Licht, Kaiju zeichnet höchstens 20
+        local fields = light({1, 0.08, 0.05}, 0.6, 1)
+        fields.CastsShadows = false
+        s:create('light', {name='Schein', parent=button, worldPosition=near({0, 0.12, 0.15}), fields=fields})
+      end
     else
       model('door_button', 'Mesh', button)
     end
   end
 end
 for _, d in ipairs(p.doors) do
-  local fields = {Open=d.open or false, Locked=d.locked or false, Keycard=d.keycard or false,
+  local fields = {Open=d.open or false, Locked=d.locked or false, Keycard=d.keycard or false, Card=d.card or 0,
     StaysOpen=d.staysOpen or 0, Linked=d.linked and doors[d.linked].id or nil}
   for key, value in pairs(KINDS[d.kind or 'normal'].fields or {}) do fields[key] = value end
   local x, z = math.abs(d.pos[1]), math.abs(d.pos[3])
@@ -291,6 +293,51 @@ for _, e in ipairs(p.elevators or {}) do
   for n, pos in ipairs(e.cabins) do s:create('entity', {name='Cabin' .. n, parent=lift, worldPosition=at(r.pos, r.yaw, pos)}) end
   for _, name in ipairs{'Move', 'Beep'} do
     s:create('sound', {name=name, parent=lift, fields={SoundId='Content/Sounds/Elevator' .. name .. '.wav', Trigger=name, Volume=1}})
+  end
+end
+
+-- Gegenstände: flache Kästen mit Bild. Sie gehören zu ihrem Raum, stehen aber für sich, weil der Spieler sie mitnimmt.
+-- game.Item lässt sie beim Start auf den Boden oder Tisch darunter fallen.
+local pictures = {}
+for _, a in ipairs(kaiju.assets.list('*')) do
+  local file = a.path:match('^Content/Textures/(.+)%.%w+$')
+  if file then pictures[file] = a.id end
+end
+local ITEMS = {
+  Paper={size={0.13, 0.002, 0.18}, look='item_paper'}, PlayingCard={size={0.08, 0.002, 0.05}, look='item_card_play'},
+  Eyedrops={size={0.075, 0.032, 0.032}, look='item_eyedrops'}, FineEyedrops={size={0.09, 0.04, 0.04}, look='item_eyedrops'},
+}
+for n = 1, 5 do ITEMS['Card' .. n] = {size={0.08, 0.004, 0.05}, look='item_card_' .. n} end
+local function item(name, room, i, spare)
+  local kind = assert(ITEMS[i.kind], i.kind)
+  s:create('cube', {name=name, position=at(room.pos, room.yaw, i.pos), rotation=vec3(0, room.yaw + (i.yaw or 0), 0), scale=v(kind.size),
+    material='Content/Materials/' .. kind.look .. '.material', components={
+      ['game.Item']={Kind=i.kind, Title=i.name or '', Page=i.page and assert(pictures['page_' .. i.page], i.page) or nil,
+        Icon=assert(pictures[kind.look], kind.look), Spare=spare or false},
+      ['game.RoomPart']={Room=room.id}}})
+end
+for _, r in ipairs(p.rooms) do
+  for n, i in ipairs(r.items or {}) do
+    i.yaw = i.yaw or (n * 67 + #r.name * 31) % 90 - 45 -- liegen nicht alle gerade
+    item(string.format('%s_%s_%d', r.name, i.kind, n), r, i)
+  end
+end
+
+-- SCP-914: Schlüssel und Regler gehören zum Raum, die Maschine verbindet sie mit den Kabinen.
+do
+  local m = p.refiner
+  local r = rooms[m.room]
+  local machine = s:create('entity', {name='SCP914_Maschine', position=at(r.pos, r.yaw, {0, 0.8, -1.4}), components={
+    ['game.Refiner']={Key=s:find(m.room .. '_' .. m.key)[1].id, Knob=s:find(m.room .. '_' .. m.knob)[1].id, DoorIn=doors[m.doorIn].id, DoorOut=doors[m.doorOut].id},
+    ['game.RoomPart']={Room=r.id}}})
+  for name, pos in pairs{Input=m.input, Output=m.output} do
+    s:create('entity', {name=name, parent=machine, worldPosition=at(r.pos, r.yaw, pos)})
+  end
+  for _, name in ipairs{'Refining', 'DoorOpen', 'DoorClose', 'PlayerUse', 'PlayerDeath'} do
+    s:create('sound', {name=name, parent=machine, fields={SoundId='Content/Sounds/914' .. name .. '.wav', Trigger=name, Volume=1}})
+  end
+  for _, kind in ipairs{'Card2', 'Card3', 'Card4', 'Card5', 'PlayingCard', 'FineEyedrops'} do
+    for n = 1, m.spares[kind] do item('SCP914_Vorrat_' .. kind .. '_' .. n, r, {kind=kind, pos={m.output[1], 0.2 + n * 0.02, m.output[3]}}, true) end
   end
 end
 
@@ -337,7 +384,8 @@ for _, a in ipairs(kaiju.assets.list('*')) do
   if a.path == 'Content/Textures/handsymbol.png' then hand = a.id end
 end
 local use = s:create('entity', {name='Interaction', components={['game.Interaction']={HandIcon=assert(hand, 'Handsymbol fehlt')}}})
-local doorSounds = {{'Button', 'Button'}, {'Locked', 'ButtonLocked'}, {'Siren', 'Siren'}, {'Lever', 'Lever'}}
+local doorSounds = {{'Button', 'Button'}, {'Locked', 'ButtonLocked'}, {'Siren', 'Siren'}, {'Lever', 'Lever'},
+  {'CardYes', 'CardYes'}, {'CardNo', 'CardNo'}, {'PickSmall', 'PickItem1'}, {'PickPaper', 'PickItem0'}}
 for _, set in ipairs{{'', 3}, {'Big', 2}, {'Elevator', 3}} do
   for _, kind in ipairs{'Open', 'Close'} do
     for n = 1, set[2] do doorSounds[#doorSounds + 1] = {set[1] .. kind .. n, set[1] .. 'Door' .. kind .. n} end

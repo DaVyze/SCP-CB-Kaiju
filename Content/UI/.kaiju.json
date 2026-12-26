@@ -24,6 +24,12 @@
     },
     "EscapeMenu.kui": {
       "id": "53ee4cb0-7b2c-4312-bd08-3e036b377996"
+    },
+    "Inventory.kui": {
+      "id": "87f2aa8c-02d1-4084-a9bb-8bce12768714"
+    },
+    "Paper.kui": {
+      "id": "c965f0f1-c393-426a-9385-4bed6596f109"
     }
   }
 }
