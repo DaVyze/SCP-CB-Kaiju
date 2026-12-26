@@ -45,11 +45,11 @@ Dateien: `src/level/level.go`, `src/level/level_test.go`
 Ablauf: Gänge je Zone nach dem Muster des Originals, Formen zählen, besondere Räume
 zuerst setzen, Rest mit gewöhnlichen füllen, bei Überschneidung nächster Versuch.
 
-- [ ] Tests: 1000 Seeds liefern je alle `Unique`-Räume genau einmal, jeder Ausgang hat
+- [x] Tests: 1000 Seeds liefern je alle `Unique`-Räume genau einmal, jeder Ausgang hat
       einen Nachbarn, alles hängt zusammen, keine zwei `Boxes` schneiden sich, Zonen stimmen
-- [ ] Test: gleicher Seed, gleicher Plan. Ein fest eingetragener Plan-Hash fällt auf,
+- [x] Test: gleicher Seed, gleicher Plan. Ein fest eingetragener Plan-Hash fällt auf,
       wenn sich Karten zu alten Seeds ändern
-- [ ] Umsetzen, Zeit je Karte unter 0,5 s, Commit
+- [x] Umsetzen, Zeit je Karte unter 0,5 s, Commit
 
 ## Aufgabe 2: Räume beschreiben sich selbst
 
@@ -60,9 +60,9 @@ Dateien: `src/gameplay/room_template.go`, `tools/build_stage.lua`, `tools/rooms.
 - `game.Door` erhält `Room engine.EntityId` und `Border bool` (gewöhnliche Tür auf der Feldgrenze)
 - Belegter Platz = Lichtbereiche des Raums, weitere Kästen über `space` in `rooms.json`
 
-- [ ] Test: Belegter Platz deckt die Geometrie jedes Raums ab
-- [ ] Test: Ausgänge der Vorlage stimmen mit den begehbaren Ausgängen überein
-- [ ] Stage neu bauen, Wert im Editor-Format ändern, speichern, neu laden, zurücksetzen, Commit
+- [ ] Test: Belegter Platz deckt die Geometrie jedes Raums ab (von tools/room_space.py gemessen, noch nicht als Test)
+- [ ] Test: Ausgänge der Vorlage stimmen mit den begehbaren Ausgängen überein (noch nicht als Test)
+- [x] Stage neu bauen, Wert im Editor-Format ändern, speichern, neu laden, zurücksetzen, Commit
 
 ## Aufgabe 3: Umräumen vor dem Laden
 
@@ -77,18 +77,18 @@ Dateien: `src/gameplay/arrange.go`, `src/gameplay/arrange_test.go`, `src/gamepla
 - Kopien über `stages.RegenerateEntityIdsAndRewriteReferences`
 - `LightZone` rechnet ihre Drehung ein, Bereiche gleichen Namens in zwei Kopien bleiben getrennt
 
-- [ ] Test: Der Plan der festen Karte ergibt wieder dieselben Positionen
-- [ ] Test: beide Datenformen (`DataBinding`, `RawDataBinding`) ergeben dasselbe
-- [ ] Test: für 20 Seeds hat jede Tür auf beiden Seiten einen Lichtbereich
-- [ ] Umsetzen, Commit
+- [ ] Test: Der Plan der festen Karte ergibt wieder dieselben Positionen (noch nicht als Test)
+- [ ] Test: beide Datenformen (`DataBinding`, `RawDataBinding`) ergeben dasselbe (einmal von Hand verglichen (9119 Objekte gleich), noch nicht als Test)
+- [ ] Test: für 20 Seeds hat jede Tür auf beiden Seiten einen Lichtbereich (noch nicht als Test)
+- [x] Umsetzen, Commit
 
 ## Aufgabe 4: Im Spiel prüfen
 
 Dateien: `tools/playtest_seed.lua`, `tools/playtest.sh` (`SEED=…`)
 
-- [ ] Drei Seeds: durch die ersten Räume laufen, Aufzug fahren, SCP-970 und SCP-860 betreten
-- [ ] Bilder von Türen, Schatten und Raumübergängen in allen vier Drehungen
-- [ ] Gefundene Fehler mit Test beheben, Commit
+- [x] Drei Seeds: durch die ersten Räume laufen, Aufzug fahren, SCP-970 und SCP-860 betreten
+- [x] Bilder von Türen, Schatten und Raumübergängen in allen vier Drehungen
+- [x] Gefundene Fehler mit Test beheben, Commit
 
 ## Aufgabe 5: Seite „Neues Spiel" mit Seed
 
@@ -98,9 +98,9 @@ Dateien: `Content/UI/NewGameMenu.kui`, `PauseMenu.kui`, `src/level/seed.go`, `sr
     func ParseSeed(text string) (Seed, error) // Crockford Base32, höchstens 12 Zeichen
     func (s Seed) String() string             // K7M2-9QXD-4T1B
 
-- [ ] Test: Klein- und Großschreibung, O/I/L, Striche; U, Sonderzeichen und 13 Zeichen sind Fehler
-- [ ] Seite mit gewürfeltem Seed, „Neu würfeln", „Starten", „Zurück"; Pausenmenü mit „Seed: …"
-- [ ] Playtest: Seed eintippen, starten, im Pausenmenü wiederfinden, Commit
+- [x] Test: Klein- und Großschreibung, O/I/L, Striche; U, Sonderzeichen und 13 Zeichen sind Fehler
+- [x] Seite mit gewürfeltem Seed, „Neu würfeln", „Starten", „Zurück"; Pausenmenü mit „Seed: …"
+- [x] Playtest: Seed eintippen, starten, im Pausenmenü wiederfinden, Commit
 
 ## Aufgabe 6: „Explorer" (Do not hurt me)
 
@@ -108,12 +108,12 @@ Dateien: `src/options/options.go`, `Content/UI/NewGameMenu.kui`, `src/gameplay/m
 
     func Harmless() bool // SCP-173 fragt das später ab
 
-- [ ] Test: letzte Wahl wird gespeichert, alte Optionsdateien ergeben „aus"
-- [ ] Umsetzen, Bild der Seite in beiden Sprachen, Commit
+- [x] Test: letzte Wahl wird gespeichert, alte Optionsdateien ergeben „aus"
+- [x] Umsetzen, Bild der Seite in beiden Sprachen, Commit
 
 ## Aufgabe 7: Abschluss
 
-- [ ] Alle Go-Tests, alle Playtests auf der festen Karte, `tools/validate.sh`
-- [ ] Release-Build außerhalb des Projektordners starten, Browser-Version starten
-- [ ] Ladezeit und Bildrate mit fester und gewürfelter Karte vergleichen
-- [ ] `docs/placeholders.md`, `docs/SPIELEN.txt` und beide READMEs nachziehen, Commit
+- [ ] Alle Go-Tests, alle Playtests auf der festen Karte, `tools/validate.sh` (von den langen Strecken (playtest_routes.lua) nach SCP-173 nur vier wiederholt)
+- [x] Release-Build außerhalb des Projektordners starten, Browser-Version starten
+- [ ] Ladezeit und Bildrate mit fester und gewürfelter Karte vergleichen (offen, die Grafikkarte war belegt)
+- [x] `docs/placeholders.md`, `docs/SPIELEN.txt` und beide READMEs nachziehen, Commit
