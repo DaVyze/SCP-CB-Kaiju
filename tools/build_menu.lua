@@ -13,8 +13,9 @@ s:create('entity', {name='Menu', components={['game.Menu']={
   Screen='Content/UI/' .. p.screen .. '.kui', Options='Content/UI/OptionsMenu.kui',
   NewGame=not p.pause and 'Content/UI/NewGameMenu.kui' or nil,
   Death=p.pause and 'Content/UI/DeathMenu.kui' or nil, Again=p.pause and 'Content/Main.stage' or nil,
-  Credits=not p.pause and 'Content/UI/Credits.kui' or nil,
-  CreditsMusic=not p.pause and 'Content/Music/Credits.ogg' or nil}}})
+  Escape=p.pause and 'Content/UI/EscapeMenu.kui' or nil,
+  Credits='Content/UI/Credits.kui',
+  CreditsMusic='Content/Music/Credits.ogg'}}})
 s:create('entity', {name='Music', components={['game.Music']={Track='Content/Music/' .. p.music .. '.ogg'}}})
 s:save()
 return s:summary()

@@ -25,7 +25,7 @@ type Options struct {
 // because the game is meant to be dark.
 const (
 	MaxMouse      = 4.0
-	MaxBrightness = 1.5
+	MaxBrightness = 2
 )
 
 // Places of the meters for blinking and stamina.

@@ -110,10 +110,10 @@ func (i *Interaction) Update(ctx engine.Context, dt matrix.Float) {
 		if d.warned {
 			i.play(host, "Siren", d)
 		}
-		if d.fell || d.rose {
+		if d.fell || d.rose || d.moved {
 			i.playMove(host, d)
 		}
-		d.warned, d.fell, d.rose = false, false, false
+		d.warned, d.fell, d.rose, d.moved = false, false, false, false
 	}
 	pressed := host.Input.Pressed("use")
 	if w := host.Window; w != nil {

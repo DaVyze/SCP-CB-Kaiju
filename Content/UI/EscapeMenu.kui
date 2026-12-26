@@ -1,0 +1,25 @@
+<kui version="1">
+  <action name="credits"/>
+  <action name="toStart"/>
+  <prop name="game" type="string" default=""/>
+  <prop name="gate" type="string" default="Tor A"/>
+  <prop name="time" type="string" default="0:00"/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <style>
+    .seed { font-size: 16px; margin: 14px 0 24px 0; color: #5a5a5a; }
+    .fact { position: relative; width: 600px; height: 26px; }
+    .value { position: absolute; left: 215px; top: 0px; color: #dcdcdc; }
+    .result { margin: 0 0 14px 0; }
+  </style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">Entkommen</h1>
+      <p key="who" class="result">Subjekt D-9341 hat die Anlage verlassen.</p>
+      <div key="gateRow" class="fact"><label key="gateName">Ausgang</label><label key="gate" class="value">{gate}</label></div>
+      <div key="timeRow" class="fact"><label key="timeName">Spielzeit</label><label key="time" class="value">{time}</label></div>
+      <p key="seed" class="seed">Akte offen{game}</p>
+      <button key="credits" onclick="credits">Credits</button>
+      <button key="start" onclick="toStart">Hauptmenü</button>
+    </div>
+  </body>
+</kui>

@@ -15,10 +15,12 @@ import (
 // a test begin in any room, PLAYTEST_PITCH looks up by some degrees.
 // PLAYTEST_SEED is the seed the page for a new game proposes.
 // Without PLAYTEST_BREACH=1 all stays peaceful.
+// PLAYTEST_DOORS=1 lets SCP-173 open every door it wants to.
 // PLAYTEST_NO_EFFECTS=1 draws without camera effects, like the browser.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
 	peaceful = os.Getenv("PLAYTEST_BREACH") == ""
+	everyDoor = os.Getenv("PLAYTEST_DOORS") != ""
 	if os.Getenv("PLAYTEST_NO_EFFECTS") != "" {
 		cameraEffects = false
 	}

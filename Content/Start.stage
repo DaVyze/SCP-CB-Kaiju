@@ -1,7 +1,7 @@
 {
   "Entities": [
     {
-      "Id": "a5e0fccd-b1b8-419e-9afa-aebd2194ae48",
+      "Id": "e19b6845-e8e8-4ad6-ac68-f3263b70814a",
       "TemplateId": "",
       "Name": "Menu",
       "omitempty": false,
@@ -33,6 +33,7 @@
             "CreditsSpeed": 40,
             "Death": "",
             "DeathSeconds": 2.5,
+            "Escape": "",
             "NewGame": "be91bcf1-2595-404a-8a7d-8bfff013253f",
             "Options": "01a2a80c-bfaf-70ee-b762-56147ed06b18",
             "Pause": false,
@@ -44,7 +45,7 @@
       "ShaderData": {}
     },
     {
-      "Id": "3f06bec6-4e02-462a-8c1d-a6dec754a55b",
+      "Id": "53d9819b-3039-4448-a854-7e4bc143054f",
       "TemplateId": "",
       "Name": "Music",
       "omitempty": false,

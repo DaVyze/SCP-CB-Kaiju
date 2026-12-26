@@ -1,6 +1,9 @@
 -- Klickt sich durch Start-, Pausen- und Optionsmenü.
 -- Aufruf: STAGE=Start tools/playtest.sh tools/playtest_menu.lua
+-- Kaiju erlaubt 30 Sekunden. Ist der Rechner beschäftigt, jede Runde einzeln: --params '{"first":1,"last":1}'
+-- Runde 2 braucht OPTIONS='{"danger":1,"vsync":false}', Runde 3 OPTIONS='{"danger":1,"vsync":true}'.
 local g = kaiju.game
+local p = kaiju.params() or {}
 local log = {}
 local function check(name, ok, detail)
   assert(ok, name .. ': ' .. tostring(detail))
@@ -28,7 +31,7 @@ local function track(name, id, before) -- wartet auf id oder auf ein anderes St�
   wait('Musik: ' .. name, function()
     local s = g.state().gameplay
     return s.trackGain > 0.9 and (not id or s.track == id) and s.track ~= before
-  end, 8000) -- Musik blendet nach echter Zeit, nicht nach Bildern
+  end, 40000) -- Musik blendet nach echter Zeit, nicht nach Bildern
   local s = g.state().gameplay
   check('eine Stimme bei ' .. name, g.audio{}.mixer.musicVoices == 1, g.audio{}.mixer.musicVoices)
   return s.track
@@ -51,7 +54,7 @@ wait('Credits geschlossen', function() return control('new') end)
 track('wieder Startmenü', menuTrack)
 
 local lastSeed
-for round = 1, 3 do
+for round = p.first or 1, p.last or 3 do
   click('new')
   wait('Seite für ein neues Spiel', function() return control('seedRow/seed') end)
   if round == 1 then

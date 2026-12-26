@@ -1,5 +1,5 @@
 -- Prüft SCP-173 auf einer Zufallskarte, von "Neues Spiel" bis "Nochmal". Aufruf:
--- PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" STAGE=Start tools/playtest.sh tools/playtest_scp173.lua
+-- PLAYTEST_BREACH=1 PLAYTEST_DOORS=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" STAGE=Start tools/playtest.sh tools/playtest_scp173.lua
 -- Mit --params '{"danger":1}' (Explorer) darf es nicht töten,
 -- mit '{"fresh":true}' geht es nach dem Tod über das Hauptmenü weiter,
 -- mit '{"danger":0}' (Angsthase) gibt es weder SCP-173 noch Stromausfall.

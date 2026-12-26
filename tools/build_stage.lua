@@ -68,6 +68,12 @@ for _, r in ipairs(p.rooms) do
     Offices=sections[3] or false, Once=r.once or false, Weight=r.weight or 0, Gate=r.gate or 0, Fixed=r.fixed or false,
     Attached=r.attached and assert(rooms[r.attached], 'erst ' .. r.attached).id or nil, Space=r.space}}
   model(r.model, r.name .. '_Raum', root)
+  if r.exit then -- wer hier ankommt, hat gewonnen
+    local a, b = r.exit.min, r.exit.max
+    s:create('entity', {name='Ziel_' .. r.exit.gate:gsub(' ', '_'), parent=root,
+      worldPosition=at(r.pos, r.yaw, {(a[1] + b[1]) / 2, (a[2] + b[2]) / 2, (a[3] + b[3]) / 2}),
+      components={['game.Exit']={Gate=r.exit.gate, Size=vec3(b[1] - a[1], b[2] - a[2], b[3] - a[3])}}})
+  end
   -- Der Name "...Metal" sagt der Komponente Footsteps, wie der Boden klingt.
   for name, file in pairs{Collision='_col', CollisionMetal=r.metal and '_col_metal' or nil} do
     s:create('entity', {name=r.name .. '_' .. name, parent=root, components={rigidbody={
@@ -310,10 +316,10 @@ for name, sound in pairs{Drag='StoneDrag', Door='DoorOpen173', NeckSnap1='NeckSn
   s:create('sound', {name=name, parent=statue, fields={SoundId='Content/Sounds/' .. sound .. '.wav', Trigger=name, Volume=1}})
 end
 -- Bis der Spieler diesen Bereich verlässt, ist alles friedlich.
-local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components={['game.Breach']={Size=v(p.breach.size)}}})
+local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components={['game.Breach']={Size=v(p.breach.size), Second=v(p.breach.second), SecondSize=v(p.breach.secondSize)}}})
 s:create('sound', {name='Blackout', parent=breach, fields={SoundId='Content/Sounds/Blackout.wav', Trigger='Blackout', Volume=1}})
 
-s:create('entity', {name='Player', position=floor(p.start.player, 0.3), components={['game.Player']={}}})
+s:create('entity', {name='Player', position=at(start.pos, start.yaw, p.start.player), rotation=vec3(0, p.start.yaw, 0), components={['game.Player']={}}})
 
 s:create('entity', {name='FPSCounter', components={['game.FPSCounter']={}}})
 

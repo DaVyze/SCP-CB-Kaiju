@@ -47,15 +47,15 @@ type DoorState struct {
 	Pos     matrix.Vec3
 	Buttons []*matrix.Transform
 
-	call         func() string // an elevator takes over the buttons and returns a message
-	sounds       string
-	halfWidth    float64
-	halfDepth    float64
-	handles      []handle
-	linked       engine.EntityId
-	id           engine.EntityId
-	warned, fell bool // happened since Interaction last played the sounds
-	rose         bool
+	call                func() string // an elevator takes over the buttons and returns a message
+	sounds              string
+	halfWidth           float64
+	halfDepth           float64
+	handles             []handle
+	linked              engine.EntityId
+	id                  engine.EntityId
+	warned, fell, moved bool // happened since Interaction last played the sounds
+	rose                bool
 
 	leaves        []leaf
 	across, depth matrix.Vec3 // directions along and through the doorway

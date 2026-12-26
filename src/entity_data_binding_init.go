@@ -102,6 +102,16 @@ func init() {
 			}
 		},
 	})
+	kaijuEngine.RegisterComponent[binding0.Exit](kaijuEngine.ComponentHooks[binding0.Exit]{
+		ID: "game.Exit",
+		Update: func(batches []*kaijuEngine.ComponentBatch[binding0.Exit], dt kaijuMatrix.Float) {
+			for _, b := range batches {
+				for _, i := range b.Active {
+					b.Values[i].Update(kaijuEngine.Context{Host: b.Host, Entity: b.Entities[i]}, dt)
+				}
+			}
+		},
+	})
 	kaijuEngine.RegisterComponent[binding0.FPSCounter](kaijuEngine.ComponentHooks[binding0.FPSCounter]{
 		ID:    "game.FPSCounter",
 		Start: (*binding0.FPSCounter).Start,

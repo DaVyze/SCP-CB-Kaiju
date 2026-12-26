@@ -36,7 +36,8 @@ type Menu struct {
 	Again        content_id.Stage `tip:"Stage for another try after death, only for the pause menu."`
 	DeathSeconds float32          `default:"2.5" tip:"Seconds from the death of the player to the page."`
 
-	Credits      content_id.Kui   `tip:"Credits page, only for the start menu."`
+	Escape       content_id.Kui   `tip:"Page after the player escaped, only for the pause menu."`
+	Credits      content_id.Kui   `tip:"Credits page."`
 	CreditsMusic content_id.Music `tip:"Music while the credits are open."`
 	CreditsDelay float32          `default:"10" tip:"Seconds before the credits start to roll."`
 	CreditsSpeed float32          `default:"40" tip:"How fast the credits roll, in pixels per second. The mouse wheel works too."`
@@ -110,7 +111,10 @@ func (c *Menu) Update(ctx engine.Context, dt matrix.Float) {
 	if m == nil || !m.Pause || m.page != nil {
 		return
 	}
-	if player := Active(ctx.Host); player != nil && player.Dead {
+	if player := Active(ctx.Host); player != nil && player.won() {
+		m.later(m.openEscape)
+		return
+	} else if player != nil && player.Dead {
 		if player.deadFor > float64(m.DeathSeconds) {
 			m.later(m.openDeath)
 		}
@@ -152,7 +156,7 @@ func (m *menuState) open() {
 		"toStart":  func() { SwitchStage(m.host, string(m.Stage), nil) },
 		"resume":   m.resume,
 		"options":  m.openOptions,
-		"credits":  m.openCredits,
+		"credits":  func() { m.openCredits(m.open) },
 		"openRepo": func() { openWebsite(repoURL) },
 		"quit":     func() { m.host.Close() },
 	})
@@ -169,6 +173,20 @@ func (m *menuState) openDeath() {
 		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
 	})
 	m.leave = func() {} // no way back into the game
+}
+
+func (m *menuState) openEscape() {
+	player := Active(m.host)
+	if player == nil {
+		return
+	}
+	releaseMouse(m.host.Window)
+	m.host.SetSimulationPaused(true)
+	m.show(string(m.Escape), map[string]any{"game": running.label(), "gate": locale.T(player.Escaped()), "time": playTime(player.Played)}, map[string]func(){
+		"credits": func() { m.openCredits(m.openEscape) },
+		"toStart": func() { SwitchStage(m.host, string(m.Stage), nil) },
+	})
+	m.leave = func() {} // the game is over
 }
 
 type newGameControls struct {
@@ -252,11 +270,11 @@ func (m *menuState) openNewGame(seed level.Seed) {
 	showDanger()
 }
 
-func (m *menuState) openCredits() {
+func (m *menuState) openCredits(back func()) {
 	stop := playMusic(m.host, track{string(m.CreditsMusic), 1, 0.5, 1})
 	leave := func() {
 		stop()
-		m.open()
+		back()
 	}
 	m.show(string(m.Credits), nil, map[string]func(){"back": leave})
 	if m.page == nil {

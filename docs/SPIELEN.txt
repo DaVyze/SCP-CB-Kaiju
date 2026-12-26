@@ -25,6 +25,9 @@ Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 SPIELEN
 "Neues Spiel" baut aus einem Seed eine zufällige Anlage. Derselbe Seed ergibt
 immer dieselbe Karte, er steht auch im Pausenmenü.
+Dein Ziel: raus hier. Tor A und Tor B führen aus dem Bürotrakt mit einem Aufzug
+an die Oberfläche.
+
 Anfangs ist alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
 sich nur, wenn du es nicht siehst, auch beim Blinzeln. Lass es nicht nah heran.
 Der Regler "Modus" stellt ein, wie gefährlich es wird:

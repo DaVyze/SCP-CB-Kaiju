@@ -6,16 +6,18 @@ import (
 	"kaijuengine.com/matrix"
 )
 
-// Breach starts the danger. All is peaceful until the player leaves the box
-// around this object. Then the light fails, and when it comes back SCP-173 is
+// Breach starts the danger. All is peaceful until the player leaves the boxes
+// around the start. Then the light fails, and when it comes back SCP-173 is
 // loose. The child Blackout is the sound of the power cut.
 //
 //kaiju:component game.Breach
 type Breach struct {
-	Size    matrix.Vec3 `default:"9,6,17" tip:"Peaceful area around this object, in metres."`
-	Delay   float32     `default:"1" tip:"Seconds from leaving the area to the power cut."`
-	Dark    float32     `default:"4" tip:"How long the light is out, in seconds."`
-	Flicker float32     `default:"0.8" tip:"How long the light flickers before and after, in seconds."`
+	Size       matrix.Vec3 `default:"9,6,17" tip:"Peaceful area around this object, in metres."`
+	Second     matrix.Vec3 `tip:"Middle of another peaceful area, seen from this object."`
+	SecondSize matrix.Vec3 `tip:"Size of the other peaceful area, in metres. 0 is none."`
+	Delay      float32     `default:"1" tip:"Seconds from leaving the area to the power cut."`
+	Dark       float32     `default:"4" tip:"How long the light is out, in seconds."`
+	Flicker    float32     `default:"0.8" tip:"How long the light flickers before and after, in seconds."`
 
 	clips map[string]*stageaudio.Player
 	left  bool
@@ -78,8 +80,11 @@ func (b *Breach) Start(ctx engine.Context) {
 }
 
 func (b *Breach) inside(at, player matrix.Vec3) bool {
-	d := player.Subtract(at).Abs()
-	return d.X() < b.Size.X()/2 && d.Y() < b.Size.Y()/2 && d.Z() < b.Size.Z()/2
+	in := func(at, size matrix.Vec3) bool {
+		d := player.Subtract(at).Abs()
+		return d.X() < size.X()/2 && d.Y() < size.Y()/2 && d.Z() < size.Z()/2
+	}
+	return in(at, b.Size) || in(at.Add(b.Second), b.SecondSize)
 }
 
 func (b *Breach) Update(ctx engine.Context, dt matrix.Float) {

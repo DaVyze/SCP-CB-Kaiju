@@ -157,18 +157,19 @@ func (h *BlinkHUD) LateUpdate(ctx engine.Context, dt matrix.Float) {
 	}
 	w, height := float32(ctx.Host.Window.Width()), float32(ctx.Host.Window.Height())
 	rect{0, 0, w, height}.apply(h.lids)
-	h.lids.SetColor(matrix.NewColor(0, 0, 0, float32(player.Blink.Darkness())))
+	h.lids.SetColor(matrix.NewColor(0, 0, 0, float32(player.Darkness())))
 
 	h.place = Settings.Meters
 	row := h.row(0, w, height)
-	h.blink.draw(row, float32(player.Blink.Fraction()), 1)
-	h.blink.drawIcon(row, 1)
+	alpha := 1 - float32(player.ending())
+	h.blink.draw(row, float32(player.Blink.Fraction()), alpha)
+	h.blink.drawIcon(row, alpha)
 
 	stamina := float32(player.Stamina.Value)
 	h.shown = fadeStamina(h.shown, stamina, float32(dt))
 	row = h.row(1, w, height)
-	h.stamina.draw(row, max(stamina, 0)/100, h.shown)
-	h.stamina.drawIcon(row, h.shown)
+	h.stamina.draw(row, max(stamina, 0)/100, h.shown*alpha)
+	h.stamina.drawIcon(row, h.shown*alpha)
 	if sneaking := player.crouched; sneaking != h.sneaking && h.stamina.icon != nil && h.sneak != nil {
 		h.sneaking = sneaking
 		icon := h.sprint

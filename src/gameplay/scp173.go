@@ -24,6 +24,8 @@ type SCP173 struct {
 	Speed       float32 `default:"20" tip:"Metres per second while nobody looks."`
 	KillRange   float32 `default:"0.65" tip:"How near it must come to break a neck, in metres."`
 	Sight       float32 `default:"10" tip:"How far it notices the player, in metres."`
+	DoorChance  float32 `default:"0.3" clamp:"0.3,0,1" tip:"How often it manages to open a shut door. Otherwise it turns away. 1 is always."`
+	DoorPause   float32 `default:"90" tip:"Seconds between two times its own door sound plays. The ordinary door sound always plays."`
 	DoorSeconds float32 `default:"1.2" tip:"How long it needs before it opens a shut door."`
 	WaitSeconds float32 `default:"6" tip:"How long it stays at a place before it searches on."`
 	Hunt        float32 `default:"0.5" clamp:"0.5,0,1" tip:"How often it searches towards the player instead of anywhere. 1 is always."`
@@ -35,12 +37,13 @@ type SCP173 struct {
 	Height      float32 `default:"1" tip:"Height of the figure, in metres."`
 	SoundRange  float32 `default:"12" tip:"Distance at which the scraping fades out, in metres."`
 
-	state *Statue
-	clips map[string]*stageaudio.Player
-	drag  audio.VoiceHandle
-	loud  float64
-	since float64 // seconds since the last horror sound
-	lift  matrix.Float
+	state   *Statue
+	clips   map[string]*stageaudio.Player
+	drag    audio.VoiceHandle
+	loud    float64
+	since   float64 // seconds since the last horror sound
+	knocked float64 // seconds since its door sound
+	lift    matrix.Float
 }
 
 // Statue is the running SCP-173.
@@ -66,6 +69,9 @@ type Statue struct {
 	killed  bool
 	lastGap float32 // to the player
 }
+
+// everyDoor lets SCP-173 open all doors at once, for tests that wait for it.
+var everyDoor = false
 
 // ActiveStatue returns the running SCP-173 of this host, or nil.
 func ActiveStatue(host *engine.Host) *Statue { return statues[host] }
@@ -224,6 +230,10 @@ func (s *Statue) search(host *engine.Host, player box3d.Vec3, dt float64) {
 		}
 		if s.knock += dt; s.knock >= float64(s.DoorSeconds) {
 			s.knock = 0
+			if !everyDoor && s.rand() >= float64(s.DoorChance) {
+				s.way = nil
+				return
+			}
 			d.Toggle(host)
 			s.opened = d
 		}
@@ -315,7 +325,7 @@ func (c *SCP173) Start(ctx engine.Context) {
 	host, t := ctx.Host, &ctx.Entity.Transform
 	host.StartPhysics()
 	c.clips = soundChildren(ctx.Entity)
-	c.since = 1e9
+	c.since, c.knocked = 1e9, 1e9
 	c.lift = matrix.Float(c.Height/2 - bodyHeight)
 	at := engine.PhysicsVector(t.WorldPosition())
 	at.Y -= float32(c.lift)
@@ -350,7 +360,7 @@ func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 		s.moveUp(v, player.Pos)
 	}
 	was := s.Pos
-	if player.Dead {
+	if player.Dead || player.escape != nil {
 		return
 	}
 	if s.tick(host, v, player.Pos, float64(dt)) {
@@ -366,8 +376,13 @@ func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 
 func (c *SCP173) sounds(ctx engine.Context, moved, dt float64) {
 	s, out := c.state, ctx.Host.Audio()
+	c.knocked += dt
 	if s.opened != nil {
-		c.play(ctx, "Door", 1, false)
+		s.opened.moved = true // Interaction plays the ordinary sound
+		if c.knocked > float64(c.DoorPause) {
+			c.knocked = 0
+			c.play(ctx, "Door", 1, false)
+		}
 		s.opened = nil
 	}
 	c.since += dt

@@ -26,7 +26,7 @@ func statueHall(t *testing.T) (box3d.WorldId, *DoorState) {
 
 func newStatue(world box3d.WorldId, at box3d.Vec3, doors ...*DoorState) *Statue {
 	points := []placedWaypoint{{vec(-8, .3, 0), true}, {vec(-4, .3, 2), true}, {vec(4, .3, 2), true}, {vec(8, .3, 0), true}}
-	return &Statue{SCP173: SCP173{Speed: 20, KillRange: .65, Sight: 10, DoorSeconds: 1, WaitSeconds: 1, Hunt: 1, FarAway: 12, MoveUp: 1, Nearest: 3, Farthest: 20, Width: .4, Height: 1},
+	return &Statue{SCP173: SCP173{Speed: 20, KillRange: .65, Sight: 10, DoorSeconds: 1, WaitSeconds: 1, DoorChance: 1, Hunt: 1, FarAway: 12, MoveUp: 1, Nearest: 3, Farthest: 20, Width: .4, Height: 1},
 		Pos: at, Loose: true, net: newWayNet(world, points, doors), rand: func() float64 { return .4 }}
 }
 
@@ -198,5 +198,28 @@ func TestDeadPlayerFalls(t *testing.T) {
 	}
 	if e := p.eye(); e.Y > .2 || e.Y < .05 {
 		t.Errorf("the eyes are at %v", e.Y)
+	}
+}
+
+// SCP-173 rarely manages to open a door, and gives up otherwise.
+func TestStatueSeldomOpensDoors(t *testing.T) {
+	for _, chance := range []float32{.3, .5} {
+		world, door := statueHall(t)
+		s := newStatue(world, vec(-4, .3, 2), door)
+		s.DoorChance = chance // the statue of the tests always rolls .4
+		last := vec(4, .3, 2)
+		s.last = &last
+		for range 60 * 4 {
+			s.search(nil, vec(8, .3, 0), 1./60)
+			if door.Open {
+				break
+			}
+		}
+		if door.Open != (chance > .4) {
+			t.Errorf("chance %v: open %v", chance, door.Open)
+		}
+		if !door.Open && s.Pos.X > 0 {
+			t.Errorf("walked through a shut door to %v", s.Pos)
+		}
 	}
 }

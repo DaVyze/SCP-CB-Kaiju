@@ -81,7 +81,7 @@ Zone 3 (südlich von `Kontrollpunkt_2`): Büros, noch ohne SCPs und Gegenstände
 |---|---|---|
 | `SCP079` | Computer spricht, Tore mit Karte | Computer ist aus, Tore gehen ohne Karte |
 | `SCP860` | Waldtür führt mit SCP-860 in den Wald, Gang daneben ist zu | Waldtür ist zu, der Gang daneben geht auf |
-| `Tor_A_Oberflaeche`, `Ausgang` oben | Tag, Wachen, Hubschrauber, Spielende | Nacht mit Mond, Flutern und zwei Suchscheinwerfern, niemand da |
+| `Tor_A_Oberflaeche`, `Ausgang` oben | Tag, Wachen, Hubschrauber, mehrere Enden | Nacht mit Mond, Flutern und zwei Suchscheinwerfern, niemand da. Wer hinauskommt, hat gewonnen (`game.Exit`) |
 | `Aufzuege` | außer Betrieb | wie im Original |
 | `Bueros_Aktenlager`, `Bueros_Leitung` | Codeschlösser | gehen ohne Code |
 | `Buero_Strom` | Hebel schalten Licht und Türen | Hebel sind fest |

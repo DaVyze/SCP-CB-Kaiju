@@ -38,6 +38,8 @@ type PlayerState struct {
 
 	Breaths int // breath sounds so far
 
+	Played  float64 // seconds
+	escape  *escape // set once the player is out
 	Dead    bool
 	deadFor float64 // seconds
 	fall    float64 // side to fall to, -1 or 1
@@ -66,6 +68,10 @@ func newPlayerState(pos box3d.Vec3, yaw float64, rand func() float64) *PlayerSta
 
 func (s *PlayerState) tick(world box3d.WorldId, dt float64, c controls) {
 	ticks := sim.Ticks(dt)
+	s.Played += dt
+	if s.escape != nil {
+		s.escape.left -= dt
+	}
 	if s.Dead {
 		s.deadFor += dt
 		s.Pos, s.onGround = Move(world, s.Pos, box3d.Vec3{Y: float32(-.02 * ticks)})
@@ -119,7 +125,7 @@ const (
 
 // Die ends the game. The view falls to the ground, then the menu opens.
 func (s *PlayerState) Die() {
-	if !s.Dead {
+	if !s.Dead && s.escape == nil {
 		s.Dead, s.fall = true, 1
 		if s.Yaw < 0 {
 			s.fall = -1
