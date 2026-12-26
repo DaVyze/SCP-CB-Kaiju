@@ -27,7 +27,7 @@
       <div key="problemRow" class="row"><label key="problem" class="problem" bind="problem"> </label></div>
       <div key="dangerRow" class="row"><label key="dangerName">Modus</label><input key="danger" type="range" min="0" max="1" bind="danger" onchange="changed"/><label key="dangerText" class="value" bind="dangerText">Normal</label></div>
       <div key="hintRow" class="row"><label key="dangerHint" class="hint" bind="dangerHint"> </label></div>
-      <div key="introRow" class="row"><label key="introName">Einleitung</label><input key="intro" type="checkbox" bind="intro" onchange="changed"/><label key="introHint" class="hint tick">ohne beginnt das Spiel in der Kammer von SCP-173</label></div>
+      <div key="introRow" class="row"><label key="introName">Einleitung</label><input key="intro" type="checkbox" bind="intro" onchange="changed"/><label key="introHint" class="hint tick">ohne beginnt das Spiel vor der Kammer von SCP-173</label></div>
       <button key="start" class="first" onclick="start">Starten</button>
       <button key="back" onclick="back">Zurück</button>
     </div>

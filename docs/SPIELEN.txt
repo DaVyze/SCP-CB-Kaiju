@@ -29,7 +29,7 @@ immer dieselbe Karte, er steht auch im Pausenmenü.
 Das Spiel beginnt mit einer Einleitung: Wachen holen dich aus deiner Zelle und
 bringen dich zur Kammer von SCP-173. Folge ihnen und tu, was sie sagen, sonst
 schießen sie. Mit dem Häkchen "Einleitung" auf der Seite "Neues Spiel" lässt sie
-sich abschalten, dann beginnst du gleich in der Kammer. Im Modus "Angsthase" gibt
+sich abschalten, dann beginnst du gleich vor der Kammer. Im Modus "Angsthase" gibt
 es sie nicht. Die Stimmen sind englisch, wie im Original.
 
 Dein Ziel: raus hier. Tor A und Tor B führen aus dem Bürotrakt mit einem Aufzug
