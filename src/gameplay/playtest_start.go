@@ -14,8 +14,10 @@ import (
 // Only builds for tools/playtest.sh have this: PLAYTEST_START="x y z yaw" lets
 // a test begin in any room, PLAYTEST_PITCH looks up by some degrees.
 // PLAYTEST_SEED is the seed the page for a new game proposes.
+// Without PLAYTEST_BREACH=1 all stays peaceful.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
+	peaceful = os.Getenv("PLAYTEST_BREACH") == ""
 	drawAllRooms = os.Getenv("PLAYTEST_ALL_ROOMS") != ""
 	if text := os.Getenv("PLAYTEST_SEED"); text != "" {
 		seed, err := level.ParseSeed(text)

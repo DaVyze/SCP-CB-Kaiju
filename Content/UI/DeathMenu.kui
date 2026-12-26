@@ -1,0 +1,19 @@
+<kui version="1">
+  <action name="again"/>
+  <action name="toStart"/>
+  <prop name="game" type="string" default=""/>
+  <style src="01a2a80c-3213-7ea5-9301-92ac5ba47476"></style>
+  <style>
+    .seed { font-size: 16px; margin: 0 0 24px 0; color: #5a5a5a; }
+    .cause { margin: 0 0 6px 0; }
+  </style>
+  <body key="root">
+    <div key="panel" class="panel">
+      <h1 key="title">Subjekt D-9341</h1>
+      <p key="cause" class="cause">Todesursache: Genickbruch. Vermutlich ein Angriff von SCP-173.</p>
+      <p key="seed" class="seed">Akte geschlossen{game}</p>
+      <button key="again" onclick="again">Nochmal</button>
+      <button key="start" onclick="toStart">Hauptmenü</button>
+    </div>
+  </body>
+</kui>

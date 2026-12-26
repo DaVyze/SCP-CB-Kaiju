@@ -1,5 +1,5 @@
 SCP - Containment Breach, Portierung auf die Kaiju Engine
-Früher Entwicklungsstand: eine ganze Anlage zum Herumlaufen.
+Früher Entwicklungsstand: eine zufällige Anlage und SCP-173.
 
 STARTEN
 Alles in einen Ordner entpacken und scpcb.exe (Linux: scpcb) öffnen. Die Datei
@@ -22,6 +22,13 @@ E, Mausklick Knopf drücken (nahe an der Tür, eine Hand zeigt ihn an)
 F3           Bildrate ein/aus
 Escape       Pausenmenü (Optionen, Startbildschirm, Beenden)
 
+SPIELEN
+"Neues Spiel" baut aus einem Seed eine zufällige Anlage. Derselbe Seed ergibt
+immer dieselbe Karte, er steht auch im Pausenmenü.
+Anfangs ist alles ruhig. Sobald das Licht ausfällt, ist SCP-173 los: Es bewegt
+sich nur, wenn du es nicht siehst, auch beim Blinzeln. Lass es nicht nah heran.
+Im Explorer-Modus kann dir nichts passieren.
+
 OPTIONEN
 Vollbild, Helligkeit und Mausempfindlichkeit stehen ebenfalls in den Optionen.
 Geräusche und Musik haben je einen eigenen Regler. Die Sprache (Deutsch oder
@@ -37,9 +44,9 @@ kostet bei Niedrig und Medium aber deutlich Bildrate.
 Im Browser gibt es kein Raytracing, also auch keine Schatten der Lampen.
 
 NOCH NICHT FERTIG
-Die Türen nach draußen sind verschlossen, dahinter kommt noch nichts.
+Gegenstände, Zugangskarten und alle übrigen SCPs fehlen noch.
 Speichern und Laden sind ausgegraut.
-Graue Klötze und die Kapsel (SCP-173) sind Platzhalter.
+Die Kapsel (SCP-173) ist ein Platzhalter.
 Kameraneigung und Mausglättung fehlen noch.
 
 LIZENZ
