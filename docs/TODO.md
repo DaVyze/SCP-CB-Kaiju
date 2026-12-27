@@ -24,6 +24,14 @@ ungeeignet. Es reicht nur wenige Dezimeter weit, Radius 3 und 6 ergeben dasselbe
 
 - [ ] Die Glühbirnen der Hängelampen bleiben hell, obwohl ihr Licht aus ist.
 
+## Figuren
+
+- [ ] SCP-173: eine eigene Statue statt der Kapsel.
+- [ ] Easter Egg: Beim Seed „baka senpai“ (`00BA-KASE-NPA1`) steht statt der Statue ein Mädchen im
+      Anime-Stil in der Kammer. Es verhält sich genau wie SCP-173 und wechselt ungesehen zwischen
+      fünf oder sechs festen Posen. Wartet auf das Modell.
+- [ ] Neue Modelle für die Testsubjekte. Erst eines, dann die übrigen.
+
 ## Engine
 
 - [ ] Der Mischer (`soloud`, `calcActiveVoices_internal`) stürzt ab, wenn einmalige Raumklänge alle
