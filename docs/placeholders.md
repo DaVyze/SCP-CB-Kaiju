@@ -66,7 +66,9 @@ Einleitung (Stage `Intro`, `game.Intro`, Plan in `tools/intro.json`): Zelle, Weg
 Kammer und Ausbruch wie im Original, mit dessen Figuren, Bewegungen und Stimmen. Danach geht es
 an derselben Stelle in der Zufallskarte weiter, die zwei Toten liegen dort noch (`game.Aftermath`).
 Einfacher als im Original: Die Wachen folgen einer festen Strecke (`game.Figure`), im Zellentrakt
-sind außer ihnen kaum Leute unterwegs, und der tote Wächter auf dem Balkon fehlt danach. Eine Tür
+sind außer ihnen kaum Leute unterwegs, und der tote Wächter auf dem Balkon fehlt danach. Es spricht
+immer nur einer: Auf dem Weg kommt nur, was vor der Tür noch zu Ende geht (`talk.go`), im Original
+redet die Wache dazwischen. Eine Tür
 der Zellen (`door02`) und die Gesichter der Figuren stammen aus den Texturen des Originals.
 
 SCP-173 ohne Einleitung: Hier fällt kurz das Licht aus, sobald man Vorraum und ersten Flur verlässt. Hinter Fensterscheiben gilt

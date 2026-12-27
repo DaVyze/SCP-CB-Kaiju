@@ -67,7 +67,7 @@ func (g *GameHost) PlaytestState() map[string]any {
 		state["refiner"] = map[string]any{"setting": r.SettingName(), "working": r.Working()}
 	}
 	if phase := gameplay.IntroPhase(g.host); phase != "" {
-		state["intro"] = phase
+		state["intro"], state["talk"] = phase, gameplay.IntroTalk(g.host)
 	}
 	if s := gameplay.ActiveStatue(g.host); s != nil {
 		state["scp173"] = s.Report()

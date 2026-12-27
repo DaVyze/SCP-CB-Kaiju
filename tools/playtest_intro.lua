@@ -6,7 +6,17 @@
 local g = kaiju.game
 local p = kaiju.params() or {}
 local log = {}
-local function st() return g.state().gameplay end
+local heard = {}
+local function st() -- achtet nebenbei darauf, dass nie zwei durcheinanderreden
+  local s = g.state().gameplay
+  local talk = s.talk or {}
+  local dialogue = #talk == 2 and talk[1]:match('^Conversation%d') and talk[1]:sub(1, -2) == talk[2]:sub(1, -2)
+  assert(#talk < 2 or dialogue, 'durcheinander: ' .. table.concat(talk, ', '))
+  for _, name in ipairs(talk) do
+    if not heard[name] then heard[name] = true log[#log + 1] = '„' .. name .. '“' end
+  end
+  return s
+end
 local function check(name, ok, detail)
   local s = st()
   assert(ok, string.format('%s: %s (%s, x %.2f, z %.2f, "%s")', name, tostring(detail), tostring(s.intro), s.x, s.z, s.message or ''))

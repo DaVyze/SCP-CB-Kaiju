@@ -100,6 +100,7 @@ type introState struct {
 	spoken map[string]*voiceState
 	load   []*voiceState // still to load, while the eyes are shut
 	voices []introVoice
+	talk   talk
 	way    []box3d.Vec3
 	places map[string]box3d.Vec3
 	guards escort
@@ -283,7 +284,46 @@ func (s *introState) say(name string, who *FigureState) float64 {
 	return seconds
 }
 
-// sound plays everywhere, like a loudspeaker.
+// speak is say for sentences: whoever talks at the moment falls silent. With a
+// partner both parts of a conversation start, they are recorded to fit.
+func (s *introState) speak(name string, who *FigureState, partner ...*FigureState) (seconds float64) {
+	s.hush()
+	if len(partner) == 0 {
+		return s.join(name, s.say(name, who))
+	}
+	seconds = s.join(name+"a", s.say(name+"a", who))
+	return max(seconds, s.join(name+"b", s.say(name+"b", partner[0])))
+}
+
+// join remembers that the last voice is a sentence.
+func (s *introState) join(name string, seconds float64) float64 {
+	if seconds > 0 {
+		s.talk.add(name, s.voices[len(s.voices)-1].voice, seconds)
+	}
+	return seconds
+}
+
+// announce is a sentence from the loudspeakers.
+func (s *introState) announce(name string) float64 {
+	s.hush()
+	clip, seconds := s.clip(name)
+	if out := s.host.Audio(); out != nil && clip != nil {
+		s.talk.add(name, out.PlayWithGain(clip, 1), seconds)
+	}
+	return seconds
+}
+
+// hush cuts off whoever is talking.
+func (s *introState) hush() {
+	out := s.host.Audio()
+	for _, v := range s.talk.hush() {
+		if out != nil {
+			out.Stop(v)
+		}
+	}
+}
+
+// sound plays everywhere and is no sentence.
 func (s *introState) sound(name string) float64 {
 	clip, seconds := s.clip(name)
 	if out := s.host.Audio(); out != nil && clip != nil {
@@ -326,6 +366,7 @@ func (c *Intro) Update(ctx engine.Context, delta matrix.Float) {
 		s.load = s.load[1:]
 	}
 	s.time += dt
+	s.talk.clock += dt
 	s.runCues()
 	s.follow()
 	player.dim = 0
@@ -377,7 +418,7 @@ func (s *introState) solid(player *PlayerState) {
 func (s *introState) beginCell() {
 	s.enter(inCell)
 	s.cue(float64(s.Wake), func() {
-		long := s.say("BeforeDoorOpen", s.escort)
+		long := s.speak("BeforeDoorOpen", s.escort)
 		s.cue(s.time+max(long, 4)+.3, s.openCell)
 	})
 }
@@ -386,7 +427,7 @@ func (s *introState) openCell() {
 	s.enter(leaveCell)
 	s.cell.open()
 	s.cue(1.2, func() {
-		s.say("ExitCell", s.escort)
+		s.speak("ExitCell", s.escort)
 		s.task(cellTask)
 	})
 }
@@ -403,11 +444,11 @@ func (s *introState) waitAtCell(player *PlayerState, dt float64) {
 	}
 	if s.time > 14 && s.warnings == 0 {
 		s.warnings++
-		s.say("ExitCellRefuse", s.escort)
+		s.speak("ExitCellRefuse", s.escort)
 	}
 	if s.time > 28 && s.warnings == 1 {
 		s.warnings++
-		s.say("CellGas", s.escort)
+		s.speak("CellGas", s.escort)
 	}
 	if s.time > 34 && s.cell.Open {
 		s.cell.shut()
@@ -423,21 +464,60 @@ func (s *introState) waitAtCell(player *PlayerState, dt float64) {
 
 func (s *introState) beginWay() {
 	s.enter(onTheWay)
-	long := s.say("Escort", s.escort)
+	long := s.speak("Escort", s.escort)
 	s.task(followTask)
-	talk := 1 + rand.IntN(5)
-	// First a loudspeaker, then the guards chat.
-	s.cue(long+1, func() {
-		at := s.time + s.sound("AnnouncementOn")
-		s.cue(at, func() {
-			at := s.time + s.sound(fmt.Sprint("Announcement", 1+rand.IntN(5)))
-			s.cue(at, func() {
-				s.sound("AnnouncementOff")
-				s.cue(s.time+1.5, func() {
-					s.say(fmt.Sprintf("Conversation%da", talk), s.escort)
-					s.say(fmt.Sprintf("Conversation%db", talk), s.rear)
-				})
-			})
+	s.cue(long+1, func() { s.chat(pastimes()) })
+}
+
+// pastime is something to hear on the way: a conversation of the guards or an
+// announcement.
+type pastime struct {
+	name    string
+	between bool // the guards talk
+}
+
+func pastimes() (all []pastime) {
+	for n := range 5 {
+		all = append(all, pastime{fmt.Sprint("Conversation", n+1), true}, pastime{fmt.Sprint("Announcement", n+1), false})
+	}
+	rand.Shuffle(len(all), func(i, j int) { all[i], all[j] = all[j], all[i] })
+	return all
+}
+
+// chat plays the first pastime that ends before the guards reach the door, then
+// one of the other kind if there is time left.
+func (s *introState) chat(all []pastime) {
+	left := float64((s.guards.route.length() - s.guards.ahead) / s.WalkSpeed)
+	length := func(p pastime) float64 {
+		names := []string{"AnnouncementOn", p.name, "AnnouncementOff"}
+		if p.between {
+			names = []string{p.name + "a"}
+		}
+		sum := 0.
+		for _, name := range names {
+			_, seconds := s.clip(name)
+			sum += seconds
+		}
+		if p.between {
+			_, other := s.clip(p.name + "b")
+			sum = max(sum, other)
+		}
+		return sum
+	}
+	n := slices.IndexFunc(all, func(p pastime) bool { return length(p) < left })
+	if n < 0 {
+		return
+	}
+	next := all[n]
+	all = slices.DeleteFunc(all, func(p pastime) bool { return p.between == next.between })
+	after := func(seconds float64, do func()) { s.cue(s.time+seconds, do) }
+	if next.between {
+		after(s.speak(next.name, s.escort, s.rear)+1.5, func() { s.chat(all) })
+		return
+	}
+	after(s.announce("AnnouncementOn"), func() {
+		after(s.announce(next.name), func() {
+			after(s.announce("AnnouncementOff")+1.5, func() { s.chat(all) })
 		})
 	})
 }
@@ -477,7 +557,8 @@ func (s *introState) keepWaiting(player *PlayerState, dt float64, warnings ...st
 		return false
 	}
 	if s.warnings < len(warnings) {
-		s.say(warnings[s.warnings], s.escort)
+		s.cues = nil // no more chatting on this way
+		s.speak(warnings[s.warnings], s.escort)
 		s.warnings++
 		return false
 	}
@@ -485,7 +566,7 @@ func (s *introState) keepWaiting(player *PlayerState, dt float64, warnings ...st
 		s.nag, s.warnings = 0, 0
 		return false
 	}
-	long := s.say("EscortKill", s.escort)
+	long := s.speak("EscortKill", s.escort)
 	s.execute(player, long, s.escort, s.rear)
 	return true
 }
@@ -516,9 +597,9 @@ func (s *introState) beginDoor() {
 	s.enter(atTheDoor)
 	s.rear.Play("Idle", 1, false)
 	s.escort.Play("Idle", 1, false)
-	long := s.say("EscortDone", s.escort)
+	long := s.speak("EscortDone", s.escort)
 	s.cue(long+.3, func() {
-		s.say("OhAndByTheWay", s.escort)
+		s.speak("OhAndByTheWay", s.escort)
 		s.escort.Play("Offer", 1, true)
 		s.cue(s.time+1.2, func() {
 			s.offered = true
@@ -552,7 +633,7 @@ func (s *introState) beginLobby() {
 	s.lobby.shut()
 	s.cue(1.5, func() { s.chamber.open() })
 	s.cue(3, func() {
-		s.say("EnterChamber", s.scientist)
+		s.speak("EnterChamber", s.scientist)
 		s.scientist.Play("Lean", .5, true)
 		s.task(chamberTask)
 	})
@@ -568,7 +649,7 @@ func (s *introState) beginLobby() {
 
 func (s *introState) refuse(voice string) {
 	if !s.entered {
-		s.say(voice, s.scientist)
+		s.speak(voice, s.scientist)
 	}
 }
 
@@ -616,20 +697,33 @@ func (s *introState) beginChamber() {
 	s.enter(inChamber)
 	s.chamber.shut()
 	s.cue(4.3, func() {
-		s.sound("Approach173")
+		s.announce("Approach173")
 		s.scientist.Play("Lean", .5, true)
 	})
 	s.cue(6.3, func() {
 		s.chamber.open()
 		s.sound("Bang1")
 	})
-	s.cue(10.6, func() { s.sound("Problem") })
+	s.cue(8.4, func() { // between the two announcements
+		if !s.talk.busy() {
+			s.speak("DontLikeThis", s.second)
+		}
+	})
+	s.cue(11.9, s.explain)
 	s.cue(16.4, func() {
 		s.sound("Light1")
-		s.say("DontLikeThis", s.second)
 		s.flicker(.5)
 	})
-	s.cue(22.3, s.beginKillings)
+	s.cue(23.6, s.beginKillings)
+}
+
+// explain is the last announcement. It waits for the guard on the balcony.
+func (s *introState) explain() {
+	if s.talk.busy() {
+		s.cue(s.time+.1, s.explain)
+		return
+	}
+	s.announce("Problem")
 }
 
 // flicker dims the lamps for some seconds.
@@ -660,7 +754,7 @@ func (s *introState) chamberScene(player *PlayerState, dt float64) {
 	}
 	if s.time > 6.8 && !s.alerted && !s.inside(player, 0) {
 		s.alerted = true
-		s.say("Alert", s.balcony)
+		s.speak("Alert", s.balcony)
 		s.balcony.Play("Aim", 1, false)
 	}
 	if s.alerted {
@@ -678,6 +772,7 @@ func (s *introState) stand(at, look box3d.Vec3) {
 
 func (s *introState) beginKillings() {
 	s.enter(onTheLoose)
+	s.hush() // the power cut silences the loudspeakers
 	s.sound("Horror")
 	s.scientist.Play("Startle", 1, true)
 	level := s.statueAt.Y
@@ -691,7 +786,7 @@ func (s *introState) beginKillings() {
 		s.first.Play("Fall", 1, true)
 		next(s.first, s.second.Pos)
 		s.second.Play("Retreat", 1, false)
-		s.say("WTF", s.balcony)
+		s.speak("WTF", s.balcony)
 		s.balcony.Play("Aim", 1, false)
 	})
 	s.cue(.95, func() { s.say("Gasp", s.second) })
@@ -746,7 +841,7 @@ func (s *introState) beginBalcony(player *PlayerState) {
 		s.balcony.Stand(at, yaw)
 		s.balcony.Play("Shoot", 1, false)
 		s.stand(s.places["SCP173_Balkon"], at)
-		s.say("OhSh", s.balcony)
+		s.speak("OhSh", s.balcony)
 	})
 	for n := range 11 {
 		s.cue(1.45+float64(n)*.13, func() {
