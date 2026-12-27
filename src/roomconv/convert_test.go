@@ -261,3 +261,15 @@ func TestSaveTexturesDropsOldFormat(t *testing.T) {
 		t.Error(left)
 	}
 }
+
+// The leaflet in the cell floated on an unseen block above the table.
+func TestLowerBlocks(t *testing.T) {
+	at := func(x, y, z float32) [3]float32 { return [3]float32{x / Scale, y / Scale, -z / Scale} }
+	table, floor, outside := at(-15.4, .72, -.2), at(-15.4, 0, -.2), at(-14, .72, -.2)
+	room := &rmesh.Room{Collision: []rmesh.HiddenMesh{{Verts: [][3]float32{table, floor, outside}}}}
+	LowerBlocks("173bright_opt", room)
+	v := room.Collision[0].Verts
+	if got := Pos(v[0])[1]; got != .609375 || v[1] != floor || v[2] != outside {
+		t.Errorf("table at %v, floor %v, outside %v", got, v[1], v[2])
+	}
+}

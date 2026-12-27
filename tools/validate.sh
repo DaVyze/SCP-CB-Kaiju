@@ -7,3 +7,4 @@ out=$(mktemp); trap 'rm -f "$out"' EXIT
 kaiju validate --project . </dev/null >"$out" || true # meldet Ausnahmen als Fehler, validate.py entscheidet
 python3 -I tools/validate.py <"$out"
 python3 -I tools/check_frames.py
+python3 -I tools/check_items.py

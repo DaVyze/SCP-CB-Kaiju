@@ -71,6 +71,34 @@ var metalFloors = map[string]bool{
 	"metal3.jpg": true, "dirtymetal.jpg": true, "metalpanels.jpg": true, "metalpanels2.jpg": true,
 }
 
+// block is an unseen block of the original that stands higher than the furniture
+// inside it. Things would float on it.
+type block struct {
+	Min, Max [2]float32 // on the floor, x and z in metres
+	Top      float32    // height of the furniture
+}
+
+// blocks are the ones a player can lay things on, by room.
+var blocks = map[string][]block{
+	"173bright_opt": { // bed and table in the cell of the player
+		{Min: [2]float32{-17, -1.1}, Max: [2]float32{-16.2, .4}, Top: .47},
+		{Min: [2]float32{-15.8, -.6}, Max: [2]float32{-15, .4}, Top: .609375},
+	},
+}
+
+// LowerBlocks makes the unseen blocks of a room as high as the furniture.
+func LowerBlocks(name string, room *rmesh.Room) {
+	for _, b := range blocks[strings.ToLower(name)] {
+		for _, h := range room.Collision {
+			for i, v := range h.Verts {
+				if p := Pos(v); p[0] > b.Min[0] && p[0] < b.Max[0] && p[2] > b.Min[1] && p[2] < b.Max[1] && p[1] > b.Top && p[1] < 1 {
+					h.Verts[i][1] = b.Top / Scale
+				}
+			}
+		}
+	}
+}
+
 // Result holds GLB files and placement data. Warnings only affect looks.
 type Result struct {
 	Visual, Collision []byte

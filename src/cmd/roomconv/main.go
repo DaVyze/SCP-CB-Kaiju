@@ -84,6 +84,7 @@ func run(src, name, out, replace string) error {
 	if err != nil {
 		return fmt.Errorf("%s.rmesh: %w", name, err)
 	}
+	roomconv.LowerBlocks(name, room)
 	textures := []string{dir}
 	if replace != "" {
 		textures = []string{replace, dir}
