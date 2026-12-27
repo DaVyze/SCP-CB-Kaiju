@@ -1,6 +1,8 @@
 package gameplay
 
 import (
+	"math"
+
 	"kaijuengine.com/box3d"
 )
 
@@ -56,12 +58,21 @@ func (r route) nearest(p box3d.Vec3) (metres float32) {
 	return metres
 }
 
+// smooth is like at, but goes round the corners.
+func (r route) smooth(metres float32) box3d.Vec3 {
+	metres = max(0, min(r.length(), metres))
+	round := min(.4, metres, r.length()-metres)
+	return box3d.MulSV(.5, box3d.Add(r.at(metres-round), r.at(metres+round)))
+}
+
 // escort leads the player along a route: one guard walks ahead and waits when
 // the player falls behind, the other follows.
 type escort struct {
-	route       route
-	ahead, rear float32 // metres along the route
-	waiting     bool
+	route                 route
+	ahead, rear           float32 // metres along the route
+	aheadSpeed, rearSpeed float32
+	waiting               bool
+	following             bool // the guard behind walks
 }
 
 // step moves both guards. It needs the place of the player on the route.
@@ -71,12 +82,28 @@ func (e *escort) step(player, gap, speed, dt float32) {
 	} else {
 		e.waiting = e.ahead-player > gap
 	}
-	if !e.waiting {
-		e.ahead = min(e.ahead+speed*dt, e.route.length())
+	left := e.route.length() - e.ahead
+	want := min(speed, float32(math.Sqrt(float64(2*startUp*max(left, 0))))+.05)
+	if e.waiting {
+		want = 0
 	}
-	if e.rear < player-rearGap {
-		e.rear += min(speed*1.3*dt, player-rearGap-e.rear)
+	e.aheadSpeed = max(min(want, e.aheadSpeed+startUp*dt), e.aheadSpeed-startUp*dt)
+	e.ahead = min(e.ahead+e.aheadSpeed*dt, e.route.length())
+
+	// The guard behind starts late and then keeps going, instead of stopping
+	// whenever the player gets a bit slower.
+	room := player - rearGap - e.rear
+	if e.following {
+		e.following = room > .03
+	} else {
+		e.following = room > .6
 	}
+	want = 0
+	if e.following {
+		want = min(speed*1.4, room*2.5)
+	}
+	e.rearSpeed = min(want, e.rearSpeed+startUp*dt)
+	e.rear += e.rearSpeed * dt
 }
 
 // rearGap is how far the second guard stays behind the player, in metres.

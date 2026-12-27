@@ -18378,7 +18378,7 @@
             "StayInside": 25,
             "VoiceRange": 14,
             "Wake": 6,
-            "WalkSpeed": 1.15
+            "WalkSpeed": 1
           }
         }
       ],

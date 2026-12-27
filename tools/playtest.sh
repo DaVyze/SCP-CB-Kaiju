@@ -18,7 +18,7 @@ trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; rm -rf "$tmp"' EXIT
 (cd src && go build -tags debug,soloud_openal,ai_driver -o "$tmp/game" .)
 export PLAYTEST_START=${PLAYTEST_START-0.03 0.3 -0.02 0}
 export XDG_DATA_HOME="$tmp" XDG_CONFIG_HOME="$tmp" # eigene Optionen des Spielers schonen
-export AI_DRIVER_PORT=${PORT:-7791} AI_DRIVER_PAUSED=1 AI_DRIVER_SCRIPTED_INPUT=1 AI_DRIVER_FIXED_HZ=60
+export AI_DRIVER_PORT=${PORT:-7791} AI_DRIVER_PAUSED=1 AI_DRIVER_SCRIPTED_INPUT=1 AI_DRIVER_FIXED_HZ=${HZ:-60}
 KAIJU_MCP_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '+/='); export KAIJU_MCP_TOKEN
 mkdir -p "$tmp/KaijuEngine/scpcb"
 python3 -I -c 'import json,sys; print(json.dumps({"intro": False} | json.loads(sys.argv[1] or "{}")))' "${OPTIONS:-}" > "$tmp/KaijuEngine/scpcb/options.json"

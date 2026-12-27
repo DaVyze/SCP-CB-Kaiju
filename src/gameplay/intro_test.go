@@ -40,7 +40,7 @@ func TestEscortWaitsForThePlayer(t *testing.T) {
 	for range 600 { // ten seconds, the player stands still
 		e.step(0, 3, 1, 1./60)
 	}
-	if !e.waiting || e.ahead > 3.1 || e.rear != 0 {
+	if !e.waiting || e.ahead > 3.3 || e.rear != 0 {
 		t.Fatalf("waiting %v, ahead %v, rear %v", e.waiting, e.ahead, e.rear)
 	}
 	player := float32(0)
@@ -86,5 +86,31 @@ func TestEyesOpenAfterWaking(t *testing.T) {
 	}
 	if p.wake = 0; p.Darkness() != 0 {
 		t.Error("the eyes stay shut")
+	}
+}
+
+// The guard behind keeps walking when the player stops for a moment.
+func TestGuardBehindDoesNotStutter(t *testing.T) {
+	for _, rate := range []int{60, 240} {
+		e := escort{route: newRoute([]box3d.Vec3{{}, {X: 60}}), ahead: 1.5, rear: -rearGap}
+		player, changes, walks, speed := float32(0), 0, false, float32(0)
+		for i := range 20 * rate {
+			if i%(rate*3/2) < rate*7/6 {
+				player = min(player+1.6/float32(rate), e.ahead-.8)
+			}
+			before := e.rear
+			e.step(player, 3.5, 1, 1/float32(rate))
+			if now := e.rear > before; now != walks {
+				walks = now
+				changes++
+			}
+			if jump := math.Abs(float64(e.rearSpeed - speed)); jump > 5/float64(rate) {
+				t.Fatalf("at %d frames per second the speed jumps by %v", rate, jump)
+			}
+			speed = e.rearSpeed
+		}
+		if changes > 3 {
+			t.Errorf("at %d frames per second the guard starts and stops %d times", rate, changes)
+		}
 	}
 }

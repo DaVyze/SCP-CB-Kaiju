@@ -31,7 +31,7 @@ type Intro struct {
 	Offset matrix.Vec3      `default:"14.5,1.5,-5.125" tip:"From a place in the chamber of this stage to the same place in the stage for games."`
 
 	Wake        float32 `default:"6" tip:"Seconds in the cell before the guards speak to the player."`
-	WalkSpeed   float32 `default:"1.15" tip:"How fast the guards walk, in metres per second."`
+	WalkSpeed   float32 `default:"1" tip:"How fast the guards walk, in metres per second."`
 	Gap         float32 `default:"3.5" tip:"How far the player may fall behind before the guards wait, in metres."`
 	Patience    float32 `default:"9" tip:"Seconds until a guard loses his patience. After two warnings he shoots."`
 	PaperWait   float32 `default:"15" tip:"Seconds the guard holds out the document. Then the door opens anyway."`
@@ -528,7 +528,7 @@ func (s *introState) walk(player *PlayerState, dt float64) {
 	g.step(g.route.nearest(player.Pos), s.Gap, s.WalkSpeed, float32(dt))
 	move := func(f *FigureState, before, now float32) {
 		if now > before {
-			f.WalkTo(g.route.at(now), max(float64(now-before)/dt, .01), dt*1.5)
+			f.Step(g.route.smooth(now), g.route.smooth(now+.5), dt)
 		} else {
 			f.Play("Idle", 1, false)
 			f.Face(player.Pos, dt)

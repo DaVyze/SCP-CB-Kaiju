@@ -45,11 +45,14 @@ type FigureState struct {
 	before map[int]jointPose // when the clip changed
 	blend  float64           // seconds to change
 	since  float64           // seconds since the change
+	pace   float64           // metres per second, for WalkTo
+	walked float64           // metres the legs still have to show
 }
 
 type figureClip struct {
 	tracks  []kaiju_mesh.AnimationTrack
 	seconds float64
+	gait    []float64 // metres walked at even times, nil if the clip is no walk
 }
 
 // jointPose holds the place, turn and size of a joint, by AnimationPathType.
@@ -77,6 +80,9 @@ func (f *Figure) Start(ctx engine.Context) {
 		c := &figureClip{tracks: mesh.Animations[i].Tracks()}
 		for _, frame := range mesh.Animations[i].Frames {
 			c.seconds += float64(frame.Time)
+		}
+		if mesh.Animations[i].Name == "Walk" {
+			c.gait = gait(c)
 		}
 		s.clips[mesh.Animations[i].Name] = c
 	}
@@ -120,7 +126,7 @@ func (s *FigureState) Stand(at box3d.Vec3, yaw float64) {
 // Face turns the figure towards a place, a few degrees at a time.
 func (s *FigureState) Face(at box3d.Vec3, dt float64) {
 	if yaw, ok := yawTo(s.Pos, at); ok {
-		s.Stand(s.Pos, turnTo(s.Yaw, yaw, 240*dt))
+		s.turn(yaw, dt)
 	}
 }
 
@@ -138,25 +144,41 @@ func turnTo(from, to, step float64) float64 {
 	return from + max(-step, min(step, math.Remainder(to-from, 360)))
 }
 
-// walkSpeed is how fast somebody goes with the clip Walk at its own speed, in
-// metres per second.
-const walkSpeed = 1.3
+// startUp is how fast somebody gets going and stops, in metres per second squared.
+const startUp = 2.5
 
 // WalkTo goes straight to a place and tells whether the figure is there.
 func (s *FigureState) WalkTo(to box3d.Vec3, speed, dt float64) bool {
-	way := box3d.Sub(to, s.Pos)
-	left := float64(box3d.Length(way))
+	left := float64(box3d.Length(box3d.Sub(to, s.Pos)))
 	if left < .02 {
 		return true
 	}
-	s.Play("Walk", speed/walkSpeed, false)
-	step := min(speed*dt, left)
-	yaw, ok := yawTo(s.Pos, to)
+	if s.Clip != "Walk" {
+		s.pace = 0
+	}
+	s.pace = min(s.pace+startUp*dt, speed, math.Sqrt(2*startUp*left)+.05)
+	step := min(s.pace*dt, left)
+	s.Step(box3d.Add(s.Pos, box3d.MulSV(float32(step/left), box3d.Sub(to, s.Pos))), to, dt)
+	return left-step < .02
+}
+
+// Step puts the figure a bit further on its way, however small, and turns it
+// towards another place. The legs move as far as the figure does.
+func (s *FigureState) Step(to, ahead box3d.Vec3, dt float64) {
+	s.Play("Walk", 1, false)
+	s.walked += float64(box3d.Length(box3d.Sub(to, s.Pos)))
+	s.Pos = to
+	yaw, ok := yawTo(s.Pos, ahead)
 	if !ok {
 		yaw = s.Yaw
 	}
-	s.Stand(box3d.Add(s.Pos, box3d.MulSV(float32(step/left), way)), turnTo(s.Yaw, yaw, 240*dt))
-	return left-step < .02
+	s.turn(yaw, dt)
+}
+
+// turn follows a direction, slower towards the end.
+func (s *FigureState) turn(yaw, dt float64) {
+	off := math.Abs(math.Remainder(yaw-s.Yaw, 360))
+	s.Stand(s.Pos, turnTo(s.Yaw, yaw, min(240, off*7+5)*dt))
 }
 
 func (f *Figure) LateUpdate(ctx engine.Context, dt matrix.Float) {
@@ -165,7 +187,11 @@ func (f *Figure) LateUpdate(ctx engine.Context, dt matrix.Float) {
 	if c == nil {
 		return
 	}
-	s.time += float64(dt) * s.speed
+	if c.gait != nil {
+		s.time, s.walked = c.after(s.time, s.walked), 0
+	} else {
+		s.time += float64(dt) * s.speed
+	}
 	s.since += float64(dt)
 	s.pose = c.pose(s.time, s.hold)
 	if s.since < s.blend && len(s.before) > 0 {
