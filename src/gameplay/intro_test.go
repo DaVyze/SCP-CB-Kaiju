@@ -38,7 +38,7 @@ func TestRoute(t *testing.T) {
 func TestEscortWaitsForThePlayer(t *testing.T) {
 	e := escort{route: corner(), ahead: 1}
 	for range 600 { // ten seconds, the player stands still
-		e.step(0, 3, 1, 1./60)
+		e.step(0, 3, 1, 1.8, 1./60)
 	}
 	if !e.waiting || e.ahead > 3.3 || e.rear != 0 {
 		t.Fatalf("waiting %v, ahead %v, rear %v", e.waiting, e.ahead, e.rear)
@@ -46,7 +46,7 @@ func TestEscortWaitsForThePlayer(t *testing.T) {
 	player := float32(0)
 	for range 1200 {
 		player = min(player+1.2/60, 13)
-		e.step(player, 3, 1, 1./60)
+		e.step(player, 3, 1, 1.8, 1./60)
 		if e.rear > player-rearGap+.01 && e.rear > 0 {
 			t.Fatalf("the guard behind walks into the player: %v and %v", e.rear, player)
 		}
@@ -99,7 +99,7 @@ func TestGuardBehindDoesNotStutter(t *testing.T) {
 				player = min(player+1.6/float32(rate), e.ahead-.8)
 			}
 			before := e.rear
-			e.step(player, 3.5, 1, 1/float32(rate))
+			e.step(player, 3.5, 1, 1.8, 1/float32(rate))
 			if now := e.rear > before; now != walks {
 				walks = now
 				changes++
@@ -112,5 +112,28 @@ func TestGuardBehindDoesNotStutter(t *testing.T) {
 		if changes > 3 {
 			t.Errorf("at %d frames per second the guard starts and stops %d times", rate, changes)
 		}
+	}
+}
+
+// Whoever runs back is followed, and the guards do not walk through each other.
+func TestGuardsGoAfterThePlayer(t *testing.T) {
+	e := escort{route: newRoute([]box3d.Vec3{{}, {X: 60}}), ahead: 22, rear: 18}
+	player := float32(20)
+	for range 60 * 20 {
+		player = max(3, player-2.2/60)
+		e.step(player, 3.5, 1, 1.8, 1./60)
+		if e.ahead-e.rear < 1 {
+			t.Fatalf("the guards are at %v and %v", e.ahead, e.rear)
+		}
+	}
+	if e.rear-player > 2 || e.ahead-player > 3.5 {
+		t.Fatalf("the player is at %v, the guards only at %v and %v", player, e.rear, e.ahead)
+	}
+	for range 60 * 20 { // now the player comes along again
+		player = min(player+1.2/60, max(player, e.ahead-.8))
+		e.step(player, 3.5, 1, 1.8, 1./60)
+	}
+	if e.ahead < 20 || e.chasing || player-e.rear > 2.5 {
+		t.Errorf("the way does not go on: player %v, guards %v and %v", player, e.rear, e.ahead)
 	}
 }

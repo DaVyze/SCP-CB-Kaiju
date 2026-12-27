@@ -27,7 +27,7 @@ mkdir -p Imports/voices
 # Stimmen bleiben Ogg, als WAV wären sie zehnmal so groß. Einkanalig, sonst haben sie im Raum keinen Ort.
 voice() { ffmpeg -nostdin -v error -y -i "$src/SFX/$1.ogg" -map_metadata -1 -fflags +bitexact -flags:a +bitexact -ac 1 -ar 44100 -c:a libvorbis -q:a 4 "Imports/voices/$2.ogg"; }
 intro=Room/Intro
-for name in BeforeDoorOpen ExitCell ExitCellRefuse{1,2} CellGas{1,2} Escort{1,2} EscortRefuse{1,2} EscortPissedOff{1,2} EscortKill{1,2} EscortDone{1..5} OhAndByTheWay; do
+for name in BeforeDoorOpen ExitCell ExitCellRefuse{1,2} CellGas{1,2} Escort{1,2} EscortRefuse{1,2} EscortPissedOff{1,2} EscortKill{1,2} EscortRun EscortDone{1..5} OhAndByTheWay; do
   voice "$intro/Guard/Ulgrin/$name" "$name"
 done
 for n in {1..5}; do

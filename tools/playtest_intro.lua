@@ -1,6 +1,7 @@
 -- Prüft die Einleitung in Teilen, weil Kaiju nach 30 s abbricht. Aufruf:
 -- STAGE=Intro PLAYTEST_START= PLAYTEST_INTRO=leave tools/playtest.sh tools/playtest_intro.lua --params '{"part":"way"}'
 -- Weitere Teile (PLAYTEST_INTRO → part): door → door, lobby → lobby, chamber → chamber, loose → escape,
+-- way → flee (rennt zurück; back=true: kommt nach der Warnung wieder mit), door → bolt (rennt von der Tür weg),
 -- leave → stay (bleibt in der Zelle), way → lag (läuft nicht mit), lobby → refuse (geht nicht hinein), loose → linger (bleibt in der Kammer)
 -- STAGE=Start OPTIONS='{"intro":true,"danger":2}' ... '{"part":"menu","danger":2}' beginnt im Startmenü
 local g = kaiju.game
@@ -136,6 +137,26 @@ elseif p.part == 'escape' then
     for _ = 1, p.after do g.state() end
     g.input({actions={{type='key_up', key='S'}}})
   end
+elseif p.part == 'flee' then
+  local s = st()
+  local guard = s.guards.escort
+  go(p.x or -12, p.z or -3)
+  if p.x2 then go(p.x2, p.z2) end
+  if p.back then
+    until_('Wachen kommen hinterher', 12, function(s) return s.guards.escort < guard - 3 or s.guards.escort < 4 end)
+    check('lebt noch', not st().dead, 'erschossen')
+    local at = st().guards.escort
+    check('geht wieder mit', go(-26, -3), 'nicht angekommen')
+    until_('Wache führt weiter', 12, function(s) return s.guards.escort > at + 5 end)
+    check('lebt noch', not st().dead, 'erschossen')
+    return log
+  end
+  until_('stirbt', 28, function(s) return s.dead end)
+  s = st()
+  log[#log + 1] = string.format('Wachen bei %.1f und %.1f, Spieler x %.1f z %.1f', s.guards.escort, s.guards.rear, s.x, s.z)
+elseif p.part == 'bolt' then
+  go(-14, 4.87) -- meist steht die zweite Wache in der Tür
+  until_('stirbt', 50, function(s) return s.dead end)
 elseif p.part == 'stay' or p.part == 'lag' or p.part == 'refuse' or p.part == 'linger' then
   until_('stirbt', 60, function(s) return s.dead end)
 end

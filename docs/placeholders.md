@@ -65,6 +65,7 @@ mehr, dann beginnt derselbe Seed mit einem Hinweis von vorn.
 Einleitung (Stage `Intro`, `game.Intro`, Plan in `tools/intro.json`): Zelle, Weg mit den Wachen,
 Kammer und Ausbruch wie im Original, mit dessen Figuren, Bewegungen und Stimmen. Danach geht es
 an derselben Stelle in der Zufallskarte weiter, die zwei Toten liegen dort noch (`game.Aftermath`).
+Wer wegläuft, wird verfolgt und nach zwei Warnungen erschossen, außer im Explorer-Modus.
 Einfacher als im Original: Die Wachen folgen einer festen Strecke (`game.Figure`), im Zellentrakt
 sind außer ihnen kaum Leute unterwegs, und der tote Wächter auf dem Balkon fehlt danach. Es spricht
 immer nur einer: Auf dem Weg kommt nur, was vor der Tür noch zu Ende geht (`talk.go`), im Original

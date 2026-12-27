@@ -32,8 +32,9 @@ type Intro struct {
 
 	Wake        float32 `default:"6" tip:"Seconds in the cell before the guards speak to the player."`
 	WalkSpeed   float32 `default:"1" tip:"How fast the guards walk, in metres per second."`
+	ChaseSpeed  float32 `default:"1.8" tip:"How fast the guards go after a player who runs away, in metres per second."`
 	Gap         float32 `default:"3.5" tip:"How far the player may fall behind before the guards wait, in metres."`
-	Patience    float32 `default:"9" tip:"Seconds until a guard loses his patience. After two warnings he shoots."`
+	Patience    float32 `default:"8" tip:"Seconds until a guard loses his patience. After two warnings he shoots. Running away counts double."`
 	PaperWait   float32 `default:"15" tip:"Seconds the guard holds out the document. Then the door opens anyway."`
 	StayInside  float32 `default:"25" tip:"Seconds the player may stay in the chamber once SCP-173 is loose."`
 	VoiceRange  float32 `default:"14" tip:"Distance at which voices fade out, in metres."`
@@ -116,6 +117,10 @@ type introState struct {
 	offered, handed, seen, alerted, entered bool
 	nag                                     float64 // seconds the player has kept the guards waiting
 	warnings                                int
+	ordered                                 float64        // when the last warning ends, in this phase
+	called                                  bool           // the guard told the player not to run
+	hunters                                 []*FigureState // who will shoot
+	fireAt                                  float64
 }
 
 type introCue struct {
@@ -136,6 +141,14 @@ func IntroPhase(host *engine.Host) string {
 		return introNames[s.phase]
 	}
 	return ""
+}
+
+// IntroGuards tells how far the two guards are on their way, in metres.
+func IntroGuards(host *engine.Host) map[string]float32 {
+	if s := intros[host]; s != nil {
+		return map[string]float32{"escort": s.guards.ahead, "rear": s.guards.rear}
+	}
+	return nil
 }
 
 // playtestIntro starts the opening at a later phase, see playtest_start.go.
@@ -231,6 +244,7 @@ func (s *introState) setup() error {
 
 func (s *introState) enter(phase introPhase) {
 	s.phase, s.time, s.cues, s.nag, s.warnings = phase, 0, nil, 0, 0
+	s.ordered, s.hunters = 0, nil
 }
 
 // cue plans something for a time in this phase.
@@ -378,10 +392,12 @@ func (c *Intro) Update(ctx engine.Context, delta matrix.Float) {
 	case atTheDoor:
 		s.escort.Face(player.Pos, dt)
 		s.rear.Face(player.Pos, dt)
-		if s.lobby.Open {
+		if s.lobby.Open || s.far(player) {
 			if s.keepWaiting(player, dt, "EscortRefuse") {
 				return
 			}
+		}
+		if s.lobby.Open {
 			if player.Pos.X > float32(s.lobby.Pos.X())+.6 {
 				s.beginLobby()
 			}
@@ -398,8 +414,12 @@ func (c *Intro) Update(ctx engine.Context, delta matrix.Float) {
 			player.dim = 1
 		}
 	case executed:
-		s.escort.Face(player.Pos, dt)
-		s.rear.Face(player.Pos, dt)
+		if s.hunters != nil {
+			s.hunt(player, dt)
+		} else {
+			s.escort.Face(player.Pos, dt)
+			s.rear.Face(player.Pos, dt)
+		}
 		s.balcony.Face(player.Pos, dt)
 	}
 	s.solid(player)
@@ -525,26 +545,65 @@ func (s *introState) chat(all []pastime) {
 func (s *introState) walk(player *PlayerState, dt float64) {
 	g := &s.guards
 	ahead, rear := g.ahead, g.rear
-	g.step(g.route.nearest(player.Pos), s.Gap, s.WalkSpeed, float32(dt))
-	move := func(f *FigureState, before, now float32) {
-		if now > before {
-			f.Step(g.route.smooth(now), g.route.smooth(now+.5), dt)
-		} else {
-			f.Play("Idle", 1, false)
-			f.Face(player.Pos, dt)
-		}
+	g.step(g.route.nearest(player.Pos), s.Gap, s.WalkSpeed, s.ChaseSpeed, float32(dt))
+	s.move(s.escort, ahead, g.ahead, player, "Idle", dt)
+	s.move(s.rear, rear, g.rear, player, "Idle", dt)
+	if g.chasing && !s.called && s.warnings == 0 {
+		s.called, s.cues = true, nil
+		s.ordered = s.time + s.speak("EscortRun", s.escort)
 	}
-	move(s.escort, ahead, g.ahead)
-	move(s.rear, rear, g.rear)
-	if g.waiting {
+	switch {
+	case g.chasing:
+		dt *= 2
+		fallthrough
+	case g.waiting, s.far(player):
 		if s.keepWaiting(player, dt, "EscortRefuse", "EscortPissedOff") {
 			return
 		}
-	} else {
+	default:
 		s.nag = max(0, s.nag-dt/2)
 	}
 	if g.arrived() && box3d.Length(box3d.Sub(player.Pos, s.escort.Pos)) < s.Gap {
 		s.beginDoor()
+	}
+}
+
+// far tells whether the player is too far from the guard who leads.
+func (s *introState) far(player *PlayerState) bool {
+	return box3d.Length(box3d.Sub(player.Pos, s.escort.Pos)) > runAway
+}
+
+// move shows the way a guard went along the route, or lets him stand.
+func (s *introState) move(f *FigureState, before, now float32, player *PlayerState, stand string, dt float64) {
+	step := float64(now - before)
+	if math.Abs(step) < .02*dt {
+		f.Play(stand, 1, false)
+		f.Face(player.Pos, dt)
+		return
+	}
+	ahead := float32(math.Copysign(.5, step))
+	f.Step(s.guards.route.smooth(now), s.guards.route.smooth(now+ahead), dt)
+}
+
+// hunt sends the guards after a player they are going to shoot. They fire once
+// one of them has a clear line, at the latest after some seconds.
+func (s *introState) hunt(player *PlayerState, dt float64) {
+	g := &s.guards
+	ahead, rear := g.ahead, g.rear
+	g.chase(g.route.nearest(player.Pos), s.ChaseSpeed, float32(dt))
+	s.move(s.escort, ahead, g.ahead, player, "Aim", dt)
+	s.move(s.rear, rear, g.rear, player, "Aim", dt)
+	if s.time < s.fireAt {
+		return
+	}
+	world := s.host.Physics().World()
+	for n, f := range s.hunters {
+		eye := box3d.Add(f.Pos, box3d.Vec3{Y: 2 * bodyHeight})
+		if (view{world: world, eye: eye}).clear(player.Pos) || s.time > s.fireAt+8 && n == 0 {
+			s.hunters = nil
+			s.shoot(player, s.time, f)
+			return
+		}
 	}
 }
 
@@ -553,13 +612,14 @@ func (s *introState) walk(player *PlayerState, dt float64) {
 func (s *introState) keepWaiting(player *PlayerState, dt float64, warnings ...string) bool {
 	s.nag += dt
 	step := int(s.nag / float64(s.Patience))
-	if step <= s.warnings {
+	if step <= s.warnings || s.time < s.ordered {
 		return false
 	}
 	if s.warnings < len(warnings) {
 		s.cues = nil // no more chatting on this way
-		s.speak(warnings[s.warnings], s.escort)
+		s.ordered = s.time + s.speak(warnings[s.warnings], s.escort)
 		s.warnings++
+		s.nag = float64(s.warnings) * float64(s.Patience)
 		return false
 	}
 	if running.harmless() {
@@ -567,30 +627,24 @@ func (s *introState) keepWaiting(player *PlayerState, dt float64, warnings ...st
 		return false
 	}
 	long := s.speak("EscortKill", s.escort)
-	s.execute(player, long, s.escort, s.rear)
+	s.enter(executed)
+	s.hunters, s.fireAt = []*FigureState{s.escort, s.rear}, max(long, 1)
 	return true
 }
 
-// execute lets guards shoot the player.
-func (s *introState) execute(player *PlayerState, wait float64, guards ...*FigureState) {
-	s.enter(executed)
-	for _, g := range guards {
-		g.Play("Aim", 1, false)
-	}
+// shoot lets a guard shoot the player.
+func (s *introState) shoot(player *PlayerState, at float64, guard *FigureState) {
+	guard.Play("Aim", 1, false)
 	for n := range 3 {
-		s.cue(max(wait, 1)+float64(n)*.14, func() {
-			guards[0].Play("Shoot", 1, false)
-			s.say("Gunshot", guards[0])
+		s.cue(at+float64(n)*.14, func() {
+			guard.Play("Shoot", 1, false)
+			s.say("Gunshot", guard)
 			if n == 1 {
 				player.Die(shotText)
 			}
 		})
 	}
-	s.cue(max(wait, 1)+.6, func() {
-		for _, g := range guards {
-			g.Play("Aim", 1, false)
-		}
-	})
+	s.cue(at+.6, func() { guard.Play("Aim", 1, false) })
 }
 
 func (s *introState) beginDoor() {
@@ -685,7 +739,8 @@ func (s *introState) lobbyScene(player *PlayerState, dt float64) {
 		s.task(watchTask)
 	}
 	if !s.entered && s.time > 43 && !running.harmless() {
-		s.execute(player, 1, s.balcony)
+		s.enter(executed)
+		s.shoot(player, 1, s.balcony)
 		return
 	}
 	if there && s.entered {

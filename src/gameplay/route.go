@@ -73,10 +73,53 @@ type escort struct {
 	aheadSpeed, rearSpeed float32
 	waiting               bool
 	following             bool // the guard behind walks
+	chasing               bool // both go back to the player
 }
 
+// runAway is how far the player gets before the guards go after them, in metres.
+const runAway = 5.5
+
+// toward changes a place on the route by walking to another, gently at both ends.
+func toward(at, speed *float32, to, most, dt float32) {
+	want := max(-most, min(most, (to-*at)*2.5))
+	*speed = max(*speed-startUp*dt, min(*speed+startUp*dt, want))
+	*at += *speed * dt
+}
+
+// chase sends both guards to the player, whoever is in front. They keep their
+// order, because the way is too narrow to pass each other.
+func (e *escort) chase(player, speed, dt float32) {
+	ahead, rear := e.ahead, e.rear
+	if player > e.ahead {
+		ahead = max(ahead, player-chaseGap)
+		rear = max(rear, e.ahead-chaseGap)
+	} else {
+		if player > e.rear {
+			rear = max(rear, player-rearGap)
+		} else {
+			rear = min(rear, player+chaseGap)
+		}
+		ahead = min(ahead, max(player, e.rear)+chaseGap)
+	}
+	toward(&e.ahead, &e.aheadSpeed, min(ahead, e.route.length()), speed, dt)
+	toward(&e.rear, &e.rearSpeed, rear, speed, dt)
+}
+
+// chaseGap is how close the guards come to the player and to each other, in metres.
+const chaseGap = 1.5
+
 // step moves both guards. It needs the place of the player on the route.
-func (e *escort) step(player, gap, speed, dt float32) {
+func (e *escort) step(player, gap, speed, hurry, dt float32) {
+	if behind := e.ahead - player; behind > runAway {
+		e.chasing = true
+	} else if behind < gap*.7 || max(player, e.rear)+chaseGap+.1 > e.ahead {
+		e.chasing = false
+	}
+	if e.chasing {
+		e.waiting, e.following = true, false
+		e.chase(player, hurry, dt)
+		return
+	}
 	if e.waiting {
 		e.waiting = e.ahead-player > gap*.7
 	} else {
@@ -102,7 +145,7 @@ func (e *escort) step(player, gap, speed, dt float32) {
 	if e.following {
 		want = min(speed*1.4, room*2.5)
 	}
-	e.rearSpeed = min(want, e.rearSpeed+startUp*dt)
+	e.rearSpeed = max(min(want, e.rearSpeed+startUp*dt), min(0, e.rearSpeed+startUp*dt))
 	e.rear += e.rearSpeed * dt
 }
 
