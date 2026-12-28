@@ -38,6 +38,33 @@ tools/build.sh --release   # release: build/game and build/game.dat
 IMPORTANT: Always use `tools/build.sh` instead of `kaiju build`, otherwise there
 is no sound on Linux.
 
+=== After an update of Kaiju
+
+The project is tied to one version of Kaiju (`engine.json`), and
+`database/stock` holds copies of Kaiju's own shaders. After an update both no
+longer match the `kaiju` command. The build then stops
+(`managed SDK … cannot load local lighting shaders`), and Git shows many changed
+files in `database/stock` once the editor was open. The files are not broken.
+Discarding them does not help, the project has to follow once:
+
+[source,shell]
+----
+source tools/env.sh
+kaiju -upgradeproject=.    # updates engine.json, go.work and database/stock
+tools/validate.sh
+tools/build.sh
+----
+
+Then commit `engine.json` and `database/stock` together and enter the version and
+checksum (`sha256sum $(command -v kaiju)`) in `tools/install_kaiju.sh`, otherwise
+GitHub builds with the old version. Everyone who works on the project needs the
+same version of Kaiju.
+
+If Kaiju reports lots of unknown components instead
+(`unknown component ID "game.Door"`), `source tools/env.sh` is probably missing:
+Kaiju does not load the Go version from `src/go.mod` itself. Start the editor from
+a terminal prepared like this, too: `kaiju -openproject .`
+
 == Controls
 
 [cols="1,3"]
