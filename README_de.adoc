@@ -37,7 +37,8 @@ tools/build.sh --release   # Release: build/game und build/game.dat
 ----
 
 IMPORTANT: Immer `tools/build.sh` statt `kaiju build` verwenden, sonst fehlt der
-Ton unter Linux.
+Ton unter Linux und das Spiel kann mit Raytracing abstürzen
+(`tools/engine_fix.sh` behebt beim Bauen einen Fehler in Kaiju).
 
 === Nach einem Update von Kaiju
 
@@ -60,6 +61,10 @@ Danach `engine.json` und `database/stock` zusammen committen und in
 `tools/install_kaiju.sh` Version und Prüfsumme (`sha256sum $(command -v kaiju)`)
 eintragen, sonst baut GitHub mit der alten Version. Wer mitarbeitet, braucht
 dieselbe Kaiju-Version.
+
+Bricht der Build bei `tools/engine_fix.sh` ab, hat das neue Kaiju diese Stelle
+geändert. Dann prüfen, ob die Korrektur noch nötig ist, und die Einleitung mit und
+ohne Raytracing spielen.
 
 Meldet Kaiju stattdessen lauter unbekannte Komponenten
 (`unknown component ID "game.Door"`), fehlt meist `source tools/env.sh`: Kaiju

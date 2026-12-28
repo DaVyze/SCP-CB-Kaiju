@@ -36,7 +36,8 @@ tools/build.sh --release   # release: build/game and build/game.dat
 ----
 
 IMPORTANT: Always use `tools/build.sh` instead of `kaiju build`, otherwise there
-is no sound on Linux.
+is no sound on Linux and the game can crash with ray tracing
+(`tools/engine_fix.sh` corrects a bug in Kaiju during the build).
 
 === After an update of Kaiju
 
@@ -59,6 +60,9 @@ Then commit `engine.json` and `database/stock` together and enter the version an
 checksum (`sha256sum $(command -v kaiju)`) in `tools/install_kaiju.sh`, otherwise
 GitHub builds with the old version. Everyone who works on the project needs the
 same version of Kaiju.
+
+If the build stops at `tools/engine_fix.sh`, the new Kaiju has changed that place.
+Check whether the fix is still needed. Then play the opening with and without ray tracing.
 
 If Kaiju reports lots of unknown components instead
 (`unknown component ID "game.Door"`), `source tools/env.sh` is probably missing:

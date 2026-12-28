@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Ergänzt beim Bauen den Tag für OpenAL. "kaiju build" gibt eigene Tags vor und
-# hat keine Option dafür. Nur tools/build.sh setzt diesen Ordner vor PATH.
+# hat keine Option dafür. Dazu kommt die Korrektur aus engine_fix.sh. Nur
+# tools/build.sh setzt diesen Ordner vor PATH.
 set -euo pipefail
 args=()
 tagged=
@@ -11,5 +12,9 @@ done
 # Release-Builds kommen ganz ohne -tags.
 if [ "${1:-}" = build ] && [ -z "$tagged" ]; then
   args=(build -tags=soloud_openal "${args[@]:1}")
+fi
+if [ "${1:-}" = build ]; then
+  overlay=$("$(dirname "${BASH_SOURCE[0]}")/../engine_fix.sh")
+  args=(build -overlay "$overlay" "${args[@]:1}")
 fi
 exec "$REAL_GO" "${args[@]}"

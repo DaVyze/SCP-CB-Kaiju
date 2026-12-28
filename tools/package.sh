@@ -25,7 +25,8 @@ cp build/game.dat "dist/scpcb-$version-linux/"
 cp build/web/* "dist/scpcb-$version-web/"
 cp build/game "dist/scpcb-$version-linux/scpcb"
 # Unter Windows spielt Kaiju den Ton selbst ab, OpenAL ist dort nicht nötig.
-(cd src && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath \
+overlay=$(cd src && ../tools/engine_fix.sh)
+(cd src && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -overlay "$overlay" -trimpath \
   -ldflags '-H windowsgui -s -w' -o "../dist/scpcb-$version-windows/scpcb.exe" .)
 sed -i 's/$/\r/' "dist/scpcb-$version-windows/SPIELEN.txt" "dist/scpcb-$version-web/SPIELEN.txt"
 cd dist
