@@ -18,6 +18,7 @@ kaiju.render.configure{
   reflections={enabled=false},
   atmosphere={enabled=false},
   post={enabled=true, exposure=0.5, contrast=1.05, saturation=0.9, vignette=0.25,
+    bloom=p.stage == 'Intro' and 0.55 or 0, threshold=p.stage == 'Intro' and 1.2 or 1,
     -- Gleicht die Weichheit des Upscalers aus, ohne ihn schaltet das Spiel sie ab.
     passes={{id='upscaler', effect='sharpen', params={amount=0.5}},
       -- Rand beim Schleichen, die Stärke steuert die Komponente game.SneakEdge.

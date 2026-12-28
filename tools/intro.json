@@ -1,7 +1,13 @@
 {
   "bounce": 0.2,
   "rooms": [
-    {"name": "Einleitung", "fixed": true, "model": "173bright_opt", "pos": [0, 0, 0], "yaw": 0, "lamp": 3.2, "light": 2.6, "drop": 0.4, "keep": [0, 1, 2, 3, 4, 5, 13, 20],
+    {"name": "Einleitung", "fixed": true, "model": "173bright_opt", "pos": [0, 0, 0], "yaw": 0, "lamp": 3.2, "light": 2.6, "drop": 0.4, "keep": [0, 1, 2, 3, 4, 5, 20],
+     "downlights": [
+       {"name": "Zelle", "pos": [-16, 1.4963, -0.996], "power": 4.4, "radius": 0.035},
+       {"name": "Tunnel_Sued", "pos": [-32.375, 1.7344, 1.0625], "power": 5.2},
+       {"name": "Tunnel_Ost", "pos": [-28.96875, 1.7344, 4.875], "power": 5.2},
+       {"name": "Tunnel_Nord", "pos": [-32.375, 1.7344, 7.5625], "power": 5.2}
+     ],
      "extras": [{"name": "Halle_Ende", "model": "part_173_2", "pos": [0, 0, 0], "solid": true}, {"name": "Schilder", "model": "part_intro_labels", "pos": [0, 0, 0]}],
      "cameras": [{"pos": [-15.8, -0.125, 4.81], "yaw": 270}],
      "items": [{"kind": "Paper", "pos": [-15.38, 0.8, -0.16], "name": "Class D Orientation Leaflet", "page": "docori"}],
@@ -18,17 +24,17 @@
   "doors": [
     {"name": "Zelle", "room": "Einleitung", "pos": [-16, 0, -2.0625], "yaw": 0, "kind": "cell", "buttons": []},
     {"name": "Kammer", "room": "Einleitung", "pos": [1.125, 0, -1.5], "yaw": 90, "kind": "gate", "buttons": []},
-    {"name": "Vorraum", "room": "Einleitung", "pos": [-3.9375, 0, 2.6875], "yaw": 90, "buttons": []},
-    {"name": "Wartebereich", "room": "Einleitung", "pos": [-9.0625, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
-    {"name": "Werkstatt", "room": "Einleitung", "pos": [-17, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
-    {"name": "Tunnel", "room": "Einleitung", "pos": [-26.8125, 0, 4.875], "yaw": 90, "open": true, "buttons": []},
+    {"name": "Vorraum", "room": "Einleitung", "pos": [-3.9375, 0, 2.6875], "yaw": 90, "locked": true},
+    {"name": "Wartebereich", "room": "Einleitung", "pos": [-9.0625, 0, 4.875], "yaw": 90, "open": true, "locked": true},
+    {"name": "Werkstatt", "room": "Einleitung", "pos": [-17, 0, 4.875], "yaw": 90, "open": true, "locked": true},
+    {"name": "Tunnel", "room": "Einleitung", "pos": [-26.8125, 0, 4.875], "yaw": 90, "open": true, "locked": true},
     {"name": "Unten_Nord", "room": "Einleitung", "pos": [-14.5, -1.5, 0.5], "yaw": 0, "locked": true},
     {"name": "Unten_Sued", "room": "Einleitung", "pos": [-14.5, -1.5, 9.125], "yaw": 0, "locked": true},
     {"name": "Halle_Seite", "room": "Einleitung", "pos": [-22.875, 0, 5.875], "yaw": 0, "locked": true},
-    {"name": "Treppe", "room": "Einleitung", "pos": [-9.5, 0, 3.90625], "yaw": 0, "locked": true, "buttons": []},
+    {"name": "Treppe", "room": "Einleitung", "pos": [-9.5, 0, 3.90625], "yaw": 0, "locked": true, "buttons": [{"pos": [-10.125, 0.7, 3.96875], "yaw": 0}, {"pos": [-10.125, 0.7, 3.84375], "yaw": 180}]},
     {"name": "Trakt_Ost_Sued", "room": "Einleitung", "pos": [-22.5, 0, -1.25], "yaw": 0, "locked": true},
     {"name": "Trakt_Ost_Nord", "room": "Einleitung", "pos": [-22.5, 0, -4.75], "yaw": 0, "locked": true},
-    {"name": "Trakt_West_Sued", "room": "Einleitung", "pos": [-32.375, 0, -1.25], "yaw": 0, "open": true, "buttons": []},
+    {"name": "Trakt_West_Sued", "room": "Einleitung", "pos": [-32.375, 0, -1.25], "yaw": 0, "open": true, "locked": true},
     {"name": "Trakt_West_Nord", "room": "Einleitung", "pos": [-32.375, 0, -4.75], "yaw": 0, "locked": true}
   ],
   "cells": {"nord": [-3.9375, 180], "sued": [-2.0625, 0], "x": [-29, -27, -25, -20, -18, -16, -14, -12]},

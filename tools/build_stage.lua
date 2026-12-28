@@ -98,6 +98,20 @@ for _, r in ipairs(p.rooms) do
       fields=light(l.color, l.intensity * (l.pos[2] < -10 and r.deep or r.light), 1)})
   end
 
+  -- Die Einbauleuchten sitzen in der Raumgeometrie. Leuchtglas und Licht
+  -- gehören zusammen, mit einem kleinen Abstand zur Decke für die Schatten.
+  for _, lamp in ipairs(r.downlights or {}) do
+    local fixture = s:create('entity', {name='Deckenleuchte_' .. lamp.name, parent=root,
+      worldPosition=at(r.pos, r.yaw, lamp.pos)})
+    local radius = lamp.radius or 0.023
+    s:create('sphere', {name='Glas', parent=fixture, position=vec3(0, -0.002, 0),
+      scale=vec3(radius, 0.012, radius), material='Content/Materials/room_lampbulb.material'})
+    s:create('sphere', {name='Lichtschein', parent=fixture, position=vec3(0, -0.01, 0),
+      scale=vec3(0.23, 0.23, 0.23), material='Content/Materials/room_lamp_glow.material'})
+    s:create('light', {name='Licht', parent=fixture, position=vec3(0, -0.07, 0),
+      fields=light({1, 1, 1}, lamp.power, 1)})
+  end
+
   -- Streulicht vom Boden, das Kaiju nicht selbst rechnet: schwach, ohne Schatten.
   -- Nur im hohen Vorraum: Kaiju zeichnet höchstens 20 Lichter, mehr davon ließen
   -- an der Kreuzung die Lampen der Nachbarräume ausfallen.

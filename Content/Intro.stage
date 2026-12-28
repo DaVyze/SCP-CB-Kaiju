@@ -1842,60 +1842,6 @@
           "ShaderData": {}
         },
         {
-          "Id": "ee3f18d7-5b4a-4086-aad0-c92f41ce2c86",
-          "TemplateId": "",
-          "Name": "Einleitung_Light_13",
-          "omitempty": false,
-          "Mesh": 72,
-          "Mat": 33,
-          "P": [
-            -16,
-            1.0568596,
-            -0.9959221
-          ],
-          "R": [
-            0,
-            0,
-            0
-          ],
-          "S": [
-            1,
-            1,
-            1
-          ],
-          "Data": [
-            {
-              "RegistraionKey": "engine_entity_data_light.LightEntityData",
-              "Fields": {
-                "Ambient": [
-                  0.06,
-                  0.06,
-                  0.06
-                ],
-                "CastsShadows": true,
-                "Constant": 1,
-                "Cutoff": 0.64278764,
-                "Diffuse": [
-                  1,
-                  1,
-                  1
-                ],
-                "Intensity": 2.08,
-                "Linear": 0.35,
-                "OuterCutoff": 0.17364818,
-                "Quadratic": 0.44,
-                "Specular": [
-                  1,
-                  1,
-                  1
-                ],
-                "Type": 1
-              }
-            }
-          ],
-          "ShaderData": {}
-        },
-        {
           "Id": "ec61a879-c157-454e-a2b3-ac3515c5cc5e",
           "TemplateId": "",
           "Name": "Einleitung_Light_20",
@@ -8931,6 +8877,526 @@
             }
           ],
           "ShaderData": {}
+        },
+        {
+          "Id": "0c5c6c14-567a-4288-907a-c5304347f763",
+          "TemplateId": "",
+          "Name": "Deckenleuchte_Zelle",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -16,
+            1.4963,
+            -0.996
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "75b0aa50-4f0b-4b98-a395-2549a25cc178",
+              "TemplateId": "",
+              "Name": "Glas",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 15,
+              "P": [
+                0,
+                -0.002,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.035,
+                0.012,
+                0.035
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "25ff75fb-f515-4974-9683-e9c1d1d7e52b",
+              "TemplateId": "",
+              "Name": "Lichtschein",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 39,
+              "P": [
+                0,
+                -0.01,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.23,
+                0.23,
+                0.23
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "892a45d5-d19e-4026-8467-b8235eab4767",
+              "TemplateId": "",
+              "Name": "Licht",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                -0.07,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Data": [
+                {
+                  "RegistraionKey": "engine_entity_data_light.LightEntityData",
+                  "Fields": {
+                    "Ambient": [
+                      0.06,
+                      0.06,
+                      0.06
+                    ],
+                    "CastsShadows": true,
+                    "Constant": 1,
+                    "Cutoff": 0.64278764,
+                    "Diffuse": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Intensity": 4.4,
+                    "Linear": 0.35,
+                    "OuterCutoff": 0.17364818,
+                    "Quadratic": 0.44,
+                    "Range": 0,
+                    "ShadowPriority": 0,
+                    "Specular": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Type": 1
+                  }
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "7beeadec-9127-4583-963c-ff89889ee78a",
+          "TemplateId": "",
+          "Name": "Deckenleuchte_Tunnel_Sued",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -32.375,
+            1.7344,
+            1.0625
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "7813ff76-3013-45dc-a6b0-7e904e0756dc",
+              "TemplateId": "",
+              "Name": "Glas",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 15,
+              "P": [
+                0,
+                -0.002,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.023,
+                0.012,
+                0.023
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "70f85d4f-0cbe-4943-8ac4-db3807c29daf",
+              "TemplateId": "",
+              "Name": "Lichtschein",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 39,
+              "P": [
+                0,
+                -0.01,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.23,
+                0.23,
+                0.23
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "02e63592-b842-47cf-8a61-77a5a0135ae2",
+              "TemplateId": "",
+              "Name": "Licht",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                -0.07,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Data": [
+                {
+                  "RegistraionKey": "engine_entity_data_light.LightEntityData",
+                  "Fields": {
+                    "Ambient": [
+                      0.06,
+                      0.06,
+                      0.06
+                    ],
+                    "CastsShadows": true,
+                    "Constant": 1,
+                    "Cutoff": 0.64278764,
+                    "Diffuse": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Intensity": 5.2,
+                    "Linear": 0.35,
+                    "OuterCutoff": 0.17364818,
+                    "Quadratic": 0.44,
+                    "Range": 0,
+                    "ShadowPriority": 0,
+                    "Specular": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Type": 1
+                  }
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "95cdb5ca-450b-4e3e-bd72-881c3069b044",
+          "TemplateId": "",
+          "Name": "Deckenleuchte_Tunnel_Ost",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -28.96875,
+            1.7344,
+            4.875
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "4682257f-f7e4-4b11-84cf-04c7728f90df",
+              "TemplateId": "",
+              "Name": "Glas",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 15,
+              "P": [
+                0,
+                -0.002,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.023,
+                0.012,
+                0.023
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "95a3d1d7-da7c-48ab-9077-2d5ea94f7656",
+              "TemplateId": "",
+              "Name": "Lichtschein",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 39,
+              "P": [
+                0,
+                -0.01,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.23,
+                0.23,
+                0.23
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "59e6c94e-3727-409c-b580-de3f6d9a645e",
+              "TemplateId": "",
+              "Name": "Licht",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                -0.07,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Data": [
+                {
+                  "RegistraionKey": "engine_entity_data_light.LightEntityData",
+                  "Fields": {
+                    "Ambient": [
+                      0.06,
+                      0.06,
+                      0.06
+                    ],
+                    "CastsShadows": true,
+                    "Constant": 1,
+                    "Cutoff": 0.64278764,
+                    "Diffuse": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Intensity": 5.2,
+                    "Linear": 0.35,
+                    "OuterCutoff": 0.17364818,
+                    "Quadratic": 0.44,
+                    "Range": 0,
+                    "ShadowPriority": 0,
+                    "Specular": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Type": 1
+                  }
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "dc46a978-fb9f-492f-95e6-ce6d785d77a2",
+          "TemplateId": "",
+          "Name": "Deckenleuchte_Tunnel_Nord",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -32.375,
+            1.7344,
+            7.5625
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "2e2466ec-0e36-4b6f-ab21-7472eee43856",
+              "TemplateId": "",
+              "Name": "Glas",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 15,
+              "P": [
+                0,
+                -0.002,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.023,
+                0.012,
+                0.023
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "c9c37016-066b-4d42-8e90-f4c441c23385",
+              "TemplateId": "",
+              "Name": "Lichtschein",
+              "omitempty": false,
+              "Mesh": 76,
+              "Mat": 39,
+              "P": [
+                0,
+                -0.01,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                0.23,
+                0.23,
+                0.23
+              ],
+              "ShaderData": {}
+            },
+            {
+              "Id": "2a8b053e-0799-41ce-8431-6b1b9d1a0e37",
+              "TemplateId": "",
+              "Name": "Licht",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                -0.07,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Data": [
+                {
+                  "RegistraionKey": "engine_entity_data_light.LightEntityData",
+                  "Fields": {
+                    "Ambient": [
+                      0.06,
+                      0.06,
+                      0.06
+                    ],
+                    "CastsShadows": true,
+                    "Constant": 1,
+                    "Cutoff": 0.64278764,
+                    "Diffuse": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Intensity": 5.2,
+                    "Linear": 0.35,
+                    "OuterCutoff": 0.17364818,
+                    "Quadratic": 0.44,
+                    "Range": 0,
+                    "ShadowPriority": 0,
+                    "Specular": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "Type": 1
+                  }
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
         }
       ],
       "ShaderData": {}
@@ -9401,7 +9867,7 @@
             "Depth": 0.125,
             "Keycard": false,
             "Linked": "",
-            "Locked": false,
+            "Locked": true,
             "Open": false,
             "Seconds": 1.286,
             "Sounds": "",
@@ -9723,6 +10189,158 @@
             }
           ],
           "ShaderData": {}
+        },
+        {
+          "Id": "50cd3680-8ea0-484e-9f09-554ce23f5f18",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            0.099999905,
+            0.7,
+            -0.5999999
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "7f81e2d5-95df-4605-a289-b41ec590bac2",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "2d8799bf-ce91-44bf-937b-891ffce85a4f",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "a36b4fc4-be9b-4982-8b37-cae38fd0bf02",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.099999905,
+            0.7,
+            0.5999999
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "d888f749-423b-4028-b775-40bedbba3ad3",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "bd092ae4-602e-4424-9c0d-2130d021d97f",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
         }
       ],
       "ShaderData": {}
@@ -9757,7 +10375,7 @@
             "Depth": 0.125,
             "Keycard": false,
             "Linked": "",
-            "Locked": false,
+            "Locked": true,
             "Open": true,
             "Seconds": 1.286,
             "Sounds": "",
@@ -10079,6 +10697,158 @@
             }
           ],
           "ShaderData": {}
+        },
+        {
+          "Id": "3b83c99c-b85b-40f4-b48d-e92ee6a063ea",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            0.10000038,
+            0.7,
+            -0.5999999
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "d0ac2c8f-2fc7-4cd5-9355-d32d6808ea78",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "a5872abf-76fa-4692-83df-8ff86c8f7706",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "987fa485-a993-4bac-baed-141207079b9d",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.10000038,
+            0.7,
+            0.5999999
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "1e4f70f1-2a81-4924-b285-d28937d41a79",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "e8a80da5-3527-4712-8eb6-321f0dac5f21",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
         }
       ],
       "ShaderData": {}
@@ -10113,7 +10883,7 @@
             "Depth": 0.125,
             "Keycard": false,
             "Linked": "",
-            "Locked": false,
+            "Locked": true,
             "Open": true,
             "Seconds": 1.286,
             "Sounds": "",
@@ -10435,6 +11205,158 @@
             }
           ],
           "ShaderData": {}
+        },
+        {
+          "Id": "b6fa2ffa-d9c7-4928-b60e-3888926eea45",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            0.10000038,
+            0.7,
+            -0.5999999
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "ed5fa9e0-42f0-4555-8f83-ccd623139660",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "7db4bd3a-2d14-48ae-bb3f-850ff953b269",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "bfdbabcb-b285-4116-bb1d-cec04c72e526",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.10000038,
+            0.7,
+            0.5999999
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "74b09116-90ee-43b1-ac58-38ca4d1e791b",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "4c6a9d7d-2121-4669-b995-a54a2023af95",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
         }
       ],
       "ShaderData": {}
@@ -10469,7 +11391,7 @@
             "Depth": 0.125,
             "Keycard": false,
             "Linked": "",
-            "Locked": false,
+            "Locked": true,
             "Open": true,
             "Seconds": 1.286,
             "Sounds": "",
@@ -10769,6 +11691,158 @@
                   "omitempty": false,
                   "Mesh": 4,
                   "Mat": 21,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "97eb3c2b-1fcf-407a-ab06-20d3219e5743",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            0.10000038,
+            0.7,
+            -0.5999999
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "0c9b0c9a-c3b7-4cd8-bb29-d5093edd7a29",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "246f0e8a-2e85-41f8-926e-390b8d326108",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "fbb07515-86ba-4004-80b7-885fc17a50d6",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.10000038,
+            0.7,
+            0.5999999
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "4a72bdef-7105-40e7-8631-68c52e628836",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "9858e443-dcf7-42ec-9c0b-0dd8eef88d09",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
                   "P": [
                     0,
                     0,
@@ -12671,6 +13745,158 @@
             }
           ],
           "ShaderData": {}
+        },
+        {
+          "Id": "0d5aa99f-e16e-4a46-9b70-af6fd9654f10",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.625,
+            0.7,
+            0.0625
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "96bcd689-c172-4ec3-89ba-03d71881ad2f",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "ddd93fdc-1120-45fa-8f34-4b8014eb0a2e",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "cf007485-ad59-4e6a-9c4a-b03e3073775d",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.625,
+            0.7,
+            -0.0625
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "e11c3281-aff4-4761-9274-9f84fce8473c",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "3b2a1691-eb20-4156-8803-4a76a6fbf040",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
         }
       ],
       "ShaderData": {}
@@ -13721,7 +14947,7 @@
             "Depth": 0.125,
             "Keycard": false,
             "Linked": "",
-            "Locked": false,
+            "Locked": true,
             "Open": true,
             "Seconds": 1.286,
             "Sounds": "",
@@ -14021,6 +15247,158 @@
                   "omitempty": false,
                   "Mesh": 4,
                   "Mat": 21,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "fa838738-e9bc-474d-b0ba-645dc689b3e6",
+          "TemplateId": "",
+          "Name": "Button1",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            0.6000004,
+            0.7,
+            0.100000024
+          ],
+          "R": [
+            0,
+            0,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "aafd7c90-233b-44d9-96ce-f812594dc340",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "b3d6c276-6459-4156-bfc1-2f79feef9977",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
+                  "P": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "R": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "S": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ShaderData": {}
+                }
+              ],
+              "ShaderData": {}
+            }
+          ],
+          "ShaderData": {}
+        },
+        {
+          "Id": "b86f0d87-fe7b-4eff-91c5-10d5bd21ed86",
+          "TemplateId": "",
+          "Name": "Button2",
+          "omitempty": false,
+          "Mesh": 72,
+          "Mat": 33,
+          "P": [
+            -0.5999985,
+            0.7,
+            -0.100000024
+          ],
+          "R": [
+            0,
+            180,
+            0
+          ],
+          "S": [
+            1,
+            1,
+            1
+          ],
+          "Kids": [
+            {
+              "Id": "96597c26-11bb-4bb4-b487-cdee7f16355c",
+              "TemplateId": "",
+              "Name": "Mesh",
+              "omitempty": false,
+              "Mesh": 72,
+              "Mat": 33,
+              "P": [
+                0,
+                0,
+                0
+              ],
+              "R": [
+                0,
+                0,
+                0
+              ],
+              "S": [
+                1,
+                1,
+                1
+              ],
+              "Kids": [
+                {
+                  "Id": "b6e5c001-c61c-4683-82c9-f372a086c769",
+                  "TemplateId": "",
+                  "Name": "surf_000_keypad",
+                  "omitempty": false,
+                  "Mesh": 11,
+                  "Mat": 25,
                   "P": [
                     0,
                     0,
@@ -23758,7 +25136,8 @@
     "01a2a674-6437-7ab7-919e-e0b5c8c38718",
     "01a2a674-66e1-74ce-a7bf-01309355bf8c",
     "01a2a674-6985-7f32-8955-12e046350029",
-    "01a2a674-6c44-7bb8-843d-58bd3e8d1644"
+    "01a2a674-6c44-7bb8-843d-58bd3e8d1644",
+    "01a2bc99-1bf3-736a-84a0-5d484cef43cb"
   ],
   "Meshes": [
     "01a2b46c-3748-7969-85cf-1f77aa92c592#mesh=surf_012_concretefloor",
@@ -23836,7 +25215,8 @@
     "",
     "01a2b46c-3748-7969-85cf-1f77aa92c592#mesh=surf_037_white",
     "01a2aae8-1f06-7fff-a996-2f18a480d12d#mesh=surf_000_keyboard",
-    "01a2aae8-1145-7e31-9613-14cbcb973289#mesh=surf_000_containment_doors"
+    "01a2aae8-1145-7e31-9613-14cbcb973289#mesh=surf_000_containment_doors",
+    "sphere_1.00_32_32"
   ],
   "Textures": [
     ""

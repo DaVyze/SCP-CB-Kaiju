@@ -87,12 +87,24 @@ func lampsIn(pos [][3]float32, tris [][3]int32) (lamps []ModelData) {
 func withoutCeilingLights(pos [][3]float32, tris [][3]int32, lamps []ModelData) (left [][3]int32) {
 	for _, part := range split(pos, tris) {
 		lo, hi := corners(pos, part)
-		replaced := false
+		replaced, row, nearest := false, 0, math.Inf(1)
 		for _, l := range lamps {
 			dx, dz := (lo[0]+hi[0])/2-l.Pos[0], (lo[2]+hi[2])/2-l.Pos[2]
-			replaced = replaced || l.File == lampFile && hi[1]-lo[1] < .02 && lo[1] > l.Pos[1] && math.Hypot(float64(dx), float64(dz)) < lampReach
+			if l.File != lampFile || hi[1]-lo[1] >= .02 || lo[1] <= l.Pos[1] {
+				continue
+			}
+			if math.Hypot(float64(dx), float64(dz)) < lampReach {
+				replaced = true
+				break
+			}
+			// A continuous row of pendant lamps already lights the corridor
+			// between cells. Never extend the search across the cell walls.
+			if math.Abs(float64(dz)) < .05 && lo[1]-l.Pos[1] < .25 {
+				row++
+				nearest = min(nearest, math.Abs(float64(dx)))
+			}
 		}
-		if !replaced {
+		if !replaced && !(row >= 3 && nearest < 2.6) {
 			left = append(left, part...)
 		}
 	}

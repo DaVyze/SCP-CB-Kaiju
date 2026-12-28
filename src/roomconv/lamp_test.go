@@ -95,3 +95,41 @@ func TestSplitFindsConnectedParts(t *testing.T) {
 		t.Errorf("parts of %v triangles, want 1 and 2", sizes)
 	}
 }
+
+// The last two downlights in the cell block are further from a shade
+// than in the other corridors. The cell and the tunnel still need theirs.
+func TestIntroCeilingLights(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join(originalDir(t), "173bright_opt.rmesh"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	room, err := rmesh.Read(bytes.NewReader(data))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cell, tunnel int
+	for _, m := range room.Meshes {
+		if m.Tex[1].Name != "misc.jpg" {
+			continue
+		}
+		pos := convertPoints(positions(m))
+		tris := withoutCeilingLights(pos, convertTris(m.Tris), placement(room).Models)
+		for _, part := range split(pos, tris) {
+			lo, hi := corners(pos, part)
+			if lo[0] > -10 || lo[1] < 1 {
+				continue
+			}
+			switch {
+			case hi[2] < -2:
+				t.Errorf("redundant fixture in the cell block at %v", lo)
+			case hi[2] < 0:
+				cell++
+			default:
+				tunnel++
+			}
+		}
+	}
+	if cell != 1 || tunnel != 3 {
+		t.Errorf("cell %d, tunnel %d, want 1 and 3", cell, tunnel)
+	}
+}

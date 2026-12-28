@@ -235,6 +235,9 @@
     "room_lamp3.material": {
       "id": "01a2ab47-8ac7-7ead-8308-66c6284c4797"
     },
+    "room_lamp_glow.material": {
+      "id": "01a2bc99-1bf3-736a-84a0-5d484cef43cb"
+    },
     "room_lampbulb.material": {
       "id": "01a2ab09-9588-7600-8ec5-ad0385abd264"
     },

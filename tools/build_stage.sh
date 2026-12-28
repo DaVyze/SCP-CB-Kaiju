@@ -43,7 +43,7 @@ P
 kaiju run "$script" --project . --stage "$name" "${args[@]}" "$@"
 if [ "$save" = true ]; then
   rm -f "$old"
-  kaiju run tools/light_stage.lua --project . --stage "$name" --params "{\"sky\":${SKY:-16},\"save\":true}" --allow-save
+  kaiju run tools/light_stage.lua --project . --stage "$name" --params "{\"sky\":${SKY:-16},\"stage\":\"$name\",\"save\":true}" --allow-save
   tools/build_hud.sh "$name"
   tools/build_menu.sh
 fi
