@@ -206,8 +206,8 @@ func TestLampsOfOtherRoomsNeverLackShadows(t *testing.T) {
 			t.Errorf("budget %d: %d lamps cast shadows", budget, casting)
 		}
 	}
-	for i, s := range shareShadows(lamps, 0) { // without ray tracing nothing changes
-		if s.light != 1 || s.shadow != lamps[i].shadow {
+	for i, s := range shareShadows(lamps, 0) { // Kaiju's own lamp shadows cover the walls in stripes
+		if s.light != 1 || s.shadow {
 			t.Errorf("without shadows: lamp %d gets %+v", i, s)
 		}
 	}

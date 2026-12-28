@@ -69,12 +69,14 @@ type lampShare struct {
 // shareShadows picks the lamps that cast shadows, at most budget of them. Kaiju
 // would take the nearest ones, and all others shine through walls. So lamps of
 // other rooms need shadows or stay dark. They fade out before they lose their
-// place. Without any shadows all lamps shine as they are.
+// place. With a budget of 0 there is no ray tracing. Kaiju then draws shadow maps,
+// but their bias ignores how wide a lamp shines, and ours cover the walls in
+// stripes. So no lamp casts shadows, and all shine as they are.
 func shareShadows(lamps []lampNeed, budget int) []lampShare {
 	out := make([]lampShare, len(lamps))
 	var order []int
 	for i, l := range lamps {
-		out[i] = lampShare{1, l.shadow}
+		out[i] = lampShare{1, l.shadow && budget > 0}
 		if budget > 0 && (l.shadow || !l.here) {
 			order = append(order, i)
 		}
@@ -249,7 +251,7 @@ func (z *ZoneLights) LateUpdate(ctx engine.Context, delta matrix.Float) {
 	here := zoneAt(z.zones, at)
 	if here < 0 { // outside of all zones nothing is hidden
 		for i := range z.lamps {
-			z.lamps[i].light.Data.CastsShadows = z.lamps[i].shadow
+			z.lamps[i].light.Data.CastsShadows = z.lamps[i].shadow && shadowLamps(host) > 0
 			z.lamps[i].shine(1)
 		}
 		showRooms(z.parts, nil)
