@@ -3,15 +3,14 @@ package gameplay
 import (
 	"log/slog"
 	"math"
-	"slices"
 
 	"game/locale"
 	"game/options"
 	"kaijuengine.com/engine"
+	"kaijuengine.com/engine/display"
 	"kaijuengine.com/localization"
 	"kaijuengine.com/matrix"
 	"kaijuengine.com/rendering"
-	"kaijuengine.com/rendering/gpu_types"
 	"kaijuengine.com/rendering/lighting"
 )
 
@@ -191,35 +190,31 @@ func applyVolume(host *engine.Host) {
 	}
 }
 
-var supportedModes []gpu_types.PresentMode
-
-// applyVSync limits the present modes Kaiju may choose from, because the
-// engine has no switch of its own, and rebuilds the swap chain with them.
+// applyVSync asks for the present mode. Kaiju changes it with the next frame.
 func applyVSync(host *engine.Host) {
-	if browser {
+	if browser || host.Window == nil {
 		return
 	}
-	vsync := Settings.VSync
-	host.RunOnRenderThread(func(device *rendering.GPUDevice) {
-		if supportedModes == nil {
-			supportedModes = slices.Clone(device.PhysicalDevice.PresentModes)
-		}
-		device.PhysicalDevice.PresentModes = presentModes(supportedModes, vsync)
-		if err := device.LogicalDevice.RemakeSwapChain(host.Window, host.Window.GpuInstance, device); err != nil {
-			slog.Error("cannot change vsync", "error", err)
-		}
-	})
+	if err := host.Window.GpuInstance.PrimaryDevice().SetPresentMode(presentMode(Settings.VSync)); err != nil {
+		slog.Error("cannot change vsync", "error", err)
+	}
 }
 
-// presentModes puts the wanted mode first. FIFO is vsync and always supported.
-func presentModes(supported []gpu_types.PresentMode, vsync bool) []gpu_types.PresentMode {
+func presentMode(vsync bool) display.PresentMode {
 	if vsync {
-		return []gpu_types.PresentMode{gpu_types.PresentModeFifo}
+		return display.PresentModeVSync
 	}
-	for _, mode := range []gpu_types.PresentMode{gpu_types.PresentModeImmediate, gpu_types.PresentModeMailbox} {
-		if slices.Contains(supported, mode) {
-			return []gpu_types.PresentMode{mode}
-		}
+	return display.PresentModeNoVSync
+}
+
+// VSyncActive tells whether the pictures really wait for the screen.
+func VSyncActive(host *engine.Host) bool {
+	if browser || host.Window == nil {
+		return false
 	}
-	return supported
+	switch host.Window.GpuInstance.PrimaryDevice().PresentationStatus().Active {
+	case display.PresentationFIFO, display.PresentationDXGIVSync:
+		return true
+	}
+	return false
 }

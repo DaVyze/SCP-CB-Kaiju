@@ -101,6 +101,7 @@ for round = p.first or 1, p.last or 3 do
   click('options')
   click('vsyncRow/vsync')
   wait('VSync umgeschaltet', function() return g.state().gameplay.vsync == (round % 2 == 0) end)
+  wait('VSync wirkt', function() return g.state().gameplay.vsyncActive == (round % 2 == 0) end)
   for step = 1, 3 do -- einmal durch alle Plätze der Anzeigen
     click('metersRow/meters')
     wait('Anzeigen Platz ' .. step % 3, function() return g.state().gameplay.meters == step % 3 and control('metersRow/meters') end)
