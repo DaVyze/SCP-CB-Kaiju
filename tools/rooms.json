@@ -407,6 +407,8 @@
   "breach": {"pos": [1.4, 1.9, 3.8], "size": [9, 5, 17], "second": [12.1, 0.6, -7.8], "secondSize": [16.2, 6, 16]},
   "start": {"room": "Vorraum", "player": [14, 1.8, -4], "yaw": 0, "scp173": 7},
   "aftermath": {
+    "office": [{"name": "Flucht_1", "look": "scientist", "pos": [-1.6, 0, -0.75], "yaw": 0},
+      {"name": "Flucht_2", "look": "scientist", "pos": [-1.3, 0, 0.1], "yaw": 0}],
     "bodies": [{"name": "Toter_1", "look": "staff", "pos": [18, 1.5, -7.5], "yaw": 270, "clip": "Fall", "aftermath": true},
       {"name": "Toter_2", "look": "classd2", "pos": [16.8, 1.5, -6.4], "yaw": 270, "clip": "Collapse", "aftermath": true}],
     "papers": [{"kind": "Paper", "pos": [14, 1.6, -4], "name": "Class D Orientation Leaflet", "page": "docori"}, {"kind": "Paper", "pos": [14, 1.6, -4], "name": "Document SCP-173", "page": "doc173"}]}

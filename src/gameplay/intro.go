@@ -36,7 +36,7 @@ type Intro struct {
 	Gap         float32 `default:"3.5" tip:"How far the player may fall behind before the guards wait, in metres."`
 	Patience    float32 `default:"8" tip:"Seconds until a guard loses his patience. After two warnings he shoots. Running away counts double."`
 	PaperWait   float32 `default:"15" tip:"Seconds the guard holds out the document. Then the door opens anyway."`
-	StayInside  float32 `default:"25" tip:"Seconds the player may stay in the chamber once SCP-173 is loose."`
+	EscapeAfter float32 `default:"4.3" tip:"Seconds from the first blackout until SCP-173 leaves the chamber."`
 	VoiceRange  float32 `default:"14" tip:"Distance at which voices fade out, in metres."`
 	FigureWidth float32 `default:"0.36" tip:"Room the guards take, so that the player cannot walk through them, in metres."`
 
@@ -856,7 +856,7 @@ func (s *introState) beginKillings() {
 
 // darkness of the killings, in seconds: the light is out for each murder.
 func killDark(time float64) bool {
-	return time > .15 && time < .95 || time > 1.43 && time < 1.86 || time > 8.6 && time < 9.8
+	return time > .15 && time < .95 || time > 1.43 && time < 1.86
 }
 
 func (s *introState) killings(player *PlayerState, dt float64) {
@@ -871,20 +871,10 @@ func (s *introState) killings(player *PlayerState, dt float64) {
 		s.second.Stand(box3d.Add(s.second.Pos, box3d.Vec3{X: float32(-.7 * dt)}), s.second.Yaw)
 	}
 	s.balcony.Face(s.statueAt, dt)
-	if s.time > 4.3 && !s.inside(player, .6) {
+	// The breach continues even if the player hides in the chamber.
+	if s.time >= max(2.2, float64(s.EscapeAfter)) {
 		s.beginBalcony(player)
-		return
 	}
-	if s.time < float64(s.StayInside) {
-		return
-	}
-	if running.harmless() {
-		s.beginBalcony(player)
-		return
-	}
-	s.say("NeckSnap", s.second)
-	player.Die(neckText)
-	s.enter(done)
 }
 
 func (s *introState) beginBalcony(player *PlayerState) {

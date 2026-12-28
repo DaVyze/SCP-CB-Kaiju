@@ -407,7 +407,14 @@ for name, sound in pairs{Drag='StoneDrag', Door='DoorOpen173', NeckSnap1='NeckSn
   s:create('sound', {name=name, parent=statue, fields={SoundId='Content/Sounds/' .. sound .. '.wav', Trigger=name, Volume=1}})
 end
 -- Bis der Spieler diesen Bereich verlässt, ist alles friedlich.
-local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components={['game.Breach']={Size=v(p.breach.size), Second=v(p.breach.second), SecondSize=v(p.breach.secondSize)}}})
+local function office(start, people)
+  local fields = {Size=v(p.breach.size), Second=v(p.breach.second), SecondSize=v(p.breach.secondSize)}
+  fields.Bridge, fields.Exit = doors.Steg.id, doors.Nord.id
+  fields.Lead = figure(people[1], start, {Clip='Walk'}).id
+  fields.Trail = figure(people[2], start, {Clip='Walk'}).id
+  return {['game.Breach']=fields}
+end
+local breach = s:create('entity', {name='Breach', position=v(p.breach.pos), components=office(start, p.aftermath.office)})
 s:create('sound', {name='Blackout', parent=breach, fields={SoundId='Content/Sounds/Blackout.wav', Trigger='Blackout', Volume=1}})
 end
 

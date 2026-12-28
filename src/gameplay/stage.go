@@ -28,7 +28,7 @@ var running *Game
 // Running gives the game in progress, or nil.
 func Running() *Game { return running }
 
-// opened tells whether the game began with the opening. SCP-173 is loose then.
+// opened tells whether the game began with the opening.
 func (g *Game) opened() bool { return g != nil && g.Intro }
 
 // calm tells whether nothing may scare the player.

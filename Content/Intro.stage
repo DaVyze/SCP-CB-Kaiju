@@ -19736,6 +19736,7 @@
             "CellDoor": "f7f7f7ba-0c0f-4530-b073-3e225d680a06",
             "ChamberDoor": "86299af7-f132-4192-87b5-a285aa5f3664",
             "ChaseSpeed": 1.8,
+            "EscapeAfter": 4.3,
             "Escort": "6f8c8523-4e8f-4c56-a947-d7a041bd5dfc",
             "FigureWidth": 0.36,
             "First": "9c0a99ed-fc87-4c3a-84ee-4eb141e2a171",
@@ -19754,7 +19755,6 @@
             "Scientist": "5b9be8b5-d0d0-4500-b5e8-eb995010c1c9",
             "Second": "8f9ac48f-d997-4f9d-8ae6-7ae1b9782cba",
             "Statue": "e08bb740-38f2-46b2-ba87-a0460720881c",
-            "StayInside": 25,
             "VoiceRange": 14,
             "Wake": 6,
             "WalkSpeed": 1

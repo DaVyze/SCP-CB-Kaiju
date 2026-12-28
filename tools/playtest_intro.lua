@@ -114,23 +114,29 @@ elseif p.part == 'chamber' then
   until_('Tor zu', 5, function(s) return s.doors.Door_Kammer.fraction == 0 end)
   until_('Tor wieder auf', 10, function(s) return s.doors.Door_Kammer.fraction == 1 end)
   until_('Ausbruch', 20, phase('loose'))
-elseif p.part == 'escape' then
+elseif p.part == 'escape' or p.part == 'linger' then
   if p.photo then g.step(p.photo) return log end
-  g.step(250)
+  g.step(177)
   check('beide Morde sind vorbei', st().intro == 'loose' and st().darkness < 0.5, st().darkness)
-  check('verlässt die Kammer', go(0.6, -1.2, phase('balcony')), 'nicht angekommen')
+  if p.part == 'escape' then
+    check('geht zum Ausgang', go(0.6, -1.2), 'nicht angekommen')
+  end
+  until_('Balkonwache schießt', 3, phase('balcony'))
   local s = st()
   local x, z = s.x, s.z
-  until_('Balkon', 5, function(s) return s.intro ~= 'balcony' end)
+  g.step(198)
   g.resume()
-  for _ = 1, 400 do s = st() if not s.intro and s.x then break end end
+  for _ = 1, 3000 do s = st() if not s.intro and s.x and s.scp173 then break end end
   check('weiter im Spiel', s.opened and s.x and not s.intro, s.x)
   check('an derselben Stelle', math.abs(s.x - x - 14.5) < 0.6 and math.abs(s.z - z + 5.125) < 0.6 and s.y > 1.6, s.y)
   for _ = 1, 3000 do s = st() if s.darkness < 0.1 then break end end
   check('es wird wieder hell', s.darkness < 0.1, s.darkness)
   if p.breach then -- mit PLAYTEST_BREACH=1
-    for _ = 1, 3000 do s = st() if s.scp173.loose then break end end
-    check('SCP-173 ist unterwegs', s.scp173.loose and s.scp173.gap > 3 and s.scp173.y > -20, s.scp173.gap)
+    g.pause()
+    g.step(240)
+    s = st()
+    check('nach dem Ausbruch allein', not s.dead and not s.scp173.loose and s.scp173.y < -20, s.scp173.y)
+    g.resume()
   end
   if p.after then -- Bild der Kammer danach
     g.input({actions={{type='key_down', key='S'}}})
@@ -157,7 +163,7 @@ elseif p.part == 'flee' then
 elseif p.part == 'bolt' then
   go(-14, 4.87) -- meist steht die zweite Wache in der Tür
   until_('stirbt', 50, function(s) return s.dead end)
-elseif p.part == 'stay' or p.part == 'lag' or p.part == 'refuse' or p.part == 'linger' then
+elseif p.part == 'stay' or p.part == 'lag' or p.part == 'refuse' then
   until_('stirbt', 60, function(s) return s.dead end)
 end
 if p.again then -- nach einem Tod: "Nochmal"

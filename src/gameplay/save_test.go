@@ -53,7 +53,7 @@ func TestSaveAndRestore(t *testing.T) {
 	doors[old][1].Door = sim.NewDoor(true)
 	elevators[old][0].lift.At = 1
 	refiners[old].Setting = 3
-	*breaches[old] = breachState{1, true, true, 12}
+	*breaches[old] = breachState{power: 1, loose: true, left: true, time: 12, office: -1}
 	statues[old].Pos, statues[old].Yaw = vec(3, 0, 3), 45
 	if !canSave(old) {
 		t.Fatal("cannot save")

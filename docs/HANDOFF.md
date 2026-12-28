@@ -18,6 +18,10 @@ Regeln für Assets und Komponenten in `AGENTS.md`, offene Aufgaben in `TODO.md`.
 
 ## Zuletzt behoben
 
+- Nach dem Ausbruch wechselt das Spiel auch dann zu `Main`, wenn man in der Kammer bleibt.
+  `game.Breach` trennt das Licht von der Verfolgung. Beim Blick vom Steg oder der Treppe
+  zur Nordtür fliehen zwei Angestellte vor SCP-173. Erst hinter dem ersten Flur beginnt
+  die freie Verfolgung. Test mit `tools/playtest_office.lua`, Aufruf im Dateikopf.
 - Die Innenseite der Hängelampen in `Intro` nutzt `room_lamp_reflector` aus Material Studio.
   `raySettings` schaltet Reflexionen für glatte Flächen auf allen drei RT-Stufen ein.
   Mit `lighting.RayDebugReflections` lässt sich ihr Beitrag getrennt prüfen.
@@ -37,7 +41,9 @@ Regeln für Assets und Komponenten in `AGENTS.md`, offene Aufgaben in `TODO.md`.
 - [ ] Gate A: mit Raytracing dunkle Flecken rechts, ohne sind mehr Lampen zugleich sichtbar.
 - [ ] Browser-Version seit Kaiju 26.12.27.1 nicht getestet.
 - [ ] 112 Raummaterialien haben keinen Graphen für das Material Studio. Als Ausnahme in
-      `tools/validate.py` erlaubt, die Zustimmung nach `AGENTS.md` steht noch aus.
+      `tools/validate.py` erlaubt. Die Zustimmung nach `AGENTS.md` liegt nur für die Verwendung
+      von `room_figure_scientist` an `Flucht_1` und `Flucht_2` vor. Die Skelettanimation
+      dieser beiden Figuren braucht Kaijus `pbr_skinned`-Material.
 - [ ] Etwa 60 Stellen mit deckungsgleichen Flächen in den Originalräumen.
 - [ ] Licht vorberechnen: erst Kaijus neues GI abwarten und testen.
 - [ ] Später: Tasten belegen, Kantenglättung, Texturen Stück für Stück durch bessere ersetzen

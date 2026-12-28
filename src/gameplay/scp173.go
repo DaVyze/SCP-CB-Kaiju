@@ -317,6 +317,8 @@ func (s *Statue) moveUp(v view, player box3d.Vec3) bool {
 	return ok
 }
 
+const hiddenStatueY = -1000
+
 func (c *SCP173) Start(ctx engine.Context) {
 	if running.calm() {
 		ctx.Entity.Deactivate()
@@ -330,7 +332,8 @@ func (c *SCP173) Start(ctx engine.Context) {
 	at := engine.PhysicsVector(t.WorldPosition())
 	at.Y -= float32(c.lift)
 	if running.opened() { // nobody sees where it went after the opening
-		at.Y -= 1000
+		at.Y = hiddenStatueY
+		t.SetWorldPosition(engineVector(at))
 	}
 	c.state = &Statue{SCP173: *c, Pos: at, Yaw: float64(t.WorldRotation().Y()), rand: rand.Float64}
 	statues[host] = c.state
@@ -366,11 +369,20 @@ func (c *SCP173) Update(ctx engine.Context, dt matrix.Float) {
 	if player.Dead || player.escape != nil {
 		return
 	}
-	if s.tick(host, v, player.Pos, float64(dt)) {
+	// The office scene owns the statue until the player leaves the safe area.
+	// It cannot hunt, push the player or open doors during that sequence.
+	scripted := running.opened() && !s.Loose
+	if scripted {
+		// Breach already advanced the statue. Use the previous transform for the scrape.
+		was = engine.PhysicsVector(ctx.Entity.Transform.WorldPosition())
+		was.Y -= float32(c.lift)
+	} else if s.tick(host, v, player.Pos, float64(dt)) {
 		player.Die(neckText)
 		c.play(ctx, "NeckSnap"+strconv.Itoa(1+rand.IntN(3)), 1, false)
 	}
-	player.keepOut(host.Physics().World(), s.Pos, s.Width/2)
+	if !scripted {
+		player.keepOut(host.Physics().World(), s.Pos, s.Width/2)
+	}
 	t := &ctx.Entity.Transform
 	t.SetWorldPosition(matrix.NewVec3(matrix.Float(s.Pos.X), matrix.Float(s.Pos.Y)+c.lift, matrix.Float(s.Pos.Z)))
 	t.SetRotation(matrix.NewVec3(0, matrix.Float(s.Yaw), 0))

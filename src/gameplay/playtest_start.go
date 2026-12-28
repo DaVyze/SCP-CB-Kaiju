@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"game/level"
+	"game/options"
 	"kaijuengine.com/matrix"
 )
 
@@ -21,7 +22,7 @@ import (
 // PLAYTEST_BAG="Card1 Eyedrops" puts items into the bag.
 // PLAYTEST_914="Very Fine" starts SCP-914 at once with that setting.
 // PLAYTEST_INTRO=lobby starts the opening later: leave, way, door, lobby,
-// chamber or loose.
+// chamber or loose. With Main, office starts just after the opening.
 // PLAYTEST_NO_EFFECTS=1 draws without camera effects, like the browser.
 // PLAYTEST_ALL_ROOMS=1 also draws the rooms nobody can see.
 func init() {
@@ -41,6 +42,9 @@ func init() {
 			slog.Error("PLAYTEST_SEED is no seed", "value", text, "error", err)
 		}
 		newSeed = func() level.Seed { return seed }
+	}
+	if playtestIntro == "office" {
+		running = &Game{Intro: true, Danger: options.Normal, Seed: newSeed()}
 	}
 	playtestStart = func(t *matrix.Transform) float64 {
 		text := os.Getenv("PLAYTEST_START")

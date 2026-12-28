@@ -107,6 +107,7 @@ tools/playtest.sh tools/playtest_locked_door.lua   # verschlossene Tür
 OPTIONS='{"vsync":false,"rayTracingLevel":0}' tools/playtest.sh tools/playtest_grate.lua   # Schritte auf dem Gitter
 STAGE=Start tools/playtest.sh tools/playtest_menu.lua   # klickt durch die Menüs
 PLAYTEST_BREACH=1 PLAYTEST_SEED=5 PLAYTEST_START="0 0.3 13.5 180" OPTIONS='{"vsync":false,"rayTracingLevel":0}' STAGE=Start tools/playtest.sh tools/playtest_scp173.lua   # SCP-173 von Stromausfall bis Todesseite
+PLAYTEST_BREACH=1 PLAYTEST_INTRO=office PLAYTEST_START="5.87 1.8 -0.37 45" PLAYTEST_PITCH=-14 tools/playtest.sh tools/playtest_office.lua
 tools/playtest_mouse.sh    # Mausblick unter XWayland, braucht KWin
 ----
 
@@ -139,7 +140,7 @@ die Aufzüge stehen unter `elevators`. Diese Komponenten lassen sich im Editor e
 * `game.SCP173`: SCP-173 (Tempo, Reichweite, Sichtweite, Wartezeit an Türen, Nachrücken)
 * `game.Waypoint`: Wegpunkt von SCP-173, frei verschiebbar
 * `game.Monitor`: belebtes Monitorbild (Versatz, am Stromnetz oder nicht)
-* `game.Breach`: friedlicher Bereich am Anfang und Dauer des Stromausfalls
+* `game.Breach`: friedlicher Bereich am Anfang, Dauer des Stromausfalls und Flucht im Büro (Türen, Figuren, Tempo, Vorsprung)
 * `game.Intro`: Ablauf der Einleitung (Tempo, Abstände, Geduld der Wachen)
 * `game.Figure`: Figur mit Bewegungen (Bewegung, Tempo, Übergang)
 * `game.Voice`: Stimme oder Geräusch an einem Ort (Lautstärke, Reichweite, Schleife)

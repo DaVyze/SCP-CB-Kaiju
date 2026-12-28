@@ -47,6 +47,7 @@ type Save struct {
 	Left       bool                `json:"left"`  // the peaceful area
 	Alarm      float32             `json:"alarm"` // seconds since then
 	Loose      bool                `json:"loose"` // SCP-173
+	Office     float32             `json:"office,omitempty"`
 	Statue     [3]float32          `json:"statue"`
 	StatueTurn float64             `json:"statueTurn"`
 }
@@ -104,6 +105,7 @@ func newSave(host *engine.Host) *Save {
 		s.Refiner = r.Setting
 	}
 	if b := breaches[host]; b != nil {
+		s.Office = b.office
 		s.Left, s.Alarm, s.Loose = b.left, b.time, b.loose
 	}
 	if t := ActiveStatue(host); t != nil {
@@ -208,6 +210,10 @@ func (s *Save) restore(host *engine.Host) {
 		r.Setting = min(max(s.Refiner, 0), int32(len(refinerSettings)-1))
 	}
 	if b := breaches[host]; b != nil {
+		b.office = s.Office
+		if s.Loose {
+			b.power = 1
+		}
 		b.left, b.time, b.loose = s.Left, s.Alarm, s.Loose
 	}
 	if t := ActiveStatue(host); t != nil {
