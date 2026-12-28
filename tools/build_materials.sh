@@ -87,6 +87,8 @@ for out in Content/Materials/room_screen_*.material; do # Monitore beleben
 done
 [ -e Content/Materials/room_lamp_glow.material ] ||
   kaiju run tools/lamp_glow.lua --project . --allow-save </dev/null >/dev/null
+[ -e Content/Materials/room_lamp_reflector.material ] ||
+  kaiju run tools/lamp_shade.lua --project . --allow-save </dev/null >/dev/null
 [ -e Content/Materials/room_lampbulb_red.material ] || # rote Birne der Sackgasse
   kaiju run tools/room_material.lua --project . --allow-save </dev/null >/dev/null \
     --params '{"name":"room_lampbulb_red","path":"Content/Materials/room_lampbulb_red.material","texture":"","blend":"opaque","tint":[1,0.1,0.06],"glow":6,"glowMap":"'"$(ls Content/Textures/red.*)"'"}'

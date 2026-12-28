@@ -72,6 +72,8 @@ func raySettings(level int) rendering.RayTracingSettings {
 	}
 	p.MaxLights, p.Samples = rayLevels[level].lamps, rayLevels[level].rays
 	p.LocalRadius = lampRadius
+	// Trace polished surfaces (including the inside of the pendant lights).
+	p.Reflections, p.MaxRoughness = true, .4
 	return rendering.RayTracingProfile(p)
 }
 

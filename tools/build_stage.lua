@@ -146,6 +146,11 @@ for _, r in ipairs(p.rooms) do
       local color = nearest(r.data.lights, m.pos).color
       s:create('light', {name='Licht', parent=prop, worldPosition=at(r.pos, r.yaw, {m.pos[1], m.pos[2] + 0.025, m.pos[3]}),
         fields=light(color, r.lamp, 2)})
+      if p.intro then
+        for _, e in ipairs(s:find('*office_lamps_dif')) do
+          if below(e, prop) then e.material = 'Content/Materials/room_lamp_reflector.material' end
+        end
+      end
       if color[2] < 0.5 then
         for _, e in ipairs(s:find('*lampbulb*')) do
           if below(e, prop) then e.material = 'Content/Materials/room_lampbulb_red.material' end

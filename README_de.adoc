@@ -188,9 +188,11 @@ geschlossenen Türen hindurchsehen kann.
 
 == Raytracing und Materialien
 
-Kaiju rechnet Raytracing nur mit seinen Standardmaterialien. Deshalb haben 107 der
-125 Raummaterialien (alle außer Glas, Bildschirmen, Glühbirnen und Lampenkabel) keinen Graphen
-im Material Studio. Das ist eine bewusste Ausnahme von den Regeln in `AGENTS.md`.
+Alle drei Raytracing-Stufen berechnen Reflexionen bis zu einer Rauheit von 0,4.
+Der Schirm der Hängelampe im Intro hat einen PBR-Graphen in Material Studio
+(`room_lamp_reflector`). Innen beträgt der Metallanteil 0,85 und die Rauheit 0,18.
+
+112 bestehende Materialien verwenden Kaijus Standardshader ohne Graphen.
 Die Texturen stehen in der Materialdatei, Rauheit und Metall in
 `Imports/room_orm.png` (grün und blau).
 

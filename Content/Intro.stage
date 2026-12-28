@@ -2099,7 +2099,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -2277,7 +2277,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -2455,7 +2455,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -2633,7 +2633,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -2811,7 +2811,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -3521,7 +3521,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -3699,7 +3699,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -3877,7 +3877,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -4055,7 +4055,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -4233,7 +4233,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -4411,7 +4411,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -5197,7 +5197,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -5375,7 +5375,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -7435,7 +7435,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -7613,7 +7613,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -7791,7 +7791,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -7969,7 +7969,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -8147,7 +8147,7 @@
                   "Name": "surf_000_2_office_lamps_dif",
                   "omitempty": false,
                   "Mesh": 1,
-                  "Mat": 0,
+                  "Mat": 39,
                   "P": [
                     0,
                     0,
@@ -8931,7 +8931,7 @@
               "Name": "Lichtschein",
               "omitempty": false,
               "Mesh": 76,
-              "Mat": 39,
+              "Mat": 40,
               "P": [
                 0,
                 -0.01,
@@ -9061,7 +9061,7 @@
               "Name": "Lichtschein",
               "omitempty": false,
               "Mesh": 76,
-              "Mat": 39,
+              "Mat": 40,
               "P": [
                 0,
                 -0.01,
@@ -9191,7 +9191,7 @@
               "Name": "Lichtschein",
               "omitempty": false,
               "Mesh": 76,
-              "Mat": 39,
+              "Mat": 40,
               "P": [
                 0,
                 -0.01,
@@ -9321,7 +9321,7 @@
               "Name": "Lichtschein",
               "omitempty": false,
               "Mesh": 76,
-              "Mat": 39,
+              "Mat": 40,
               "P": [
                 0,
                 -0.01,
@@ -25137,6 +25137,7 @@
     "01a2a674-66e1-74ce-a7bf-01309355bf8c",
     "01a2a674-6985-7f32-8955-12e046350029",
     "01a2a674-6c44-7bb8-843d-58bd3e8d1644",
+    "01a2bc96-b922-7536-9f26-4303284993c4",
     "01a2bc99-1bf3-736a-84a0-5d484cef43cb"
   ],
   "Meshes": [

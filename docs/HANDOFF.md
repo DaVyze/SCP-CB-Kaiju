@@ -18,6 +18,10 @@ Regeln für Assets und Komponenten in `AGENTS.md`, offene Aufgaben in `TODO.md`.
 
 ## Zuletzt behoben
 
+- Die Innenseite der Hängelampen in `Intro` nutzt `room_lamp_reflector` aus Material Studio.
+  `raySettings` schaltet Reflexionen für glatte Flächen auf allen drei RT-Stufen ein.
+  Mit `lighting.RayDebugReflections` lässt sich ihr Beitrag getrennt prüfen.
+
 - **Absturz mit Raytracing** beim Verlassen der Zelle (`failed to wait for frame slot`, `-4`).
   Fehler in Kaiju 26.12.27.1: Wächst die Lampenliste zweimal, kann der neue Puffer dieselbe Kennung
   haben wie ein gelöschter. Kaiju schreibt die Verknüpfung dann nicht neu, und die Grafikkarte liest

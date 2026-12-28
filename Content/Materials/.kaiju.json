@@ -238,6 +238,9 @@
     "room_lamp_glow.material": {
       "id": "01a2bc99-1bf3-736a-84a0-5d484cef43cb"
     },
+    "room_lamp_reflector.material": {
+      "id": "01a2bc96-b922-7536-9f26-4303284993c4"
+    },
     "room_lampbulb.material": {
       "id": "01a2ab09-9588-7600-8ec5-ad0385abd264"
     },

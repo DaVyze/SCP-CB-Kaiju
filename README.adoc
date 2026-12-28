@@ -187,9 +187,11 @@ the doors are closed.
 
 == Ray tracing and materials
 
-Kaiju only applies ray tracing to its stock materials. That is why 107 of the 125
-room materials (all except glass, screens, light bulbs and lamp cables) have no graph in
-Material Studio. This is a deliberate exception to the rules in `AGENTS.md`. The
+All three ray tracing levels trace reflections up to a roughness of 0.4.
+The pendant shade in the opening uses a Material Studio PBR graph
+(`room_lamp_reflector`). The inside has metalness 0.85 and roughness 0.18.
+
+112 existing materials use stock shaders without a graph. Their
 textures are set in the material file, roughness and metalness in
 `Imports/room_orm.png` (green and blue).
 

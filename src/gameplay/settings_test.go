@@ -25,7 +25,7 @@ func TestRayTracingLevels(t *testing.T) {
 		if s.LocalRadius <= 0 || s.LocalRadius > .01 {
 			t.Errorf("level %d: lamps have a radius of %v m", level, s.LocalRadius)
 		}
-		if got := [2]int{s.MaxLights, s.Samples}; got != want || !s.LocalShadows || !s.AmbientOcclusion || s.Reflections {
+		if got := [2]int{s.MaxLights, s.Samples}; got != want || !s.LocalShadows || !s.AmbientOcclusion || !s.Reflections || s.MaxRoughness < .18 || s.ReflectionStrength <= 0 || s.GlobalIllumination {
 			t.Errorf("level %d: %+v", level, s)
 		}
 	}
