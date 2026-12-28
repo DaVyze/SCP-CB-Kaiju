@@ -1,5 +1,5 @@
 -- Prüft das verschlossene Tor der Sackgasse und die Meldung seines Kartenlesers.
--- Aufruf: PLAYTEST_START="-9.25 0.3 27.3 135" tools/playtest.sh tools/playtest_card_reader.lua
+-- Aufruf: PLAYTEST_START="-9.8125 0.3 27.35 180" tools/playtest.sh tools/playtest_card_reader.lua
 local g = kaiju.game
 local function st() return g.state().gameplay end
 g.step(30)

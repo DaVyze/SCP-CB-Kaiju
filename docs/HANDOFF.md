@@ -18,6 +18,9 @@ Regeln für Assets und Komponenten in `AGENTS.md`, offene Aufgaben in `TODO.md`.
 
 ## Zuletzt behoben
 
+- Der Kartenleser am Tor der `Sackgasse` sitzt jetzt an der Wand rechts neben dem Tor und
+  schaut in den Raum, der Fluter hängt bündig unter dem Sturz. `TestDeadEndMounts` prüft
+  beides an Seed `8Z6C-YADW-FAN7`, `tools/playtest_card_reader.lua` im Spiel.
 - Nach dem Ausbruch wechselt das Spiel auch dann zu `Main`, wenn man in der Kammer bleibt.
   `game.Breach` trennt das Licht von der Verfolgung. Beim Blick vom Steg oder der Treppe
   zur Nordtür fliehen zwei Angestellte vor SCP-173. Erst hinter dem ersten Flur beginnt

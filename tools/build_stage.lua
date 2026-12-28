@@ -174,12 +174,23 @@ for _, r in ipairs(p.rooms) do
   -- Fluter: Gehäuse, Leuchtfläche und Kegel. "tilt" zählt ab senkrecht nach unten,
   -- mit "swing" schwenkt der Fluter wie eine Überwachungskamera hin und her.
   for i, f in ipairs(r.floods or {}) do
-    local head = s:create('entity', {name=r.name .. '_Fluter_' .. i, parent=root, worldPosition=at(r.pos, r.yaw, f.pos),
-      rotation=vec3(0, f.yaw, 0), components=f.swing and {['game.SecurityCamera']={Swing=f.swing}} or nil})
     local a, size = math.rad(f.tilt), f.size or 1
+    -- Bei Deckenmontage liegt die Oberkante des geneigten Gehäuses am Sturz.
+    local pos = at(r.pos, r.yaw, f.pos)
+    if f.ceiling then
+      local height = size * (0.05 * math.abs(math.cos(a)) + 0.11 * math.abs(math.sin(a)))
+      pos = vec3(pos.x, pos.y - height, pos.z)
+    end
+    local head = s:create('entity', {name=r.name .. '_Fluter_' .. i, parent=root, worldPosition=pos,
+      rotation=vec3(0, f.yaw, 0), components=f.swing and {['game.SecurityCamera']={Swing=f.swing}} or nil})
+    -- Kaiju speichert die Abstände der Kinder entlang der Weltachsen.
+    local function offset(d)
+      if not f.ceiling then return vec3(0, -d * size, 0) end
+      return at({0, 0, 0}, r.yaw + f.yaw, {0, -d * size * math.cos(a), -d * size * math.sin(a)})
+    end
     local tilted = s:create('entity', {name='Kopf', parent=head, rotation=vec3(f.tilt, 0, 0)})
     local function part(name, d, sx, sy, sz, material)
-      s:create('cube', {name=name, parent=tilted, position=vec3(0, -d * size, 0),
+      s:create('cube', {name=name, parent=tilted, position=offset(d),
         scale=vec3(sx * size, sy * size, sz * size), material='Content/Materials/' .. material .. '.material'})
     end
     part('Gehaeuse', 0, 0.34, 0.1, 0.22, 'room_metal_darker')
@@ -187,7 +198,7 @@ for _, r in ipairs(p.rooms) do
     local fields = light(f.color or {1, 0.93, 0.8}, f.power or 5, 2)
     fields.Linear, fields.Quadratic = f.linear or 0.1, f.quadratic or 0.05
     fields.Cutoff, fields.OuterCutoff = math.cos(math.rad((f.angle or 60) * 0.6)), math.cos(math.rad(f.angle or 60))
-    local lamp = s:create('light', {name='Licht', parent=tilted, position=vec3(0, -0.08 * size, 0), fields=fields})
+    local lamp = s:create('light', {name='Licht', parent=tilted, position=offset(0.08), fields=fields})
     lamp.components = {['game.AimedLight']={}} -- Kaiju richtet Strahler sonst senkrecht nach unten
   end
 
