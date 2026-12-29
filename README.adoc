@@ -25,7 +25,8 @@ smaller details.
 
 == Building
 
-You need Go, the `kaiju` command, Vulkan and OpenAL.
+You need Go, the `kaiju` command, Vulkan, OpenAL and `glslc` (compiles the
+material graphs; on Ubuntu from the `glslc` package, on Arch from `shaderc`).
 
 [source,shell]
 ----

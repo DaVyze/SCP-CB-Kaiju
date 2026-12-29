@@ -26,7 +26,9 @@ Original verbessern.
 
 == Bauen
 
-Benötigt werden Go, der Befehl `kaiju`, Vulkan und OpenAL.
+Benötigt werden Go, der Befehl `kaiju`, Vulkan, OpenAL und `glslc`
+(kompiliert die Materialgraphen; unter Ubuntu aus dem Paket `glslc`, unter Arch
+aus `shaderc`).
 
 [source,shell]
 ----
